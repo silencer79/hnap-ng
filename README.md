@@ -62,12 +62,14 @@ make -C fpga_ng/sw ng NG_MAC=1            # dasselbe Programm nativ auf dem PC (
 
 # 3. ADI-Kern paketieren und Bitstrom bauen -> fpga_ng/board/build/hnap_libresdr.bit.bin
 git clone https://github.com/analogdevicesinc/hdl.git ext/adi-hdl && git -C ext/adi-hdl checkout d0336c0f
+source /opt/Xilinx/Vivado/2022.2/settings64.sh                     # Vivado in den Suchpfad
 ADI_IGNORE_VERSION_CHECK=1 make -C ext/adi-hdl/library/axi_ad9361
 vivado -mode batch -source fpga_ng/board/scripts/build_hw.tcl      # ADI_LIB=<dir> wählt eine andere ADI-Bibliothek
 ```
 
-Die Quellen des Bitstroms sind dieselben wie beim Stand C4r (59,7 % LUT, Zeitreserve +0,115 ns); die Programme aus
-Schritt 2 stimmen in Code und Daten mit den Programmen des Stands C4r überein.
+Geprüft am 2026-12-09 mit einem frischen Klon dieses Repos genau nach diesen Schritten: Der Bitstrom ist Bit für Bit
+gleich dem Stand C4r (59,7 % LUT, Zeitreserve +0,115 ns, Vivado-Lauf rund 10 min), die Programme aus Schritt 2 stimmen
+in Code und Daten mit denen des Stands C4r überein.
 
 ## Auf das Board bringen und starten
 
@@ -134,8 +136,9 @@ Measured with two boards (10 min load per direction): UL 725 kbit/s, DL 662 kbit
 
 **Build:** Vivado 2022.2, Vitis 2022.2 ARM gcc 11.2.0, ADI HDL `2021_R2-6-gd0336c0f` (`axi_ad9361` only). Steps:
 `git submodule update --init --recursive`; `JOBS=4 fpga_ng/ref/build_ref.sh` (reference build of liquid-dsp/libfec);
-`make -C fpga_ng/sw arm-static-c3` (board programs); clone ADI HDL into `ext/adi-hdl`, package `axi_ad9361`, then
-`vivado -mode batch -source fpga_ng/board/scripts/build_hw.tcl` (bitstream). The board runs the openwifi LibreSDR
+`make -C fpga_ng/sw arm-static-c3` (board programs); clone ADI HDL into `ext/adi-hdl`, source Vivado's `settings64.sh`,
+package `axi_ad9361`, then `vivado -mode batch -source fpga_ng/board/scripts/build_hw.tcl` (bitstream). Verified on
+2026-12-09 from a fresh clone, following exactly these steps: the bitstream is bit-identical to state C4r. The board runs the openwifi LibreSDR
 image (Linux 5.10, `ad9361_drv.ko`), which is not part of this repository. Deployment and start: see the German
 section above and `ng/fpga/schlussbericht.md`.
 
