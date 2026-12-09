@@ -1,0 +1,262 @@
+ng/tb/eq_demap – Prüfstand ng_eq (D1, E1), ng_demap_ml (E2, E3), ng_softbuf
+Stand 2026-11-27 09:38; Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/eq_demap all (Mutanten: make mutanten, Stand 2026-11-27 09:50)
+Sollwerte: ng/sim/schlitz_fest.py (Satz FEST) über ng/sim/schlitz_vektoren.py und teilmodell(); Bestand aus fpga/rtl unverändert (hnap_cordic, hnap_divu).
+
+Prüfpunkte
+  K1   lint ng_eq (verilator -Wall)                                       OK    rc=0, 0 Zeilen
+  K1   lint ng_demap_ml (verilator -Wall)                                 OK    rc=0, 0 Zeilen
+  K1   lint ng_softbuf (verilator -Wall)                                  OK    rc=0, 0 Zeilen
+  K2   schlitz_rom.py --pruefe (Tafeln = Modell)                          OK    rc=0
+  K2   KC, KE, AQ, N13, N182, C13, C182 in ng_eq = schlitz_konst.hex = Modell OK    16 Konstanten
+  K2   Stufe → Qm im RTL (ng_eq, ng_demap_ml) = stufen.STUFEN             OK    
+  K2   Trägerzähler des Demappers = schlitz_fest.DATEN_I; Piloten = PILOT_I OK    
+  K2   schlitz_pilot.hex = schlitz_fest.PIL                               OK    
+  K2   Pufferadresse {i[2:0], j[9:0]} = schlitz_fest.pufferadresse; E ≤ 8 × 520 OK    
+  K3   Standardsatz erzeugt, Fallzeilen = ergebnis/schlitz_fest_vektoren.log OK    rc=0, 68 von 68 Fallzeilen gleich, 3 s
+  K3   Eingänge von ng_eq aus den Dateien = schlitz_fest.empfange         OK    83 von 83 Schlitzen
+  K3   teilmodell = schlitz_fest.empfange (D1 … E2, 49 Felder)            OK    83 von 83 Schlitzen
+  K3   Vektordateien y … soft_e = teilmodell                              OK    83 von 83 Schlitzen
+  K3   Zusatzfälle über das Teilmodell                                    OK    16 Fälle
+  K3   Schlitze im Lauf ≤ MAXSLOT = 128                                   OK    99
+  K4   Verilator-Bau tb_eq_demap                                          OK    rc=0, 4 s
+  K4   Verilator-Bau tb_eq_demap mit ng_ldpc_dec (+define+MIT_DEC)        OK    rc=0, 4 s
+  K5   Lauf real: Summenzeile PASS                                        OK    99 Schlitze, 1495835 Werte, 0 Fehler, 11312769 Takte, 7 s
+  K5   real: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    56628 Prüfungen, 0 Fehler
+  K5   real: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger               OK    56628 Prüfungen, 0 Fehler
+  K5   real: Zellpuffer: Schreibwert und Zelle j                          OK    51480 Prüfungen, 0 Fehler
+  K5   real: Pilotsummen zp_m                                             OK    1287 Prüfungen, 0 Fehler
+  K5   real: θ_m = vek(zp_m)                                              OK    1287 Prüfungen, 0 Fehler
+  K5   real: Rest r_m der Phasengerade                                    OK    1287 Prüfungen, 0 Fehler
+  K5   real: φ_m (Gerade bzw. Achsenabschnitt)                            OK    1287 Prüfungen, 0 Fehler
+  K5   real: Dreher c_m                                                   OK    1287 Prüfungen, 0 Fehler
+  K5   real: gedrehte Pilotsummen zr_m                                    OK    1287 Prüfungen, 0 Fehler
+  K5   real: u_m der komplexen Geraden                                    OK    1287 Prüfungen, 0 Fehler
+  K5   real: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)             OK    1287 Prüfungen, 0 Fehler
+  K5   real: Phase von u_m (komplex = 0)                                  OK    156 Prüfungen, 0 Fehler
+  K5   real: γ_m und Γ_m                                                  OK    2418 Prüfungen, 0 Fehler
+  K5   real: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2079 Prüfungen, 0 Fehler
+  K5   real: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung      OK    495 Prüfungen, 0 Fehler
+  K5   real: gedrehte Zellen x, y                                         OK    51480 Prüfungen, 0 Fehler
+  K5   real: G = usat17(rshr(gs·Γ, 16))                                   OK    51480 Prüfungen, 0 Fehler
+  K5   real: harter Index je Bit (Achse des Bits)                         OK    242320 Prüfungen, 0 Fehler
+  K5   real: Schreibstrom des Demappers {Adresse, q} in Schreibfolge      OK    242320 Prüfungen, 0 Fehler
+  K5   real: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster)  OK    242320 Prüfungen, 0 Fehler
+  K5   real: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    485735 Prüfungen, 0 Fehler
+  K5   Lauf dicht_stoer: Summenzeile PASS                                 OK    99 Schlitze, 1495835 Werte, 0 Fehler, 4006475 Takte, 3 s
+  K5   dicht_stoer: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    56628 Prüfungen, 0 Fehler
+  K5   dicht_stoer: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger        OK    56628 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Zellpuffer: Schreibwert und Zelle j                   OK    51480 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Pilotsummen zp_m                                      OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: θ_m = vek(zp_m)                                       OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Rest r_m der Phasengerade                             OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: φ_m (Gerade bzw. Achsenabschnitt)                     OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Dreher c_m                                            OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: gedrehte Pilotsummen zr_m                             OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: u_m der komplexen Geraden                             OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)      OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Phase von u_m (komplex = 0)                           OK    156 Prüfungen, 0 Fehler
+  K5   dicht_stoer: γ_m und Γ_m                                           OK    2418 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2079 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung OK    495 Prüfungen, 0 Fehler
+  K5   dicht_stoer: gedrehte Zellen x, y                                  OK    51480 Prüfungen, 0 Fehler
+  K5   dicht_stoer: G = usat17(rshr(gs·Γ, 16))                            OK    51480 Prüfungen, 0 Fehler
+  K5   dicht_stoer: harter Index je Bit (Achse des Bits)                  OK    242320 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Schreibstrom des Demappers {Adresse, q} in Schreibfolge OK    242320 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    242320 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    485735 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Störung wirksam (fremde Aufträge, Rückstau am Softwertpuffer) OK    CORDIC 57544 fremd, 55512 Takte warten; Teiler 52267 fremd; Rückstau 11-mal
+  K5   Lauf decoder: Summenzeile PASS                                     OK    99 Schlitze, 1759817 Werte, 0 Fehler, 11380108 Takte, 11 s
+  K5   decoder: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    56628 Prüfungen, 0 Fehler
+  K5   decoder: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger            OK    56628 Prüfungen, 0 Fehler
+  K5   decoder: Zellpuffer: Schreibwert und Zelle j                       OK    51480 Prüfungen, 0 Fehler
+  K5   decoder: Pilotsummen zp_m                                          OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: θ_m = vek(zp_m)                                           OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: Rest r_m der Phasengerade                                 OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: φ_m (Gerade bzw. Achsenabschnitt)                         OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: Dreher c_m                                                OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: gedrehte Pilotsummen zr_m                                 OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: u_m der komplexen Geraden                                 OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)          OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: Phase von u_m (komplex = 0)                               OK    156 Prüfungen, 0 Fehler
+  K5   decoder: γ_m und Γ_m                                               OK    2418 Prüfungen, 0 Fehler
+  K5   decoder: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2079 Prüfungen, 0 Fehler
+  K5   decoder: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung   OK    495 Prüfungen, 0 Fehler
+  K5   decoder: gedrehte Zellen x, y                                      OK    51480 Prüfungen, 0 Fehler
+  K5   decoder: G = usat17(rshr(gs·Γ, 16))                                OK    51480 Prüfungen, 0 Fehler
+  K5   decoder: harter Index je Bit (Achse des Bits)                      OK    242320 Prüfungen, 0 Fehler
+  K5   decoder: Schreibstrom des Demappers {Adresse, q} in Schreibfolge   OK    242320 Prüfungen, 0 Fehler
+  K5   decoder: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    242320 Prüfungen, 0 Fehler
+  K5   decoder: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    728055 Prüfungen, 0 Fehler
+  K5   decoder: echter Decoder ng_ldpc_dec: Nutzbytes, Durchläufe, Merker = ldpc_fest OK    21662 Prüfungen, 0 Fehler
+  K6   alles fertig vor der nächsten Belegung des Zellpuffers (2 Symbole = 17408 Takte) OK    höchstens 6003 Takte = 34.5 % der Grenze
+  K6   Demapper Qm 8 ≤ 5 720 Takte (Papierentwurf)                        OK    4181 Takte
+  K6   Demapper ohne Wartezeit im Lauf real                               OK    0 Takte
+  K7   Kontrolllauf kurz ohne Mutant besteht                              OK    16 Schlitze, 274742 Werte, 0 Fehler
+  K7   Mutant y_ohne_rundung (ng_eq) wird erkannt                         OK    8109 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant z_schiebung_sz_plus1 (ng_eq) wird erkannt                   OK    70602 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant pilot_ohne_vorzeichen (ng_eq) wird erkannt                  OK    89044 Fehler, Bau 4 s, Lauf 1 s
+  K7   Mutant zp_rundung (ng_eq) wird erkannt                             OK    4332 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant db_ohne_6da (ng_eq) wird erkannt                            OK    17753 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant g1_schiebung (ng_eq) wird erkannt                           OK    18731 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant r182_zaehler_n13 (ng_eq) wird erkannt                       OK    11736 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant nd_bei_pd0 (ng_eq) wird erkannt                             OK    10305 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant y_ohne_ueberlauf (ng_eq) wird erkannt                       OK    22078 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant eckwert_zp_ohne_umformung (ng_eq) wird erkannt              OK    51 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant shl_grenze_46 (ng_eq) wird erkannt                          OK    2 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant u0_minus_5g1 (ng_eq) wird erkannt                           OK    14966 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant hart_groessergleich (ng_demap_ml) wird erkannt              OK    560 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant g_ohne_saettigung (ng_demap_ml) wird erkannt                OK    22 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant q_ohne_rundung (ng_demap_ml) wird erkannt                   OK    30828 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant q_grenze_30 (ng_demap_ml) wird erkannt                      OK    9272 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant pilot_14_statt_15 (ng_demap_ml) wird erkannt                OK    481 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant puffer_j_bis_520 (ng_softbuf) wird erkannt                  OK    17227 Fehler, Bau 4 s, Lauf 0 s
+  K7   Mutant puffer_lesebank (ng_softbuf) wird erkannt                   OK    34866 Fehler, Bau 4 s, Lauf 0 s
+
+Läufe (Summenzeilen des Prüfstands; kN = Prüfungen/Fehler/erster Schlitz je Art in der Reihenfolge von ARTEN)
+  real: NG_TB_SIM PASS werte=1495835 fehler=0 slots=99 takte=11312769 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=56628/0/-1 k1=56628/0/-1 k2=51480/0/-1 k3=1287/0/-1 k4=1287/0/-1 k5=1287/0/-1 k6=1287/0/-1 k7=1287/0/-1 k8=1287/0/-1 k9=1287/0/-1 k10=1287/0/-1 k11=156/0/-1 k12=2418/0/-1 k13=2079/0/-1 k14=495/0/-1 k15=51480/0/-1 k16=51480/0/-1 k17=242320/0/-1 k18=242320/0/-1 k19=242320/0/-1 k20=485735/0/-1 k21=0/0/-1
+  dicht_stoer: NG_TB_SIM PASS werte=1495835 fehler=0 slots=99 takte=4006475 cq_warte=55512 fremd_cordic=57544 fremd_div=52267 rueckstau=11 k0=56628/0/-1 k1=56628/0/-1 k2=51480/0/-1 k3=1287/0/-1 k4=1287/0/-1 k5=1287/0/-1 k6=1287/0/-1 k7=1287/0/-1 k8=1287/0/-1 k9=1287/0/-1 k10=1287/0/-1 k11=156/0/-1 k12=2418/0/-1 k13=2079/0/-1 k14=495/0/-1 k15=51480/0/-1 k16=51480/0/-1 k17=242320/0/-1 k18=242320/0/-1 k19=242320/0/-1 k20=485735/0/-1 k21=0/0/-1
+  decoder: NG_TB_SIM PASS werte=1759817 fehler=0 slots=99 takte=11380108 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=56628/0/-1 k1=56628/0/-1 k2=51480/0/-1 k3=1287/0/-1 k4=1287/0/-1 k5=1287/0/-1 k6=1287/0/-1 k7=1287/0/-1 k8=1287/0/-1 k9=1287/0/-1 k10=1287/0/-1 k11=156/0/-1 k12=2418/0/-1 k13=2079/0/-1 k14=495/0/-1 k15=51480/0/-1 k16=51480/0/-1 k17=242320/0/-1 k18=242320/0/-1 k19=242320/0/-1 k20=728055/0/-1 k21=21662/0/-1
+
+Fälle (Reihenfolge im Lauf)
+    0 std/folge_000/s00      Stufe 10 Qm 6 gerade 1 komplex 1
+    1 std/folge_000/s01      Stufe 10 Qm 6 gerade 1 komplex 1
+    2 std/folge_000/s02      Stufe 10 Qm 6 gerade 1 komplex 1
+    3 std/folge_000/s03      Stufe 10 Qm 6 gerade 1 komplex 1
+    4 std/folge_000/s04      Stufe 10 Qm 6 gerade 1 komplex 1
+    5 std/folge_000/s05      Stufe 10 Qm 6 gerade 1 komplex 1
+    6 std/folge_000/s06      Stufe 10 Qm 6 gerade 1 komplex 1
+    7 std/folge_000/s07      Stufe 10 Qm 6 gerade 1 komplex 1
+    8 std/folge_001/s00      Stufe  0 Qm 2 gerade 0 komplex 1
+    9 std/folge_001/s01      Stufe  0 Qm 2 gerade 0 komplex 1
+   10 std/folge_001/s02      Stufe  0 Qm 2 gerade 0 komplex 1
+   11 std/folge_001/s03      Stufe  0 Qm 2 gerade 0 komplex 1
+   12 std/folge_001/s04      Stufe  0 Qm 2 gerade 0 komplex 1
+   13 std/folge_001/s05      Stufe  0 Qm 2 gerade 0 komplex 1
+   14 std/folge_001/s06      Stufe  0 Qm 2 gerade 0 komplex 1
+   15 std/folge_001/s07      Stufe  0 Qm 2 gerade 0 komplex 1
+   16 std/folge_002/s00      Stufe 14 Qm 8 gerade 1 komplex 0
+   17 std/folge_002/s01      Stufe 14 Qm 8 gerade 1 komplex 0
+   18 std/folge_002/s02      Stufe 14 Qm 8 gerade 1 komplex 0
+   19 std/folge_002/s03      Stufe 14 Qm 8 gerade 1 komplex 0
+   20 std/folge_002/s04      Stufe 14 Qm 8 gerade 1 komplex 0
+   21 std/folge_002/s05      Stufe 14 Qm 8 gerade 1 komplex 0
+   22 std/folge_003/s00      Stufe  7 Qm 4 gerade 1 komplex 1
+   23 std/folge_003/s01      Stufe  7 Qm 4 gerade 1 komplex 1
+   24 std/folge_003/s02      Stufe  7 Qm 4 gerade 1 komplex 1
+   25 std/folge_003/s03      Stufe  7 Qm 4 gerade 1 komplex 1
+   26 std/folge_003/s04      Stufe  7 Qm 4 gerade 1 komplex 1
+   27 std/folge_003/s05      Stufe  7 Qm 4 gerade 1 komplex 1
+   28 std/folge_004/s00      Stufe  2 Qm 2 gerade 1 komplex 1
+   29 std/folge_004/s01      Stufe  2 Qm 2 gerade 1 komplex 1
+   30 std/folge_004/s02      Stufe  2 Qm 2 gerade 1 komplex 1
+   31 std/folge_004/s03      Stufe  2 Qm 2 gerade 1 komplex 1
+   32 std/folge_004/s04      Stufe  2 Qm 2 gerade 1 komplex 1
+   33 std/folge_004/s05      Stufe  2 Qm 2 gerade 1 komplex 1
+   34 std/folge_004/s06      Stufe  2 Qm 2 gerade 1 komplex 1
+   35 std/folge_004/s07      Stufe  2 Qm 2 gerade 1 komplex 1
+   36 std/folge_004/s08      Stufe  2 Qm 2 gerade 1 komplex 1
+   37 std/folge_004/s09      Stufe  2 Qm 2 gerade 1 komplex 1
+   38 std/rx_000             Stufe  2 Qm 2 gerade 1 komplex 1
+   39 std/rx_001             Stufe  7 Qm 4 gerade 1 komplex 1
+   40 std/rx_002             Stufe 10 Qm 6 gerade 1 komplex 1
+   41 std/rx_003             Stufe 14 Qm 8 gerade 1 komplex 1
+   42 std/rx_004             Stufe  0 Qm 2 gerade 1 komplex 1
+   43 std/rx_005             Stufe  0 Qm 2 gerade 1 komplex 1
+   44 std/rx_006             Stufe  4 Qm 2 gerade 1 komplex 1
+   45 std/rx_007             Stufe  5 Qm 4 gerade 1 komplex 1
+   46 std/rx_008             Stufe 10 Qm 6 gerade 1 komplex 1
+   47 std/rx_009             Stufe 14 Qm 8 gerade 1 komplex 1
+   48 std/rx_010             Stufe 13 Qm 8 gerade 1 komplex 1
+   49 std/rx_011             Stufe 10 Qm 6 gerade 1 komplex 1
+   50 std/rx_012             Stufe 14 Qm 8 gerade 1 komplex 1
+   51 std/rx_013             Stufe  0 Qm 2 gerade 1 komplex 1
+   52 std/rx_014             Stufe  7 Qm 4 gerade 1 komplex 1
+   53 std/rx_015             Stufe  7 Qm 4 gerade 1 komplex 1
+   54 std/rx_016             Stufe 12 Qm 8 gerade 1 komplex 1
+   55 std/rx_017             Stufe 12 Qm 8 gerade 1 komplex 1
+   56 std/rx_018             Stufe  2 Qm 2 gerade 1 komplex 1
+   57 std/rx_019             Stufe  2 Qm 2 gerade 1 komplex 1
+   58 std/rx_020             Stufe 10 Qm 6 gerade 1 komplex 1
+   59 std/rx_021             Stufe  5 Qm 4 gerade 1 komplex 1
+   60 std/rx_022             Stufe 10 Qm 6 gerade 1 komplex 0
+   61 std/rx_023             Stufe 10 Qm 6 gerade 0 komplex 1
+   62 std/rx_024             Stufe 14 Qm 8 gerade 0 komplex 0
+   63 std/rx_025             Stufe  2 Qm 2 gerade 1 komplex 1
+   64 std/rx_026             Stufe 14 Qm 8 gerade 1 komplex 1
+   65 std/rx_027             Stufe  7 Qm 4 gerade 1 komplex 1
+   66 std/rx_028             Stufe 14 Qm 8 gerade 1 komplex 1
+   67 std/rx_029             Stufe  0 Qm 2 gerade 1 komplex 1
+   68 std/rx_030             Stufe 10 Qm 6 gerade 1 komplex 1
+   69 std/rx_031             Stufe  1 Qm 2 gerade 1 komplex 1
+   70 std/rx_032             Stufe  6 Qm 4 gerade 1 komplex 1
+   71 std/rx_033             Stufe 11 Qm 6 gerade 1 komplex 1
+   72 std/rx_034             Stufe 14 Qm 8 gerade 1 komplex 1
+   73 std/rx_035             Stufe  0 Qm 2 gerade 1 komplex 1
+   74 std/rx_036             Stufe  4 Qm 2 gerade 1 komplex 1
+   75 std/rx_037             Stufe 10 Qm 6 gerade 1 komplex 1
+   76 std/rx_038             Stufe 14 Qm 8 gerade 1 komplex 1
+   77 std/rx_039             Stufe 13 Qm 8 gerade 1 komplex 1
+   78 std/rx_040             Stufe  7 Qm 4 gerade 1 komplex 1
+   79 std/rx_041             Stufe 12 Qm 8 gerade 1 komplex 1
+   80 std/rx_042             Stufe  9 Qm 6 gerade 1 komplex 1
+   81 std/rx_043             Stufe  0 Qm 2 gerade 1 komplex 1
+   82 std/rx_044             Stufe  2 Qm 2 gerade 1 komplex 1
+   83 zusatz/d_minus12       Stufe 14 Qm 8 gerade 1 komplex 1
+   84 zusatz/d_plus16        Stufe 10 Qm 6 gerade 1 komplex 1
+   85 zusatz/d_folge         Stufe  7 Qm 4 gerade 1 komplex 1
+   86 zusatz/shl_0           Stufe  2 Qm 2 gerade 1 komplex 1
+   87 zusatz/shl_47          Stufe 14 Qm 8 gerade 1 komplex 1
+   88 zusatz/pd_0            Stufe 10 Qm 6 gerade 1 komplex 1
+   89 zusatz/gs_max          Stufe  5 Qm 4 gerade 1 komplex 0
+   90 zusatz/h_rand          Stufe  7 Qm 4 gerade 0 komplex 1
+   91 zusatz/g_klein         Stufe 13 Qm 8 gerade 1 komplex 1
+   92 zusatz/zufall_0        Stufe  0 Qm 2 gerade 1 komplex 1
+   93 zusatz/zufall_1        Stufe  6 Qm 4 gerade 0 komplex 1
+   94 zusatz/zufall_2        Stufe  9 Qm 6 gerade 1 komplex 0
+   95 zusatz/zufall_3        Stufe 12 Qm 8 gerade 0 komplex 0
+   96 zusatz/zufall_4        Stufe 14 Qm 8 gerade 1 komplex 1
+   97 zusatz/zufall_5        Stufe  3 Qm 2 gerade 1 komplex 0
+   98 zusatz/klein           Stufe 11 Qm 6 gerade 1 komplex 1
+
+Erreichte Wertebereiche über alle Fälle
+  d = 2 + e_s − e_ref    -12 … 16
+  SZ                     0 … 22
+  SHL                    0 … 47
+  nd                     1 … 19
+  R13                    40330 … 131071
+  Y                      -131072 … 131071
+  z                      -131072 … 131071
+  g0, g1                 -131072 … 131071
+  u                      -131072 … 131071
+  d_m                    -131072 … 131071
+  gamma                  0 … 262143
+  x, y                   -131072 … 131071
+  G                      0 … 131071
+  harter Index           0 … 15
+  q                      -31 … 31
+
+Zeiten im Lauf real (Takte bei 100 MHz; Datensymbole im Abstand 8 704; min … max über die Schlitze)
+  D1: letzter FFT-Wert → zp_m                                            93 …     93  (99 Schlitze)
+  D1: letzter FFT-Wert → zp_m (größter Wert je Schlitz)                  93 …     93  (99 Schlitze)
+  D1: letzter FFT-Wert → θ_m (größter Wert je Schlitz)                  129 …    129  (99 Schlitze)
+  E1: θ_12 → done (komplex 1, gerade 1)                                1043 …   1058  (76 Schlitze)
+  E1: θ_12 → done (komplex 1, gerade 0)                                1073 …   1083  (11 Schlitze)
+  E1: θ_12 → done (komplex 0, gerade 1)                                1665 …   1671  (10 Schlitze)
+  E1: θ_12 → done (komplex 0, gerade 0)                                1690 …   1693  (2 Schlitze)
+  E1: letzter FFT-Wert → a_valid                                        617 …    632  (99 Schlitze)
+  E2/E3: done → w_commit, Qm 2                                         1061 …   1061  (35 Schlitze)
+  E2/E3: done → w_commit, Qm 4                                         2101 …   2101  (18 Schlitze)
+  E2/E3: done → w_commit, Qm 6                                         3141 …   3141  (22 Schlitze)
+  E2/E3: done → w_commit, Qm 8                                         4181 …   4181  (24 Schlitze)
+  Demapper wartet auf eine freie Bank                                     0 …      0  (99 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 2              2233 …   2861  (35 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 4              3274 …   3895  (18 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 6              4313 …   4941  (22 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 8              5353 …   6003  (24 Schlitze)
+  Papierentwurf (ng/fpga/schlitz_architektur.md:8): Datensymbol ≈ 1 030 einschließlich Lader und FFT (937, ng/tb/ref_est), Phasengerade ≈ 1 550, Demapper ≤ 5 720
+  Grenze: alles fertig vor 2 Symbolen = 17408 Takte nach dem letzten FFT-Wert; gemessen höchstens 6003
+
+Synthese (make synth MODUL=…; Vivado 2022.2, out of context, BEOB = 0)
+  nicht gelaufen
+
+NG_TB_RESULT eq_demap PASS checks=108 failed=0

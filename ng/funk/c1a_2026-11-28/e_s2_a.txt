@@ -1,0 +1,72 @@
+### e_s2_a  DL 150k  UL 150k  je 10 s
+--- vorher BS
+CNT_CRC_OK_DATA 0x00016b80
+CNT_CRC_BAD_DATA 0x00000669
+CNT_CRC_OK_CTRL 0x000000b7
+CNT_CRC_BAD_CTRL 0x00000038
+CNT_CRC_OK_SYNCINFO 0x00000000
+CNT_CRC_BAD_SYNCINFO 0x00000000
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000081
+--- vorher UE
+CNT_CRC_OK_DATA 0x00033167
+CNT_CRC_BAD_DATA 0x000044f5
+CNT_CRC_OK_CTRL 0x00000698
+CNT_CRC_BAD_CTRL 0x00000069
+CNT_CRC_OK_SYNCINFO 0x000023ee
+CNT_CRC_BAD_SYNCINFO 0x000001b8
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000022
+--- ping UE->BS
+ping: socket: Address family not supported by protocol
+--- 10.123.0.1 ping statistics ---
+50 packets transmitted, 50 received, 0% packet loss, time 9988ms
+rtt min/avg/max/mdev = 131.463/171.453/209.845/35.671 ms, pipe 2
+--- iperf3 DL
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec   184 KBytes   151 Kbits/sec  0.000 ms  0/157 (0%)  sender
+[  5]   0.00-13.46  sec   146 KBytes  89.2 Kbits/sec  27.692 ms  32/157 (20%)  receiver
+
+iperf Done.
+--- iperf3 UL
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec   184 KBytes   151 Kbits/sec  0.000 ms  0/157 (0%)  sender
+[  5]   0.00-17.63  sec   184 KBytes  85.5 Kbits/sec  46.797 ms  0/157 (0%)  receiver
+
+iperf Done.
+--- nachher BS
+CNT_CRC_OK_DATA 0x0001792b
+CNT_CRC_BAD_DATA 0x00000669
+CNT_CRC_OK_CTRL 0x0000025f
+CNT_CRC_BAD_CTRL 0x0000003c
+CNT_CRC_OK_SYNCINFO 0x00000000
+CNT_CRC_BAD_SYNCINFO 0x00000000
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000081
+[BS]   NG-Datenpakete 176: Stufe 2 176 (CRC schlecht 11)
+[BS] NG: +73 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:73/0; Durchläufe 2.0, SNR 34.2 dB, Ablage +2 Hz, tau +3.6/8; gesamt 176 (falsch 11); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 93173 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 129 CNT_AFIFO_ERR 14076992
+[BS] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 176, Prüfsumme falsch 11); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 93173 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 129 CNT_AFIFO_ERR 14076992
+[BS] NG: +546 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:546/0; Durchläufe 2.0, SNR 33.9 dB, Ablage +1 Hz, tau +3.1/8; gesamt 722 (falsch 11); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 93719 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 129 CNT_AFIFO_ERR 14076992
+[BS] NG: +1907 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:1907/0; Durchläufe 2.0, SNR 33.9 dB, Ablage +1 Hz, tau +3.0/8; gesamt 2629 (falsch 11); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 95626 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 129 CNT_AFIFO_ERR 14076992
+--- nachher UE
+CNT_CRC_OK_DATA 0x00033c6c
+CNT_CRC_BAD_DATA 0x000044f5
+CNT_CRC_OK_CTRL 0x00001407
+CNT_CRC_BAD_CTRL 0x00000069
+CNT_CRC_OK_SYNCINFO 0x0000259c
+CNT_CRC_BAD_SYNCINFO 0x000001b8
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000022
+[UE] NG: +90 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:90/0; Durchläufe 2.0, SNR 25.3 dB, Ablage +7 Hz, tau -0.7/8; gesamt 179 (falsch 31); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 209374 CNT_CRC_BAD_DATA 17653 CNT_TX_SAT 34 CNT_AFIFO_ERR 14084080
+[UE] NG: +1976 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:1976/0; Durchläufe 2.0, SNR 25.4 dB, Ablage +0 Hz, tau -0.2/8; gesamt 2155 (falsch 31); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 211350 CNT_CRC_BAD_DATA 17653 CNT_TX_SAT 34 CNT_AFIFO_ERR 14084080
+[UE] NG: +694 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:694/0; Durchläufe 2.0, SNR 25.6 dB, Ablage +1 Hz, tau -0.1/8; gesamt 2849 (falsch 31); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 212044 CNT_CRC_BAD_DATA 17653 CNT_TX_SAT 34 CNT_AFIFO_ERR 14084080
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 2849, Prüfsumme falsch 31); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 212044 CNT_CRC_BAD_DATA 17653 CNT_TX_SAT 34 CNT_AFIFO_ERR 14084080
+[UE] NG: +32 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:32/0; Durchläufe 2.0, SNR 27.1 dB, Ablage -1 Hz, tau -1.1/8; gesamt 2881 (falsch 31); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 212076 CNT_CRC_BAD_DATA 17653 CNT_TX_SAT 34 CNT_AFIFO_ERR 14084080

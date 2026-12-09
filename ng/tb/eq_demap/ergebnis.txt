@@ -1,0 +1,870 @@
+ng/tb/eq_demap – Prüfstand ng_eq (D1, E1), ng_demap_ml (E2, E3), ng_softbuf
+Stand 2026-11-29 13:44; Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/eq_demap all (Mutanten: make mutanten, Stand 2026-11-29 13:49)
+Sollwerte: ng/sim/schlitz_fest.py (Satz FEST) über ng/sim/schlitz_vektoren.py und teilmodell(); Bestand aus fpga/rtl unverändert (hnap_cordic, hnap_divu).
+Bestand Form 0 (K1 … K7, Stand M2: 109): 109 Prüfpunkte, 0 fehlgeschlagen; neu für C1 (F2 … F7 Form 1 „Steuerbereich“, M2 Vergleich mit dem Stand M2): 92 Prüfpunkte, 0 fehlgeschlagen
+neu für C3 (B2 … B7 Formen 2 „Systemblock“ und 3 „Anfrage“, Arbeitspaket C3.8): 96 Prüfpunkte, 0 fehlgeschlagen
+
+Prüfpunkte
+  K1   lint ng_eq (verilator -Wall)                                       OK    rc=0, 0 Zeilen
+  K1   lint ng_demap_ml (verilator -Wall)                                 OK    rc=0, 0 Zeilen
+  K1   lint ng_softbuf (verilator -Wall)                                  OK    rc=0, 0 Zeilen
+  K2   schlitz_rom.py --pruefe (Tafeln = Modell)                          OK    rc=0
+  K2   KC, KE, AQ, N13, N182, C13, C182 in ng_eq = schlitz_konst.hex = Modell OK    16 Konstanten
+  K2   Stufe → Qm im RTL (ng_eq, ng_demap_ml) = stufen.STUFEN             OK    
+  K2   Trägerzähler des Demappers = schlitz_fest.DATEN_I; Piloten = PILOT_I OK    
+  K2   schlitz_pilot.hex = schlitz_fest.PIL                               OK    
+  K2   Pufferadresse {i[2:0], j[9:0]} = schlitz_fest.pufferadresse; E ≤ 8 × 520 OK    
+  K3   Standardsatz erzeugt, Fallzeilen = ergebnis/schlitz_fest_vektoren.log OK    rc=0, 68 von 68 Fallzeilen gleich, 4 s
+  K3   Eingänge von ng_eq aus den Dateien = schlitz_fest.empfange         OK    83 von 83 Schlitzen
+  K3   teilmodell = schlitz_fest.empfange (D1 … E2, 49 Felder)            OK    83 von 83 Schlitzen
+  K3   Vektordateien y … soft_e = teilmodell                              OK    83 von 83 Schlitzen
+  K3   Zusatzfälle über das Teilmodell                                    OK    16 Fälle
+  K3   Schlitze im Lauf ≤ MAXSLOT = 128                                   OK    99
+  K4   Verilator-Bau tb_eq_demap                                          OK    rc=0, 6 s
+  K4   Verilator-Bau tb_eq_demap mit ng_ldpc_dec (+define+MIT_DEC)        OK    rc=0, 6 s
+  K5   Lauf real: Summenzeile PASS                                        OK    99 Schlitze, 1495835 Werte, 0 Fehler, 11313648 Takte, 8 s
+  K5   real: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    56628 Prüfungen, 0 Fehler
+  K5   real: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger               OK    56628 Prüfungen, 0 Fehler
+  K5   real: Zellpuffer: Schreibwert und Zelle j                          OK    51480 Prüfungen, 0 Fehler
+  K5   real: Pilotsummen zp_m                                             OK    1287 Prüfungen, 0 Fehler
+  K5   real: θ_m = vek(zp_m)                                              OK    1287 Prüfungen, 0 Fehler
+  K5   real: Rest r_m der Phasengerade                                    OK    1287 Prüfungen, 0 Fehler
+  K5   real: φ_m (Gerade bzw. Achsenabschnitt)                            OK    1287 Prüfungen, 0 Fehler
+  K5   real: Dreher c_m                                                   OK    1287 Prüfungen, 0 Fehler
+  K5   real: gedrehte Pilotsummen zr_m                                    OK    1287 Prüfungen, 0 Fehler
+  K5   real: u_m der komplexen Geraden                                    OK    1287 Prüfungen, 0 Fehler
+  K5   real: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)             OK    1287 Prüfungen, 0 Fehler
+  K5   real: Phase von u_m (komplex = 0)                                  OK    156 Prüfungen, 0 Fehler
+  K5   real: γ_m und Γ_m                                                  OK    2418 Prüfungen, 0 Fehler
+  K5   real: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2079 Prüfungen, 0 Fehler
+  K5   real: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung      OK    495 Prüfungen, 0 Fehler
+  K5   real: gedrehte Zellen x, y                                         OK    51480 Prüfungen, 0 Fehler
+  K5   real: G = usat17(rshr(gs·Γ, 16))                                   OK    51480 Prüfungen, 0 Fehler
+  K5   real: harter Index je Bit (Achse des Bits)                         OK    242320 Prüfungen, 0 Fehler
+  K5   real: Schreibstrom des Demappers {Adresse, q} in Schreibfolge      OK    242320 Prüfungen, 0 Fehler
+  K5   real: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster)  OK    242320 Prüfungen, 0 Fehler
+  K5   real: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    485735 Prüfungen, 0 Fehler
+  K5   Lauf dicht_stoer: Summenzeile PASS                                 OK    99 Schlitze, 1495835 Werte, 0 Fehler, 3794923 Takte, 3 s
+  K5   dicht_stoer: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    56628 Prüfungen, 0 Fehler
+  K5   dicht_stoer: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger        OK    56628 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Zellpuffer: Schreibwert und Zelle j                   OK    51480 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Pilotsummen zp_m                                      OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: θ_m = vek(zp_m)                                       OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Rest r_m der Phasengerade                             OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: φ_m (Gerade bzw. Achsenabschnitt)                     OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Dreher c_m                                            OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: gedrehte Pilotsummen zr_m                             OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: u_m der komplexen Geraden                             OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)      OK    1287 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Phase von u_m (komplex = 0)                           OK    156 Prüfungen, 0 Fehler
+  K5   dicht_stoer: γ_m und Γ_m                                           OK    2418 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2079 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung OK    495 Prüfungen, 0 Fehler
+  K5   dicht_stoer: gedrehte Zellen x, y                                  OK    51480 Prüfungen, 0 Fehler
+  K5   dicht_stoer: G = usat17(rshr(gs·Γ, 16))                            OK    51480 Prüfungen, 0 Fehler
+  K5   dicht_stoer: harter Index je Bit (Achse des Bits)                  OK    242320 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Schreibstrom des Demappers {Adresse, q} in Schreibfolge OK    242320 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    242320 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    485735 Prüfungen, 0 Fehler
+  K5   dicht_stoer: Störung wirksam (fremde Aufträge, Rückstau am Softwertpuffer) OK    CORDIC 54465 fremd, 55699 Takte warten; Teiler 49495 fremd; Rückstau 8-mal
+  K5   Lauf decoder: Summenzeile PASS                                     OK    99 Schlitze, 1759817 Werte, 0 Fehler, 11380987 Takte, 12 s
+  K5   decoder: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    56628 Prüfungen, 0 Fehler
+  K5   decoder: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger            OK    56628 Prüfungen, 0 Fehler
+  K5   decoder: Zellpuffer: Schreibwert und Zelle j                       OK    51480 Prüfungen, 0 Fehler
+  K5   decoder: Pilotsummen zp_m                                          OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: θ_m = vek(zp_m)                                           OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: Rest r_m der Phasengerade                                 OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: φ_m (Gerade bzw. Achsenabschnitt)                         OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: Dreher c_m                                                OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: gedrehte Pilotsummen zr_m                                 OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: u_m der komplexen Geraden                                 OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)          OK    1287 Prüfungen, 0 Fehler
+  K5   decoder: Phase von u_m (komplex = 0)                               OK    156 Prüfungen, 0 Fehler
+  K5   decoder: γ_m und Γ_m                                               OK    2418 Prüfungen, 0 Fehler
+  K5   decoder: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2079 Prüfungen, 0 Fehler
+  K5   decoder: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung   OK    495 Prüfungen, 0 Fehler
+  K5   decoder: gedrehte Zellen x, y                                      OK    51480 Prüfungen, 0 Fehler
+  K5   decoder: G = usat17(rshr(gs·Γ, 16))                                OK    51480 Prüfungen, 0 Fehler
+  K5   decoder: harter Index je Bit (Achse des Bits)                      OK    242320 Prüfungen, 0 Fehler
+  K5   decoder: Schreibstrom des Demappers {Adresse, q} in Schreibfolge   OK    242320 Prüfungen, 0 Fehler
+  K5   decoder: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    242320 Prüfungen, 0 Fehler
+  K5   decoder: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    728055 Prüfungen, 0 Fehler
+  K5   decoder: echter Decoder ng_ldpc_dec: Nutzbytes, Durchläufe, Merker = ldpc_fest OK    21662 Prüfungen, 0 Fehler
+  K6   alles fertig vor der nächsten Belegung des Zellpuffers (2 Symbole = 17408 Takte) OK    höchstens 6011 Takte = 34.5 % der Grenze
+  K6   Demapper Qm 8 ≤ 5 720 Takte (Papierentwurf)                        OK    4181 Takte
+  K6   Demapper ohne Wartezeit im Lauf real                               OK    0 Takte
+  F2   steuer_rom.py --pruefe (schlitz_form.hex, sw_perm.hex = Modelle)   OK    rc=0
+  F2   F1_NQ_MAX in ng_eq = 2^W_NQ − 1 mit W_NQ = Tafelwort 0x83 = schlitz_fest.F1_W_NQ OK    W_NQ = 29
+  F2   Tafelworte 0x40 + 8·maske (N, D6, DQ, A0/A1, K0/CN0, K1/CN1) = schlitz_fest.f1_tafel; KC/KE/AQ[2] = 0x80 … 0x82 OK    7 Masken; A_k < 8192
+  F3   Steuersatz erzeugt (schlitz_vektoren.py --steuer, Startwert 1)     OK    rc=0, 27 sb, 3 Folgen, 16 swr; 51 Steuerbereiche (mit den Unterrahmen der Folgen), 2 s
+  F3   steuer_ab_d1 aus den Eingängen von ng_eq = Vektordateien y … soft_e (16 Dateien je Fall) OK    51 von 51 Steuerbereichen
+  F3   empfange_steuer aus Abtaststrom und Kontext = Eingänge von ng_eq und alle 54 Felder F1 … F3 OK    51 von 51 Steuerbereichen
+  F3   Zusatzfälle über steuer_ab_d1; alle 7 Masken × beide Zweige kommen vor; Eckwert zp = +2^17 kommt vor OK    29 Fälle, 14 Kombinationen Maske/Zweig, zp = +2^17 an 8 Stellen
+  F3   Steuerbereiche im Lauf ≤ MAXSLOT = 128                             OK    80
+  F5   Lauf f1_real: Summenzeile PASS                                     OK    80 Schlitze (80 Steuerbereiche), 354653 Werte, 0 Fehler, 281374 Takte, 1 s
+  F5   f1_real: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    7832 Prüfungen, 0 Fehler
+  F5   f1_real: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger            OK    7832 Prüfungen, 0 Fehler
+  F5   f1_real: Zellpuffer: Schreibwert und Zelle j                       OK    7120 Prüfungen, 0 Fehler
+  F5   f1_real: Pilotsummen zp_m                                          OK    178 Prüfungen, 0 Fehler
+  F5   f1_real: φ_m (Gerade bzw. Achsenabschnitt)                         OK    240 Prüfungen, 0 Fehler
+  F5   f1_real: Dreher c_m                                                OK    240 Prüfungen, 0 Fehler
+  F5   f1_real: gedrehte Pilotsummen zr_m                                 OK    240 Prüfungen, 0 Fehler
+  F5   f1_real: u_m der komplexen Geraden                                 OK    240 Prüfungen, 0 Fehler
+  F5   f1_real: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)          OK    240 Prüfungen, 0 Fehler
+  F5   f1_real: γ_m und Γ_m                                               OK    480 Prüfungen, 0 Fehler
+  F5   f1_real: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2320 Prüfungen, 0 Fehler
+  F5   f1_real: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung   OK    400 Prüfungen, 0 Fehler
+  F5   f1_real: gedrehte Zellen x, y                                      OK    9600 Prüfungen, 0 Fehler
+  F5   f1_real: G = usat17(rshr(gs·Γ, 16))                                OK    9600 Prüfungen, 0 Fehler
+  F5   f1_real: harter Index je Bit (Achse des Bits)                      OK    19200 Prüfungen, 0 Fehler
+  F5   f1_real: Schreibstrom des Demappers {Adresse, q} in Schreibfolge   OK    19200 Prüfungen, 0 Fehler
+  F5   f1_real: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    19200 Prüfungen, 0 Fehler
+  F5   f1_real: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    250491 Prüfungen, 0 Fehler
+  F5   Lauf f1_dicht: Summenzeile PASS                                    OK    80 Schlitze (80 Steuerbereiche), 354653 Werte, 0 Fehler, 938548 Takte, 1 s
+  F5   f1_dicht: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    7832 Prüfungen, 0 Fehler
+  F5   f1_dicht: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger           OK    7832 Prüfungen, 0 Fehler
+  F5   f1_dicht: Zellpuffer: Schreibwert und Zelle j                      OK    7120 Prüfungen, 0 Fehler
+  F5   f1_dicht: Pilotsummen zp_m                                         OK    178 Prüfungen, 0 Fehler
+  F5   f1_dicht: φ_m (Gerade bzw. Achsenabschnitt)                        OK    240 Prüfungen, 0 Fehler
+  F5   f1_dicht: Dreher c_m                                               OK    240 Prüfungen, 0 Fehler
+  F5   f1_dicht: gedrehte Pilotsummen zr_m                                OK    240 Prüfungen, 0 Fehler
+  F5   f1_dicht: u_m der komplexen Geraden                                OK    240 Prüfungen, 0 Fehler
+  F5   f1_dicht: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)         OK    240 Prüfungen, 0 Fehler
+  F5   f1_dicht: γ_m und Γ_m                                              OK    480 Prüfungen, 0 Fehler
+  F5   f1_dicht: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2320 Prüfungen, 0 Fehler
+  F5   f1_dicht: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung  OK    400 Prüfungen, 0 Fehler
+  F5   f1_dicht: gedrehte Zellen x, y                                     OK    9600 Prüfungen, 0 Fehler
+  F5   f1_dicht: G = usat17(rshr(gs·Γ, 16))                               OK    9600 Prüfungen, 0 Fehler
+  F5   f1_dicht: harter Index je Bit (Achse des Bits)                     OK    19200 Prüfungen, 0 Fehler
+  F5   f1_dicht: Schreibstrom des Demappers {Adresse, q} in Schreibfolge  OK    19200 Prüfungen, 0 Fehler
+  F5   f1_dicht: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    19200 Prüfungen, 0 Fehler
+  F5   f1_dicht: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    250491 Prüfungen, 0 Fehler
+  F5   f1_dicht: Störung wirksam (fremde Aufträge, Rückstau am Softwertpuffer) OK    CORDIC 13456 fremd, 1598 Takte warten; Teiler 12223 fremd; Rückstau 25-mal
+  F5   Lauf misch_dicht: Summenzeile PASS                                 OK    32 Schlitze (16 Steuerbereiche), 344695 Werte, 0 Fehler, 861841 Takte, 1 s
+  F5   misch_dicht: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    10384 Prüfungen, 0 Fehler
+  F5   misch_dicht: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger        OK    10384 Prüfungen, 0 Fehler
+  F5   misch_dicht: Zellpuffer: Schreibwert und Zelle j                   OK    9440 Prüfungen, 0 Fehler
+  F5   misch_dicht: Pilotsummen zp_m                                      OK    236 Prüfungen, 0 Fehler
+  F5   misch_dicht: θ_m = vek(zp_m)                                       OK    208 Prüfungen, 0 Fehler
+  F5   misch_dicht: Rest r_m der Phasengerade                             OK    208 Prüfungen, 0 Fehler
+  F5   misch_dicht: φ_m (Gerade bzw. Achsenabschnitt)                     OK    256 Prüfungen, 0 Fehler
+  F5   misch_dicht: Dreher c_m                                            OK    256 Prüfungen, 0 Fehler
+  F5   misch_dicht: gedrehte Pilotsummen zr_m                             OK    256 Prüfungen, 0 Fehler
+  F5   misch_dicht: u_m der komplexen Geraden                             OK    256 Prüfungen, 0 Fehler
+  F5   misch_dicht: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)      OK    256 Prüfungen, 0 Fehler
+  F5   misch_dicht: Phase von u_m (komplex = 0)                           OK    52 Prüfungen, 0 Fehler
+  F5   misch_dicht: γ_m und Γ_m                                           OK    460 Prüfungen, 0 Fehler
+  F5   misch_dicht: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    800 Prüfungen, 0 Fehler
+  F5   misch_dicht: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung OK    160 Prüfungen, 0 Fehler
+  F5   misch_dicht: gedrehte Zellen x, y                                  OK    10240 Prüfungen, 0 Fehler
+  F5   misch_dicht: G = usat17(rshr(gs·Γ, 16))                            OK    10240 Prüfungen, 0 Fehler
+  F5   misch_dicht: harter Index je Bit (Achse des Bits)                  OK    49600 Prüfungen, 0 Fehler
+  F5   misch_dicht: Schreibstrom des Demappers {Adresse, q} in Schreibfolge OK    49600 Prüfungen, 0 Fehler
+  F5   misch_dicht: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    49600 Prüfungen, 0 Fehler
+  F5   misch_dicht: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    141803 Prüfungen, 0 Fehler
+  F5   misch_dicht: Störung wirksam (fremde Aufträge, Rückstau am Softwertpuffer) OK    CORDIC 12249 fremd, 10662 Takte warten; Teiler 11374 fremd; Rückstau 2-mal
+  M2   Form 0, Lauf real: Summenzeile (Takte, Prüfzahlen je Art) = Stand M2 OK    11313648 Takte
+  M2   Form 0, Lauf dicht_stoer: Summenzeile (Takte, Prüfzahlen je Art) = Stand M2 OK    3794923 Takte
+  M2   Form 0, Lauf decoder: Summenzeile (Takte, Prüfzahlen je Art) = Stand M2 OK    11380987 Takte
+  M2   Form 0: Zeittabelle des Laufs real (Takte je Schritt, min … max) = Stand M2 OK    17 Zeilen
+  F6   Form 1: letzter FFT-Wert → done unter dem Ansatz des Plans für E1 (1066 Takte, §1.3 Nr. 1) OK    höchstens 416 Takte (wiener 308, dreh 416)
+  F6   Form 1: Softwert 240 höchstens 260 Takte nach done (sw_ende 261 nach sw_start, ng_rx_slot.v Kopf) OK    260 … 260 Takte
+  F6   Form 1: die drei Divisionen sind vor dem ersten SE fertig (ohne fremde Aufträge, erstes SE nach 900 Takten) OK    div_ok höchstens 254 Takte nach der Annahme
+  B2   Zahl der Blocksymbole FB_N2, FB_N3 in ng_eq = schlitz_fest.FORMEN = Tafelworte 0x20, 0x30 OK    N = 9, 4
+  B2   Tafelworte 16·f + 10 … 15 (D6, A0/A1, K0/CN0, K1/CN1) = schlitz_fest.fb_tafel; D6 = 3·D2, D2 = 2n − (N − 1); Zeile n OK    Formen 2, 3; A_k < 65 536
+  B3   Blocksatz vorhanden (ng/tb/eq_demap/vek_c3 = schlitz_vektoren.py --block, Startwert 1) OK    34 bl, 18 bleq, 19 Schritte in 3 Folgen
+  B3   block_ab_d1 aus den Eingängen von ng_eq = Vektordateien y … soft_e (16 Dateien je Fall), x0_sat wie im Fall OK    62 von 62 Aufträgen der Formen 2/3; X0 gesättigt in 3 Fällen
+  B3   empfange_block aus Abtaststrom und Kontext = Eingänge von ng_eq und alle 55 Felder G1 … G3 OK    44 von 44 Aufträgen mit Abtaststrom (bl, blfolge)
+  B3   Folgen: Steuerbereiche (Form 1) zwischen den Systemblöcken = steuer_ab_d1 = Vektordateien OK    9 von 9 Steuerbereichen
+  B3   Zusatzfälle über block_ab_d1; beide Formen × beide Zweige; A1·PD ≥ 2^32, Eckwert zp = +2^17, X0 gesättigt kommen vor OK    32 Fälle, 4 Kombinationen Form/Zweig, A1·PD ≥ 2^32 in 2 Fällen, zp = +2^17 an 32 Stellen, x0_sat in 4 Fällen
+  B3   Aufträge im Lauf ≤ MAXSLOT = 128                                   OK    103
+  B5   Lauf bl_real: Summenzeile PASS                                     OK    103 Aufträge (94 der Formen 2/3, 9 Steuerbereiche), 628428 Werte, 0 Fehler, 4995015 Takte, 4 s
+  B5   bl_real: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    29172 Prüfungen, 0 Fehler
+  B5   bl_real: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger            OK    29172 Prüfungen, 0 Fehler
+  B5   bl_real: Zellpuffer: Schreibwert und Zelle j                       OK    26520 Prüfungen, 0 Fehler
+  B5   bl_real: Pilotsummen zp_m                                          OK    663 Prüfungen, 0 Fehler
+  B5   bl_real: φ_m (Gerade bzw. Achsenabschnitt)                         OK    663 Prüfungen, 0 Fehler
+  B5   bl_real: Dreher c_m                                                OK    663 Prüfungen, 0 Fehler
+  B5   bl_real: gedrehte Pilotsummen zr_m                                 OK    663 Prüfungen, 0 Fehler
+  B5   bl_real: u_m der komplexen Geraden                                 OK    663 Prüfungen, 0 Fehler
+  B5   bl_real: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)          OK    663 Prüfungen, 0 Fehler
+  B5   bl_real: γ_m und Γ_m                                               OK    1326 Prüfungen, 0 Fehler
+  B5   bl_real: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    3081 Prüfungen, 0 Fehler
+  B5   bl_real: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung   OK    515 Prüfungen, 0 Fehler
+  B5   bl_real: gedrehte Zellen x, y                                      OK    26520 Prüfungen, 0 Fehler
+  B5   bl_real: G = usat17(rshr(gs·Γ, 16))                                OK    26520 Prüfungen, 0 Fehler
+  B5   bl_real: harter Index je Bit (Achse des Bits)                      OK    53040 Prüfungen, 0 Fehler
+  B5   bl_real: Schreibstrom des Demappers {Adresse, q} in Schreibfolge   OK    53040 Prüfungen, 0 Fehler
+  B5   bl_real: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    53040 Prüfungen, 0 Fehler
+  B5   bl_real: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    322504 Prüfungen, 0 Fehler
+  B5   Lauf bl_dicht: Summenzeile PASS                                    OK    103 Aufträge (94 der Formen 2/3, 9 Steuerbereiche), 628428 Werte, 0 Fehler, 1181936 Takte, 1 s
+  B5   bl_dicht: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    29172 Prüfungen, 0 Fehler
+  B5   bl_dicht: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger           OK    29172 Prüfungen, 0 Fehler
+  B5   bl_dicht: Zellpuffer: Schreibwert und Zelle j                      OK    26520 Prüfungen, 0 Fehler
+  B5   bl_dicht: Pilotsummen zp_m                                         OK    663 Prüfungen, 0 Fehler
+  B5   bl_dicht: φ_m (Gerade bzw. Achsenabschnitt)                        OK    663 Prüfungen, 0 Fehler
+  B5   bl_dicht: Dreher c_m                                               OK    663 Prüfungen, 0 Fehler
+  B5   bl_dicht: gedrehte Pilotsummen zr_m                                OK    663 Prüfungen, 0 Fehler
+  B5   bl_dicht: u_m der komplexen Geraden                                OK    663 Prüfungen, 0 Fehler
+  B5   bl_dicht: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)         OK    663 Prüfungen, 0 Fehler
+  B5   bl_dicht: γ_m und Γ_m                                              OK    1326 Prüfungen, 0 Fehler
+  B5   bl_dicht: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    3081 Prüfungen, 0 Fehler
+  B5   bl_dicht: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung  OK    515 Prüfungen, 0 Fehler
+  B5   bl_dicht: gedrehte Zellen x, y                                     OK    26520 Prüfungen, 0 Fehler
+  B5   bl_dicht: G = usat17(rshr(gs·Γ, 16))                               OK    26520 Prüfungen, 0 Fehler
+  B5   bl_dicht: harter Index je Bit (Achse des Bits)                     OK    53040 Prüfungen, 0 Fehler
+  B5   bl_dicht: Schreibstrom des Demappers {Adresse, q} in Schreibfolge  OK    53040 Prüfungen, 0 Fehler
+  B5   bl_dicht: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    53040 Prüfungen, 0 Fehler
+  B5   bl_dicht: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    322504 Prüfungen, 0 Fehler
+  B5   bl_dicht: Störung wirksam (fremde Aufträge, Rückstau am Softwertpuffer) OK    CORDIC 16910 fremd, 3671 Takte warten; Teiler 15537 fremd; Rückstau 7-mal
+  B5   Lauf form_misch: Summenzeile PASS                                  OK    32 Aufträge (16 der Formen 2/3, 8 Steuerbereiche), 250149 Werte, 0 Fehler, 584403 Takte, 1 s
+  B5   form_misch: Y je Datensymbol und Träger (Aufnahme, Schiebung, Sättigung) OK    9944 Prüfungen, 0 Fehler
+  B5   form_misch: z = sat18(rshr(Y·conj(H), SZ)) aller 44 Träger         OK    9944 Prüfungen, 0 Fehler
+  B5   form_misch: Zellpuffer: Schreibwert und Zelle j                    OK    9040 Prüfungen, 0 Fehler
+  B5   form_misch: Pilotsummen zp_m                                       OK    226 Prüfungen, 0 Fehler
+  B5   form_misch: θ_m = vek(zp_m)                                        OK    104 Prüfungen, 0 Fehler
+  B5   form_misch: Rest r_m der Phasengerade                              OK    104 Prüfungen, 0 Fehler
+  B5   form_misch: φ_m (Gerade bzw. Achsenabschnitt)                      OK    232 Prüfungen, 0 Fehler
+  B5   form_misch: Dreher c_m                                             OK    232 Prüfungen, 0 Fehler
+  B5   form_misch: gedrehte Pilotsummen zr_m                              OK    232 Prüfungen, 0 Fehler
+  B5   form_misch: u_m der komplexen Geraden                              OK    232 Prüfungen, 0 Fehler
+  B5   form_misch: d_m (komplex = 1 Rechenwerk, komplex = 0 CORDIC)       OK    232 Prüfungen, 0 Fehler
+  B5   form_misch: Phase von u_m (komplex = 0)                            OK    26 Prüfungen, 0 Fehler
+  B5   form_misch: γ_m und Γ_m                                            OK    438 Prüfungen, 0 Fehler
+  B5   form_misch: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    880 Prüfungen, 0 Fehler
+  B5   form_misch: Steigung a (a_valid) und done: s_m, SHL, Stufe, Kennung OK    160 Prüfungen, 0 Fehler
+  B5   form_misch: gedrehte Zellen x, y                                   OK    9280 Prüfungen, 0 Fehler
+  B5   form_misch: G = usat17(rshr(gs·Γ, 16))                             OK    9280 Prüfungen, 0 Fehler
+  B5   form_misch: harter Index je Bit (Achse des Bits)                   OK    28960 Prüfungen, 0 Fehler
+  B5   form_misch: Schreibstrom des Demappers {Adresse, q} in Schreibfolge OK    28960 Prüfungen, 0 Fehler
+  B5   form_misch: Leseseite des Softwertpuffers: q je sb_idx (Decoder-Muster) OK    28960 Prüfungen, 0 Fehler
+  B5   form_misch: Ablauf: Ereigniszahlen, Fehlermerker, Latenz 3, Stufe/Kennung, Fehlaufträge, Wachhund OK    112683 Prüfungen, 0 Fehler
+  B5   form_misch: Störung wirksam (fremde Aufträge, Rückstau am Softwertpuffer) OK    CORDIC 8352 fremd, 5945 Takte warten; Teiler 7575 fremd; Rückstau 5-mal
+  B5   form_misch: je zwei aufeinanderfolgende Aufträge haben verschiedene Form (2, 0, 3, 1 im Wechsel) OK    32 Aufträge
+  B5   Lauf bl_zusatz (je Auftrag der Formen 2/3 ein überzähliges Blocksymbol vor done): Summenzeile PASS OK    103 Aufträge, 628523 Werte, 0 Fehler, 4 s
+  B5   bl_zusatz: überzählige Blocksymbole nicht aufgenommen, err_fft gesetzt, Werte wie ohne OK    94 überzählige Symbole bei 94 Aufträgen, err_fft 1
+  B6   Formen 2/3: Takte von a_valid bis done wie aus dem Ablauf gezählt (ng_eq.v Kopf; Abweichung höchstens 5 % + 4) OK    Form 2 wiener 315 … 315 (gezählt 315); Form 2 dreh 639 … 639 (gezählt 639); Form 3 wiener 185 … 185 (gezählt 185); Form 3 dreh 329 … 329 (gezählt 329)
+  B6   Formen 2/3: letzter FFT-Wert → done unter dem Ansatz des Plans für E1 (1066 Takte, §1.3 Nr. 1) OK    höchstens 817 Takte (Form 2 817, Form 3 495; Naht §4.3 schätzt E1 ab zp auf 600 bzw. 330, ohne Frist)
+  B6   Formen 2/3: letzter Softwert der Form höchstens 20 + 80·N Takte nach done (sw_ende 21 + 80·N nach sw_start) OK    Form 2 [740] Takte, Form 3 [340] Takte
+  B6   Formen 2/3: die drei Divisionen sind vor dem ersten Blocksymbol fertig (erstes Symbol nach 900 Takten) OK    div_ok höchstens 254 Takte nach der Annahme
+  K7   Kontrolllauf kurz ohne Mutant besteht                              OK    16 Schlitze, 274742 Werte, 0 Fehler
+  K7   Mutant y_ohne_rundung (ng_eq) wird erkannt                         OK    8109 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant z_schiebung_sz_plus1 (ng_eq) wird erkannt                   OK    70602 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant pilot_ohne_vorzeichen (ng_eq) wird erkannt                  OK    89044 Fehler, Bau 5 s, Lauf 1 s
+  K7   Mutant zp_rundung (ng_eq) wird erkannt                             OK    4332 Fehler, Bau 5 s, Lauf 1 s
+  K7   Mutant zps_ohne_realteil (ng_eq) wird erkannt                      OK    769 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant db_ohne_6da (ng_eq) wird erkannt                            OK    17753 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant g1_schiebung (ng_eq) wird erkannt                           OK    18731 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant r182_zaehler_n13 (ng_eq) wird erkannt                       OK    11736 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant nd_bei_pd0 (ng_eq) wird erkannt                             OK    10305 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant y_ohne_ueberlauf (ng_eq) wird erkannt                       OK    22078 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant eckwert_zp_ohne_umformung (ng_eq) wird erkannt              OK    51 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant shl_grenze_46 (ng_eq) wird erkannt                          OK    2 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant u0_minus_5g1 (ng_eq) wird erkannt                           OK    14966 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant hart_groessergleich (ng_demap_ml) wird erkannt              OK    560 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant g_ohne_saettigung (ng_demap_ml) wird erkannt                OK    22 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant q_ohne_rundung (ng_demap_ml) wird erkannt                   OK    30828 Fehler, Bau 6 s, Lauf 0 s
+  K7   Mutant q_grenze_30 (ng_demap_ml) wird erkannt                      OK    9272 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant pilot_14_statt_15 (ng_demap_ml) wird erkannt                OK    481 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant puffer_j_bis_520 (ng_softbuf) wird erkannt                  OK    17227 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant puffer_lesebank (ng_softbuf) wird erkannt                   OK    38931 Fehler, Bau 6 s, Lauf 1 s
+  F7   Kontrolllauf f1_dicht ohne Mutant besteht                          OK    80 Steuerbereiche, 354653 Werte, 0 Fehler
+  F7   Mutant f1_zweig_immer_dreh (ng_eq) wird erkannt                    OK    17461 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_tafel_dq_immer_wort2 (ng_eq) wird erkannt                OK    4766 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_tafel_d6_wort0 (ng_eq) wird erkannt                      OK    13981 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_nachstufe_g1_mit_nsf0 (ng_eq) wird erkannt               OK    12943 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_maske_alle_gehoert (ng_eq) wird erkannt                  OK    24247 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_steigung_ohne_konj (ng_eq) wird erkannt                  OK    4330 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_steigung_a_out_alt (ng_eq) wird erkannt                  OK    72 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_nq22_ohne_ueberlauf (ng_eq) wird erkannt                 OK    264 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_den_ohne_untergrenze (ng_eq) wird erkannt                OK    28 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_mal16_als_mal8 (ng_eq) wird erkannt                      OK    21500 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_x0_ohne_npd (ng_eq) wird erkannt                         OK    14507 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_u_ohne_eins (ng_eq) wird erkannt                         OK    26130 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_zelle_ab_0 (ng_eq) wird erkannt                          OK    3805 Fehler, Bau 5 s, Lauf 1 s
+  F7   Mutant f1_wiener_c_aus_speicher (ng_eq) wird erkannt               OK    11977 Fehler, Bau 5 s, Lauf 1 s
+  B7   Kontrolllauf bl_dicht mit überzähligem Blocksymbol ohne Mutant besteht OK    103 Aufträge, 628523 Werte, 0 Fehler, 94 überzählige Symbole, err_fft 1
+  B7   Mutant fb_tafel_d6_wort_fest (ng_eq) wird erkannt                  OK    40597 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_tafel_form3_als_form2 (ng_eq) wird erkannt               OK    16869 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_d6_byte3_wie_byte2 (ng_eq) wird erkannt                  OK    32046 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_apd_ohne_bit32 (ng_eq) wird erkannt                      OK    67 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_steigung_ohne_referenz (ng_eq) wird erkannt              OK    15240 Fehler, Bau 5 s, Lauf 1 s
+  B7   Mutant fb_steigung_ohne_mal16 (ng_eq) wird erkannt                 OK    30044 Fehler, Bau 5 s, Lauf 1 s
+  B7   Mutant fb_steigung_ohne_konj (ng_eq) wird erkannt                  OK    29660 Fehler, Bau 5 s, Lauf 1 s
+  B7   Mutant fb_dreh_schiebung_16 (ng_eq) wird erkannt                   OK    31106 Fehler, Bau 5 s, Lauf 1 s
+  B7   Mutant fb_dreh_d2_ohne_schwerpunkt (ng_eq) wird erkannt            OK    18274 Fehler, Bau 5 s, Lauf 1 s
+  B7   Mutant fb_dreh_dq_aus_tafel (ng_eq) wird erkannt                   OK    36388 Fehler, Bau 5 s, Lauf 1 s
+  B7   Mutant fb_x0_ohne_saettigung (ng_eq) wird erkannt                  OK    9569 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_x0_ohne_npd (ng_eq) wird erkannt                         OK    42116 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_x0_s0_mal_8 (ng_eq) wird erkannt                         OK    56985 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_zahl_form3_wie_form2 (ng_eq) wird erkannt                OK    48632 Fehler, Bau 6 s, Lauf 2 s
+  B7   Mutant fb_schleife_ende_wie_form1 (ng_eq) wird erkannt             OK    120957 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_gehoert_aus_maske (ng_eq) wird erkannt                   OK    142738 Fehler, Bau 6 s, Lauf 1 s
+  B7   Mutant fb_stufe_vom_auftrag (ng_eq) wird erkannt                   OK    23924 Fehler, Bau 6 s, Lauf 2 s
+  B7   Mutant fb_job_err_wie_c2 (ng_eq) wird erkannt                      OK    293 Fehler, Bau 6 s, Lauf 1 s
+
+Läufe (Summenzeilen des Prüfstands; kN = Prüfungen/Fehler/erster Schlitz je Art in der Reihenfolge von ARTEN)
+  real: NG_TB_SIM PASS werte=1495835 fehler=0 slots=99 takte=11313648 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=56628/0/-1 k1=56628/0/-1 k2=51480/0/-1 k3=1287/0/-1 k4=1287/0/-1 k5=1287/0/-1 k6=1287/0/-1 k7=1287/0/-1 k8=1287/0/-1 k9=1287/0/-1 k10=1287/0/-1 k11=156/0/-1 k12=2418/0/-1 k13=2079/0/-1 k14=495/0/-1 k15=51480/0/-1 k16=51480/0/-1 k17=242320/0/-1 k18=242320/0/-1 k19=242320/0/-1 k20=485735/0/-1 k21=0/0/-1
+  dicht_stoer: NG_TB_SIM PASS werte=1495835 fehler=0 slots=99 takte=3794923 cq_warte=55699 fremd_cordic=54465 fremd_div=49495 rueckstau=8 k0=56628/0/-1 k1=56628/0/-1 k2=51480/0/-1 k3=1287/0/-1 k4=1287/0/-1 k5=1287/0/-1 k6=1287/0/-1 k7=1287/0/-1 k8=1287/0/-1 k9=1287/0/-1 k10=1287/0/-1 k11=156/0/-1 k12=2418/0/-1 k13=2079/0/-1 k14=495/0/-1 k15=51480/0/-1 k16=51480/0/-1 k17=242320/0/-1 k18=242320/0/-1 k19=242320/0/-1 k20=485735/0/-1 k21=0/0/-1
+  decoder: NG_TB_SIM PASS werte=1759817 fehler=0 slots=99 takte=11380987 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=56628/0/-1 k1=56628/0/-1 k2=51480/0/-1 k3=1287/0/-1 k4=1287/0/-1 k5=1287/0/-1 k6=1287/0/-1 k7=1287/0/-1 k8=1287/0/-1 k9=1287/0/-1 k10=1287/0/-1 k11=156/0/-1 k12=2418/0/-1 k13=2079/0/-1 k14=495/0/-1 k15=51480/0/-1 k16=51480/0/-1 k17=242320/0/-1 k18=242320/0/-1 k19=242320/0/-1 k20=728055/0/-1 k21=21662/0/-1
+  f1_real: NG_TB_SIM PASS werte=354653 fehler=0 slots=80 takte=281374 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=7832/0/-1 k1=7832/0/-1 k2=7120/0/-1 k3=178/0/-1 k4=0/0/-1 k5=0/0/-1 k6=240/0/-1 k7=240/0/-1 k8=240/0/-1 k9=240/0/-1 k10=240/0/-1 k11=0/0/-1 k12=480/0/-1 k13=2320/0/-1 k14=400/0/-1 k15=9600/0/-1 k16=9600/0/-1 k17=19200/0/-1 k18=19200/0/-1 k19=19200/0/-1 k20=250491/0/-1 k21=0/0/-1
+  f1_dicht: NG_TB_SIM PASS werte=354653 fehler=0 slots=80 takte=938548 cq_warte=1598 fremd_cordic=13456 fremd_div=12223 rueckstau=25 k0=7832/0/-1 k1=7832/0/-1 k2=7120/0/-1 k3=178/0/-1 k4=0/0/-1 k5=0/0/-1 k6=240/0/-1 k7=240/0/-1 k8=240/0/-1 k9=240/0/-1 k10=240/0/-1 k11=0/0/-1 k12=480/0/-1 k13=2320/0/-1 k14=400/0/-1 k15=9600/0/-1 k16=9600/0/-1 k17=19200/0/-1 k18=19200/0/-1 k19=19200/0/-1 k20=250491/0/-1 k21=0/0/-1
+  misch_dicht: NG_TB_SIM PASS werte=344695 fehler=0 slots=32 takte=861841 cq_warte=10662 fremd_cordic=12249 fremd_div=11374 rueckstau=2 k0=10384/0/-1 k1=10384/0/-1 k2=9440/0/-1 k3=236/0/-1 k4=208/0/-1 k5=208/0/-1 k6=256/0/-1 k7=256/0/-1 k8=256/0/-1 k9=256/0/-1 k10=256/0/-1 k11=52/0/-1 k12=460/0/-1 k13=800/0/-1 k14=160/0/-1 k15=10240/0/-1 k16=10240/0/-1 k17=49600/0/-1 k18=49600/0/-1 k19=49600/0/-1 k20=141803/0/-1 k21=0/0/-1
+  bl_real: NG_TB_SIM PASS werte=628428 fehler=0 slots=103 takte=4995015 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=29172/0/-1 k1=29172/0/-1 k2=26520/0/-1 k3=663/0/-1 k4=0/0/-1 k5=0/0/-1 k6=663/0/-1 k7=663/0/-1 k8=663/0/-1 k9=663/0/-1 k10=663/0/-1 k11=0/0/-1 k12=1326/0/-1 k13=3081/0/-1 k14=515/0/-1 k15=26520/0/-1 k16=26520/0/-1 k17=53040/0/-1 k18=53040/0/-1 k19=53040/0/-1 k20=322504/0/-1 k21=0/0/-1
+  bl_dicht: NG_TB_SIM PASS werte=628428 fehler=0 slots=103 takte=1181936 cq_warte=3671 fremd_cordic=16910 fremd_div=15537 rueckstau=7 k0=29172/0/-1 k1=29172/0/-1 k2=26520/0/-1 k3=663/0/-1 k4=0/0/-1 k5=0/0/-1 k6=663/0/-1 k7=663/0/-1 k8=663/0/-1 k9=663/0/-1 k10=663/0/-1 k11=0/0/-1 k12=1326/0/-1 k13=3081/0/-1 k14=515/0/-1 k15=26520/0/-1 k16=26520/0/-1 k17=53040/0/-1 k18=53040/0/-1 k19=53040/0/-1 k20=322504/0/-1 k21=0/0/-1
+  form_misch: NG_TB_SIM PASS werte=250149 fehler=0 slots=32 takte=584403 cq_warte=5945 fremd_cordic=8352 fremd_div=7575 rueckstau=5 k0=9944/0/-1 k1=9944/0/-1 k2=9040/0/-1 k3=226/0/-1 k4=104/0/-1 k5=104/0/-1 k6=232/0/-1 k7=232/0/-1 k8=232/0/-1 k9=232/0/-1 k10=232/0/-1 k11=26/0/-1 k12=438/0/-1 k13=880/0/-1 k14=160/0/-1 k15=9280/0/-1 k16=9280/0/-1 k17=28960/0/-1 k18=28960/0/-1 k19=28960/0/-1 k20=112683/0/-1 k21=0/0/-1
+  bl_zusatz: NG_TB_SIM PASS werte=628523 fehler=0 slots=103 takte=4995015 cq_warte=0 fremd_cordic=0 fremd_div=0 rueckstau=0 k0=29172/0/-1 k1=29172/0/-1 k2=26520/0/-1 k3=663/0/-1 k4=0/0/-1 k5=0/0/-1 k6=663/0/-1 k7=663/0/-1 k8=663/0/-1 k9=663/0/-1 k10=663/0/-1 k11=0/0/-1 k12=1326/0/-1 k13=3081/0/-1 k14=515/0/-1 k15=26520/0/-1 k16=26520/0/-1 k17=53040/0/-1 k18=53040/0/-1 k19=53040/0/-1 k20=322599/0/-1 k21=0/0/-1 zusatz=94 err_fft=1
+
+Fälle (Reihenfolge im Lauf)
+    0 std/folge_000/s00      Stufe 10 Qm 6 gerade 1 komplex 1
+    1 std/folge_000/s01      Stufe 10 Qm 6 gerade 1 komplex 1
+    2 std/folge_000/s02      Stufe 10 Qm 6 gerade 1 komplex 1
+    3 std/folge_000/s03      Stufe 10 Qm 6 gerade 1 komplex 1
+    4 std/folge_000/s04      Stufe 10 Qm 6 gerade 1 komplex 1
+    5 std/folge_000/s05      Stufe 10 Qm 6 gerade 1 komplex 1
+    6 std/folge_000/s06      Stufe 10 Qm 6 gerade 1 komplex 1
+    7 std/folge_000/s07      Stufe 10 Qm 6 gerade 1 komplex 1
+    8 std/folge_001/s00      Stufe  0 Qm 2 gerade 0 komplex 1
+    9 std/folge_001/s01      Stufe  0 Qm 2 gerade 0 komplex 1
+   10 std/folge_001/s02      Stufe  0 Qm 2 gerade 0 komplex 1
+   11 std/folge_001/s03      Stufe  0 Qm 2 gerade 0 komplex 1
+   12 std/folge_001/s04      Stufe  0 Qm 2 gerade 0 komplex 1
+   13 std/folge_001/s05      Stufe  0 Qm 2 gerade 0 komplex 1
+   14 std/folge_001/s06      Stufe  0 Qm 2 gerade 0 komplex 1
+   15 std/folge_001/s07      Stufe  0 Qm 2 gerade 0 komplex 1
+   16 std/folge_002/s00      Stufe 14 Qm 8 gerade 1 komplex 0
+   17 std/folge_002/s01      Stufe 14 Qm 8 gerade 1 komplex 0
+   18 std/folge_002/s02      Stufe 14 Qm 8 gerade 1 komplex 0
+   19 std/folge_002/s03      Stufe 14 Qm 8 gerade 1 komplex 0
+   20 std/folge_002/s04      Stufe 14 Qm 8 gerade 1 komplex 0
+   21 std/folge_002/s05      Stufe 14 Qm 8 gerade 1 komplex 0
+   22 std/folge_003/s00      Stufe  7 Qm 4 gerade 1 komplex 1
+   23 std/folge_003/s01      Stufe  7 Qm 4 gerade 1 komplex 1
+   24 std/folge_003/s02      Stufe  7 Qm 4 gerade 1 komplex 1
+   25 std/folge_003/s03      Stufe  7 Qm 4 gerade 1 komplex 1
+   26 std/folge_003/s04      Stufe  7 Qm 4 gerade 1 komplex 1
+   27 std/folge_003/s05      Stufe  7 Qm 4 gerade 1 komplex 1
+   28 std/folge_004/s00      Stufe  2 Qm 2 gerade 1 komplex 1
+   29 std/folge_004/s01      Stufe  2 Qm 2 gerade 1 komplex 1
+   30 std/folge_004/s02      Stufe  2 Qm 2 gerade 1 komplex 1
+   31 std/folge_004/s03      Stufe  2 Qm 2 gerade 1 komplex 1
+   32 std/folge_004/s04      Stufe  2 Qm 2 gerade 1 komplex 1
+   33 std/folge_004/s05      Stufe  2 Qm 2 gerade 1 komplex 1
+   34 std/folge_004/s06      Stufe  2 Qm 2 gerade 1 komplex 1
+   35 std/folge_004/s07      Stufe  2 Qm 2 gerade 1 komplex 1
+   36 std/folge_004/s08      Stufe  2 Qm 2 gerade 1 komplex 1
+   37 std/folge_004/s09      Stufe  2 Qm 2 gerade 1 komplex 1
+   38 std/rx_000             Stufe  2 Qm 2 gerade 1 komplex 1
+   39 std/rx_001             Stufe  7 Qm 4 gerade 1 komplex 1
+   40 std/rx_002             Stufe 10 Qm 6 gerade 1 komplex 1
+   41 std/rx_003             Stufe 14 Qm 8 gerade 1 komplex 1
+   42 std/rx_004             Stufe  0 Qm 2 gerade 1 komplex 1
+   43 std/rx_005             Stufe  0 Qm 2 gerade 1 komplex 1
+   44 std/rx_006             Stufe  4 Qm 2 gerade 1 komplex 1
+   45 std/rx_007             Stufe  5 Qm 4 gerade 1 komplex 1
+   46 std/rx_008             Stufe 10 Qm 6 gerade 1 komplex 1
+   47 std/rx_009             Stufe 14 Qm 8 gerade 1 komplex 1
+   48 std/rx_010             Stufe 13 Qm 8 gerade 1 komplex 1
+   49 std/rx_011             Stufe 10 Qm 6 gerade 1 komplex 1
+   50 std/rx_012             Stufe 14 Qm 8 gerade 1 komplex 1
+   51 std/rx_013             Stufe  0 Qm 2 gerade 1 komplex 1
+   52 std/rx_014             Stufe  7 Qm 4 gerade 1 komplex 1
+   53 std/rx_015             Stufe  7 Qm 4 gerade 1 komplex 1
+   54 std/rx_016             Stufe 12 Qm 8 gerade 1 komplex 1
+   55 std/rx_017             Stufe 12 Qm 8 gerade 1 komplex 1
+   56 std/rx_018             Stufe  2 Qm 2 gerade 1 komplex 1
+   57 std/rx_019             Stufe  2 Qm 2 gerade 1 komplex 1
+   58 std/rx_020             Stufe 10 Qm 6 gerade 1 komplex 1
+   59 std/rx_021             Stufe  5 Qm 4 gerade 1 komplex 1
+   60 std/rx_022             Stufe 10 Qm 6 gerade 1 komplex 0
+   61 std/rx_023             Stufe 10 Qm 6 gerade 0 komplex 1
+   62 std/rx_024             Stufe 14 Qm 8 gerade 0 komplex 0
+   63 std/rx_025             Stufe  2 Qm 2 gerade 1 komplex 1
+   64 std/rx_026             Stufe 14 Qm 8 gerade 1 komplex 1
+   65 std/rx_027             Stufe  7 Qm 4 gerade 1 komplex 1
+   66 std/rx_028             Stufe 14 Qm 8 gerade 1 komplex 1
+   67 std/rx_029             Stufe  0 Qm 2 gerade 1 komplex 1
+   68 std/rx_030             Stufe 10 Qm 6 gerade 1 komplex 1
+   69 std/rx_031             Stufe  1 Qm 2 gerade 1 komplex 1
+   70 std/rx_032             Stufe  6 Qm 4 gerade 1 komplex 1
+   71 std/rx_033             Stufe 11 Qm 6 gerade 1 komplex 1
+   72 std/rx_034             Stufe 14 Qm 8 gerade 1 komplex 1
+   73 std/rx_035             Stufe  0 Qm 2 gerade 1 komplex 1
+   74 std/rx_036             Stufe  4 Qm 2 gerade 1 komplex 1
+   75 std/rx_037             Stufe 10 Qm 6 gerade 1 komplex 1
+   76 std/rx_038             Stufe 14 Qm 8 gerade 1 komplex 1
+   77 std/rx_039             Stufe 13 Qm 8 gerade 1 komplex 1
+   78 std/rx_040             Stufe  7 Qm 4 gerade 1 komplex 1
+   79 std/rx_041             Stufe 12 Qm 8 gerade 1 komplex 1
+   80 std/rx_042             Stufe  9 Qm 6 gerade 1 komplex 1
+   81 std/rx_043             Stufe  0 Qm 2 gerade 1 komplex 1
+   82 std/rx_044             Stufe  2 Qm 2 gerade 1 komplex 1
+   83 zusatz/d_minus12       Stufe 14 Qm 8 gerade 1 komplex 1
+   84 zusatz/d_plus16        Stufe 10 Qm 6 gerade 1 komplex 1
+   85 zusatz/d_folge         Stufe  7 Qm 4 gerade 1 komplex 1
+   86 zusatz/shl_0           Stufe  2 Qm 2 gerade 1 komplex 1
+   87 zusatz/shl_47          Stufe 14 Qm 8 gerade 1 komplex 1
+   88 zusatz/pd_0            Stufe 10 Qm 6 gerade 1 komplex 1
+   89 zusatz/gs_max          Stufe  5 Qm 4 gerade 1 komplex 0
+   90 zusatz/h_rand          Stufe  7 Qm 4 gerade 0 komplex 1
+   91 zusatz/g_klein         Stufe 13 Qm 8 gerade 1 komplex 1
+   92 zusatz/zufall_0        Stufe  0 Qm 2 gerade 1 komplex 1
+   93 zusatz/zufall_1        Stufe  6 Qm 4 gerade 0 komplex 1
+   94 zusatz/zufall_2        Stufe  9 Qm 6 gerade 1 komplex 0
+   95 zusatz/zufall_3        Stufe 12 Qm 8 gerade 0 komplex 0
+   96 zusatz/zufall_4        Stufe 14 Qm 8 gerade 1 komplex 1
+   97 zusatz/zufall_5        Stufe  3 Qm 2 gerade 1 komplex 0
+   98 zusatz/klein           Stufe 11 Qm 6 gerade 1 komplex 1
+
+Fälle der Form 1 (Reihenfolge in den Läufen f1_real, f1_dicht)
+    0 sb/sb_000                          Maske 7 Zweig wiener
+    1 sb/sb_001                          Maske 7 Zweig dreh
+    2 sb/sb_002                          Maske 3 Zweig wiener
+    3 sb/sb_003                          Maske 4 Zweig wiener
+    4 sb/sb_004                          Maske 4 Zweig dreh
+    5 sb/sb_005                          Maske 7 Zweig wiener
+    6 sb/sb_006                          Maske 7 Zweig wiener
+    7 sb/sb_007                          Maske 3 Zweig wiener
+    8 sb/sb_008                          Maske 7 Zweig dreh
+    9 sb/sb_009                          Maske 7 Zweig wiener
+   10 sb/sb_010                          Maske 7 Zweig wiener
+   11 sb/sb_011                          Maske 7 Zweig wiener
+   12 sb/sb_012                          Maske 7 Zweig wiener
+   13 sb/sb_013                          Maske 7 Zweig wiener
+   14 sb/sb_014                          Maske 3 Zweig dreh
+   15 sb/sb_015                          Maske 7 Zweig wiener
+   16 sb/sb_016                          Maske 7 Zweig wiener
+   17 sb/sb_017                          Maske 1 Zweig wiener
+   18 sb/sb_018                          Maske 2 Zweig dreh
+   19 sb/sb_019                          Maske 5 Zweig wiener
+   20 sb/sb_020                          Maske 6 Zweig dreh
+   21 sb/sb_021                          Maske 3 Zweig wiener
+   22 sb/sb_022                          Maske 7 Zweig dreh
+   23 sb/sb_023                          Maske 3 Zweig wiener
+   24 sb/sb_024                          Maske 7 Zweig wiener
+   25 sb/sb_025                          Maske 7 Zweig dreh
+   26 sb/sb_026                          Maske 4 Zweig wiener
+   27 sb/sbfolge_000/s00                 Maske 7 Zweig dreh
+   28 sb/sbfolge_000/s01                 Maske 7 Zweig wiener
+   29 sb/sbfolge_000/s02                 Maske 7 Zweig wiener
+   30 sb/sbfolge_000/s03                 Maske 7 Zweig wiener
+   31 sb/sbfolge_000/s04                 Maske 7 Zweig wiener
+   32 sb/sbfolge_000/s05                 Maske 7 Zweig wiener
+   33 sb/sbfolge_000/s06                 Maske 7 Zweig wiener
+   34 sb/sbfolge_000/s07                 Maske 7 Zweig wiener
+   35 sb/sbfolge_001/s00                 Maske 3 Zweig dreh
+   36 sb/sbfolge_001/s01                 Maske 3 Zweig wiener
+   37 sb/sbfolge_001/s02                 Maske 3 Zweig wiener
+   38 sb/sbfolge_001/s03                 Maske 3 Zweig wiener
+   39 sb/sbfolge_001/s04                 Maske 3 Zweig wiener
+   40 sb/sbfolge_001/s05                 Maske 3 Zweig wiener
+   41 sb/sbfolge_001/s06                 Maske 3 Zweig wiener
+   42 sb/sbfolge_001/s07                 Maske 3 Zweig wiener
+   43 sb/sbfolge_001/s08                 Maske 3 Zweig wiener
+   44 sb/sbfolge_001/s09                 Maske 3 Zweig wiener
+   45 sb/sbfolge_002/s00                 Maske 4 Zweig dreh
+   46 sb/sbfolge_002/s01                 Maske 4 Zweig wiener
+   47 sb/sbfolge_002/s02                 Maske 4 Zweig wiener
+   48 sb/sbfolge_002/s03                 Maske 4 Zweig wiener
+   49 sb/sbfolge_002/s04                 Maske 4 Zweig wiener
+   50 sb/sbfolge_002/s05                 Maske 4 Zweig wiener
+   51 zusatz1/zufall_m1_w                Maske 1 Zweig wiener
+   52 zusatz1/zufall_m1_d                Maske 1 Zweig dreh
+   53 zusatz1/zufall_m2_w                Maske 2 Zweig wiener
+   54 zusatz1/zufall_m2_d                Maske 2 Zweig dreh
+   55 zusatz1/zufall_m3_w                Maske 3 Zweig wiener
+   56 zusatz1/zufall_m3_d                Maske 3 Zweig dreh
+   57 zusatz1/zufall_m4_w                Maske 4 Zweig wiener
+   58 zusatz1/zufall_m4_d                Maske 4 Zweig dreh
+   59 zusatz1/zufall_m5_w                Maske 5 Zweig wiener
+   60 zusatz1/zufall_m5_d                Maske 5 Zweig dreh
+   61 zusatz1/zufall_m6_w                Maske 6 Zweig wiener
+   62 zusatz1/zufall_m6_d                Maske 6 Zweig dreh
+   63 zusatz1/zufall_m7_w                Maske 7 Zweig wiener
+   64 zusatz1/zufall_m7_d                Maske 7 Zweig dreh
+   65 zusatz1/pd_0_d                     Maske 7 Zweig dreh
+   66 zusatz1/pd_0_w                     Maske 7 Zweig wiener
+   67 zusatz1/null                       Maske 7 Zweig wiener
+   68 zusatz1/nq_links_ueber             Maske 7 Zweig wiener
+   69 zusatz1/nq_satt_gs_max             Maske 7 Zweig wiener
+   70 zusatz1/nq_rundung_satt            Maske 3 Zweig wiener
+   71 zusatz1/sz_1                       Maske 3 Zweig wiener
+   72 zusatz1/sz_22                      Maske 4 Zweig wiener
+   73 zusatz1/d_minus12                  Maske 7 Zweig dreh
+   74 zusatz1/d_plus16                   Maske 7 Zweig wiener
+   75 zusatz1/zp_ecke_d                  Maske 7 Zweig dreh
+   76 zusatz1/zp_ecke_w                  Maske 7 Zweig wiener
+   77 zusatz1/klein                      Maske 5 Zweig wiener
+   78 zusatz1/g_satt_w                   Maske 7 Zweig wiener
+   79 zusatz1/g_satt_d                   Maske 7 Zweig dreh
+
+Mischlauf misch_dicht (Form 1 und Form 0 im Wechsel)
+    0 sb/sb_000                          Form 1
+    1 std/folge_002/s01                  Form 0
+    2 sb/sb_001                          Form 1
+    3 std/rx_000                         Form 0
+    4 sb/sb_002                          Form 1
+    5 std/rx_002                         Form 0
+    6 sb/sb_003                          Form 1
+    7 std/rx_007                         Form 0
+    8 sb/sb_004                          Form 1
+    9 std/rx_009                         Form 0
+   10 sb/sb_005                          Form 1
+   11 std/rx_022                         Form 0
+   12 sb/sb_006                          Form 1
+   13 std/rx_025                         Form 0
+   14 sb/sb_007                          Form 1
+   15 zusatz/d_minus12                   Form 0
+   16 zusatz1/zufall_m1_w                Form 1
+   17 zusatz/d_folge                     Form 0
+   18 zusatz1/zufall_m1_d                Form 1
+   19 zusatz/shl_47                      Form 0
+   20 zusatz1/zufall_m2_w                Form 1
+   21 zusatz/pd_0                        Form 0
+   22 zusatz1/zufall_m2_d                Form 1
+   23 zusatz/gs_max                      Form 0
+   24 zusatz1/zufall_m3_w                Form 1
+   25 zusatz/g_klein                     Form 0
+   26 zusatz1/zufall_m3_d                Form 1
+   27 zusatz/zufall_0                    Form 0
+   28 zusatz1/zufall_m4_w                Form 1
+   29 zusatz/zufall_1                    Form 0
+   30 zusatz1/zufall_m4_d                Form 1
+   31 zusatz/zufall_3                    Form 0
+
+Form 1: erreichte Wertebereiche und Abdeckung über alle Fälle
+  d = 2 + e_s − e_ref                  -12 … 16
+  SZ                                   0 … 22
+  SHL                                  5 … 47
+  PD                                   0 … 524284
+  a                                    -111728 … 131071
+  zp                                   -131072 … 131072
+  nb0 − K0 (Schiebung Nachstufe G0)    0 … 28
+  nb1 − K1 (Schiebung Nachstufe G1)    0 … 31
+  R0                                   54453 … 108134
+  R1                                   38589 … 76895
+  G0, G1                               -131072 … 131071
+  u                                    -131072 … 131071
+  d_s                                  -131072 … 131071
+  gamma                                0 … 262143
+  q                                    -31 … 31
+  DEN0 an der Untergrenze 2^(K0 − 1)   4 Fälle
+  DEN1 an der Untergrenze 2^(K1 − 1)   10 Fälle
+  Maske 1                              3 Fälle
+  Maske 2                              3 Fälle
+  Maske 3                              19 Fälle
+  Maske 4                              12 Fälle
+  Maske 5                              4 Fälle
+  Maske 6                              3 Fälle
+  Maske 7                              36 Fälle
+  NQ22 gesättigt (2^29 − 1)            4 Fälle
+  SZ < 2 (NQ22 nach links geschoben)   9 Fälle
+  Zweig dreh                           22 Fälle
+  Zweig wiener                         58 Fälle
+
+Form 1: Zeiten im Lauf f1_real (Takte bei 100 MHz; erstes SE 900 Takte nach der Annahme, weitere im Abstand 944; min … max über die Steuerbereiche)
+  Annahme → Nenner fertig, ng_eq wartet auf das erste SE                         78 …    124  (80 Steuerbereiche)
+  Annahme → dritte Division fertig (div_ok)                                     208 …    254  (80 Steuerbereiche)
+  D1: letzter FFT-Wert → zp_s (kleinster Wert je Auftrag)                        94 …     94  (80 Steuerbereiche)
+  D1: letzter FFT-Wert → zp_s (größter Wert je Auftrag)                          94 …     94  (80 Steuerbereiche)
+  letztes zp_s → Steigung a (a_valid)                                            51 …     68  (80 Steuerbereiche)
+  letzter FFT-Wert des letzten SE → a_valid                                     145 …    162  (80 Steuerbereiche)
+  E1: letztes zp_s → done, Zweig wiener                                         197 …    214  (58 Steuerbereiche)
+  E1: letztes zp_s → done, Zweig dreh                                           233 …    322  (22 Steuerbereiche)
+  letzter FFT-Wert des letzten SE → done, Zweig wiener                          291 …    308  (58 Steuerbereiche)
+  letzter FFT-Wert des letzten SE → done, Zweig dreh                            327 …    416  (22 Steuerbereiche)
+  E2: done → erster Softwert                                                     21 …     21  (80 Steuerbereiche)
+  E2: done → Softwert 240 (Zelle 119, Bit 1; sw_ende einen Takt später)         260 …    260  (80 Steuerbereiche)
+  E2: done → w_commit (Demapper frei, alle 520 Zellen)                         1061 …   1061  (80 Steuerbereiche)
+
+Fälle der Formen 2 und 3 (Reihenfolge in den Läufen bl_real, bl_dicht; darin die Steuerbereiche der Folgen)
+    0 bl/bl_000                          Form 2 Zweig wiener
+    1 bl/bl_001                          Form 2 Zweig dreh
+    2 bl/bl_002                          Form 2 Zweig wiener
+    3 bl/bl_003                          Form 2 Zweig wiener
+    4 bl/bl_004                          Form 2 Zweig dreh
+    5 bl/bl_005                          Form 2 Zweig wiener
+    6 bl/bl_006                          Form 2 Zweig wiener
+    7 bl/bl_007                          Form 2 Zweig wiener
+    8 bl/bl_008                          Form 2 Zweig wiener
+    9 bl/bl_009                          Form 2 Zweig wiener
+   10 bl/bl_010                          Form 2 Zweig dreh
+   11 bl/bl_011                          Form 3 Zweig wiener
+   12 bl/bl_012                          Form 3 Zweig wiener
+   13 bl/bl_013                          Form 3 Zweig dreh
+   14 bl/bl_014                          Form 3 Zweig wiener
+   15 bl/bl_015                          Form 3 Zweig wiener
+   16 bl/bl_016                          Form 3 Zweig dreh
+   17 bl/bl_017                          Form 3 Zweig wiener
+   18 bl/bl_018                          Form 3 Zweig wiener
+   19 bl/bl_019                          Form 3 Zweig wiener
+   20 bl/bl_020                          Form 3 Zweig dreh
+   21 bl/bl_021                          Form 3 Zweig wiener
+   22 bl/bl_022                          Form 3 Zweig wiener
+   23 bl/bl_023                          Form 3 Zweig dreh
+   24 bl/bl_024                          Form 2 Zweig dreh
+   25 bl/bl_025                          Form 2 Zweig wiener
+   26 bl/bl_026                          Form 3 Zweig wiener
+   27 bl/bl_027                          Form 2 Zweig wiener
+   28 bl/bl_028                          Form 3 Zweig dreh
+   29 bl/bl_029                          Form 2 Zweig dreh
+   30 bl/bl_030                          Form 2 Zweig wiener
+   31 bl/bl_031                          Form 3 Zweig wiener
+   32 bl/bl_032                          Form 3 Zweig dreh
+   33 bl/bl_033                          Form 3 Zweig dreh
+   34 bl/bleq_000                        Form 2 Zweig wiener
+   35 bl/bleq_001                        Form 2 Zweig dreh
+   36 bl/bleq_002                        Form 2 Zweig wiener
+   37 bl/bleq_003                        Form 2 Zweig dreh
+   38 bl/bleq_004                        Form 2 Zweig wiener
+   39 bl/bleq_005                        Form 2 Zweig dreh
+   40 bl/bleq_006                        Form 2 Zweig wiener
+   41 bl/bleq_007                        Form 2 Zweig dreh
+   42 bl/bleq_008                        Form 2 Zweig wiener
+   43 bl/bleq_009                        Form 3 Zweig wiener
+   44 bl/bleq_010                        Form 3 Zweig dreh
+   45 bl/bleq_011                        Form 3 Zweig wiener
+   46 bl/bleq_012                        Form 3 Zweig dreh
+   47 bl/bleq_013                        Form 3 Zweig wiener
+   48 bl/bleq_014                        Form 3 Zweig dreh
+   49 bl/bleq_015                        Form 3 Zweig wiener
+   50 bl/bleq_016                        Form 3 Zweig dreh
+   51 bl/bleq_017                        Form 3 Zweig wiener
+   52 bl/blfolge_000/s00                 Form 1 Maske 7 Zweig dreh
+   53 bl/blfolge_000/s01                 Form 1 Maske 7 Zweig wiener
+   54 bl/blfolge_000/s02                 Form 2 Zweig wiener
+   55 bl/blfolge_000/s03                 Form 1 Maske 7 Zweig wiener
+   56 bl/blfolge_000/s04                 Form 1 Maske 7 Zweig wiener
+   57 bl/blfolge_000/s05                 Form 1 Maske 7 Zweig wiener
+   58 bl/blfolge_000/s06                 Form 2 Zweig wiener
+   59 bl/blfolge_000/s07                 Form 1 Maske 7 Zweig wiener
+   60 bl/blfolge_000/s08                 Form 2 Zweig wiener
+   61 bl/blfolge_001/s00                 Form 2 Zweig dreh
+   62 bl/blfolge_001/s01                 Form 2 Zweig wiener
+   63 bl/blfolge_001/s02                 Form 1 Maske 7 Zweig wiener
+   64 bl/blfolge_001/s03                 Form 2 Zweig wiener
+   65 bl/blfolge_001/s04                 Form 1 Maske 7 Zweig wiener
+   66 bl/blfolge_001/s05                 Form 1 Maske 7 Zweig wiener
+   67 bl/blfolge_001/s06                 Form 2 Zweig wiener
+   68 bl/blfolge_002/s00                 Form 2 Zweig dreh
+   69 bl/blfolge_002/s01                 Form 2 Zweig wiener
+   70 bl/blfolge_002/s02                 Form 2 Zweig wiener
+   71 zusatzb/zufall_f2_w0               Form 2 Zweig wiener
+   72 zusatzb/zufall_f2_w1               Form 2 Zweig wiener
+   73 zusatzb/zufall_f2_w2               Form 2 Zweig wiener
+   74 zusatzb/zufall_f2_d0               Form 2 Zweig dreh
+   75 zusatzb/zufall_f2_d1               Form 2 Zweig dreh
+   76 zusatzb/zufall_f2_d2               Form 2 Zweig dreh
+   77 zusatzb/zufall_f3_w0               Form 3 Zweig wiener
+   78 zusatzb/zufall_f3_w1               Form 3 Zweig wiener
+   79 zusatzb/zufall_f3_w2               Form 3 Zweig wiener
+   80 zusatzb/zufall_f3_d0               Form 3 Zweig dreh
+   81 zusatzb/zufall_f3_d1               Form 3 Zweig dreh
+   82 zusatzb/zufall_f3_d2               Form 3 Zweig dreh
+   83 zusatzb/gs_max_f2_w                Form 2 Zweig wiener
+   84 zusatzb/gs_max_f2_d                Form 2 Zweig dreh
+   85 zusatzb/gs_max_f3_w                Form 3 Zweig wiener
+   86 zusatzb/gs_max_f3_d                Form 3 Zweig dreh
+   87 zusatzb/pd_0_f2_d                  Form 2 Zweig dreh
+   88 zusatzb/pd_0_f2_w                  Form 2 Zweig wiener
+   89 zusatzb/pd_0_f3_w                  Form 3 Zweig wiener
+   90 zusatzb/null_f2                    Form 2 Zweig wiener
+   91 zusatzb/null_f3                    Form 3 Zweig wiener
+   92 zusatzb/nq_links_ueber_f3          Form 3 Zweig wiener
+   93 zusatzb/nq_rundung_satt_f2         Form 2 Zweig wiener
+   94 zusatzb/d_minus12_f2               Form 2 Zweig dreh
+   95 zusatzb/d_plus16_f3                Form 3 Zweig wiener
+   96 zusatzb/zp_ecke_f2_w               Form 2 Zweig wiener
+   97 zusatzb/zp_ecke_f2_d               Form 2 Zweig dreh
+   98 zusatzb/zp_ecke_f3_w               Form 3 Zweig wiener
+   99 zusatzb/zp_ecke_f3_d               Form 3 Zweig dreh
+  100 zusatzb/klein_f2                   Form 2 Zweig wiener
+  101 zusatzb/g_satt_f2_w                Form 2 Zweig wiener
+  102 zusatzb/g_satt_f3_d                Form 3 Zweig dreh
+
+Mischlauf form_misch (Formen 2, 0, 3, 1 im Wechsel)
+    0 bl/bl_000                          Form 2
+    1 std/rx_000                         Form 0
+    2 bl/bl_011                          Form 3
+    3 sb/sb_000                          Form 1
+    4 bl/bl_001                          Form 2
+    5 std/rx_007                         Form 0
+    6 bl/bl_012                          Form 3
+    7 sb/sb_001                          Form 1
+    8 bl/bl_002                          Form 2
+    9 std/rx_025                         Form 0
+   10 bl/bl_013                          Form 3
+   11 sb/sb_002                          Form 1
+   12 bl/bl_003                          Form 2
+   13 zusatz/d_folge                     Form 0
+   14 bl/bl_014                          Form 3
+   15 sb/sb_003                          Form 1
+   16 zusatzb/zufall_f2_w0               Form 2
+   17 zusatz/shl_47                      Form 0
+   18 zusatzb/zufall_f3_w0               Form 3
+   19 sb/sb_004                          Form 1
+   20 zusatzb/zufall_f2_w1               Form 2
+   21 zusatz/gs_max                      Form 0
+   22 zusatzb/zufall_f3_w1               Form 3
+   23 sb/sb_005                          Form 1
+   24 zusatzb/zufall_f2_w2               Form 2
+   25 zusatz/zufall_1                    Form 0
+   26 zusatzb/zufall_f3_w2               Form 3
+   27 sb/sb_006                          Form 1
+   28 zusatzb/zufall_f2_d0               Form 2
+   29 zusatz/zufall_3                    Form 0
+   30 zusatzb/zufall_f3_d0               Form 3
+   31 sb/sb_007                          Form 1
+
+Formen 2 und 3: erreichte Wertebereiche und Abdeckung über alle Fälle
+  d = 2 + e_n − e_ref                  -12 … 16
+  SZ                                   0 … 22
+  SHL                                  5 … 47
+  PD                                   0 … 524284
+  a                                    -131072 … 130865
+  zp                                   -131072 … 131072
+  A1·PD                                0 … 5315191192
+  nb0 − K0 (Schiebung Nachstufe G0)    0 … 28
+  nb1 − K1 (Schiebung Nachstufe G1)    0 … 31
+  X0                                   -4928992 … 16777215
+  S0                                   -308062 … 1179639
+  S1                                   -5898222 … 3145692
+  G0, G1                               -131072 … 131071
+  u                                    -131072 … 131071
+  d_n                                  -131072 … 131071
+  gamma                                0 … 262143
+  q                                    -31 … 31
+  A1·PD ≥ 2^32                         2 Fälle
+  DEN0 an der Untergrenze 2^(K0 − 1)   8 Fälle
+  DEN1 an der Untergrenze 2^(K1 − 1)   8 Fälle
+  Form 2 Zweig dreh                    18 Fälle
+  Form 2 Zweig wiener                  34 Fälle
+  Form 3 Zweig dreh                    17 Fälle
+  Form 3 Zweig wiener                  25 Fälle
+  NQ22 gesättigt (2^29 − 1)            7 Fälle
+  X0 gesättigt (x0_sat)                7 Fälle
+
+Formen 2 und 3: Zeiten im Lauf bl_real (Takte bei 100 MHz; erstes Blocksymbol 900 Takte nach der Annahme, weitere im Abstand 8 704; min … max über die Aufträge; „gezählt“ = aus dem Ablauf von ng_eq.v)
+  Annahme → Nenner fertig, ng_eq wartet auf das erste Blocksymbol                        83 …    124  (94 Aufträge)
+  Annahme → dritte Division fertig (div_ok)                                             213 …    254  (94 Aufträge)
+  D1: letzter FFT-Wert → zp_n (kleinster Wert je Auftrag)                                94 …     94  (94 Aufträge)
+  D1: letzter FFT-Wert → zp_n (größter Wert je Auftrag)                                  94 …     94  (94 Aufträge)
+  Form 2 wiener: letztes zp_n → Steigung a (a_valid)                                     64 …     84  (34 Aufträge)
+  Form 2 wiener: a_valid → done (gezählt 315)                                           315 …    315  (34 Aufträge)
+  Form 2 wiener: E1 letztes zp_n → done                                                 379 …    399  (34 Aufträge)
+  Form 2 wiener: letzter FFT-Wert des letzten Blocksymbols → done                       473 …    493  (34 Aufträge)
+  Form 2 dreh: letztes zp_n → Steigung a (a_valid)                                       64 …     84  (18 Aufträge)
+  Form 2 dreh: a_valid → done (gezählt 639)                                             639 …    639  (18 Aufträge)
+  Form 2 dreh: E1 letztes zp_n → done                                                   703 …    723  (18 Aufträge)
+  Form 2 dreh: letzter FFT-Wert des letzten Blocksymbols → done                         797 …    817  (18 Aufträge)
+  Form 3 wiener: letztes zp_n → Steigung a (a_valid)                                     54 …     72  (25 Aufträge)
+  Form 3 wiener: a_valid → done (gezählt 185)                                           185 …    185  (25 Aufträge)
+  Form 3 wiener: E1 letztes zp_n → done                                                 239 …    257  (25 Aufträge)
+  Form 3 wiener: letzter FFT-Wert des letzten Blocksymbols → done                       333 …    351  (25 Aufträge)
+  Form 3 dreh: letztes zp_n → Steigung a (a_valid)                                       58 …     72  (17 Aufträge)
+  Form 3 dreh: a_valid → done (gezählt 329)                                             329 …    329  (17 Aufträge)
+  Form 3 dreh: E1 letztes zp_n → done                                                   387 …    401  (17 Aufträge)
+  Form 3 dreh: letzter FFT-Wert des letzten Blocksymbols → done                         481 …    495  (17 Aufträge)
+  E2: done → erster Softwert                                                             21 …     21  (94 Aufträge)
+  Form 2 E2: done → letzter Softwert der Form (720 Werte; sw_ende einen Takt später)    740 …    740  (52 Aufträge)
+  Form 3 E2: done → letzter Softwert der Form (320 Werte; sw_ende einen Takt später)    340 …    340  (42 Aufträge)
+  E2: done → w_commit (Demapper frei, alle 520 Zellen)                                 1061 …   1061  (94 Aufträge)
+
+Erreichte Wertebereiche über alle Fälle
+  d = 2 + e_s − e_ref    -12 … 16
+  SZ                     0 … 22
+  SHL                    0 … 47
+  nd                     1 … 19
+  R13                    40330 … 131071
+  Y                      -131072 … 131071
+  z                      -131072 … 131071
+  g0, g1                 -131072 … 131071
+  u                      -131072 … 131071
+  d_m                    -131072 … 131071
+  gamma                  0 … 262143
+  x, y                   -131072 … 131071
+  G                      0 … 131071
+  harter Index           0 … 15
+  q                      -31 … 31
+
+Zeiten im Lauf real (Takte bei 100 MHz; Datensymbole im Abstand 8 704; min … max über die Schlitze)
+  D1: letzter FFT-Wert → zp_m                                            94 …     94  (99 Schlitze)
+  D1: letzter FFT-Wert → zp_m (größter Wert je Schlitz)                  94 …     94  (99 Schlitze)
+  D1: letzter FFT-Wert → θ_m (größter Wert je Schlitz)                  130 …    130  (99 Schlitze)
+  E1: θ_12 → done (komplex 1, gerade 1)                                1051 …   1066  (76 Schlitze)
+  E1: θ_12 → done (komplex 1, gerade 0)                                1081 …   1091  (11 Schlitze)
+  E1: θ_12 → done (komplex 0, gerade 1)                                1672 …   1678  (10 Schlitze)
+  E1: θ_12 → done (komplex 0, gerade 0)                                1697 …   1700  (2 Schlitze)
+  E1: letzter FFT-Wert → a_valid                                        621 …    636  (99 Schlitze)
+  E2/E3: done → w_commit, Qm 2                                         1061 …   1061  (35 Schlitze)
+  E2/E3: done → w_commit, Qm 4                                         2101 …   2101  (18 Schlitze)
+  E2/E3: done → w_commit, Qm 6                                         3141 …   3141  (22 Schlitze)
+  E2/E3: done → w_commit, Qm 8                                         4181 …   4181  (24 Schlitze)
+  Demapper wartet auf eine freie Bank                                     0 …      0  (99 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 2              2242 …   2869  (35 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 4              3283 …   3903  (18 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 6              4322 …   4949  (22 Schlitze)
+  gesamt: letzter FFT-Wert des Schlitzes → w_commit, Qm 8              5362 …   6011  (24 Schlitze)
+  Papierentwurf (ng/fpga/schlitz_architektur.md:8): Datensymbol ≈ 1 030 einschließlich Lader und FFT (937, ng/tb/ref_est), Phasengerade ≈ 1 550, Demapper ≤ 5 720
+  Grenze: alles fertig vor 2 Symbolen = 17408 Takte nach dem letzten FFT-Wert; gemessen höchstens 6011
+
+Synthese (make synth MODUL=…; Vivado 2022.2, out of context, BEOB = 0)
+VERALTET – gemessen mit dem RTL vor den Zeitkorrekturen vom 2026-11-27 (ng_eq, ng_wiener, ng_ref_est, ng_rx_slot); aktuelle Fläche und Zeitreserve: ng/tb/schlitz_synth/ergebnis.txt. Alter Stand: ng_eq (100 s, rc 0):
+  Modul ng_eq (BEOB = 0), xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+  WNS nach Synthese: 2.090 ns
+  WNS nach Verdrahtung: 2.062 ns (13 Logikstufen, n2s_reg[0]/C -> zps_i_reg[21]/D)
+  WNS Register -> Register: 2.062 ns (13 Logikstufen, n2s_reg[0]/C -> zps_i_reg[21]/D)
+  WHS nach Verdrahtung: 0.028 ns
+    | Slice LUTs                 | 2870 |     0 |          0 |     53200 |  5.39 |
+    |   LUT as Logic             | 2642 |     0 |          0 |     53200 |  4.97 |
+    |   LUT as Memory            |  228 |     0 |          0 |     17400 |  1.31 |
+    | Slice Registers            | 2269 |     0 |          0 |    106400 |  2.13 |
+    | Slice Registers                            | 2269 |     0 |          0 |    106400 |  2.13 |
+    | Block RAM Tile    |    1 |     0 |          0 |       140 |  0.71 |
+    |   RAMB18          |    0 |     0 |          0 |       280 |  0.00 |
+    | DSPs           |    2 |     0 |          0 |       220 |  0.91 |
+  DSP-Zellen: 2, Latches (LDCE/LDPE): 0, Blockspeicher: 1
+    DSP p0_reg: A 1 B 2 M 1 P 1
+    DSP p1_reg: A 1 B 2 M 1 P 1
+    RAM zbuf_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+VERALTET – gemessen mit dem RTL vor den Zeitkorrekturen vom 2026-11-27 (ng_eq, ng_wiener, ng_ref_est, ng_rx_slot); aktuelle Fläche und Zeitreserve: ng/tb/schlitz_synth/ergebnis.txt. Alter Stand: ng_demap_ml (58 s, rc 0):
+  Modul ng_demap_ml (BEOB = 0), xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+  WNS nach Synthese: 3.290 ns
+  WNS nach Verdrahtung: 3.246 ns (8 Logikstufen, bcnt_reg[0]_rep__1/C -> b1th_reg[9]/D)
+  WNS Register -> Register: 3.246 ns (8 Logikstufen, bcnt_reg[0]_rep__1/C -> b1th_reg[9]/D)
+  WHS nach Verdrahtung: 0.090 ns
+    | Slice LUTs                 |  795 |     0 |          0 |     53200 |  1.49 |
+    |   LUT as Logic             |  782 |     0 |          0 |     53200 |  1.47 |
+    |   LUT as Memory            |   13 |     0 |          0 |     17400 |  0.07 |
+    | Slice Registers            |  515 |     0 |          0 |    106400 |  0.48 |
+    | Slice Registers                            |  515 |     0 |          0 |    106400 |  0.48 |
+    | Block RAM Tile |    0 |     0 |          0 |       140 |  0.00 |
+    |   RAMB18       |    0 |     0 |          0 |       280 |  0.00 |
+    | DSPs           |    6 |     0 |          0 |       220 |  2.73 |
+  DSP-Zellen: 6, Latches (LDCE/LDPE): 0, Blockspeicher: 0
+    DSP pg_reg: A 1 B 1 M 1 P 1
+    DSP pq_reg: A 1 B 2 M 1 P 1
+    DSP pt1_reg: A 2 B 1 M 1 P 1
+    DSP pt2_reg: A 2 B 1 M 1 P 1
+    DSP px_reg: A 1 B 1 M 1 P 1
+    DSP py_reg: A 1 B 1 M 1 P 1
+VERALTET – gemessen mit dem RTL vor den Zeitkorrekturen vom 2026-11-27 (ng_eq, ng_wiener, ng_ref_est, ng_rx_slot); aktuelle Fläche und Zeitreserve: ng/tb/schlitz_synth/ergebnis.txt. Alter Stand: ng_softbuf (56 s, rc 0):
+  Modul ng_softbuf (BEOB = 0), xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+  WNS nach Synthese: 4.430 ns
+  WNS nach Verdrahtung: 4.167 ns (1 Logikstufen, wb_reg/C -> w_ready)
+  WNS Register -> Register: 5.777 ns (1 Logikstufen, wb_reg/C -> mem_reg_2/WEA[0])
+  WHS nach Verdrahtung: 0.158 ns
+    | Slice LUTs              |   46 |     0 |          0 |     53200 |  0.09 |
+    |   LUT as Logic          |   46 |     0 |          0 |     53200 |  0.09 |
+    |   LUT as Memory         |    0 |     0 |          0 |     17400 |  0.00 |
+    | Slice Registers         |   76 |     0 |          0 |    106400 |  0.07 |
+    | Slice Registers                            |   76 |     0 |          0 |    106400 |  0.07 |
+    | Block RAM Tile    |    3 |     0 |          0 |       140 |  2.14 |
+    |   RAMB18          |    0 |     0 |          0 |       280 |  0.00 |
+    | DSPs      |    0 |     0 |          0 |       220 |  0.00 |
+  DSP-Zellen: 0, Latches (LDCE/LDPE): 0, Blockspeicher: 3
+    RAM mem_reg_0: RAMB36E1, DOA_REG 0, DOB_REG 1
+    RAM mem_reg_1: RAMB36E1, DOA_REG 0, DOB_REG 1
+    RAM mem_reg_2: RAMB36E1, DOA_REG 0, DOB_REG 1
+
+NG_TB_RESULT eq_demap PASS checks=297 failed=0

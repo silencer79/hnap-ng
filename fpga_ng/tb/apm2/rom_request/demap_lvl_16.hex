@@ -1,0 +1,7 @@
+// demap_lvl_16.hex - Vorschlag aus AP-M2 (model/hnap_fxp/demap.py)
+// Stufenwert je Gray-Index der Achse bps=4: sign*round(|Stufe|*alpha*2^20), s22.20
+// WIDTH=22 DEPTH=4
+30d231
+3af0bb
+0f2dcf
+050f45

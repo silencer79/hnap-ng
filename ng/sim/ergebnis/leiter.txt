@@ -1,0 +1,18 @@
+HNAP-NG Stufentabelle, Parametersatz 1: 44 Traeger, 520 Datenzellen je Schlitz, 5G-LDPC, echte Schaetzung aus
+einer Sendung, reines Rauschen. kbit/s = Nutzlast * 31 Schlitze je 136-ms-Rahmen (eine Richtung, ohne Wiederholungen).
+Nr Stufe       Nutzlast  Bit/Zelle  kbit/s | Es/N0 bei 10 % | bei 1 % | Verlust gegen ideale Kanalkenntnis (1 %)
+ 0 QPSK 1/5     26 Byte   0.40        47  |    -1.22 dB    |  -0.31 dB | 1.94 dB
+ 1 QPSK 1/3     43 Byte   0.66        78  |     0.50 dB    |   1.19 dB | 1.38 dB
+ 2 QPSK 1/2     65 Byte   1.00       119  |     2.27 dB    |   2.78 dB | 1.07 dB
+ 3 QPSK 2/3     86 Byte   1.32       157  |     3.97 dB    |   4.49 dB | 0.90 dB
+ 4 QPSK 3/4     97 Byte   1.49       177  |     5.07 dB    |   5.50 dB | 0.81 dB
+ 5 16QAM 1/2   130 Byte   2.00       237  |     7.07 dB    |   7.49 dB | 0.82 dB
+ 6 16QAM 2/3   173 Byte   2.66       315  |     9.59 dB    |  10.01 dB | 0.82 dB
+ 7 16QAM 3/4   195 Byte   3.00       356  |    10.99 dB    |  11.32 dB | 0.72 dB
+ 8 16QAM 5/6   216 Byte   3.32       394  |    12.23 dB    |  12.63 dB | 0.82 dB
+ 9 64QAM 2/3   260 Byte   4.00       474  |    14.49 dB    |  14.88 dB | 0.88 dB
+10 64QAM 3/4   292 Byte   4.49       532  |    16.10 dB    |  16.48 dB | 0.86 dB
+11 64QAM 5/6   325 Byte   5.00       593  |    17.74 dB    |  18.13 dB | 0.89 dB
+12 256QAM 2/3  346 Byte   5.32       631  |    19.11 dB    |  19.53 dB | 0.92 dB
+13 256QAM 3/4  390 Byte   6.00       711  |    21.11 dB    |  21.50 dB | 0.94 dB
+14 256QAM 5/6  433 Byte   6.66       790  |    23.04 dB    |  23.43 dB | 0.97 dB

@@ -1,0 +1,123 @@
+HNAP-NG Tonsymbole nach der Luftprobe 3 (C3.25) – ng/sim/ton_messung.py Teile NJKU; ausgewertet 2026-11-29 06:09; Faktor 0.05, Lauf 0; 108 von 108 Punkten im Speicher, 311000 Tonsymbole, Rechenzeit der Punkte 31 s; dieser Aufruf: --teile K,U --prozesse 1 --faktor 0.05 --aus ergebnis/ton_c3_probe.txt --speicher ergebnis/ton_c3_probe_punkte.json, 80 Punkte in 17 s mit 1 Prozess(en)
+
+Modell des Empfängers und des starken Senders (aus LP3 = ng/funk/c2_2026-11-29/ergebnis.txt)
+  Eigenrauschen des Senders EVM = -33.8 dB je Datenzelle: bei UL-SNR 33,0 dB (TX −10 dB) liegt der Rauschbezug 32,8 dB, bei schwachem Sender 24,6 … 25,0 dB (LP3 a), also κ = +8 dB = 6,3; wahres Es/N0 = 33,0 + 8,0 = 41 dB; EVM = (κ − 1)/10^4,1 = 4,2e-4
+  Rauschbuckel aus /home/kevin/claude-ralph/hnap/ng/funk/c2_2026-11-29/spur_ohne_ue_bs.txt
+    3589 Tonsymbole ohne Sender, Rauschbezug RB [34852]; |k| ≥ 7: 13 Meldungen auf 32 Plätzen → p0 = 1.132e-04 je Platz und Tonsymbol (Schwelle T/N = −ln p0 = 9.09)
+    |k| = 1: 324 Meldungen (k = −1: 153, +1: 171), p = 4.514e-02, m = ln p0 / ln p = 2.93 (+4.67 dB); im Modell ton_fest.BUCKEL_LP3[1] = 2.93
+    |k| = 2:  85 Meldungen (k = −2: 45, +2: 40), p = 1.184e-02, m = ln p0 / ln p = 2.05 (+3.11 dB); im Modell ton_fest.BUCKEL_LP3[2] = 2.05
+    |k| = 3:  14 Meldungen (k = −3: 5, +3: 9), p = 1.950e-03, m = ln p0 / ln p = 1.46 (+1.63 dB); im Modell ton_fest.BUCKEL_LP3[3] = 1.46
+    |k| = 4:   8 Meldungen (k = −4: 6, +4: 2), p = 1.115e-03, m = ln p0 / ln p = 1.34 (+1.26 dB); im Modell ton_fest.BUCKEL_LP3[4] = 1.34
+    |k| = 5:   5 Meldungen (k = −5: 2, +5: 3), p = 6.966e-04, m = ln p0 / ln p = 1.25 (+0.97 dB); im Modell ton_fest.BUCKEL_LP3[5] = 1.25
+    |k| = 6:   4 Meldungen (k = −6: 2, +6: 2), p = 5.573e-04, m = ln p0 / ln p = 1.21 (+0.84 dB); im Modell ton_fest.BUCKEL_LP3[6] = 1.21
+    BUCKEL PASS: ton_fest.BUCKEL_LP3 gleich der Rechnung (auf 0,01)
+
+N  Nur Rauschen im Tonsymbol: Fehlalarm je Ton und Lage der Schwelle gegen den idealen Ring, Regel 1 (E-T4, Stand C2) und Regel 2 (E-T11 … E-T13) auf denselben Referenzen und Symbolen; NG_TON 128/36/60
+   Referenzen                           P_FA R1   P_FA R2  o. 2σ R2  Lage R1  Lage R2 aufg. R1 aufg. R2
+   REF +10 dB                          4.55e-04  4.55e-04  5.19e-04    -0.11    -0.11    1.000    1.000
+   REF +20 dB                          4.09e-04  4.09e-04  4.70e-04    -0.08    -0.08    1.000    1.000
+   REF +6 dB                           4.93e-04  4.93e-04  5.60e-04    -0.10    -0.10    1.000    1.000
+   REF +3 dB                           4.86e-04  4.07e-04  4.68e-04    -0.13    -0.01    1.000    1.000
+   REF 0 dB                            5.07e-04  1.59e-04  1.97e-04    -0.14    +0.47    0.991    1.000
+   REF −3 dB                           4.61e-04  1.52e-04  1.90e-04    -0.07    +0.56    0.537    1.000
+   REF −6 dB                           3.52e-04  1.82e-04  2.23e-04    +0.10    +0.48    0.079    1.000
+   nur Rauschen                        3.68e-04  3.30e-04  3.84e-04    -0.08    +0.01    0.001    1.000
+   25 % Rauschen, 75 % +10 dB          4.75e-04  4.25e-04  4.87e-04    -0.10    -0.05    0.747    1.000
+   75 % Rauschen, 25 % +10 dB          4.86e-04  4.30e-04  4.92e-04    -0.08    -0.00    0.245    1.000
+   stark 41 dB mit Eigenrauschen         <2e-06    <2e-06  4.55e-06    +8.33    +8.33    1.000    1.000
+   EINE Referenz +10 dB                1.27e-03  4.98e-04  5.65e-04    -0.19    +0.52    1.000    1.000
+   EINE Referenz ohne Signal           2.46e-03  3.59e-04  4.16e-04    -0.81    +0.65    1.000    1.000
+   Lage in dB; „aufg.“ = Anteil aufgenommener Referenzen. Vergleich: ton_c2.txt Teil A (Regel 1, REF +10 dB): P_FA 4,76e-4; ohne Annahmeregel mit Referenzen ohne Signal 1,29e-3 (ton_c2.txt Teil V g).
+
+J  Pegelsprung (LP3 Befund 2): 8 Referenzen mit dem Pegel davor, k mit dem Pegel danach (beide mit Eigenrauschen), dann vier Töne (0, 2, 4, 6; Tafel 4) mit dem Pegel danach, ±30 Hz, Versatz z
+   Sprung                       k  verp. R1  verp. R2     FA R1     FA R2  Lage R1  Lage R2 aufg. R1
+   − 36.4 dB (41.0 → 4.6 dB)    0  9.88e-01  9.88e-01    <3e-05    <3e-05    +8.34    +8.34    0.000
+   − 36.4 dB (41.0 → 4.6 dB)    1  9.87e-01    <3e-04    <3e-05  4.00e-04    +8.34    +0.50    0.000
+   − 36.4 dB (41.0 → 4.6 dB)    2  9.87e-01    <3e-04    <3e-05  3.00e-04    +8.34    +0.34    0.000
+   − 36.4 dB (41.0 → 4.6 dB)    3  9.84e-01  2.50e-04    <3e-05  2.25e-04    +8.34    +0.25    0.000
+   − 36.4 dB (41.0 → 4.6 dB)    4  9.88e-01  5.00e-04    <3e-05  4.25e-04    +8.34    +0.11    0.000
+   − 36.4 dB (41.0 → 4.6 dB)    8  9.89e-01  2.50e-04    <3e-05  3.25e-04    +8.33    -0.10    0.000
+   − 36.4 dB (41.0 → 4.6 dB)   16  9.86e-01    <3e-04    <3e-05  4.50e-04    +8.33    -0.10    0.000
+   − 20.0 dB (41.0 → 21.0 dB)   1    <3e-04    <3e-04    <3e-05  2.50e-04    +7.85    +0.84    1.000
+   − 20.0 dB (41.0 → 21.0 dB)   8    <3e-04    <3e-04  2.75e-04  2.75e-04    +0.17    +0.17    1.000
+   − 30.0 dB (41.0 → 11.0 dB)   1    <3e-04    <3e-04    <3e-05  5.50e-04    +7.85    +0.50    1.000
+   − 30.0 dB (41.0 → 11.0 dB)   8    <3e-04    <3e-04  4.00e-04  4.00e-04    -0.08    -0.08    1.000
+   − 40.0 dB (41.0 → 1.0 dB)    1  1.00e+00  2.47e-01    <3e-05  5.00e-04    +8.33    +1.02    0.000
+   − 40.0 dB (41.0 → 1.0 dB)    8  1.00e+00  1.15e-01    <3e-05  1.50e-04    +8.33    +0.34    0.000
+   + 36.4 dB (4.6 → 41.0 dB)    1    <3e-04    <3e-04    <3e-05    <3e-05    +2.29    -0.07    1.000
+   + 36.4 dB (4.6 → 41.0 dB)    8    <3e-04    <3e-04    <3e-05    <3e-05    +8.33    -0.10    1.000
+   LP3 (a), gemessen: nach dem Sprung −10 → −46 dB erkennt der Stand C2 113 von 1549 Tönen bei 4,6 dB (verpasst 0,93); in Stufen abgesenkt verpasst er dort 1 von 5974 (ergebnis.txt:23, 87).
+
+K  Schwacher neben starkem Sender (30 dB): Referenzen des starken (Eigenrauschen -33.8 dB) und des schwachen zufällig gemischt; im Tonsymbol sendet nur der schwache (Tafel 4), ±30 Hz, Versatz z
+   stark / schwach     Anteil  Töne  verp. R1  verp. R2     FA R1     FA R2  Lage R1  Lage R2 Anheb. R2
+   33 / 3 dB            0.000     1    <5e-04    <5e-04  4.77e-04  4.19e-04    -0.13    -0.01     +0.00
+   33 / 3 dB            0.000     4  2.63e-03  3.50e-03  4.12e-04  3.75e-04    -0.12    -0.01     +0.00
+   33 / 3 dB            0.500     1    <5e-04    <5e-04  3.49e-05  3.37e-04    +1.53    +0.02     +0.03
+   33 / 3 dB            0.500     4  3.52e-02  3.25e-03  3.75e-05  4.00e-04    +1.56    -0.06     -0.05
+   33 / 3 dB            0.875     1    <5e-04    <5e-04    <1e-05  4.65e-04    +2.53    +0.02     +0.03
+   33 / 3 dB            0.875     4  9.29e-02  3.87e-03    <1e-05  4.00e-04    +2.54    +0.09     +0.11
+   33 / 3 dB            0.970     1    <5e-04    <5e-04    <1e-05  2.79e-04    +2.72    +0.28     +0.29
+   33 / 3 dB            0.970     4  1.25e-01  3.25e-03    <1e-05  6.25e-04    +2.76    -0.04     -0.03
+   35 / 5 dB            0.000     1    <5e-04    <5e-04  3.14e-04  3.14e-04    -0.08    -0.08     +0.00
+   35 / 5 dB            0.000     4    <1e-04    <1e-04  5.25e-04  5.25e-04    -0.13    -0.13     +0.00
+   35 / 5 dB            0.500     1    <5e-04    <5e-04  4.65e-05  5.81e-04    +2.16    -0.12     -0.04
+   35 / 5 dB            0.500     4  1.87e-03    <1e-04  1.25e-05  3.75e-04    +2.28    -0.09     +0.04
+   35 / 5 dB            0.875     1    <5e-04    <5e-04  1.16e-05  4.77e-04    +3.61    -0.05     +0.03
+   35 / 5 dB            0.875     4  1.27e-02    <1e-04    <1e-05  4.25e-04    +3.55    -0.16     -0.03
+   35 / 5 dB            0.970     1    <5e-04    <5e-04    <1e-05  4.30e-04    +3.82    -0.01     +0.07
+   35 / 5 dB            0.970     4  1.65e-02    <1e-04    <1e-05  6.50e-04    +3.79    -0.11     +0.02
+   41 / 11 dB           0.000     1    <5e-04    <5e-04  4.19e-04  4.19e-04    -0.13    -0.13     +0.00
+   41 / 11 dB           0.000     4    <1e-04    <1e-04  5.00e-04  5.00e-04    -0.09    -0.09     +0.00
+   41 / 11 dB           0.500     1    <5e-04    <5e-04    <1e-05  3.95e-04    +5.63    -0.01     +0.12
+   41 / 11 dB           0.500     4    <1e-04    <1e-04    <1e-05  3.87e-04    +5.58    -0.10     -0.01
+   41 / 11 dB           0.875     1    <5e-04    <5e-04    <1e-05  6.86e-04    +7.84    -0.19     -0.06
+   41 / 11 dB           0.875     4    <1e-04    <1e-04    <1e-05  3.38e-04    +7.83    +0.00     +0.09
+   41 / 11 dB           0.970     1    <5e-04    <5e-04    <1e-05  3.95e-04    +8.21    -0.00     +0.13
+   41 / 11 dB           0.970     4    <1e-04    <1e-04    <1e-05  5.50e-04    +8.23    -0.07     +0.02
+   „Anheb. R2“ = Lage der Regel 2 gegen die Zeile mit Anteil 0 (nur der schwache Sender). Anteil 0,97: zwischen zwei Referenzen des schwachen liegen im Mittel 32 starke; nach 128 starken in Folge beginnt der Ring mit einer starken neu (0,97^128 = 2.0 % der Lücken) – diese Zeile ist deshalb nicht Teil des Prüfpunkts.
+
+U  Tontafel 4 mit dem Rauschbuckel von LP3 (Rauschfaktor je |k| aus BUCKEL_LP3 im Tonsymbol UND in den Referenzen); Fehlalarm je Platz ohne Sender
+   Referenzen nur Rauschen  Regel 1, Lage +0.86 dB: |k| = 1 … 6: 2.21e-02 7.85e-03 1.62e-03 6.00e-04 5.25e-04 3.25e-04; |k| ≥ 7 im Mittel 6.25e-05
+   Referenzen nur Rauschen  Regel 2, Lage +0.66 dB: |k| = 1 … 6: 2.63e-02 1.03e-02 2.20e-03 1.10e-03 7.50e-04 6.00e-04; |k| ≥ 7 im Mittel 1.02e-04
+     Tafel 3, Regel 2: Quittungstöne 0 … 7: 1.0e-04 1.5e-04 7.5e-04 1.5e-04 5.0e-05 2.5e-02 1.0e-04 5.0e-05 (größter 2.54e-02 auf Ton 5, k = -1); vergebbare SR-Töne: größter 2.72e-02 auf Ton 22 (k = +1), Mittel 2.09e-03; gesperrte: größter 1.02e-02
+     Tafel 4, Regel 2: Quittungstöne 0 … 7: 1.5e-04 1.0e-04 2.0e-04 1.0e-04 1.0e-04 2.5e-04 1.0e-04 1.0e-04 (größter 2.50e-04 auf Ton 5, k = -7); vergebbare SR-Töne: größter 1.20e-03 auf Ton 28 (k = -4), Mittel 2.45e-04; gesperrte: größter 2.72e-02
+   Referenzen REF +10 dB    Regel 1, Lage +0.74 dB: |k| = 1 … 6: 2.60e-02 9.88e-03 2.20e-03 1.15e-03 5.50e-04 5.50e-04; |k| ≥ 7 im Mittel 9.22e-05
+   Referenzen REF +10 dB    Regel 2, Lage +0.74 dB: |k| = 1 … 6: 2.60e-02 9.88e-03 2.20e-03 1.15e-03 5.50e-04 5.50e-04; |k| ≥ 7 im Mittel 9.22e-05
+     Tafel 3, Regel 2: Quittungstöne 0 … 7: 5.0e-05 1.0e-04 4.5e-04 2.0e-04 2.0e-04 2.7e-02 0.0e+00 2.0e-04 (größter 2.66e-02 auf Ton 5, k = -1); vergebbare SR-Töne: größter 2.53e-02 auf Ton 22 (k = +1), Mittel 1.98e-03; gesperrte: größter 9.80e-03
+     Tafel 4, Regel 2: Quittungstöne 0 … 7: 5.0e-05 1.5e-04 1.0e-04 1.0e-04 5.0e-05 2.5e-04 1.0e-04 1.5e-04 (größter 2.50e-04 auf Ton 5, k = -7); vergebbare SR-Töne: größter 1.25e-03 auf Ton 29 (k = +4), Mittel 2.20e-04; gesperrte: größter 2.66e-02
+   verpasster Quittungston (ein Ton, ±100 Hz, Versatz −2 … +2, Referenzen +10 dB, Regel 2, mit Buckel):
+   Tafel    Es/N0  Ton 0     Ton 1     Ton 2     Ton 3     Ton 4     Ton 5     Ton 6     Ton 7    
+   3           -4  7.00e-02  5.10e-02  6.50e-02  5.30e-02  6.50e-02  1.38e-01  3.90e-02  5.70e-02 
+   3           -3  7.00e-03  9.00e-03  2.50e-02  1.70e-02  1.00e-02  5.80e-02  1.00e-02  1.70e-02 
+   3           -2  0.00e+00  3.00e-03  1.00e-03  0.00e+00  0.00e+00  2.00e-02  1.00e-03  1.00e-03 
+   4           -4  5.50e-02  6.50e-02  4.60e-02  6.70e-02  5.20e-02  5.00e-02  6.00e-02  5.00e-02 
+   4           -3  8.00e-03  1.30e-02  1.00e-02  1.20e-02  1.30e-02  1.10e-02  8.00e-03  1.40e-02 
+   4           -2  1.00e-03  1.00e-03  1.00e-03  1.00e-03  2.00e-03  2.00e-03  1.00e-03  1.00e-03 
+   T1 neben einem UL-Datensender (letztes Datensymbol von U0 | leer | Referenz von U1, ±100 Hz, ohne Buckel; Befund C2.14: der Auslauf des Sendetiefpasses trifft die Bandränder): falsche Quittung in T1
+   Es/N0            T3 B/F       T4 B/F         T3 E         T4 E   Meldungen je Träger k = −22, −21, −16, −15, −8, −7
+   30 dB          1.58e-02     2.80e-03     1.40e-02     1.60e-03   1.3e-02 4.8e-03 8.0e-04 1.0e-03 1.0e-03 8.0e-04
+   34 dB          7.50e-02     6.80e-03     7.02e-02     2.60e-03   6.9e-02 2.6e-02 3.4e-03 1.2e-03 1.2e-03 6.0e-04
+   40 dB          4.60e-01     5.80e-02     4.52e-01     2.60e-02   4.5e-01 2.5e-01 3.3e-02 2.1e-02 1.1e-02 1.1e-02
+   Quittungspaar der Tafel 4: Ton 2 (k = +8) gesendet, ±100 Hz, Versatz −2 … +1; Ton 3 (k = +7, dieselbe Ressource: „richtig und SR“) leer
+   Pegel       Ton 2 verp.   Ton 3 erk.    FA je Ton    f. Quittung
+   10 dB            <2e-04     1.20e-03     4.90e-04       3.20e-03
+   20 dB            <2e-04       <2e-04     1.03e-03       4.60e-03
+   30 dB            <2e-04       <2e-04       <5e-06         <2e-04
+
+P  Prüfpunkte
+   PASS Rauschbuckel: BUCKEL_LP3 = Rechnung aus der Mitschrift ohne UE – BUCKEL PASS: ton_fest.BUCKEL_LP3 gleich der Rechnung (auf 0,01)
+   PASS N: P_FA je Ton mit Regel 2 ≤ 1e-3 (obere 2σ-Grenze ≤ 1,25e-3) bei jeder Art von Referenzen – größte obere Grenze 5.65e-04 über 13 Punkte
+   PASS N: Referenzen ohne Signal verschieben die Schwelle der Regel 2 um höchstens ±0,3 dB (Regel 1 ohne Annahme: −0,74 dB) – +0.01 dB gegen -0.11 dB mit REF +10 dB
+   PASS N: Regel 2 = Regel 1 bei REF +10 dB (Lage auf 0,1 dB) – Lage -0.11 / -0.11 dB, P_FA 4.55e-04 / 4.55e-04
+   PASS J: nach −36 dB und EINER schwachen Referenz erkennt Regel 2 die vier Töne (verpasst ≤ 2 % bei 4,6 dB); Regel 1 bleibt hängen (verpasst > 50 %, wie LP3) – verpasst R2 0.00e+00, R1 9.87e-01; nach 16 Referenzen R2 0.00e+00, R1 9.86e-01
+   PASS J: der Ring der Regel 2 hängt nach 16 Referenzen nicht mehr am alten Pegel (Lage ±0,5 dB) – Lage R2 -0.10 dB, R1 +8.33 dB
+   PASS K: ein starker Sender hebt die Schwelle für den schwachen mit Regel 2 um höchstens 1 dB (Anteil starker Referenzen 0,5 und 0,875; stark 33, 35, 41 dB) – größte Anhebung +0.12 dB über 12 Punkte
+   PASS U: Tafel 3 mit Buckel zeigt den Befund 1 von LP3 (Ton 5 auf k = −1 und Ton 22 auf k = +1 über 1 %), Referenzen nur Rauschen – Ton 5 2.54e-02, Ton 22 2.72e-02 (LP3 ohne UE: 4,3e-2 und 4,8e-2)
+   PASS U: Tafel 4 mit Buckel, Referenzen nur Rauschen: Fehlalarm je Quittungston und je SR-Ton der ersten 20 der Vergabefolge ≤ 1e-3 (obere 2σ-Grenze ≤ 1,25e-3) – Quittung 4.95e-04, SR 1.15e-03 (obere Grenzen); die letzten zwei der Folge (k = ∓4, am Rand des Buckels): 1.20e-03
+   PASS U: Tafel 3 mit Buckel zeigt den Befund 1 von LP3 (Ton 5 auf k = −1 und Ton 22 auf k = +1 über 1 %), Referenzen REF +10 dB – Ton 5 2.66e-02, Ton 22 2.53e-02 (LP3 ohne UE: 4,3e-2 und 4,8e-2)
+   PASS U: Tafel 4 mit Buckel, Referenzen REF +10 dB: Fehlalarm je Quittungston und je SR-Ton der ersten 20 der Vergabefolge ≤ 1e-3 (obere 2σ-Grenze ≤ 1,25e-3) – Quittung 4.95e-04, SR 1.02e-03 (obere Grenzen); die letzten zwei der Folge (k = ∓4, am Rand des Buckels): 1.25e-03
+   PASS U: bei −3 dB verpasst Tafel 4 keinen Quittungston öfter als das Doppelte des besten; Tafel 3 verliert auf Ton 5 (k = −1) – Tafel 4: 8.00e-03 … 1.40e-02; Tafel 3: 7.00e-03 … 5.80e-02
+   PASS U: falsche Quittung in T1 neben einem Datensender ist mit Tafel 4 nicht häufiger als mit Tafel 3 (Quittungsträger weg vom Bandrand) – 3 Pegel
+   PASS U: der Nachbarton im Quittungspaar (falsches „und SR“) bleibt ≤ 3e-3 (obere 2σ-Grenze; Ziel wie Plan §5.2 für den leeren Ton zwischen zwei Sendern) – größte Rate 1.20e-03 über 3 Pegel
+
+SCHLUSS C3 PASS: 14 Prüfpunkte, 0 nicht bestanden

@@ -1,0 +1,28 @@
+# Bauergebnisse / build output
+build/
+build_*/
+obj/
+obj_dir/
+.run_all/
+__pycache__/
+*.pyc
+*.o
+*.log
+*.jou
+*.dcp
+*.bit
+*.bit.bin
+*.xsa
+
+# Referenzbau (fpga_ng/ref/build_ref.sh) / reference build
+fpga_ng/ref/src/
+fpga_ng/ref/prefix/
+fpga_ng/ref/prefix_native/
+fpga_ng/ref/build_native/
+fpga_ng/ref/logs/
+fpga_ng/ref/run/
+fpga_ng/ref/vectors/
+fpga_ng/ref/vectors_ext/
+
+# Externe Bibliothek / external library (see README)
+ext/adi-hdl/

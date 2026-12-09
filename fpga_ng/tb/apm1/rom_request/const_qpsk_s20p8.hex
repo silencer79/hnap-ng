@@ -1,0 +1,7 @@
+// const_qpsk_s20p8.hex - Vorschlag aus AP-M1 (model/hnap_fxp/tx.py, FMT_M1)
+// Konstellation bps=2: Adresse = Symbolindex, Wort = {I[19:0], Q[19:0]} s20.8 in I16-Einheiten = round(Pegel*alpha*g_data*8196*256)
+// WIDTH=40 DEPTH=4
+3945739457
+c6ba939457
+39457c6ba9
+c6ba9c6ba9

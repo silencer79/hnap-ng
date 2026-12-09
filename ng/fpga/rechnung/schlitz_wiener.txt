@@ -1,0 +1,42 @@
+Schlitz: 44 Traeger, 22 gerade (Referenz), 22 ungerade (Rauschen), Piloten [-17, -6, 6, 17], Datentraeger 40
+alpha = pi*tmax/64 = 2*pi*3.0/64 rad je Traeger -> Rampe exp(-j*2*pi*(3k mod 64)/64)
+
+1/2  Zerlegung W = D_t V D_g^H, Punktsymmetrie
+  dB  max|Im V|   max|V|    max|V - V_gespiegelt|  max Zeilensumme |V|  Zeilensumme V (min..max)
+   0  4.72e-16    0.3790   3.61e-16               1.5120               0.7772 ..  0.9536
+   8  2.54e-15    0.5640   3.72e-15               1.6320               0.9143 ..  1.0185
+  16  1.56e-14    0.7035   1.90e-14               1.7835               0.9727 ..  1.0107
+  24  7.19e-14    0.8019   1.61e-13               1.8794               0.9926 ..  1.0044
+
+3  Speicher und Multiplikationen je Schlitz (4 Matrizen)
+  komplex 2 x s18 voll:       4 x 44 x 22 x 36 bit = 139392 bit = 3.78 RAMB36 (36 864 bit)
+  reell s18 (D_t V D_g^H):    4 x 44 x 22 x 18 bit =  69696 bit = 1.89 RAMB36
+  reell + Punktsymmetrie:     4 x 22 x 22 x 18 bit =  34848 bit = 0.95 RAMB36 (1936 Worte, passt in 2K x 18)
+  reelle Produkte je Schlitz: voll komplex 3872 (je Eintrag 4), V reell 1936 (je Eintrag 2) + Rampen 264 (66 Drehungen x 4)
+  Quantisierung s18: Nachkommabits je Matrix [18, 17, 17, 17], rel. Fehler ||Vq-V||/||V|| ['1.2e-05', '2.1e-05', '1.9e-05', '1.9e-05'] (dB: ['-99', '-94', '-94', '-94'])
+  Quantisierung s12: Nachkommabits je Matrix [12, 11, 11, 11], rel. Fehler ||Vq-V||/||V|| ['7.9e-04', '1.3e-03', '1.2e-03', '1.1e-03'] (dB: ['-62', '-58', '-58', '-59'])
+
+4  MSE der Kanalschaetzung (Datentraeger gemittelt), Naeherungsverlust 10 lg(1 + MSE * Es/N0)
+   Arbeitspunkte = Es/N0 bei 1 % Blockfehlern mit Schaetzung (ng/sim/ergebnis/leiter.txt:4,6,13,16); gemessener
+   Gesamtverlust gegen ideale Kanalkenntnis aus leiter.txt:6,13,16 (QPSK 1/5: dort nicht gemessen)
+   Stufe        Es/N0   Matrix  MSE/n0 Weg(2)  Verl. Weg(2)  Verl. Profil  | gemessen gesamt
+   QPSK 1/5     -0.31    0 dB    0.105          0.43 dB       0.46 dB      | -
+   QPSK 1/2      2.78    0 dB    0.117          0.48 dB       0.52 dB      | 1.07 dB
+   64QAM 3/4    16.48   16 dB    0.148          0.60 dB       0.62 dB      | 0.86 dB
+   256QAM 3/4   21.50   24 dB    0.159          0.64 dB       0.65 dB      | 0.94 dB
+
+   Lage des Weges (Leiterkanal, Matrix nach Es/N0): Naeherungsverlust in dB fuer Verzoegerung 0 / 1 / 2 / 4 / 6 / 7 (nur Schaetzfehler; ISI fehlt im Modell - ISI-frei sind 0 ... 4 bei Vorzug 2 und Schutzzeit 4)
+   QPSK 1/5    0.72  0.45  0.43  0.43  0.72  2.44
+   QPSK 1/2    1.04  0.51  0.48  0.48  1.04  3.87
+   64QAM 3/4   1.01  0.60  0.60  0.60  1.01  11.03
+   256QAM 3/4  0.86  0.64  0.64  0.64  0.86  12.75
+
+   Mittelung von Hg ueber K Schlitze (ruhender Kanal, Phase je Schlitz ausgerichtet): Rauschen in Hg / K,
+   Matrix nach Es/N0 + 10 lg K aus den vier Auslegungen | exakte Wiener-Loesung fuer Es/N0*K (Grenze)
+   K = 1 / 2 / 4 / 7 (7 = Gleichgewicht eines Filters mit alpha = 1/4: Varianz alpha/(2-alpha))
+   QPSK 1/5    Weg(2): 0.43 / 0.25 / 0.14 / 0.08 dB  | exakt 0.43 / 0.25 / 0.13 / 0.08 dB
+   QPSK 1/2    Weg(2): 0.48 / 0.27 / 0.14 / 0.09 dB  | exakt 0.48 / 0.27 / 0.14 / 0.09 dB
+   64QAM 3/4   Weg(2): 0.60 / 0.32 / 0.17 / 0.10 dB  | exakt 0.60 / 0.32 / 0.17 / 0.10 dB
+   256QAM 3/4  Weg(2): 0.64 / 0.33 / 0.17 / 0.10 dB  | exakt 0.63 / 0.33 / 0.18 / 0.10 dB
+
+   Rauschschaetzung aus 22 ungeraden Traegern: n0_dach/n0 ~ chi2(2*22)/(2*22) -> rel. Streuung 1/sqrt(22) = 0.213 (0.93 dB, Naeherung 4.34*0.213); ueber K Schlitze gemittelt 1/sqrt(22 K)

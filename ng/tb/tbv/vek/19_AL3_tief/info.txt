@@ -1,0 +1,16 @@
+name = AL3_tief
+art = SW
+fall = AL3
+K = 36
+L = 108
+E = 240
+T = 144
+t0 = 54
+ek = 30361
+gesendet = 28470302366
+best = 30
+pm_best = 108
+block = 28470302366
+pruef = 30361
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

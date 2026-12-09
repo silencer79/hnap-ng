@@ -1,0 +1,10 @@
+// D09 §10 Nr. 6: 22 02 8a d6 c9 -> 57 (PLAN AP-10)
+57
+// D09 §10 Nr. 5: 80 80 -> 6c (PLAN AP-10)
+6c
+// D09 §9.3 / ARCH §6.4: Association Request 07 00 -> e6
+e6
+// D01 §8.1: CRC8(5 x 0x00) = 0xD7
+d7
+// D01 §8.1: CRC8(2 x 0x00) = 0x24
+24

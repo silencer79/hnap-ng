@@ -1,0 +1,5 @@
+in : 80 01 a5 5a ff 00 12 34
+V27 (18 Bytes): df 2c 00 03 ae 5a 43 d5 88 4f 19 70 03 71 4c 79 bb 00
+V27P34 (12 Bytes): dc c0 0e f6 4f 42 5d 9c 0d 12 67 a0
+crc8=2f crc16=d4da (ueber die 8 Eingangsbytes)
+scramble: 34 6b 2e 9f 4b 6a 99 f1

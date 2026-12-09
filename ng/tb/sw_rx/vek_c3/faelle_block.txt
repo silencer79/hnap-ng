@@ -1,0 +1,75 @@
+bl_000 Form 2 Systemblock Naht 0 Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 3 | e_ref 0 SZ 16 a -21 vorw 1 verloren 0 x0_sat 0 | block 5A0129642000D9B3 Prüfsumme 1 gültig 1 richtig 1
+bl_001 Form 2 Systemblock Naht 1 Es/N0  30.0 dB Pegel  +0.0 dB Ablage  +250 Hz Versatz +1 Schwund  0 Hz Kontext n 0 | e_ref 0 SZ 16 a 321 vorw 0 verloren 0 x0_sat 0 | block FFA5FC0FC000B796 Prüfsumme 1 gültig 1 richtig 1
+bl_002 Form 2 Systemblock Zufall Es/N0  -2.5 dB Pegel  -6.0 dB Ablage   +60 Hz Versatz +0 Schwund  0 Hz Kontext n 5 | e_ref 0 SZ 14 a -4357 vorw 1 verloren 0 x0_sat 0 | block 7D22B4B28FD57C29 Prüfsumme 1 gültig 1 richtig 1
+bl_003 Form 2 Systemblock Zufall Es/N0  -3.5 dB Pegel  -6.0 dB Ablage  -120 Hz Versatz +0 Schwund  0 Hz Kontext n 2 (Vorwissen +30 Hz falsch) | e_ref 0 SZ 14 a -12196 vorw 1 verloren 0 x0_sat 0 | block 501A6709A42D807B Prüfsumme 1 gültig 1 richtig 1
+bl_004 Form 2 Systemblock Zufall Es/N0   0.0 dB Pegel  -6.0 dB Ablage  -300 Hz Versatz -1 Schwund  0 Hz Kontext n 0 | e_ref 0 SZ 14 a 10488 vorw 0 verloren 0 x0_sat 0 | block B4829825AC56D714 Prüfsumme 1 gültig 1 richtig 1
+bl_005 Form 2 Systemblock Zufall Es/N0  12.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund 90 Hz Kontext n 3 | e_ref 0 SZ 14 a -4068 vorw 1 verloren 0 x0_sat 0 | block 952259F5832315B6 Prüfsumme 1 gültig 1 richtig 1
+bl_006 Form 2 Systemblock Zufall Es/N0  30.0 dB Pegel  +6.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 15 | e_ref 0 SZ 18 a -14 vorw 1 verloren 0 x0_sat 0 | block C48B8BBF889BC7B4 Prüfsumme 1 gültig 1 richtig 1
+bl_007 Form 2 Systemblock Zufall Es/N0  30.0 dB Pegel -30.0 dB Ablage   +40 Hz Versatz +0 Schwund  0 Hz Kontext n 1 | e_ref 5 SZ 16 a 6 vorw 1 verloren 0 x0_sat 0 | block DB2ECD96DAAB1EDC Prüfsumme 1 gültig 1 richtig 1
+bl_008 Form 2 Systemblock Zufall Es/N0  20.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 1 (Vorwissen +3765 Hz falsch) | e_ref 0 SZ 10 a -62812 vorw 1 verloren 1 x0_sat 0 | block 80AA036000001040 Prüfsumme 0 gültig 0 richtig 0
+bl_009 Form 2 Systemblock leer   Es/N0  10.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 4 | e_ref 1 SZ 12 a 99162 vorw 1 verloren 0 x0_sat 0 | block 6720EDAB7277B377 Prüfsumme 0 gültig 0 richtig 0
+bl_010 Form 2 Systemblock leer   Es/N0  10.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 0 | e_ref 1 SZ 12 a 100408 vorw 0 verloren 0 x0_sat 0 | block CD1DA5462659A2B3 Prüfsumme 0 gültig 0 richtig 0
+bl_011 Form 3 Anfrage     Naht 0 Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 16 a -164 vorw 1 verloren 0 x0_sat 0 | block 2AF37BCCD Prüfsumme 1 gültig 1 richtig 1
+bl_012 Form 3 Anfrage     Naht 1 Es/N0  30.0 dB Pegel  +0.0 dB Ablage   +80 Hz Versatz +1 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 16 a 5580 vorw 1 verloren 0 x0_sat 0 | block 00000055A Prüfsumme 1 gültig 1 richtig 1
+bl_013 Form 3 Anfrage     Zufall Es/N0  30.0 dB Pegel  +0.0 dB Ablage  -320 Hz Versatz -2 Schwund  0 Hz Kontext n 0 | e_ref 0 SZ 16 a 693 vorw 0 verloren 0 x0_sat 0 | block 388E4F90A Prüfsumme 1 gültig 1 richtig 1
+bl_014 Form 3 Anfrage     Zufall Es/N0  -2.0 dB Pegel  -6.0 dB Ablage   +30 Hz Versatz +0 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 14 a 436 vorw 1 verloren 0 x0_sat 0 | block 13F574B22 Prüfsumme 1 gültig 1 richtig 1
+bl_015 Form 3 Anfrage     Zufall Es/N0  -3.0 dB Pegel  -6.0 dB Ablage   -30 Hz Versatz +0 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 14 a -3979 vorw 1 verloren 0 x0_sat 0 | block 1A4992673 Prüfsumme 1 gültig 1 richtig 1
+bl_016 Form 3 Anfrage     Zufall Es/N0   1.0 dB Pegel  -6.0 dB Ablage  +150 Hz Versatz +1 Schwund  0 Hz Kontext n 0 | e_ref 0 SZ 14 a 4734 vorw 0 verloren 0 x0_sat 0 | block 2A4B21C7C Prüfsumme 1 gültig 1 richtig 1
+bl_017 Form 3 Anfrage     Zufall Es/N0   0.0 dB Pegel  -6.0 dB Ablage  -100 Hz Versatz -1 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 14 a 5015 vorw 1 verloren 0 x0_sat 0 | block 0E214C8E5 Prüfsumme 1 gültig 1 richtig 1
+bl_018 Form 3 Anfrage     Zufall Es/N0  12.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund 90 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 16 a 4044 vorw 1 verloren 0 x0_sat 0 | block 08D0592B0 Prüfsumme 1 gültig 1 richtig 1
+bl_019 Form 3 Anfrage     Zufall Es/N0  30.0 dB Pegel  +6.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 18 a -187 vorw 1 verloren 0 x0_sat 0 | block 16CF1141D Prüfsumme 1 gültig 1 richtig 1
+bl_020 Form 3 Anfrage     Zufall Es/N0  30.0 dB Pegel -30.0 dB Ablage   -50 Hz Versatz +0 Schwund  0 Hz Kontext n 0 | e_ref 5 SZ 16 a -378 vorw 0 verloren 0 x0_sat 0 | block 174A4EBEE Prüfsumme 1 gültig 1 richtig 1
+bl_021 Form 3 Anfrage     Zufall Es/N0  20.0 dB Pegel  +0.0 dB Ablage +3000 Hz Versatz +0 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 0 SZ 12 a 96549 vorw 1 verloren 1 x0_sat 0 | block 043C4199A Prüfsumme 0 gültig 0 richtig 0
+bl_022 Form 3 Anfrage     leer   Es/N0  10.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext Vorwissen Ablage 0 | e_ref 1 SZ 12 a -116066 vorw 1 verloren 0 x0_sat 0 | block 06828A34D Prüfsumme 0 gültig 0 richtig 0
+bl_023 Form 3 Anfrage     leer   Es/N0  10.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 0 | e_ref 1 SZ 12 a -29314 vorw 0 verloren 0 x0_sat 0 | block 3420E6508 Prüfsumme 0 gültig 0 richtig 0
+bl_024 Form 2 Grenzfall null (kein Sendesignal), Kontext n 0 | e_ref 14 SZ 0 PD 0 DEN0 512 R0 108134 a 0 x0_sat 0 | block 0 Prüfsumme 1 gültig 0
+bl_025 Form 2 Grenzfall null (kein Sendesignal), Kontext n 2 | e_ref 14 SZ 0 PD 0 DEN0 512 R0 108134 a 0 x0_sat 0 | block 0 Prüfsumme 1 gültig 0
+bl_026 Form 3 Grenzfall null (kein Sendesignal), Kontext Vorwissen Ablage 0 | e_ref 14 SZ 0 PD 0 DEN0 512 R0 108134 a 0 x0_sat 0 | block 0 Prüfsumme 1 gültig 0
+bl_027 Form 2 Grenzfall eins (kein Sendesignal), Kontext n 1 | e_ref 13 SZ 14 PD 38629 DEN0 772205599 R0 75179 a -108958 x0_sat 0 | block 8D138BA46ADEDCFD Prüfsumme 0 gültig 0
+bl_028 Form 3 Grenzfall eins (kein Sendesignal), Kontext n 0 | e_ref 13 SZ 14 PD 11263 DEN0 38057677 R0 95339 a -32026 x0_sat 0 | block 387539607 Prüfsumme 0 gültig 0
+bl_029 Form 2 Grenzfall voll (kein Sendesignal), Kontext n 0 | e_ref 0 SZ 18 PD 23525 DEN0 178860575 R0 81144 a -126185 x0_sat 0 | block FF80DB6953446453 Prüfsumme 0 gültig 0
+bl_030 Form 2 Grenzfall voll (kein Sendesignal), Kontext n 3 | e_ref 0 SZ 18 PD 37174 DEN0 893091778 R0 65003 a 8374 x0_sat 0 | block 969C136E99B5E389 Prüfsumme 0 gültig 0
+bl_031 Form 3 Grenzfall voll (kein Sendesignal), Kontext Vorwissen Ablage 0 | e_ref 0 SZ 18 PD 34228 DEN0 998104540 R0 58164 a 128887 x0_sat 0 | block 342266104 Prüfsumme 0 gültig 0
+bl_032 Form 3 Anfrage     Zufall Es/N0  20.0 dB Pegel  +0.0 dB Ablage  +260 Hz Versatz +0 Kontext n 0 mit Startwert (Frequenzwort der Sync, -40 Hz daneben) | e_ref 0 SZ 16 a -709 vorw 0 verloren 0 x0_sat 0 Ablage aus R3 +259 Hz | block 21873164A Prüfsumme 1 gültig 1 richtig 1
+bl_033 Form 3 Anfrage     Zufall Es/N0   0.0 dB Pegel  -6.0 dB Ablage  -700 Hz Versatz +1 Kontext n 0 mit Startwert (Frequenzwort der Sync, +120 Hz daneben) | e_ref 0 SZ 14 a -19406 vorw 0 verloren 0 x0_sat 0 Ablage aus R3 -380 Hz | block 10B755153 Prüfsumme 1 gültig 1 richtig 1
+bleq_000 nur ng_eq Form 2 vorw 1: Anschlag: alle Pilotsummen +2^17 (H = 256) | SZ 4 PD 65536 a 0 X0 16777215/0 x0_sat 1 DEN0 498334208 R0 58248 G0 131071/0 G1 0/0 |u|max 131071
+bleq_001 nur ng_eq Form 2 vorw 0: Anschlag: alle Pilotsummen +2^17 (H = 256) | SZ 4 PD 65536 a 0 X0 16777215/0 x0_sat 1 DEN0 498270208 R0 58255 G0 131071/0 G1 0/0 |u|max 131071
+bleq_002 nur ng_eq Form 2 vorw 1: Anschlag mit großem Rauschterm (H = 1024, nn = 2^30) | SZ 8 PD 65536 a 0 X0 16777215/0 x0_sat 1 DEN0 4793237504 R0 96893 G0 131071/0 G1 0/0 |u|max 131071
+bleq_003 nur ng_eq Form 2 vorw 0: Zufall 0 | SZ 16 PD 27474 a 125474 X0 717600/-46384 x0_sat 0 DEN0 208884822 R0 69481 G0 131071/-12294 G1 0/0 |u|max 131071
+bleq_004 nur ng_eq Form 2 vorw 1: Zufall 1 | SZ 20 PD 137322 a -4356 X0 -1231706/2800 x0_sat 0 DEN0 1044059166 R0 55604 G0 -65315/148 G1 -39/14 |u|max 1157
+bleq_005 nur ng_eq Form 2 vorw 0: Zufall 2 | SZ 20 PD 110149 a 320 X0 -422320/-375456 x0_sat 0 DEN0 837462847 R0 69321 G0 -27919/-24821 G1 0/0 |u|max 27919
+bleq_006 nur ng_eq Form 2 vorw 1: Zufall 3 | SZ 20 PD 70387 a -214 X0 -498059/-1696 x0_sat 0 DEN0 535188457 R0 54237 G0 -51524/-175 G1 -264/3 |u|max 20348
+bleq_007 nur ng_eq Form 2 vorw 0: H = 1 (PD = 16, G0 am Anschlag) | SZ 0 PD 16 a 130865 X0 -44096/626544 x0_sat 0 DEN0 121648 R0 58255 G0 -131072/131071 G1 0/0 |u|max 131072
+bleq_008 nur ng_eq Form 2 vorw 1: H = 0, nn = 0 (PD = 0, DEN an der Untergrenze 2^(K0−1)) | SZ 0 PD 0 a 0 X0 0/0 x0_sat 0 DEN0 512 R0 108134 G0 0/0 G1 0/0 |u|max 65536
+bleq_009 nur ng_eq Form 3 vorw 1: Anschlag: alle Pilotsummen +2^17 (H = 256) | SZ 4 PD 65536 a 0 X0 8126400/0 x0_sat 0 DEN0 221510144 R0 65520 G0 131071/0 G1 0/0 |u|max 131071
+bleq_010 nur ng_eq Form 3 vorw 0: Anschlag: alle Pilotsummen +2^17 (H = 256) | SZ 4 PD 65536 a 0 X0 8388544/0 x0_sat 0 DEN0 221446144 R0 65539 G0 131071/0 G1 0/0 |u|max 131071
+bleq_011 nur ng_eq Form 3 vorw 1: Anschlag mit großem Rauschterm (H = 1024, nn = 2^30) | SZ 8 PD 65536 a 0 X0 8126400/0 x0_sat 0 DEN0 4516413440 R0 102832 G0 99618/0 G1 0/0 |u|max 131071
+bleq_012 nur ng_eq Form 3 vorw 0: Zufall 0 | SZ 16 PD 155614 a 7531 X0 -673888/1239424 x0_sat 0 DEN0 525819706 R0 55203 G0 -70955/130501 G1 0/0 |u|max 130501
+bleq_013 nur ng_eq Form 3 vorw 1: Zufall 1 | SZ 12 PD 30700 a -121569 X0 -177040/-200096 x0_sat 0 DEN0 103798788 R0 69911 G0 -94429/-106727 G1 6864/26759 |u|max 131072
+bleq_014 nur ng_eq Form 3 vorw 0: Zufall 2 | SZ 16 PD 11271 a -124851 X0 -305008/85936 x0_sat 0 DEN0 38084709 R0 95271 G0 -131072/124927 G1 0/0 |u|max 131072
+bleq_015 nur ng_eq Form 3 vorw 1: Zufall 3 | SZ 12 PD 80314 a -37315 X0 -184776/-205424 x0_sat 0 DEN0 271387918 R0 106958 G0 -37695/-41908 G1 3912/-10581 |u|max 131072
+bleq_016 nur ng_eq Form 3 vorw 0: H = 1 (PD = 16, G0 am Anschlag) | SZ 0 PD 16 a -130914 X0 10480/1195440 x0_sat 0 DEN0 54064 R0 65539 G0 131071/131071 G1 0/0 |u|max 131071
+bleq_017 nur ng_eq Form 3 vorw 1: H = 0, nn = 0 (PD = 0, DEN an der Untergrenze 2^(K0−1)) | SZ 0 PD 0 a 0 X0 0/0 x0_sat 0 DEN0 512 R0 108134 G0 0/0 G1 0/0 |u|max 65536
+blfolge_000 Folge am UE Ablage +180 Hz Es/N0 6.0 dB 9 Schritte | je Schritt Art (s Steuerbereich maske 7 mit AL3-Wort T3, b Systemblock), angenommene Treffer bzw. gültig, Zweig (d dreh, w wiener) und Restablage danach in Hz: s1d+116 s1w+63 b1w+51 s1w+32 s1w+24 s1w+32 b1w+26 s1w-10 b1w-8
+blfolge_001 Folge am UE Ablage -90 Hz Es/N0 1.0 dB 7 Schritte | je Schritt Art (s Steuerbereich maske 7 mit AL3-Wort T3, b Systemblock), angenommene Treffer bzw. gültig, Zweig (d dreh, w wiener) und Restablage danach in Hz: b1d-13 b1w-22 s1w-6 b1w-23 s1w-16 s1w-68 b1w-47
+blfolge_002 Folge am UE Ablage +300 Hz Es/N0 12.0 dB 3 Schritte | je Schritt Art (s Steuerbereich maske 7 mit AL3-Wort T3, b Systemblock), angenommene Treffer bzw. gültig, Zweig (d dreh, w wiener) und Restablage danach in Hz: b1d-7 b1w-5 b1w-6
+swb_000 ng_sw_rx Blockart 1: Systemblock Naht 0 gesättigt (q = ±31) | block 5A0129642000D9B3 Prüfsumme 1 gültig 1 richtig 1
+swb_001 ng_sw_rx Blockart 1: Systemblock Naht 1 gesättigt (q = ±31) | block FFA5FC0FC000B796 Prüfsumme 1 gültig 1 richtig 1
+swb_002 ng_sw_rx Blockart 1: Systemblock Naht 0 schwach (q = ±2) | block 5A0129642000D9B3 Prüfsumme 1 gültig 1 richtig 1
+swb_003 ng_sw_rx Blockart 1: Systemblock: alle Softwerte 0 (Nullblock, Prüfsumme stimmt, ungültig) | block 0000000000000000 Prüfsumme 1 gültig 0 richtig 0
+swb_004 ng_sw_rx Blockart 1: Systemblock: Zufall gleichverteilt −31 … +31 | block CE671AD62525EDA2 Prüfsumme 0 gültig 0 richtig 0
+swb_005 ng_sw_rx Blockart 1: Systemblock: alle +31 (Nullblock) | block 0000000000000000 Prüfsumme 1 gültig 0 richtig 0
+swb_006 ng_sw_rx Blockart 1: Systemblock: alle −31 | block FFFFFFFFFFFFFFFF Prüfsumme 0 gültig 0 richtig 0
+swb_007 ng_sw_rx Blockart 1: Systemblock: alle +1 (Ringsumme 3 bzw. 4, m = 1 bzw. 2) | block 0000000000000000 Prüfsumme 1 gültig 0 richtig 0
+swb_008 ng_sw_rx Blockart 1: Systemblock Zufallsblock verrauscht (Gauß, Es/N0 -5.2 dB) | block 6CBDBBECCF2733CE Prüfsumme 1 gültig 1 richtig 1
+swb_009 ng_sw_rx Blockart 1: Systemblock Zufallsblock verrauscht (Gauß, Es/N0 -8.2 dB) | block 11BA0D2E528DE531 Prüfsumme 0 gültig 0 richtig 0
+swb_010 ng_sw_rx Blockart 2: Anfrage Naht 0 gesättigt (q = ±31) | block 2AF37BCCD Prüfsumme 1 gültig 1 richtig 1
+swb_011 ng_sw_rx Blockart 2: Anfrage Naht 1 gesättigt (q = ±31) | block 00000055A Prüfsumme 1 gültig 1 richtig 1
+swb_012 ng_sw_rx Blockart 2: Anfrage Naht 0 schwach (q = ±2) | block 2AF37BCCD Prüfsumme 1 gültig 1 richtig 1
+swb_013 ng_sw_rx Blockart 2: Anfrage: alle Softwerte 0 (Nullblock, Prüfsumme stimmt, ungültig) | block 000000000 Prüfsumme 1 gültig 0 richtig 0
+swb_014 ng_sw_rx Blockart 2: Anfrage: Zufall gleichverteilt −31 … +31 | block 167ABC935 Prüfsumme 0 gültig 0 richtig 0
+swb_015 ng_sw_rx Blockart 2: Anfrage: alle +31 (Nullblock) | block 000000000 Prüfsumme 1 gültig 0 richtig 0
+swb_016 ng_sw_rx Blockart 2: Anfrage: alle −31 | block 3FFFFFFFF Prüfsumme 0 gültig 0 richtig 0
+swb_017 ng_sw_rx Blockart 2: Anfrage: alle +1 (Ringsumme 3 bzw. 4, m = 1 bzw. 2) | block 000000000 Prüfsumme 1 gültig 0 richtig 0
+swb_018 ng_sw_rx Blockart 2: Anfrage Zufallsblock verrauscht (Gauß, Es/N0 -4.6 dB) | block 2EB4934F1 Prüfsumme 1 gültig 1 richtig 1
+swb_019 ng_sw_rx Blockart 2: Anfrage Zufallsblock verrauscht (Gauß, Es/N0 -7.6 dB) | block 0E9841B49 Prüfsumme 1 gültig 1 richtig 1

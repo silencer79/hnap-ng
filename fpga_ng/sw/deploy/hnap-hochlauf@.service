@@ -1,0 +1,21 @@
+# sw/deploy/hnap-hochlauf@.service - Hochlauf HNAP H1-H10 (sw/hnap_up.sh) als Vorlage; %i = bs oder ue
+# (KORREKTURPLAN AP-55 Aufgabe 4). Muster: tetra-hochlauf.service (TV2 docs/spec/15_BUILD_DEPLOY.md:1080,
+# TV2/scripts/gen_deploy.py:127-146; scratch/abgleich/tetra-deploy-linux.md:232-234).
+# Abweichungen von TETRA: Vorlage mit %i statt fester Rolle; KEIN [Install]-Abschnitt - die Einheit laesst sich nicht
+# aktivieren, nur von Hand starten, und ein Neustart bringt TETRA zurueck (docs/11:874).
+# Start:  systemctl start hnap-hochlauf@bs     Protokoll: journalctl -u hnap-hochlauf@bs
+# Stopp:  systemctl stop hnap-hochlauf@bs      (PartOf beendet zuerst hnap-pl@bs, dann ExecStop = hnap_up.sh stopp:
+#         TX1/TX2 auf -89 dB, CTRL <- 0)
+# Optionen von hnap_up.sh (z. B. --vcxo 141 fuer Board 1) stehen in /etc/hnap/hnap.env als HNAP_UP_ARGS; fehlt die
+# Datei, gelten die Vorgaben von hnap_up.sh (-g 40 -t -60, ohne --vcxo, -d mem).
+[Unit]
+Description=HNAP-Hochlauf H1-H10 Rolle %i (sw/hnap_up.sh)
+After=local-fs.target network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=180
+EnvironmentFile=-/etc/hnap/hnap.env
+ExecStart=/root/hnap/hnap_up.sh start -r %i $HNAP_UP_ARGS
+ExecStop=/root/hnap/hnap_up.sh stopp

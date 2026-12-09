@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNAP-NG</title>
+<style>
+:root {
+  --ebene: #f9f9f9; --flaeche: #ffffff; --text: #191919; --text2: #666666; --linie: #e7e7e7;
+  --reihe1: #257de0; --reihe2: #f47230; --gut: #0aac23; --kritisch: #dc3c3d; --warn: #fbb315; --knopf: #191919; --knopftext: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ebene: #0b0b0b; --flaeche: #191919; --text: #efefef; --text2: #9c9c9c; --linie: #303030;
+          --reihe1: #338ced; --reihe2: #e76624; --knopf: #efefef; --knopftext: #0b0b0b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ebene); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; font-weight: 600; }
+h2 { font-size: 15px; margin: 0 0 10px; font-weight: 600; }
+.klein { color: var(--text2); font-size: 13px; }
+.plakette { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--linie); border-radius: 999px; background: var(--flaeche); font-size: 13px; }
+.punkt { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--text2); }
+.punkt.gut { background: var(--gut); } .punkt.kritisch { background: var(--kritisch); } .punkt.warn { background: var(--warn); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; align-items: center; }
+button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); cursor: pointer; }
+button.haupt { background: var(--knopf); color: var(--knopftext); border-color: var(--knopf); }
+button:disabled { opacity: .45; cursor: default; }
+.karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 16px; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.kachel .titel { color: var(--text2); font-size: 13px; }
+.kachel .wert { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 2px; }
+.kachel .wert.wort { font-size: 21px; white-space: nowrap; padding: 5px 0 4px; }
+.kachel .wert small { font-size: 14px; font-weight: 400; color: var(--text2); margin-left: 3px; }
+.kachel .neben { color: var(--text2); font-size: 13px; font-variant-numeric: tabular-nums; min-height: 19px; }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.bild { position: relative; }
+svg { display: block; width: 100%; height: 220px; }
+.legende { display: flex; gap: 16px; font-size: 13px; color: var(--text2); margin-bottom: 4px; }
+.legende i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.hinweis { position: absolute; pointer-events: none; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 6px; padding: 6px 8px; font-size: 12px; white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
+details { margin-top: 6px; } summary { cursor: pointer; color: var(--text2); font-size: 13px; }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; width: 100%; }
+th, td { text-align: right; padding: 2px 8px; border-bottom: 1px solid var(--linie); } th:first-child, td:first-child { text-align: left; }
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 20px; }
+.feld label { display: block; font-size: 13px; } .feld .klein { display: block; }
+.feld input[type=number] { font: inherit; width: 100%; padding: 5px 8px; border: 1px solid var(--linie); border-radius: 6px; background: var(--ebene); color: var(--text); }
+.zeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+textarea { display: block; width: 100%; margin-top: 12px; padding: 6px 8px; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; border: 1px solid var(--linie); border-radius: 6px; background: var(--ebene); color: var(--text); resize: vertical; }
+input[type=file] { font: inherit; font-size: 13px; color: var(--text2); max-width: 100%; }
+pre { margin: 0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; color: var(--text2); }
+.meldung { margin-bottom: 12px; display: none; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1 id="kopf">HNAP-NG</h1>
+  <span class="plakette"><span class="punkt" id="mpunkt"></span><span id="mtext">…</span></span>
+  <span class="klein" id="kopf2"></span>
+  <div class="knoepfe">
+    <label class="klein" id="auchwrap" style="display:none"><input type="checkbox" id="auch" checked> auch die Gegenstelle</label>
+    <span id="knoepfe"></span>
+  </div>
+</header>
+
+<div class="karte meldung" id="meldung"><h2 id="mkopf"></h2><pre id="mlog"></pre></div>
+
+<section class="kacheln" id="kacheln"></section>
+
+<section class="zwei">
+  <div class="karte"><h2 id="snrtitel">SNR in dB, letzte 10 Minuten</h2>
+    <div class="bild"><svg id="bsnr" role="img" aria-label="Verlauf des SNR"></svg><div class="hinweis" id="hsnr"></div></div>
+    <details><summary>Als Tabelle</summary><div id="tsnr"></div></details></div>
+  <div class="karte"><h2>Datenrate in kbit/s (angekommene Nutzdaten), letzte 10 Minuten</h2>
+    <div class="legende"><span><i style="background:var(--reihe1)"></i>DL</span><span><i style="background:var(--reihe2)"></i>UL</span></div>
+    <div class="bild"><svg id="brate" role="img" aria-label="Verlauf der Datenrate"></svg><div class="hinweis" id="hrate"></div></div>
+    <details><summary>Als Tabelle</summary><div id="trate"></div></details></div>
+</section>
+
+<section class="karte" id="gegen" style="display:none; margin-bottom:12px">
+  <h2 id="gtitel">Gegenstelle</h2><div class="kacheln" id="gkacheln" style="margin:0"></div>
+</section>
+
+<section class="karte" style="margin-bottom:12px">
+  <h2>Einstellungen</h2>
+  <div class="form" id="form"></div>
+  <div class="zeile">
+    <button id="speichern">Speichern</button>
+    <button id="anwenden" class="haupt">Speichern und übernehmen</button>
+    <span class="klein" id="formtext">Übernehmen startet das Programm neu, die Verbindung bricht dabei für einige Sekunden ab.</span>
+  </div>
+</section>
+
+<section class="karte" style="margin-bottom:12px">
+  <h2>Vorverzerrung</h2>
+  <div id="vvstand">–</div>
+  <div class="zeile">
+    <label><input type="checkbox" id="vv_an"> Vorverzerrung im Sender</label>
+    <span class="klein">gilt ab dem nächsten Start des Programms; braucht eine gültige Tabelle und den Bitstrom C4r</span>
+  </div>
+  <textarea id="vv_text" rows="6" spellcheck="false" placeholder="# kennlinie 1 datum=2026-12-04T01:10 quelle=rtl-stick&#10;# ansteuerung_db verstaerkung_db phase_grad&#10;-27.5 0.00 0.00&#10;…"></textarea>
+  <div class="zeile">
+    <input type="file" id="vv_datei" accept=".txt,text/plain">
+    <button id="vv_laden" class="haupt">Kennlinie laden</button>
+    <button id="vv_loeschen">Kennlinie löschen</button>
+    <span class="klein" id="vv_meldung">Kennlinie von pa_kalibrieren.sh (PC); die Tabelle rechnet das Board für den eingestellten Sendepegel.</span>
+  </div>
+</section>
+
+<section class="karte"><h2>Ereignisse</h2><pre id="ereignisse">–</pre></section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const zahl = (v, n = 1) => v === null || v === undefined || Number.isNaN(v) ? "–" : (Math.abs(v) < 0.5 * Math.pow(10, -n) ? 0 : Number(v)).toLocaleString("de-DE", {minimumFractionDigits: n, maximumFractionDigits: n});
+const vz = (v, n = 1) => v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + zahl(v, n);
+const uhr = t => new Date(t * 1000).toLocaleTimeString("de-DE");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+let st = null, gst = null, formGebaut = false, formGeaendert = false, vvSendet = false;
+
+async function hole(pfad, basis = "") {
+  const r = await fetch(basis + pfad, {cache: "no-store"});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function sende(pfad, daten, basis = "") {
+  const r = await fetch(basis + pfad, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(daten)});
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.fehler || ("Fehler " + r.status));
+  return j;
+}
+const dauer = s => s === null || s === undefined ? "–" : `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+const kachel = (titel, wert, einheit, neben, wort) => `<div class="karte kachel"><div class="titel">${titel}</div><div class="wert${wort ? " wort" : ""}">${wert}${einheit ? `<small>${einheit}</small>` : ""}</div><div class="neben">${neben || ""}</div></div>`;
+const bereich = (a, b, n = 1) => a === null || a === undefined ? "" : `${zahl(a, n)} … ${zahl(b, n)}`;
+
+/* Datenrate: gezählt wird an tap0. In Empfangsrichtung ist das die angekommene Rate; in Senderichtung nur das Angebot
+   an das Funkmodul - dafür gilt, wenn die Gegenstelle antwortet, was dort angekommen ist. */
+function kacheln(s, kurz, g) {
+  const w = s.werte || {}, f = s.funk || {}, r = Object.assign({}, s.rate || {}), e = s.einstellungen || {}, bs = s.rolle === "bs";
+  const sr = bs ? "dl" : "ul", drueben = g && g.modus === "hnap" && g.rate && g.rate[sr] !== null && g.rate[sr] !== undefined;
+  if (drueben) r[sr] = g.rate[sr];
+  const hin = k => k === sr ? (drueben ? "; bei der Gegenstelle angekommen" : "; Angebot an das Funkmodul") : "; hier angekommen";
+  if (s.modus !== "hnap") return kachel("Betrieb", s.modus === "tetra" ? "TETRA" : "aus", "", s.modus === "tetra" ? "HNAP-Werte gibt es nur im HNAP-Betrieb" : "kein Programm läuft");
+  if (!s.frisch) return kachel("Betrieb", "HNAP", "", "das Programm läuft, es kommen noch keine Werte");
+  const an = w.angemeldet;
+  const verb = bs
+    ? kachel("Verbindung", `<span class="punkt ${an ? "gut" : "warn"}"></span> ${w.nutzer_n} Nutzer`, "", (w.nutzer || []).map(n => `EK ${n.ek}, Zeitvorhalt ${zahl(n.ta8 / 8, 1)} Abtastwerte`).join("; ") || "niemand angemeldet", true)
+    : kachel("Verbindung", `<span class="punkt ${an ? "gut" : "kritisch"}"></span> ${an ? "angemeldet" : "nicht angemeldet"}`, "", (an ? `EK ${w.ek}` : "sucht die BS") + (w.sync_zustand !== undefined ? `, Synchronisation ${w.sync_zustand >= 2 ? "steht" : "sucht"}` : ""), true);
+  const snr = kachel(bs ? "SNR des UL" : "SNR des DL", zahl(w.snr), "dB", w.snr === null ? "keine Messwerte" : "in der letzten Sekunde " + bereich(w.snr_min, w.snr_max));
+  const pegel = bs
+    ? kachel("Empfangspegel", w.paketpegel === null || w.paketpegel === undefined ? "unter −42" : zahl(w.paketpegel), "dB", `stärkstes Paket, unter Vollaussteuerung; Breitband ${zahl(f.pegel_dbfs)} dBFS`)
+    : kachel("Empfangspegel", zahl(f.pegel_dbfs), "dBFS", `Breitband am Funkbaustein (Anzeige ${zahl(f.rssi_anzeige)} dB)`);
+  const gain = kachel("Empfangsverstärkung", zahl(f.rxgain, 0), "dB", bs ? `geregelt bis ${zahl(w.rxgain_max, 0)} dB; Schritte ab ${zahl(w.agc_ab, 0)}, auf ${zahl(w.agc_auf, 0)}` : "geregelt auf −18 dB am Synchronsymbol");
+  const tx = kachel("Sendepegel", zahl(f.tx_db, 0), "dB", bs ? `TX1 des Funkbausteins, Grenze ${zahl(s.tx_grenze, 0)} dB` : `TX1; Leistungsregelung nimmt ${zahl(w.daempfung_db, 2)} dB zurück`);
+  if (kurz) return verb + snr + pegel + gain + tx + kachel("Datenrate DL / UL", `${zahl(r.dl, 0)} / ${zahl(r.ul, 0)}`, "kbit/s", "Nutzdaten über tap0");
+  const lo = !bs && f.rx_lo && e.DL_LO_HZ ? `LO-Korrektur ${vz(f.rx_lo - e.DL_LO_HZ, 0)} Hz` : "";
+  const abl = kachel(bs ? "Frequenzablage des UL" : "Frequenzablage des DL", vz(w.ablage, 0), "Hz", [w.ablage_min !== undefined ? bereich(w.ablage_min, w.ablage_max, 0) : "", lo].filter(Boolean).join("; "));
+  const tau = kachel(bs ? "Zeitlage des UL" : "Zeitlage des DL", vz(w.tau), "/8", `Achtel Abtastwert${bs ? "; Soll −4" : `; Zeitvorhalt ${zahl((w.ta8 || 0) / 8, 1)} Abtastwerte`}`);
+  const dl = kachel("Datenrate DL", zahl(r.dl, 0), "kbit/s", (bs ? `${zahl(w.dl_gesendet, 0)} Blöcke/s${w.dl_stufe !== null && w.dl_stufe !== undefined ? ", Stufe " + w.dl_stufe : ""}` : `${zahl(w.dl_gut, 0)} Blöcke/s richtig, ${zahl(w.dl_falsch, 0)} falsch${w.dl_stufe !== null && w.dl_stufe !== undefined ? ", Stufe " + w.dl_stufe : ""}`) + hin("dl"));
+  const ul = kachel("Datenrate UL", zahl(r.ul, 0), "kbit/s", (bs ? `${zahl(w.ul_gut, 0)} Blöcke/s richtig, ${zahl(w.ul_falsch, 0)} falsch${w.ul_stufe !== null && w.ul_stufe !== undefined ? ", Stufe " + w.ul_stufe : ""}` : `${zahl(w.ul_gesendet, 0)} Blöcke/s gesendet${w.ul_stufe !== null && w.ul_stufe !== undefined ? ", Stufe " + w.ul_stufe : ""}`) + hin("ul"));
+  const fe = bs
+    ? kachel("Falsche Blöcke, 60 s", `${zahl(w.ul_fehler60, 2)}`, "% UL", `DL-Erstsendungen ${zahl(w.dl_fehler60, 2)} % falsch`)
+    : kachel("Falsche Blöcke, 60 s", `${zahl(w.dl_fehler60, 2)}`, "% DL", `verspätete Sendeaufträge +${zahl(w.spaet, 0)}`);
+  const takt = bs ? "" : kachel("Abtasttakt", w.takt_ppm === undefined ? "–" : vz(w.takt_ppm, 2), "ppm", w.takt_ppm === undefined ? "Nachführung aus oder noch kein Wert" : `${w.takt_fang ? "folgt der BS" : "noch kein Fang"}; Rastersprünge ${zahl(w.takt_spruenge, 0)}`);
+  const spitze = kachel("Spitzenbegrenzung", w.spitze_db === undefined ? "aus" : zahl(w.spitze_db, 1), w.spitze_db === undefined ? "" : "dB", w.spitze_db === undefined ? "der Sender kappt keine Spitzen" : `Schwelle über dem Mittel; ${zahl(w.spitze_gipfel / 10, 0)} Spitzen/s gekappt${w.spitze_verworfen ? ", " + w.spitze_verworfen + " verworfen" : ""}`);
+  const vs = w.vv_start, vein = !!(w.vv_an || (vs && vs.ein));      /* C4r: Startzeile des Programms und Zeile alle 10 s */
+  const vv = kachel("Vorverzerrung", vein ? "ein" : "aus", "", vein ? [w.vv_anschlag ? "Ausgang lief an den Anschlag" : (w.vv_an ? "Ausgang nicht am Anschlag" : ""), vs && vs.ziel !== null && vs.ziel !== undefined ? `Ziel ${zahl(vs.ziel, 2)} dB` : ""].filter(Boolean).join("; ") : (vs && !vs.ein ? esc(vs.text) : "der Sender verzerrt nicht vor"), true);
+  const ro = s.routing || {};
+  const weg = bs
+    ? kachel("Routing", ro.nat ? "Funk → LAN" : "aus", "", ro.nat ? "Verkehr vom Funk geht mit der Adresse der BS ins LAN" : "nichts wird weitergeleitet", true)
+    : kachel("Routing", ro.standard ? "über Funk" : (ro.geraete ? "nur Gerätenetz" : "aus"), "", [ro.standard ? "Standardroute über die BS" : "Standardroute über das LAN", ro.geraete ? `Geräte: ${ro.geraete.replace(/\.1\/24$/, ".0/24")}, Gateway ${ro.geraete.replace(/\/24$/, "")}` : "kein Gerätenetz"].join("; "), true);
+  return verb + snr + pegel + gain + tx + abl + tau + dl + ul + fe + takt + spitze + vv + weg + kachel("Laufzeit", dauer(w.laufzeit), "", "seit dem Start des Programms (h:mm:ss)");
+}
+
+function kopf(s) {
+  const name = s.rolle === "bs" ? "Basisstation" : "Endgerät";
+  $("kopf").textContent = `HNAP-NG · ${name}`;
+  document.title = `HNAP-NG ${name}`;
+  $("kopf2").textContent = `${s.rechner} · ${location.hostname}`;
+  const m = {hnap: ["gut", "HNAP läuft"], tetra: ["gut", "TETRA läuft"], aus: ["warn", "nichts läuft"]}[s.modus] || ["", "unbekannt"];
+  $("mpunkt").className = "punkt " + m[0]; $("mtext").textContent = m[1];
+  const a = s.aktion || {}, zu = a.laeuft ? "disabled" : "";
+  let k = "";
+  if (s.modus === "hnap") k = `<button ${zu} data-z="neu">Programm neu starten</button> <button ${zu} data-z="stopp">Stopp</button> <button ${zu} data-z="tetra">Auf TETRA umschalten</button>`;
+  else if (s.modus === "tetra") k = `<a class="klein" href="http://${location.hostname}/">TETRA-Oberfläche</a> <button ${zu} class="haupt" data-z="hnap">Auf HNAP umschalten</button>`;
+  else k = `<button ${zu} class="haupt" data-z="hnap">HNAP starten</button> <button ${zu} data-z="tetra">Auf TETRA umschalten</button>`;
+  if ($("knoepfe").dataset.stand !== k) { $("knoepfe").innerHTML = k; $("knoepfe").dataset.stand = k; }
+  $("auchwrap").style.display = s.gegen && (s.gegen.an || s.gegen.lan) ? "" : "none";
+  const zeigen = a.laeuft || (a.log && a.log.length && Date.now() - (window.aktZeit || 0) < 120000);
+  $("meldung").style.display = zeigen ? "block" : "none";
+  if (zeigen) { $("mkopf").textContent = a.laeuft ? `Umschalten läuft (${a.ziel})` : `Letztes Umschalten (${a.ziel})`; $("mlog").textContent = (a.log || []).join("\n"); }
+}
+
+const fragen = {
+  hnap: "Auf HNAP umschalten? TETRA wird auf diesem Board angehalten, der Hochlauf dauert rund 30 Sekunden.",
+  tetra: "Auf TETRA umschalten? Das Board startet neu (rund eine Minute), HNAP endet.",
+  stopp: "Programm beenden und Funk ausschalten?",
+  neu: "Programm neu starten? Die Verbindung bricht für einige Sekunden ab."};
+$("knoepfe").addEventListener("click", async ev => {
+  const z = ev.target.dataset.z; if (!z || !st) return;
+  const beide = st.gegen && (st.gegen.an || st.gegen.lan) && $("auch").checked;
+  if (!confirm(fragen[z] + (beide ? "\n\nDasselbe geschieht auf der Gegenstelle." : ""))) return;
+  window.aktZeit = Date.now();
+  try {
+    const a = await sende("/api/modus", {ziel: z, auch_gegen: !!beide});
+    if (beide && a.gegenstelle) alert("Dieses Board schaltet um. Die Gegenstelle nicht: " + a.gegenstelle);
+  } catch (e) { alert(e.message); }
+});
+
+function form(s) {
+  if (formGebaut && formGeaendert) return;
+  $("form").innerHTML = s.schema.filter(f => f.name !== "VORVERZ").map(f => f.art === "schalter"   /* VORVERZ: Karte Vorverzerrung */
+    ? `<div class="feld"><label><input type="checkbox" data-n="${f.name}" ${s.einstellungen[f.name] ? "checked" : ""}> ${f.titel}</label><span class="klein">${f.hinweis}</span></div>`
+    : `<div class="feld"><label for="e_${f.name}">${f.titel}</label><input type="number" id="e_${f.name}" data-n="${f.name}" min="${f.min}" max="${f.max}" step="1" value="${s.einstellungen[f.name]}"><span class="klein">${f.hinweis} (${zahl(f.min, 0)} bis ${zahl(f.max, 0)})</span></div>`).join("");
+  formGebaut = true;
+}
+$("form").addEventListener("input", () => { formGeaendert = true; });
+async function speichere(uebernehmen) {
+  const werte = {};
+  $("form").querySelectorAll("[data-n]").forEach(e => { werte[e.dataset.n] = e.type === "checkbox" ? (e.checked ? 1 : 0) : Number(e.value); });
+  if (uebernehmen && st && st.modus === "hnap" && !confirm(fragen.neu)) return;
+  try {
+    await sende("/api/einstellungen", {werte, uebernehmen});
+    formGeaendert = false; window.aktZeit = Date.now();
+    $("formtext").textContent = "Gespeichert um " + new Date().toLocaleTimeString("de-DE") + (uebernehmen && st.modus === "hnap" ? ", das Programm startet neu." : ". Gilt ab dem nächsten Start des Programms.");
+  } catch (e) { alert(e.message); }
+}
+$("speichern").onclick = () => speichere(false);
+$("anwenden").onclick = () => speichere(true);
+
+/* C4r: Vorverzerrung - Stand des Programms, Kennlinie (Kalibrierdaten) und daraus gerechnete Tabelle */
+function vvBild(k) {
+  const w = (st && st.frisch && st.werte) || {}, vs = w.vv_start, t = k.tabelle || {}, p = k.punkte || [];
+  const prog = !st || st.modus !== "hnap" ? "HNAP läuft nicht"
+    : (w.vv_an || (vs && vs.ein)) ? `ein${vs && vs.datum ? ", Tabelle vom " + esc(vs.datum) : ""}${w.vv_anschlag ? "; Ausgang lief in den letzten 10 s an den Anschlag" : ""}`
+    : `aus${vs && !vs.ein ? ": " + esc(vs.text) : ""}`;
+  const kl = !k.vorhanden ? "keine geladen" : p.length ? `vom ${esc(k.datum)}, Quelle ${esc(k.quelle)}, ${p.length} Punkte (Ansteuerung ${zahl(p[0][0])} … ${zahl(p[p.length - 1][0])} dB)` : "fehlerhaft";
+  const tb = t.gueltig ? `gilt für den Sendepegel ${zahl(t.tx_db, 0)} dB; Ziel ${zahl(t.ziel_db, 2)} dB, voll ausgeglichen bis ${zahl(t.bis_db)} dB über dem Mittel, Anschlag bei ${zahl(t.anschlag_db)} dB über dem Mittel`
+    : `keine – ${esc(t.grund || "")}`;
+  $("vvstand").innerHTML = `Programm: ${prog}<br>Kennlinie: ${kl}<br>Tabelle: ${tb}`;
+}
+async function vvNeu() { try { vvBild(await hole("/api/kennlinie")); } catch (e) {} }
+const vvText = text => { $("vv_meldung").textContent = new Date().toLocaleTimeString("de-DE") + ": " + text; };
+$("vv_an").onchange = async ev => {
+  vvSendet = true;
+  try {
+    await sende("/api/einstellungen", {werte: {VORVERZ: ev.target.checked ? 1 : 0}, uebernehmen: false});
+    vvText(`Vorverzerrung ${ev.target.checked ? "ein" : "aus"}geschaltet, gilt ab dem nächsten Start des Programms (oben „Programm neu starten“).`);
+  } catch (e) { alert(e.message); ev.target.checked = !ev.target.checked; }
+  vvSendet = false;
+};
+$("vv_datei").onchange = async ev => {
+  const d = ev.target.files[0];
+  if (d) $("vv_text").value = await d.text();
+};
+$("vv_laden").onclick = async () => {
+  const text = $("vv_text").value;
+  if (!text.trim()) { alert("Erst eine Kennlinie einfügen oder eine Datei wählen."); return; }
+  try {
+    const t = (await sende("/api/kennlinie", {text})).tabelle || {};
+    vvText(t.gueltig ? "Kennlinie geladen, Tabelle gerechnet; sie wirkt ab dem nächsten Start des Programms." : "Kennlinie geladen, aber keine Tabelle: " + t.grund);
+    $("vv_text").value = ""; $("vv_datei").value = "";
+  } catch (e) { alert(e.message); }
+  vvNeu();
+};
+$("vv_loeschen").onclick = async () => {
+  if (!confirm("Kennlinie und Tabelle löschen? Die Vorverzerrung bleibt dann ab dem nächsten Start des Programms aus.")) return;
+  try { await sende("/api/kennlinie", {loeschen: true}); vvText("Kennlinie und Tabelle gelöscht."); } catch (e) { alert(e.message); }
+  vvNeu();
+};
+
+/* Diagramm: Linien 2 px, Endpunkt mit Ring, Raster haarfein, eine Achse, Fadenkreuz mit Wertefenster */
+function schritte(lo, hi, n) {
+  const roh = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(roh))), s = [1, 2, 5, 10].map(x => x * p).find(x => x >= roh);
+  const a = []; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) a.push(Math.round(v * 1e6) / 1e6); return a;
+}
+function bild(svg, hin, punkte, reihen, band, einheit) {
+  const B = svg.clientWidth || 600, H = 220, l = 44, r = 58, o = 10, u = 24, ns = "http://www.w3.org/2000/svg";
+  svg.setAttribute("viewBox", `0 0 ${B} ${H}`); svg.innerHTML = "";
+  const neu = (n, a, t) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; svg.appendChild(e); return e; };
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  if (!punkte.length) { neu("text", {x: B / 2, y: H / 2, "text-anchor": "middle", fill: css("--text2"), "font-size": 13}, "noch keine Werte"); return; }
+  const t1 = punkte[punkte.length - 1].t, t0 = t1 - 600, pk = punkte.filter(p => p.t >= t0);
+  let lo = Infinity, hi = -Infinity;
+  for (const p of pk) for (const k of reihen.map(x => x.k).concat(band || [])) if (p[k] !== null && p[k] !== undefined) { lo = Math.min(lo, p[k]); hi = Math.max(hi, p[k]); }
+  if (!isFinite(lo)) { neu("text", {x: B / 2, y: H / 2, "text-anchor": "middle", fill: css("--text2"), "font-size": 13}, "noch keine Werte"); return; }
+  if (einheit === "kbit/s") { lo = 0; hi = Math.max(hi, 100); }
+  if (hi - lo < 2) { hi += 1; lo -= 1; }
+  const ys = schritte(lo, hi, 4), ds = ys.length > 1 ? ys[1] - ys[0] : 1;
+  while (ys[ys.length - 1] < hi - 1e-9) ys.push(Math.round((ys[ys.length - 1] + ds) * 1e6) / 1e6);   /* Raster umschließt die Werte */
+  while (ys[0] > lo + 1e-9) ys.unshift(Math.round((ys[0] - ds) * 1e6) / 1e6);
+  lo = ys[0]; hi = ys[ys.length - 1];
+  const X = t => l + (t - t0) / 600 * (B - l - r), Y = v => o + (hi - v) / (hi - lo) * (H - o - u);
+  for (const v of ys) { neu("line", {x1: l, x2: B - r, y1: Y(v), y2: Y(v), stroke: css("--linie"), "stroke-width": 1}); neu("text", {x: l - 6, y: Y(v) + 4, "text-anchor": "end", fill: css("--text2"), "font-size": 11}, zahl(v, 0)); }
+  for (let m = 0; m <= 10; m += 2) neu("text", {x: X(t0 + m * 60), y: H - 6, "text-anchor": "middle", fill: css("--text2"), "font-size": 11}, m === 10 ? "jetzt" : `−${10 - m} min`);
+  if (band) {
+    const ob = pk.filter(p => p[band[0]] !== null && p[band[0]] !== undefined);
+    if (ob.length > 1) neu("path", {d: "M" + ob.map(p => `${X(p.t).toFixed(1)},${Y(p[band[1]]).toFixed(1)}`).join("L") + "L" + ob.slice().reverse().map(p => `${X(p.t).toFixed(1)},${Y(p[band[0]]).toFixed(1)}`).join("L") + "Z", fill: css(reihen[0].f), opacity: .1});
+  }
+  const enden = [];
+  for (const rh of reihen) {
+    let d = "", offen = false, letzter = null;
+    for (const p of pk) { const v = p[rh.k]; if (v === null || v === undefined) { offen = false; continue; } d += (offen ? "L" : "M") + X(p.t).toFixed(1) + "," + Y(v).toFixed(1); offen = true; letzter = p; }
+    if (!d) continue;
+    neu("path", {d, fill: "none", stroke: css(rh.f), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"});
+    neu("circle", {cx: X(letzter.t), cy: Y(letzter[rh.k]), r: 4, fill: css(rh.f), stroke: css("--flaeche"), "stroke-width": 2});
+    enden.push({y: Y(letzter[rh.k]), text: (reihen.length > 1 ? rh.n + " " : "") + zahl(letzter[rh.k], rh.s)});
+  }
+  enden.sort((a, b) => b.y - a.y);                      /* von unten nach oben stapeln, nie in die Zeitachse */
+  for (let i = 0; i < enden.length; i++) enden[i].y = Math.min(enden[i].y, i ? enden[i - 1].y - 14 : H - u - 6);
+  for (const e of enden) neu("text", {x: B - r + 8, y: e.y + 4, fill: css("--text"), "font-size": 12}, e.text);
+  const faden = neu("line", {y1: o, y2: H - u, stroke: css("--text2"), "stroke-width": 1, visibility: "hidden"});
+  svg.onmousemove = ev => {
+    const k = svg.getBoundingClientRect(), x = (ev.clientX - k.left) * B / k.width, t = t0 + (x - l) / (B - l - r) * 600;
+    let b = null; for (const p of pk) if (!b || Math.abs(p.t - t) < Math.abs(b.t - t)) b = p;
+    if (!b || x < l || x > B - r) { faden.setAttribute("visibility", "hidden"); hin.style.display = "none"; return; }
+    faden.setAttribute("x1", X(b.t)); faden.setAttribute("x2", X(b.t)); faden.setAttribute("visibility", "visible");
+    hin.innerHTML = `<b>${uhr(b.t)}</b><br>` + reihen.map(rh => `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${css(rh.f)}"></span> ${rh.n}: ${zahl(b[rh.k], rh.s)} ${einheit}`).join("<br>") + (band && b[band[0]] !== null && b[band[0]] !== undefined ? `<br>kleinster/größter Wert: ${zahl(b[band[0]])} / ${zahl(b[band[1]])}` : "");
+    hin.style.display = "block"; hin.style.left = Math.min(k.width - 190, Math.max(0, ev.clientX - k.left + 12)) + "px"; hin.style.top = "8px";
+  };
+  svg.onmouseleave = () => { faden.setAttribute("visibility", "hidden"); hin.style.display = "none"; };
+}
+function tabelle(ziel, punkte, spalten) {
+  const z = punkte.filter((p, i) => (punkte.length - 1 - i) % 30 === 0).slice(-20).reverse();
+  ziel.innerHTML = `<table><tr><th>Uhrzeit</th>${spalten.map(s => `<th>${s.n}</th>`).join("")}</tr>` + z.map(p => `<tr><td>${uhr(p.t)}</td>${spalten.map(s => `<td>${zahl(p[s.k], s.s)}</td>`).join("")}</tr>`).join("") + "</table>";
+}
+
+async function takt() {
+  try {
+    st = await hole("/api/status");
+    gst = st.gegen && st.gegen.erreichbar ? st.gegen.daten : null;
+    kopf(st); $("kacheln").innerHTML = kacheln(st, false, gst); form(st);
+    if (!vvSendet) $("vv_an").checked = !!(st.einstellungen || {}).VORVERZ;
+    $("snrtitel").textContent = (st.rolle === "bs" ? "SNR des UL" : "SNR des DL") + " in dB, letzte 10 Minuten";
+  } catch (e) { $("mpunkt").className = "punkt kritisch"; $("mtext").textContent = "Board antwortet nicht"; }
+}
+async function langsam() {
+  if (!st) return;
+  try {
+    const v = (await hole("/api/verlauf")).punkte;          /* Senderichtung trägt das Board schon aus der Gegenstelle ein */
+    bild($("bsnr"), $("hsnr"), v, [{k: "snr", n: "SNR", f: "--reihe1", s: 1}], ["snr_min", "snr_max"], "dB");
+    bild($("brate"), $("hrate"), v, [{k: "dl", n: "DL", f: "--reihe1", s: 0}, {k: "ul", n: "UL", f: "--reihe2", s: 0}], null, "kbit/s");
+    tabelle($("tsnr"), v, [{k: "snr", n: "SNR (dB)", s: 1}, {k: "snr_min", n: "kleinster", s: 1}, {k: "snr_max", n: "größter", s: 1}]);
+    tabelle($("trate"), v, [{k: "dl", n: "DL (kbit/s)", s: 0}, {k: "ul", n: "UL (kbit/s)", s: 0}]);
+    const e = (await hole("/api/ereignisse")).ereignisse;
+    $("ereignisse").textContent = e.length ? e.slice().reverse().map(x => uhr(x.t) + "  " + x.text).join("\n") : "–";
+  } catch (e) {}
+  vvNeu();
+  const G = st.gegen;
+  $("gegen").style.display = G && G.an ? "" : "none";
+  if (G && G.an) {
+    const seite = G.lan ? ` · <a href="http://${G.lan}:${st.port}/">${G.lan}</a>` : "";
+    if (G.erreichbar) {
+      $("gtitel").innerHTML = `Gegenstelle über Funk: ${G.daten.rolle === "bs" ? "Basisstation" : "Endgerät"}${seite} <span class="klein">· Abfrage alle ${zahl(G.abstand, 0)} s</span>`;
+      $("gkacheln").innerHTML = kacheln(G.daten, true, st);
+    } else {
+      $("gtitel").innerHTML = `Gegenstelle über Funk nicht erreichbar${G.alter !== null ? `, letzte Antwort vor ${zahl(G.alter, 0)} s` : ""}${seite}`;
+      $("gkacheln").innerHTML = "";
+    }
+  }
+}
+takt(); setInterval(takt, 1000); setTimeout(langsam, 400); setInterval(langsam, 2000);
+</script>
+</body>
+</html>

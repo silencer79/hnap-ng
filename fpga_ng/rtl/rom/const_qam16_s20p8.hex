@@ -1,0 +1,19 @@
+// const_qam16_s20p8.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// Konstellation FMT_M1 bps=4: Adresse = Symbolindex, Wort = {I[19:0], Q[19:0]} s20.8 in I16-Einheiten = round(Pegel*alpha*g_data*8196*256)
+// WIDTH=40 DEPTH=16
+b329ab329a
+b329ae6633
+b329a4cd66
+b329a199cd
+e6633b329a
+e6633e6633
+e66334cd66
+e6633199cd
+4cd66b329a
+4cd66e6633
+4cd664cd66
+4cd66199cd
+199cdb329a
+199cde6633
+199cd4cd66
+199cd199cd

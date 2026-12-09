@@ -1,0 +1,60 @@
+# Luftprobe 4 (C3.24), 2026-11-29 17:11–17:47
+
+Stand: Bitstrom ng/stand/c3_bau (VERSION 0x0005_0000, FEATURES 0x59B, 29 499 LUT = 55,45 %, WNS +0,514 ns,
+WHS +0,018 ns; ap41 67/0, ap42 PASS), Programme ng/stand/c3_sw (Stufe 3: alter Empfang, DLCTRL/ULCTRL, alter
+RA-Burst abgebaut). Board 1 = BS (192.168.2.156, RX-Gain 22), Board 2 = UE (192.168.2.36, RX-Gain 40), beide Sender
+-10 dB, Antennen direkt an den Boards. Helfer: ng/funk/werkzeug/c3_*.sh. Danach beide Boards per Neustart zurück
+auf TETRA (geprüft: tetra-web/-bsd/-telefon/-hochlauf aktiv).
+
+## Vorbehalt des Tages: DL-Pegel schwankt stark
+Direkt nach dem ersten Hochlauf SREF am UE 25–26 dB (21 … 33). Wenige Minuten später 20–23 dB mit Einbrüchen
+bis 3 … 13 dB, zeitweise -30 dB (kein Signal) – im Musterbetrieb wie mit MAC, mit C3 wie mit dem C2-Stand
+(Gegenprobe k). Der UL ist gleichzeitig ruhig (33 dB, 31 … 35). UE-RX-Gain 30/40/50/60 dB ändert das Bild kaum
+(Stufe 14 richtig 39 % / 68 % / 68 % / 79 %, SREF im Mittel 20 … 23 dB, Minimum 7 … 14 dB) – weder Übersteuerung
+noch zu wenig Verstärkung. Das ist die seit M1 bekannte Pegelschwankung der DL-Strecke; Ursache weiter offen.
+Folge: Der DL-Durchsatz von heute ist nicht mit Luftprobe 3 vergleichbar.
+
+## Musterbetrieb
+(1) DL Stufe 2 (a_muster_dl): Steuerworte 100 % (58,9 ausgewertete Steuerbereiche je s, Soll 58,8), DL-Schlitze
+    1140/0 je 5 s, Systemblock 37/37 je 5 s (0 % falsch), CNT_SYNC 35–37 je 5 s, kein Verlust.
+    SYNC_THR: BS fest 0x28f64000; UE frei 0x5c297d71, nach der ersten Akquisition 0x28f64000 (1 Umschaltung).
+(2) Beide Richtungen mit Anfragen (d_muster_beide*): Anfragen Typ 12 9/9 gültig je 5 s, rach_timing 14 (14 … 16)
+    ohne Vorhalt; mit --ta 14: rach_timing 0, UL 1140/0, UL-SNR 33,0 dB, tau +3/8.
+    Ohne --ta sendet das UE im Musterbetrieb mit Vorhalt 0, dann sind alle UL-Schlitze falsch (kein Fehler).
+(a/b/c) Dämpfungsreihe BS-Sender, Stufe 0, Bündelung reihum (ab_t*; je 10 s; SREF = Mittel (Minimum … Maximum)):
+    TX1    SREF dB              Steuerbereiche  Treffer   DL Stufe 0 gut/falsch  Systemblock gut/falsch  SYNC ang./frei
+    -10    23,5 (14 … 36)       589             589       2280/0                 73/0                    73/0
+    -30    12,1 (-0,2 … 19)     589             589       2280/0                 73/0                    73/1
+    -40     1,8 (-30 … 11)      589             465       1745/60                65/8                    58/15
+    -46    -5,5 (-30 … 5,5)     590             299       1053/121               48/26                   37/37
+    -50    keine Synchronisation (Zustand Suche); zurück auf -10: sofort wieder 100 %
+    Die Synchronisation hält bis -5,5 dB im Mittel ohne Verlust (C1a: 53,7 Steuerbereiche/s bei +4 dB, 37,9 bei 0 dB;
+    jetzt 58,9 bei -5,5 dB). Die Quote je Bündelung ist bei tiefem SNR nicht auswertbar (verfehlte Worte zählen
+    unter AL3).
+
+## Betrieb mit MAC (hnap_ng_mac, Vorgaben des Stands C3)
+(f) Kaltstart: Anmeldung über Systemblock und Anfrage beim ersten Versuch, bereit nach 0,3 s, Ping 5/5.
+(d) 8 Neustarts des UE (d_neu): 8 von 8 beim ersten Anmeldeversuch, 1,09 … 1,11 s vom Programmstart bis angemeldet
+    (C1: 2,5 … 2,7 s); Zeitvorhalt 15 (7-mal) oder 14 (1-mal) Abtastwerte; rach_timing 14/15; Zeitlage des UL an
+    der BS danach im Mittel -2 … -7 Achtel (Soll -8 … -1), einzelne Ausreißer bis -16/+15 Achtel; eine Anfrage mit
+    falscher Prüfsumme (fiel in einen Neustart des UE).
+(g) 6 frische Hochläufe der BS (g_hoch_*): 6 von 6, das UE meldet sich 4,0 … 4,9 s nach dem Start der BS von selbst
+    wieder an (je 1 Anmeldeversuch); CNT_SYNC 7–8 je s, VERLUST 0, ABGEL 0. Kein Fehlstart wie in Luftprobe 2.
+(e) Anmeldung bei gedämpftem UE-Sender (e_vorw1_*, e_vorw0_*; UL-SNR der BS an der Anfrage):
+    mit Vorwissen (ra_vorw 1):  bis -57 dB (-6,2 dB) angemeldet, -58 dB nicht   (Erwartung -2,4 … -3,0 dB)
+    ohne Vorwissen (ra_vorw 0): bis -54 dB (rund -2 dB) angemeldet, -56 dB nicht (Erwartung +0,3 … +0,9 dB)
+    UL-SNR gegen UE-Sender: -30: 22,7 dB, -42: 10,2, -50: 2,1, -54: -1,9, -56: -3,5 dB.
+(h) Ping 50/50 (rtt 22/44/103 ms). iperf3 UDP 800 kbit/s, 40 s:
+    UL 721 kbit/s ohne Verlust (Luftprobe 3: 719), Stufe 14, 0 falsch.
+    DL 344 kbit/s (Luftprobe 3: 654) – Stufen 9–12, Erstfehler 16–23 %, SREF 20 dB (3 … 28): siehe Vorbehalt.
+(i) 100 s MAC: CNT_VERLOREN F/S/A/D 0/0/0/0 und CNT_LATE 0 an beiden Seiten, kein Plan ohne COMMIT;
+    Rechenzeit BS Mittel 126 µs, größtes Maximum 334 µs; UE Mittel 164 µs, Maximum 309 µs.
+(k) Rückfall: C2-Bitstrom und C2-Programme (.c2) geladen, angemeldet, Ping 4/5; DL zur selben Zeit 122 kbit/s
+    (Stufen 4–8, SREF 22 dB (9 … 30)) – also schlechter als C3 unter gleichen Bedingungen. Danach zurück auf C3.
+
+## Offen
+- DL-Durchsatz mit C3 bei ruhigem Pegel (Vergleich mit 654 kbit/s) – heute nicht messbar.
+- Ursache der DL-Pegelschwankung (nur DL; unabhängig von RX-Gain, Betriebsart und Stand).
+- Treffer je Bündelung bei tiefem SNR: Zählung der verfehlten Worte je Bündelung fehlt in der Zeile des UE.
+- Neustart nur der BS-Software ohne Hochlauf und Neustart mit erzwungener Neusuche wurden nicht einzeln gemessen
+  (der frische Hochlauf (g) deckt den Fall mit ab).

@@ -1,0 +1,406 @@
+ng/tb/ton – Prüfstand ng_ton_det (Tonerkennung der BS, C2.10) am echten hnap_rx_ringbuf, hnap_rx_load und hnap_fft64 über den Arbiter aus ng_rx_slot.v, mit zweitem Auftraggeber und ng_rxq_pack
+Aufruf: fpga_ng/tb/run_all.sh -d ng/tb ton (= make all, K1–K6 und K8); in der Slice nacheinander: make -C ng/tb/ton mutanten1, mutanten2, mutanten3
+Teile: all (K1–K6, K8) 2026-11-29 14:26, mutanten1 (K7) 2026-11-29 00:22, mutanten2 (K7) 2026-11-29 00:23, mutanten3 (K9) nicht gelaufen
+Sollwerte: ng/sim/ton_fest.py (E-T1 … E-T10) über den Vektorsatz (ton_fest.py --vektoren) und Zusatzfälle; Paket Typ 8 nach ng/fpga/c2_naht.md §7.7; Zeitvorgabe §4.4. N0_KORR_BS = 2 in allen Bauten. Bestand aus fpga_ng/rtl unverändert (hnap_rx_ringbuf, hnap_rx_load, hnap_nco, hnap_fft64, hnap_crc_liquid).
+
+Prüfpunkte
+  K1   lint ng_ton_det (verilator -Wall wie im Zusammenbau)                   OK    rc=0, 0 Zeilen Ausgabe
+  K2   schlitz_ton.hex = ton_fest (gültig, Tonnummer je FFT-Platz, Amplituden) OK    80 Worte
+  K2   ng/rtl/gen/ton_rom.py --pruefe                                         OK    rc=0
+  K2   LOG2T, Konstanten und Rundungen in ng_ton_det.v = ton_fest             OK    13 Angaben
+  K2   Lader-Arbiter wörtlich aus ng_rx_slot.v ausgeschnitten (build/inc/lader_c2.vh) OK    79 Zeilen
+  K3   Vektorsatz tb/ton/vek: Dateien = Modell (Paket, Annahme, Zwischenwerte, Ring) OK    45 Fälle, 0 abweichend
+  K3   Fälle gebaut (≤ 128, Strom ≤ 65536)                                    OK    76 Fälle: 45 aus dem Vektorsatz, 31 Zusatz; 20695 Abtastwerte
+  K3   Abdeckung: Ring < 8, abgelehnte Referenzen, Pegelgrenzen, ν an der Klemme, T1 ohne Rauschen OK    68 Fälle mit Nachbarschlitzen; Einzelheiten unter „Abdeckung“
+  K4   Verilator-Bau tb_ton                                                   OK    rc=0, 3 s
+  K5   Lauf real_128: Summenzeile PASS (Protokoll, Wachhund)                  OK    NG_TB_SIM PASS faelle=76 pakete=69 ton=69 zjobs=1 sjobs=204 prot=0 wd=0 takte=2696068, 1 s
+  K5   real_128: Ereignis angenommen bzw. übergangen (Typ 13, Tonsymbol 0/1, en, rx_en, laufender Auftrag) OK    76 Prüfungen, 0 Fehler
+  K5   real_128: Y = sat18(rshr(X, 5)) je Träger (E-T2; Fenster, Lader ohne Mischung, FFT) OK    2992 Prüfungen, 0 Fehler
+  K5   real_128: E = Yr² + Yi² und λ(E) je Träger (E-T3, E-T6)                OK    3060 Prüfungen, 0 Fehler
+  K5   real_128: Nachbarsumme SN und λ(SN) je Träger (E-T9)                   OK    2992 Prüfungen, 0 Fehler
+  K5   real_128: Abstand Δ je Träger (E-T8)                                   OK    2992 Prüfungen, 0 Fehler
+  K5   real_128: Kriterien A, N, M, erkannt, Tonnummer und Pegel je Träger (E-T9, E-T10) OK    2992 Prüfungen, 0 Fehler
+  K5   real_128: gültig, e_t, NS, F_max, λ(NS), ν, RB, ΛC, ΛN, ΛM, λmax (E-T5, E-T7, E-T9) OK    68 Prüfungen, 0 Fehler
+  K5   real_128: Rauschring (8 Worte, Platz 0 zuerst) und Annahme je Referenz (E-T4) OK    142 Prüfungen, 0 Fehler
+  K5   real_128: Paket Typ 8 Wort für Wort (Kopf W0–W5, Maske, Pegel, Rauschbezug; verloren: len 0) OK    71 Prüfungen, 0 Fehler
+  K5   real_128: cnt_ton je Fall = erkannte Töne; 64 FFT-Werte je Auftrag     OK    69 Prüfungen, 0 Fehler
+  K5   real_128: nicht angenommenes Ereignis: kein Auftrag, kein Paket, kein Zählerpuls OK    7 Prüfungen, 0 Fehler
+  K5   real_128: Lader geteilt: zweiter Auftraggeber bedient, Vorrang beim Zusammenstoß OK    1 Prüfungen, 0 Fehler
+  K5   real_128: Datenschlitze daneben (Nachbild am eigenen Laderanschluss): bedient, kein Fensterfehler, Wartezeit OK    273 Prüfungen, 0 Fehler
+  K5   Lauf real_390: Summenzeile PASS (Protokoll, Wachhund)                  OK    NG_TB_SIM PASS faelle=76 pakete=69 ton=69 zjobs=1 sjobs=204 prot=0 wd=0 takte=8125233, 4 s
+  K5   real_390: Ereignis angenommen bzw. übergangen (Typ 13, Tonsymbol 0/1, en, rx_en, laufender Auftrag) OK    76 Prüfungen, 0 Fehler
+  K5   real_390: Y = sat18(rshr(X, 5)) je Träger (E-T2; Fenster, Lader ohne Mischung, FFT) OK    2992 Prüfungen, 0 Fehler
+  K5   real_390: E = Yr² + Yi² und λ(E) je Träger (E-T3, E-T6)                OK    3060 Prüfungen, 0 Fehler
+  K5   real_390: Nachbarsumme SN und λ(SN) je Träger (E-T9)                   OK    2992 Prüfungen, 0 Fehler
+  K5   real_390: Abstand Δ je Träger (E-T8)                                   OK    2992 Prüfungen, 0 Fehler
+  K5   real_390: Kriterien A, N, M, erkannt, Tonnummer und Pegel je Träger (E-T9, E-T10) OK    2992 Prüfungen, 0 Fehler
+  K5   real_390: gültig, e_t, NS, F_max, λ(NS), ν, RB, ΛC, ΛN, ΛM, λmax (E-T5, E-T7, E-T9) OK    68 Prüfungen, 0 Fehler
+  K5   real_390: Rauschring (8 Worte, Platz 0 zuerst) und Annahme je Referenz (E-T4) OK    142 Prüfungen, 0 Fehler
+  K5   real_390: Paket Typ 8 Wort für Wort (Kopf W0–W5, Maske, Pegel, Rauschbezug; verloren: len 0) OK    71 Prüfungen, 0 Fehler
+  K5   real_390: cnt_ton je Fall = erkannte Töne; 64 FFT-Werte je Auftrag     OK    69 Prüfungen, 0 Fehler
+  K5   real_390: nicht angenommenes Ereignis: kein Auftrag, kein Paket, kein Zählerpuls OK    7 Prüfungen, 0 Fehler
+  K5   real_390: Lader geteilt: zweiter Auftraggeber bedient, Vorrang beim Zusammenstoß OK    1 Prüfungen, 0 Fehler
+  K5   real_390: Datenschlitze daneben (Nachbild am eigenen Laderanschluss): bedient, kein Fensterfehler, Wartezeit OK    273 Prüfungen, 0 Fehler
+  K5   Lauf stoer_128: Summenzeile PASS (Protokoll, Wachhund)                 OK    NG_TB_SIM PASS faelle=76 pakete=73 ton=69 zjobs=1104 sjobs=204 prot=0 wd=0 takte=2696068, 1 s
+  K5   stoer_128: Ereignis angenommen bzw. übergangen (Typ 13, Tonsymbol 0/1, en, rx_en, laufender Auftrag) OK    76 Prüfungen, 0 Fehler
+  K5   stoer_128: Y = sat18(rshr(X, 5)) je Träger (E-T2; Fenster, Lader ohne Mischung, FFT) OK    2992 Prüfungen, 0 Fehler
+  K5   stoer_128: E = Yr² + Yi² und λ(E) je Träger (E-T3, E-T6)               OK    3060 Prüfungen, 0 Fehler
+  K5   stoer_128: Nachbarsumme SN und λ(SN) je Träger (E-T9)                  OK    2992 Prüfungen, 0 Fehler
+  K5   stoer_128: Abstand Δ je Träger (E-T8)                                  OK    2992 Prüfungen, 0 Fehler
+  K5   stoer_128: Kriterien A, N, M, erkannt, Tonnummer und Pegel je Träger (E-T9, E-T10) OK    2992 Prüfungen, 0 Fehler
+  K5   stoer_128: gültig, e_t, NS, F_max, λ(NS), ν, RB, ΛC, ΛN, ΛM, λmax (E-T5, E-T7, E-T9) OK    68 Prüfungen, 0 Fehler
+  K5   stoer_128: Rauschring (8 Worte, Platz 0 zuerst) und Annahme je Referenz (E-T4) OK    142 Prüfungen, 0 Fehler
+  K5   stoer_128: Paket Typ 8 Wort für Wort (Kopf W0–W5, Maske, Pegel, Rauschbezug; verloren: len 0) OK    70 Prüfungen, 0 Fehler
+  K5   stoer_128: cnt_ton je Fall = erkannte Töne; 64 FFT-Werte je Auftrag    OK    69 Prüfungen, 0 Fehler
+  K5   stoer_128: nicht angenommenes Ereignis: kein Auftrag, kein Paket, kein Zählerpuls OK    7 Prüfungen, 0 Fehler
+  K5   stoer_128: Datenpakete des ersten Eingangs von ng_rxq_pack (stoer)     OK    6 Prüfungen, 0 Fehler
+  K5   stoer_128: Lader geteilt: zweiter Auftraggeber bedient, Vorrang beim Zusammenstoß OK    2 Prüfungen, 0 Fehler
+  K5   stoer_128: Datenschlitze daneben (Nachbild am eigenen Laderanschluss): bedient, kein Fensterfehler, Wartezeit OK    68 Prüfungen, 0 Fehler
+  K6   real_128: letztes Wort des Pakets Typ 8 ≤ 3000 Takte nach dem vollständigen Fenster (Naht §4.4) OK    höchstens 2017 Takte, 64 Fälle
+  K6   real_128: Tonauftrag belegt Lader und FFT ≤ 1024 Takte (Vorhalt der Datenschlitze: 8 Abtastwerte) OK    höchstens 937 Takte, 69 Aufträge
+  K6   real_390: letztes Wort des Pakets Typ 8 ≤ 3000 Takte nach dem vollständigen Fenster (Naht §4.4) OK    höchstens 2017 Takte, 64 Fälle
+  K6   real_390: Tonauftrag belegt Lader und FFT ≤ 1024 Takte (Vorhalt der Datenschlitze: 8 Abtastwerte) OK    höchstens 937 Takte, 69 Aufträge
+  K8   schlitz_ton4.hex = ton_fest Tafel 4 (gültig, Tonnummer je FFT-Platz); Amplituden wie schlitz_ton.hex OK    80 Worte
+  K8   Regel 2 in ng_ton_det.v = ton_fest (Klassengrenzen, N_STARK, Zuschläge, Vorgabe RING_REGEL = 1) OK    7 Angaben
+  K8   Vektorsatz tb/ton/vek4: Dateien = Modell mit Tafel 4 und Regel 2 (Paket, Aufnahme, Klassen, Ring, Zuschlag) OK    36 Fälle, 0 abweichend
+  K8   Fälle C3 gebaut (≤ 128, Strom ≤ 65536, Referenzen ≤ 4096)              OK    50 Fälle: 36 aus dem Vektorsatz, 14 Zusatz; 13701 Abtastwerte, 1048 Referenzen
+  K8   Abdeckung Regel 2: jede Klasse, Ablehnung, Neubeginn in beide Richtungen, erzwungener Neubeginn, n = 1 … 8, Plätze ohne Signal 0 … 8 OK    1033 Referenzen entschieden: 92 ohne Signal, 750 stark, 191 normal; 692 abgelehnt, 51 Neub
+  K8   Verilator-Bau tb_ton mit TON_FILE = schlitz_ton4.hex, REGEL = 2        OK    rc=0, 3 s
+  K8   Lauf c3_128: Summenzeile PASS (Protokoll, Wachhund)                    OK    NG_TB_SIM PASS faelle=50 pakete=49 ton=49 zjobs=1 sjobs=144 prot=0 wd=0 takte=1811076, 1 s
+  K8   c3_128: Ereignis angenommen bzw. übergangen (Typ 13, Tonsymbol 0/1, en, rx_en, laufender Auftrag) OK    50 Prüfungen, 0 Fehler
+  K8   c3_128: Y = sat18(rshr(X, 5)) je Träger (E-T2; Fenster, Lader ohne Mischung, FFT) OK    2112 Prüfungen, 0 Fehler
+  K8   c3_128: E = Yr² + Yi² und λ(E) je Träger (E-T3, E-T6)                  OK    2160 Prüfungen, 0 Fehler
+  K8   c3_128: Nachbarsumme SN und λ(SN) je Träger (E-T9)                     OK    2112 Prüfungen, 0 Fehler
+  K8   c3_128: Abstand Δ je Träger (E-T8)                                     OK    2112 Prüfungen, 0 Fehler
+  K8   c3_128: Kriterien A, N, M, erkannt, Tonnummer und Pegel je Träger (E-T9, E-T10) OK    2112 Prüfungen, 0 Fehler
+  K8   c3_128: gültig, e_t, NS, F_max, λ(NS), ν, RB, ΛC, ΛN, ΛM, λmax (E-T5, E-T7, E-T9) OK    48 Prüfungen, 0 Fehler
+  K8   c3_128: Rauschring (8 Worte, Platz 0 zuerst) und Annahme je Referenz (E-T4) OK    96 Prüfungen, 0 Fehler
+  K8   c3_128: Paket Typ 8 Wort für Wort (Kopf W0–W5, Maske, Pegel, Rauschbezug; verloren: len 0) OK    51 Prüfungen, 0 Fehler
+  K8   c3_128: cnt_ton je Fall = erkannte Töne; 64 FFT-Werte je Auftrag       OK    49 Prüfungen, 0 Fehler
+  K8   c3_128: nicht angenommenes Ereignis: kein Auftrag, kein Paket, kein Zählerpuls OK    1 Prüfungen, 0 Fehler
+  K8   c3_128: Lader geteilt: zweiter Auftraggeber bedient, Vorrang beim Zusammenstoß OK    1 Prüfungen, 0 Fehler
+  K8   c3_128: Datenschlitze daneben (Nachbild am eigenen Laderanschluss): bedient, kein Fensterfehler, Wartezeit OK    192 Prüfungen, 0 Fehler
+  K8   c3_128: Regel 2 je Referenz: Klasse (ohne Signal, stark), Neubeginn, Art des Rings, Zähler, n; Merker „ohne Signal“ je Ringplatz (E-T11 … E-T13) OK    96 Prüfungen, 0 Fehler
+  K8   c3_128: letztes Wort des Pakets Typ 8 ≤ 3000 Takte nach dem vollständigen Fenster (Naht §4.4) OK    höchstens 2017 Takte, 47 Fälle
+  K8   Lauf c3_390: Summenzeile PASS (Protokoll, Wachhund)                    OK    NG_TB_SIM PASS faelle=50 pakete=49 ton=49 zjobs=1 sjobs=144 prot=0 wd=0 takte=5405010, 3 s
+  K8   c3_390: Ereignis angenommen bzw. übergangen (Typ 13, Tonsymbol 0/1, en, rx_en, laufender Auftrag) OK    50 Prüfungen, 0 Fehler
+  K8   c3_390: Y = sat18(rshr(X, 5)) je Träger (E-T2; Fenster, Lader ohne Mischung, FFT) OK    2112 Prüfungen, 0 Fehler
+  K8   c3_390: E = Yr² + Yi² und λ(E) je Träger (E-T3, E-T6)                  OK    2160 Prüfungen, 0 Fehler
+  K8   c3_390: Nachbarsumme SN und λ(SN) je Träger (E-T9)                     OK    2112 Prüfungen, 0 Fehler
+  K8   c3_390: Abstand Δ je Träger (E-T8)                                     OK    2112 Prüfungen, 0 Fehler
+  K8   c3_390: Kriterien A, N, M, erkannt, Tonnummer und Pegel je Träger (E-T9, E-T10) OK    2112 Prüfungen, 0 Fehler
+  K8   c3_390: gültig, e_t, NS, F_max, λ(NS), ν, RB, ΛC, ΛN, ΛM, λmax (E-T5, E-T7, E-T9) OK    48 Prüfungen, 0 Fehler
+  K8   c3_390: Rauschring (8 Worte, Platz 0 zuerst) und Annahme je Referenz (E-T4) OK    96 Prüfungen, 0 Fehler
+  K8   c3_390: Paket Typ 8 Wort für Wort (Kopf W0–W5, Maske, Pegel, Rauschbezug; verloren: len 0) OK    51 Prüfungen, 0 Fehler
+  K8   c3_390: cnt_ton je Fall = erkannte Töne; 64 FFT-Werte je Auftrag       OK    49 Prüfungen, 0 Fehler
+  K8   c3_390: nicht angenommenes Ereignis: kein Auftrag, kein Paket, kein Zählerpuls OK    1 Prüfungen, 0 Fehler
+  K8   c3_390: Lader geteilt: zweiter Auftraggeber bedient, Vorrang beim Zusammenstoß OK    1 Prüfungen, 0 Fehler
+  K8   c3_390: Datenschlitze daneben (Nachbild am eigenen Laderanschluss): bedient, kein Fensterfehler, Wartezeit OK    192 Prüfungen, 0 Fehler
+  K8   c3_390: Regel 2 je Referenz: Klasse (ohne Signal, stark), Neubeginn, Art des Rings, Zähler, n; Merker „ohne Signal“ je Ringplatz (E-T11 … E-T13) OK    96 Prüfungen, 0 Fehler
+  K8   c3_390: letztes Wort des Pakets Typ 8 ≤ 3000 Takte nach dem vollständigen Fenster (Naht §4.4) OK    höchstens 2017 Takte, 47 Fälle
+  K8   Lauf c3_stoer: Summenzeile PASS (Protokoll, Wachhund)                  OK    NG_TB_SIM PASS faelle=50 pakete=53 ton=49 zjobs=753 sjobs=144 prot=0 wd=0 takte=1811076, 1 s
+  K8   c3_stoer: Ereignis angenommen bzw. übergangen (Typ 13, Tonsymbol 0/1, en, rx_en, laufender Auftrag) OK    50 Prüfungen, 0 Fehler
+  K8   c3_stoer: Y = sat18(rshr(X, 5)) je Träger (E-T2; Fenster, Lader ohne Mischung, FFT) OK    2112 Prüfungen, 0 Fehler
+  K8   c3_stoer: E = Yr² + Yi² und λ(E) je Träger (E-T3, E-T6)                OK    2160 Prüfungen, 0 Fehler
+  K8   c3_stoer: Nachbarsumme SN und λ(SN) je Träger (E-T9)                   OK    2112 Prüfungen, 0 Fehler
+  K8   c3_stoer: Abstand Δ je Träger (E-T8)                                   OK    2112 Prüfungen, 0 Fehler
+  K8   c3_stoer: Kriterien A, N, M, erkannt, Tonnummer und Pegel je Träger (E-T9, E-T10) OK    2112 Prüfungen, 0 Fehler
+  K8   c3_stoer: gültig, e_t, NS, F_max, λ(NS), ν, RB, ΛC, ΛN, ΛM, λmax (E-T5, E-T7, E-T9) OK    48 Prüfungen, 0 Fehler
+  K8   c3_stoer: Rauschring (8 Worte, Platz 0 zuerst) und Annahme je Referenz (E-T4) OK    96 Prüfungen, 0 Fehler
+  K8   c3_stoer: Paket Typ 8 Wort für Wort (Kopf W0–W5, Maske, Pegel, Rauschbezug; verloren: len 0) OK    50 Prüfungen, 0 Fehler
+  K8   c3_stoer: cnt_ton je Fall = erkannte Töne; 64 FFT-Werte je Auftrag     OK    49 Prüfungen, 0 Fehler
+  K8   c3_stoer: nicht angenommenes Ereignis: kein Auftrag, kein Paket, kein Zählerpuls OK    1 Prüfungen, 0 Fehler
+  K8   c3_stoer: Datenpakete des ersten Eingangs von ng_rxq_pack (stoer)      OK    6 Prüfungen, 0 Fehler
+  K8   c3_stoer: Lader geteilt: zweiter Auftraggeber bedient, Vorrang beim Zusammenstoß OK    2 Prüfungen, 0 Fehler
+  K8   c3_stoer: Datenschlitze daneben (Nachbild am eigenen Laderanschluss): bedient, kein Fensterfehler, Wartezeit OK    48 Prüfungen, 0 Fehler
+  K8   c3_stoer: Regel 2 je Referenz: Klasse (ohne Signal, stark), Neubeginn, Art des Rings, Zähler, n; Merker „ohne Signal“ je Ringplatz (E-T11 … E-T13) OK    96 Prüfungen, 0 Fehler
+  K7   Mutanten-Anker: jeder genau einmal in ng_ton_det.v (55 Mutanten)       OK    
+  K7   Mutante fensterende erkannt                                            OK    real_128: PASS, Vergleichsfehler 13198 (y 2905, e 2905, nachbar 2906, delta 2887, anm 1461, schwellen 58, paket 65, zaehler 11) (Bau 6 s)
+  K7   Mutante y_rundung erkannt                                              OK    real_128: PASS, Vergleichsfehler 449 (y 100, e 100, nachbar 188, delta 61) (Bau 7 s)
+  K7   Mutante y_schiebung erkannt                                            OK    real_128: PASS, Vergleichsfehler 13987 (y 2985, e 2985, nachbar 2991, delta 2870, anm 1973, schwellen 67, paket 65, zaehler 51) (Bau 6 s)
+  K7   Mutante e_kreuzprodukt erkannt                                         OK    real_128: PASS, Vergleichsfehler 11405 (e 2896, nachbar 2905, delta 2895, anm 2514, schwellen 67, paket 65, zaehler 63) (Bau 6 s)
+  K7   Mutante e_ohne_summe erkannt                                           OK    real_128: PASS, Vergleichsfehler 10427 (e 2902, nachbar 2906, delta 2849, anm 1621, schwellen 67, paket 63, zaehler 19) (Bau 6 s)
+  K7   Mutante et_fehlt erkannt                                               OK    real_128: PASS, Vergleichsfehler 4814 (delta 2508, anm 2145, schwellen 59, paket 56, zaehler 46) (Bau 6 s)
+  K7   Mutante log_nullen erkannt                                             OK    real_128: PASS, Vergleichsfehler 10232 (e 2905, nachbar 2906, delta 2930, anm 1280, schwellen 68, ring 66, paket 66, zaehler 11) (Bau 6 s)
+  K7   Mutante log_grobschieber erkannt                                       OK    real_128: PASS, Vergleichsfehler 8496 (e 1922, nachbar 2201, delta 2907, anm 1317, schwellen 65, ring 10, paket 65, zaehler 9) (Bau 6 s)
+  K7   Mutante log_rundung erkannt                                            OK    real_128: PASS, Vergleichsfehler 4346 (e 1278, nachbar 1368, delta 1595, anm 21, schwellen 46, ring 1, paket 37) (Bau 6 s)
+  K7   Mutante log_ueberlauf erkannt                                          OK    real_128: PASS, Vergleichsfehler 13 (e 3, nachbar 3, delta 3, anm 1, schwellen 1, ring 1, paket 1) (Bau 6 s)
+  K7   Mutante log_tafel erkannt                                              OK    real_128: PASS, Vergleichsfehler 25 (e 5, nachbar 10, delta 5, schwellen 5) (Bau 6 s)
+  K7   Mutante log_null erkannt                                               OK    real_128: PASS, Vergleichsfehler 354 (e 87, nachbar 86, delta 87, anm 88, schwellen 2, paket 2, zaehler 2) (Bau 6 s)
+  K7   Mutante ring_m_klein erkannt                                           OK    real_128: PASS, Vergleichsfehler 4 (schwellen 1, ring 2, paket 1) (Bau 6 s)
+  K7   Mutante ring_x erkannt                                                 OK    real_128: PASS, Vergleichsfehler 4992 (delta 2860, anm 1895, schwellen 65, ring 73, paket 65, zaehler 34) (Bau 6 s)
+  K7   Mutante ring_annahme erkannt                                           OK    real_128: PASS, Vergleichsfehler 277 (delta 220, anm 34, schwellen 5, ring 13, paket 5) (Bau 6 s)
+  K7   Mutante ring_erste_fuellt erkannt                                      OK    real_128: PASS, Vergleichsfehler 4138 (delta 2552, anm 1310, schwellen 58, ring 107, paket 58, zaehler 53) (Bau 6 s)
+  K7   Mutante ring_fmax erkannt                                              OK    real_128: PASS, Vergleichsfehler 5917 (delta 2860, anm 2860, schwellen 66, ring 15, paket 66, zaehler 50) (Bau 6 s)
+  K7   Mutante ring_schiebung_16 erkannt                                      OK    real_128: PASS, Vergleichsfehler 46 (delta 44, schwellen 1, paket 1) (Bau 6 s)
+  K7   Mutante ring_dicht erkannt                                             OK    real_128: PASS, Vergleichsfehler 91 (delta 44, anm 44, schwellen 1, ring 1, paket 1) (Bau 6 s)
+  K7   Mutante ring_en erkannt                                                OK    real_128: PASS, Vergleichsfehler 4328 (delta 2640, anm 1398, schwellen 61, ring 115, paket 60, zaehler 54) (Bau 6 s)
+  K7   Mutante schnappschuss erkannt                                          OK    real_128: PASS, Vergleichsfehler 191 (delta 132, anm 50, schwellen 3, ring 3, paket 3) (Bau 6 s)
+  K7   Mutante nu_kn erkannt                                                  OK    real_128: PASS, Vergleichsfehler 2988 (delta 2860, anm 36, schwellen 65, paket 27) (Bau 6 s)
+  K7   Mutante nu_min erkannt                                                 OK    real_128: PASS, Vergleichsfehler 139 (delta 132, anm 4, schwellen 3) (Bau 6 s)
+  K7   Mutante nu_et erkannt                                                  OK    real_128: PASS, Vergleichsfehler 4522 (delta 2508, anm 1863, schwellen 57, paket 55, zaehler 39) (Bau 6 s)
+  K7   Mutante rb_konstante erkannt                                           OK    real_128: PASS, Vergleichsfehler 132 (schwellen 66, paket 66) (Bau 6 s)
+  K7   Mutante lc_konstante erkannt                                           OK    real_128: PASS, Vergleichsfehler 68 (schwellen 68) (Bau 6 s)
+  K7   Mutante kdb erkannt                                                    OK    real_128: PASS, Vergleichsfehler 16 (schwellen 16) (Bau 6 s)
+  K7   Mutante ln_rundung erkannt                                             OK    real_128: PASS, Vergleichsfehler 59 (schwellen 59) (Bau 6 s)
+  K7   Mutanten-Anker: jeder genau einmal in ng_ton_det.v (55 Mutanten)       OK    
+  K7   Mutante xn_xm erkannt                                                  OK    real_128: PASS, Vergleichsfehler 292 (anm 214, schwellen 64, paket 7, zaehler 7) (Bau 6 s)
+  K7   Mutante krit_a erkannt                                                 OK    real_128: PASS, Vergleichsfehler 1186 (anm 1088, paket 49, zaehler 49) (Bau 6 s)
+  K7   Mutante krit_n erkannt                                                 OK    real_128: PASS, Vergleichsfehler 273 (anm 259, paket 7, zaehler 7) (Bau 6 s)
+  K7   Mutante krit_m erkannt                                                 OK    real_128: PASS, Vergleichsfehler 949 (anm 935, paket 7, zaehler 7) (Bau 6 s)
+  K7   Mutante nachbar_platz erkannt                                          OK    real_128: PASS, Vergleichsfehler 3028 (nachbar 2840, anm 177, paket 6, zaehler 5) (Bau 6 s)
+  K7   Mutante ohne_gueltig erkannt                                           OK    real_128: PASS, Vergleichsfehler 31 (anm 27, paket 2, zaehler 2) (Bau 6 s)
+  K7   Mutante kp erkannt                                                     OK    real_128: PASS, Vergleichsfehler 26 (anm 18, paket 8) (Bau 6 s)
+  K7   Mutante pegel_rundung erkannt                                          OK    real_128: PASS, Vergleichsfehler 799 (anm 735, paket 64) (Bau 6 s)
+  K7   Mutante pegel_klemme erkannt                                           OK    real_128: PASS, Vergleichsfehler 1468 (anm 1409, paket 59) (Bau 6 s)
+  K7   Mutante masken_index erkannt                                           OK    real_128: PASS, Vergleichsfehler 60 (paket 60) (Bau 6 s)
+  K7   Mutante pegel_adresse erkannt                                          OK    real_128: PASS, Vergleichsfehler 64 (paket 64) (Bau 6 s)
+  K7   Mutante rb_bytefolge erkannt                                           OK    real_128: PASS, Vergleichsfehler 66 (paket 66) (Bau 6 s)
+  K7   Mutante its erkannt                                                    OK    real_128: PASS, Vergleichsfehler 60 (paket 60) (Bau 6 s)
+  K7   Mutante zaehlerpuls erkannt                                            OK    real_128: PASS, Vergleichsfehler 60 (zaehler 60) (Bau 6 s)
+  K7   Mutante tonsymbol erkannt                                              OK    real_128: PASS, Vergleichsfehler 34 (paket 34) (Bau 6 s)
+  K7   Mutante ereignis_slot erkannt                                          OK    real_128: PASS, Vergleichsfehler 14 (ereignis 2, paket 10, still 2) (Bau 6 s)
+  K7   Mutante ereignis_typ erkannt                                           OK    real_128: PASS, Vergleichsfehler 14 (ereignis 2, paket 10, still 2) (Bau 6 s)
+  K7   Mutante ereignis_rx_en erkannt                                         OK    real_128: PASS, Vergleichsfehler 13 (ereignis 1, paket 11, still 1) (Bau 6 s)
+  K7   Mutante verloren_len erkannt                                           OK    real_128: FAIL, Vergleichsfehler 3402 (ereignis 15, y 660, e 675, nachbar 660, delta 660, anm 660, schwellen 15, ring 15, paket 17, zaehler 15, still 7, lader 1, schlitz 2) (Bau 6 s)
+  K7   Mutante verloren_w5 erkannt                                            OK    real_128: PASS, Vergleichsfehler 1 (paket 1) (Bau 6 s)
+  K7   Mutante verloren_w3 erkannt                                            OK    real_128: PASS, Vergleichsfehler 1 (paket 1) (Bau 6 s)
+  K7   Mutante verloren_rechnet erkannt                                       OK    real_128: PASS, Vergleichsfehler 1 (zaehler 1) (Bau 6 s)
+  K7   Mutante ok_ohne_ton erkannt                                            OK    real_128: PASS, Vergleichsfehler 8 (paket 8) (Bau 6 s)
+  K7   Mutante ring_wartet_nicht erkannt                                      OK    real_128: PASS, Vergleichsfehler 131 (delta 88, anm 35, schwellen 3, ring 2, paket 2, zaehler 1) (Bau 6 s)
+  K7   Mutante fenster_einschwingen erkannt                                   OK    real_128: PASS, Vergleichsfehler 14395 (ereignis 1, y 2816, e 2880, nachbar 2816, delta 2816, anm 2816, schwellen 64, ring 62, paket 67, zaehler 57) (Bau 6 s)
+  K7   Mutante fenster_vorzeichen erkannt                                     OK    real_128: PASS, Vergleichsfehler 225 (y 44, e 45, nachbar 44, delta 44, anm 44, schwellen 1, ring 1, paket 1, zaehler 1) (Bau 6 s)
+  K7   Mutante fenster_nach_reset erkannt                                     OK    real_128: PASS, Vergleichsfehler 224 (y 44, e 45, nachbar 44, delta 44, anm 44, schwellen 1, ring 1, paket 1) (Bau 6 s)
+
+Läufe (Summenzeilen des Prüfstands)
+  real_128: NG_TB_SIM PASS faelle=76 pakete=69 ton=69 zjobs=1 sjobs=204 prot=0 wd=0 takte=2696068
+  real_390: NG_TB_SIM PASS faelle=76 pakete=69 ton=69 zjobs=1 sjobs=204 prot=0 wd=0 takte=8125233
+  stoer_128: NG_TB_SIM PASS faelle=76 pakete=73 ton=69 zjobs=1104 sjobs=204 prot=0 wd=0 takte=2696068
+  c3_128: NG_TB_SIM PASS faelle=50 pakete=49 ton=49 zjobs=1 sjobs=144 prot=0 wd=0 takte=1811076
+  c3_390: NG_TB_SIM PASS faelle=50 pakete=49 ton=49 zjobs=1 sjobs=144 prot=0 wd=0 takte=5405010
+  c3_stoer: NG_TB_SIM PASS faelle=50 pakete=53 ton=49 zjobs=753 sjobs=144 prot=0 wd=0 takte=1811076
+
+Fälle (Reihenfolge im Lauf)
+    0 ton_000 rauschen [Ereignis vor dem ersten Abtastwert]          T1 Paket
+    1 ton_001 ein_ton_20dB                                           T2 Paket
+    2 ton_002 fuenf_toene_5dB_100Hz                                  T1 Paket
+    3 ton_003 zwei_sender_30dB_100Hz                                 T2 Paket
+    4 ton_004 raender_und_mitte                                      T1 Paket
+    5 ton_005 leck_nachbar_300Hz                                     T2 Paket
+    6 ton_006 vollausschlag                                          T1 Paket
+    7 ton_007 nullfenster                                            T2 Paket
+    8 ton_008 kein_bezug                                             T1 Paket
+    9 ton_009 register_c255_aus                                      T2 Paket
+   10 ton_010 register_null                                          T1 Paket
+   11 ton_011 bezugsfolge_spreizung                                  T2 Paket
+   12 ton_012 zufall_0                                               T1 Paket
+   13 ton_013 zufall_1                                               T2 Paket
+   14 ton_014 zufall_2                                               T1 Paket
+   15 ton_015 zufall_3                                               T2 Paket
+   16 ton_016 zufall_4                                               T1 Paket
+   17 ton_017 zufall_5                                               T2 Paket
+   18 ton_018 zufall_6                                               T1 Paket
+   19 ton_019 zufall_7                                               T2 Paket
+   20 ton_020 zufall_8                                               T1 Paket
+   21 ton_021 zufall_9                                               T2 Paket
+   22 ton_022 zufall_10                                              T1 Paket
+   23 ton_023 zufall_11                                              T2 Paket
+   24 ton_024 zufall_12                                              T1 Paket
+   25 ton_025 zufall_13                                              T2 Paket
+   26 ton_026 zufall_14                                              T1 Paket
+   27 ton_027 zufall_15                                              T2 Paket
+   28 ton_028 t2_E_naht11_4 (Töne 0,4,6,22)                          T1 Paket
+   29 ton_029 t2_E_nur_d3 (Ton 6)                                    T2 Paket
+   30 ton_030 t2_B_alle_ok_sr (Ton 1)                                T1 Paket
+   31 ton_031 t2_B_d1_falsch_sr (Ton 22)                             T2 Paket
+   32 ton_032 t2_B_d1_falsch_ohne_sr (leer)                          T1 Paket
+   33 ton_033 t1_F_d1 (Ton 2)                                        T2 Paket
+   34 ton_034 t1_F_alle_ok_sr (Ton 1)                                T1 Paket
+   35 ton_035 t1_F_teil_sr (Ton 25)                                  T2 Paket
+   36 ton_036 t1_EB_sr_t1 (Ton 40)                                   T1 Paket
+   37 ton_037 t2_aus (kein Sender)                                   T2 Paket
+   38 ton_038 eine_referenz_mit_signal (+10 dB, füllt den Ring)      T1 Paket
+   39 ton_039 acht_referenzen_strecke (±8 dB, ±100 Hz, Zeitlage)     T2 Paket
+   40 ton_040 referenzen_mit_luecken (3 von 9 ohne Signal)           T1 Paket
+   41 ton_041 starke_referenzen_40dB_100Hz                           T2 Paket
+   42 ton_042 zwei_ue_E_und_B (+3 dB, ±100 Hz)                       T1 Paket
+   43 ton_043 strecke_heute (Töne 0,4,6,22, −9/8, +81 Hz, +7 dB)     T2 Paket
+   44 ton_044 strecke_heute_schwach (Ton 2, +2/8, −97 Hz, −8 dB)     T1 Paket
+   45 folge_t1 (8 Referenzen, Ton 2)                                 T1 Paket
+   46 folge_t2 (Ring läuft weiter, Referenz ohne Signal)             T2 Paket
+   47 spaet_0 (Referenz im Takt von t_fft_done zählt)                T2 Paket
+   48 spaet_1 (Referenz einen Takt danach zählt noch nicht)          T1 Paket
+   49 nach_spaet (die späte Referenz steht jetzt im Ring)            T2 Paket
+   50 dicht (16 Referenzen im Abstand von 3 Takten)                  T1 Paket
+   51 annahme_grenze (PG = 2^21 − 1 angenommen, 2^21 − 2^12 abgelehn T2 Paket
+   52 eine_referenz (ohne Signal, füllt den leeren Ring)             T1 Paket
+   53 verloren (Fensterende 300 Abtastwerte vor dem Ereignis)        T2 verloren
+   54 ereignis_spaet (150 Abtastwerte nach dem Symbolbeginn)         T1 Paket
+   55 zweites_ereignis_700 (übergangen)                              T2 Paket
+   56 zweites_ereignis_9600 (übergangen)                             T1 Paket
+   57 zusammenstoss (zweiter Auftraggeber im selben Takt)            T2 Paket
+   58 still_en_0                                                     T1 Stille
+   59 nach_en_0 (Ring leer: Paket ohne Rauschbezug)                  T2 Paket
+   60 still_rx_en_0                                                  T1 Stille
+   61 nach_rx_en_0 (die Referenz von eben zählt)                     T2 Paket
+   62 still_Typ 11                                                   T1 Stille
+   63 still_Typ 12                                                   T1 Stille
+   64 still_Typ 14                                                   T2 Stille
+   65 still_Tonsymbol 2                                              –  Stille
+   66 still_Tonsymbol 3                                              –  Stille
+   67 spaet_300 (Referenz im Durchgang A wartet die Rechnung ab)     T2 Paket
+   68 spaet_700 (Referenz im Durchgang B wartet die Rechnung ab)     T1 Paket
+   69 nach_spaet_700 (beide späten Referenzen stehen im Ring)        T2 Paket
+   70 pegel_hoechst (Vollausschlag, ν an der Klemme −512 bei gültige T1 Paket
+   71 t1_rauschfrei_a (T1 zwischen U0 und U1 eines Senders, 0 Hz, oh T1 Paket
+   72 t1_rauschfrei_b (T1 zwischen U0 und U1 eines Senders, 97 Hz, o T1 Paket
+   73 t1_rauschfrei_c (T1 zwischen U0 und U1 eines Senders, 0 Hz, oh T1 Paket
+   74 nachbar_stoss_ton (Tonauftrag läuft, Rohfenster des Schlitzes  T1 Paket
+   75 nachbar_stoss_schlitz (Rohfenster läuft, Tonauftrag wartet, da T2 Paket
+
+Fälle C3.25 (Läufe c3_*: Tontafel 4, Ring nach Regel 2; Reihenfolge im Lauf)
+    0 ton_000 t4_rauschen                                                        T1 Paket
+    1 ton_001 t4_ein_ton_20dB                                                    T2 Paket
+    2 ton_002 t4_fuenf_toene_5dB_100Hz                                           T1 Paket
+    3 ton_003 t4_quittungspaar_30dB_100Hz                                        T2 Paket
+    4 ton_004 t4_raender_und_mitte                                               T1 Paket
+    5 ton_005 t4_zwei_sender_sr_und_b                                            T2 Paket
+    6 ton_006 t4_art_f_ton_3                                                     T1 Paket
+    7 ton_007 r2_kein_bezug                                                      T2 Paket
+    8 ton_008 r2_erste_ohne_signal                                               T1 Paket
+    9 ton_009 r2_erste_normal                                                    T2 Paket
+   10 ton_010 r2_erste_stark                                                     T1 Paket
+   11 ton_011 r2_drei_referenzen                                                 T2 Paket
+   12 ton_012 r2_gemischt_ohne_und_normal                                        T1 Paket
+   13 ton_013 r2_acht_ohne_signal                                                T2 Paket
+   14 ton_014 r2_sieben_referenzen                                               T1 Paket
+   15 ton_015 r2_viele_referenzen                                                T2 Paket
+   16 ton_016 r2_pegelsprung_1                                                   T1 Paket
+   17 ton_017 r2_pegelsprung_3                                                   T2 Paket
+   18 ton_018 r2_pegelsprung_8                                                   T1 Paket
+   19 ton_019 r2_sprung_auf_ohne_signal                                          T2 Paket
+   20 ton_020 r2_schwach_neben_stark                                             T1 Paket
+   21 ton_021 r2_stark_zuerst_dann_schwach                                       T2 Paket
+   22 ton_022 r2_stark_abgelehnt_127                                             T1 Paket
+   23 ton_023 r2_stark_erzwungen_128                                             T2 Paket
+   24 ton_024 r2_stark_erzwungen_131                                             T1 Paket
+   25 ton_025 r2_zaehler_beginnt_neu                                             T2 Paket
+   26 ton_026 r2_klassengrenzen                                                  T1 Paket
+   27 ton_027 r2_spreizung                                                       T2 Paket
+   28 ton_028 zufall_c3_0                                                        T1 Paket
+   29 ton_029 zufall_c3_1                                                        T2 Paket
+   30 ton_030 zufall_c3_2                                                        T1 Paket
+   31 ton_031 zufall_c3_3                                                        T2 Paket
+   32 ton_032 zufall_c3_4                                                        T1 Paket
+   33 ton_033 zufall_c3_5                                                        T2 Paket
+   34 ton_034 zufall_c3_6                                                        T1 Paket
+   35 ton_035 zufall_c3_7                                                        T2 Paket
+   36 c3_folge_stark (8 starke Referenzen, vier starke Töne)                     T1 Paket
+   37 c3_sprung_ohne_neue (Pegelsprung −36 dB, Ring noch aus starken: Töne bei 4 T2 Paket
+   38 c3_sprung_spaet_0 (erste schwache Referenz im Takt von t_fft_done: Neubegi T1 Paket
+   39 c3_nach_sprung (zwei weitere schwache Referenzen)                          T2 Paket
+   40 c3_stark_dazwischen (drei starke abgelehnt, eine ohne Signal rückt ein)    T1 Paket
+   41 c3_spaet_1_stark (starke Referenz einen Takt nach t_fft_done: abgelehnt, z T2 Paket
+   42 c3_spaet_500 (schwache Referenz mitten in der Rechnung wartet)             T1 Paket
+   43 c3_dicht (16 Referenzen im Abstand von 3 Takten, starke und schwache gemis T2 Paket
+   44 c3_zusammenstoss (zweiter Auftraggeber im selben Takt)                     T1 Paket
+   45 c3_still_en_0                                                              T2 Stille
+   46 c3_nach_en_0 (Ring leer: Paket ohne Rauschbezug)                           T1 Paket
+   47 c3_stark_nach_en_0 (starke Referenz füllt den leeren Ring, weitere starke  T2 Paket
+   48 c3_verloren (Fensterende 300 Abtastwerte vor dem Ereignis)                 T1 verloren
+   49 c3_nach_verloren (die Referenz von eben hat neu begonnen)                  T2 Paket
+
+Abdeckung der Regel 2 (aus den Sollwerten von ton_fest)
+  1033 Referenzen entschieden: 92 ohne Signal, 750 stark, 191 normal; 692 abgelehnt, 51 Neubeginne (davon 2 erzwungen nach 128 starken in Folge)
+  Ringe beim Tonsymbol: n = [0, 1, 2, 3, 4, 5, 6, 7, 8]; Plätze ohne Signal [0, 1, 2, 3, 4, 6, 8]; Ring aus starken Referenzen in 6 Fällen
+
+Abdeckung des Fallsatzes (aus den Sollwerten von ton_fest; der Vergleich Fall für Fall steht oben)
+  68 Fälle mit gerechnetem Paket, davon 2 mit gültig = 0 (Paket 52 × 0)
+  Ring aus weniger als 8 angenommenen Referenzen: 21 Fälle; abgelehnte Referenzen: 10 in 6 Fällen; Spreizung der F im Ring ≥ 16: 1 Fälle
+  Pegel an der unteren Begrenzung (Wert < 0 → Byte 0): 1409 Träger, davon genau −1: 107; Wert genau 0: 85
+  höchstes Pegelbyte in einem Paket: 205; obere Begrenzung 255 nicht erreichbar (höchstens 229 bei E < 2^36 und ν ≥ -512)
+  Rauschpegel an der Klemme ν = -512 bei gültigem Ring: 1 Fälle; e_t = 0,1,2,3,4,5,7,14; bis 32 Töne je Symbol
+
+Befund T1 ohne Rauschen (Bericht C2.11: falsche Töne in T1 der rauschfreien Zusatzprobe). Das Modell ton_fest meldet
+in einem leeren T1 zwischen dem letzten Datensymbol von U0 und dem Referenzsymbol von U1 desselben Senders ohne Rauschen selbst
+Töne (Auslauf des Sendetiefpasses über einem Rauschbezug, der nur aus Rundung und Lecken besteht); das RTL liefert dieselben
+Pakete Bit für Bit (Fälle t1_rauschfrei_*, Prüfpunkte K5). Kein Fehler der Tonerkennung; Abhilfe ist die Pegelprobe der MAC (Naht §10 H17).
+  t1_rauschfrei_a: 8 Töne [0, 7, 10, 17, 20, 27, 34, 37], Pegelbytes [28, 19, 25, 26, 19, 29, 22, 21] (0,5 dB), e_t 5, ν 4180, Fensterenergie E[37:22] = 0
+  t1_rauschfrei_b: 14 Töne [0, 3, 7, 10, 14, 17, 20, 24, 27, 30, 31, 34, 37, 41], Pegelbytes [34, 21, 24, 27, 20, 30, 22, 23, 30, 19, 18, 26, 24, 21] (0,5 dB), e_t 5, ν 4085, Fensterenergie E[37:22] = 0
+  t1_rauschfrei_c: 1 Töne [0], Pegelbytes [26] (0,5 dB), e_t 5, ν 4278, Fensterenergie E[37:22] = 0
+  Modell allein, 20 Startwerte, Es/N0 90 dB, Ablage  0 Hz: 17 Symbole mit Tönen, höchstens 14 Töne je Symbol, Pegelbytes 18 … 36
+  Modell allein, 20 Startwerte, Es/N0 90 dB, Ablage 97 Hz: 15 Symbole mit Tönen, höchstens 14 Töne je Symbol, Pegelbytes 18 … 36
+  Modell allein, 20 Startwerte, Es/N0 34 dB, Ablage  0 Hz:  3 Symbole mit Tönen, höchstens  2 Töne je Symbol, Pegelbytes 19 … 24
+  Modell allein, 20 Startwerte, Es/N0 34 dB, Ablage 97 Hz:  5 Symbole mit Tönen, höchstens  2 Töne je Symbol, Pegelbytes 18 … 24
+  Modell allein, 20 Startwerte, Es/N0 20 dB, Ablage  0 Hz:  1 Symbole mit Tönen, höchstens  1 Töne je Symbol, Pegelbytes 18 … 18
+  Modell allein, 20 Startwerte, Es/N0 20 dB, Ablage 97 Hz:  1 Symbole mit Tönen, höchstens  1 Töne je Symbol, Pegelbytes 18 … 18
+
+Zeiten (Takte bei 100 MHz)
+  Lauf real_128 (Lader und Paketbau frei):
+    Fenster vollständig → t_ld_valid               3 …     3 Takte (64 Fälle)
+    t_ld_valid → t_ld_ready                        2 …     2 Takte (64 Fälle)
+    t_ld_ready → t_ld_done                       454 …   454 Takte (64 Fälle)
+    t_ld_ready → t_fft_done                      937 …   937 Takte (64 Fälle)
+    Fenster vollständig → t_fft_done             942 …   942 Takte (64 Fälle)
+    t_fft_done → k_req (Rechnung)                840 …   880 Takte (64 Fälle)
+    k_req → k_start                                0 …     0 Takte (64 Fälle)
+    k_start → letztes Paketwort                  195 …   195 Takte (64 Fälle)
+    Fenster vollständig → letztes Paketwort     1977 …  2017 Takte (64 Fälle)
+    Schlitz-Nachbild: Anforderung → Annahme        1 …   935 Takte (204 Aufträge)
+    Schlitz-Nachbild: Fenster vollst. → Annahme     5 …   944 Takte (136 Aufträge)
+  Lauf real_390 (Lader und Paketbau frei):
+    Fenster vollständig → t_ld_valid               3 …     3 Takte (64 Fälle)
+    t_ld_valid → t_ld_ready                        2 …     2 Takte (64 Fälle)
+    t_ld_ready → t_ld_done                       454 …   454 Takte (64 Fälle)
+    t_ld_ready → t_fft_done                      937 …   937 Takte (64 Fälle)
+    Fenster vollständig → t_fft_done             942 …   942 Takte (64 Fälle)
+    t_fft_done → k_req (Rechnung)                840 …   880 Takte (64 Fälle)
+    k_req → k_start                                0 …     0 Takte (64 Fälle)
+    k_start → letztes Paketwort                  195 …   195 Takte (64 Fälle)
+    Fenster vollständig → letztes Paketwort     1977 …  2017 Takte (64 Fälle)
+    Schlitz-Nachbild: Anforderung → Annahme        1 …   935 Takte (204 Aufträge)
+    Schlitz-Nachbild: Fenster vollst. → Annahme     5 …   944 Takte (136 Aufträge)
+  Lauf stoer_128 (zweiter Auftraggeber, Datenpakete, wr_ready zufällig – nur gemessen):
+    Fenster vollständig → t_ld_valid               3 …     3 Takte (32 Fälle)
+    t_ld_valid → t_ld_ready                        2 …   794 Takte (32 Fälle)
+    t_ld_ready → t_ld_done                       454 …   454 Takte (32 Fälle)
+    t_ld_ready → t_fft_done                      937 …   937 Takte (32 Fälle)
+    Fenster vollständig → t_fft_done             942 …  1734 Takte (32 Fälle)
+    t_fft_done → k_req (Rechnung)                840 …   880 Takte (32 Fälle)
+    k_req → k_start                                0 …  1535 Takte (32 Fälle)
+    k_start → letztes Paketwort                  195 …   201 Takte (32 Fälle)
+    Fenster vollständig → letztes Paketwort     1978 …  3515 Takte (32 Fälle)
+    Schlitz-Nachbild: Anforderung → Annahme        1 …   935 Takte (204 Aufträge)
+    Schlitz-Nachbild: Fenster vollst. → Annahme     5 …   944 Takte (136 Aufträge)
+  Lauf c3_128 (Tafel 4, Regel 2):
+    Fenster vollständig → t_ld_valid               3 …     3 Takte (47 Fälle)
+    t_ld_valid → t_ld_ready                        2 …     2 Takte (47 Fälle)
+    t_ld_ready → t_ld_done                       454 …   454 Takte (47 Fälle)
+    t_ld_ready → t_fft_done                      937 …   937 Takte (47 Fälle)
+    Fenster vollständig → t_fft_done             942 …   942 Takte (47 Fälle)
+    t_fft_done → k_req (Rechnung)                840 …   880 Takte (47 Fälle)
+    k_req → k_start                                0 …     0 Takte (47 Fälle)
+    k_start → letztes Paketwort                  195 …   195 Takte (47 Fälle)
+    Fenster vollständig → letztes Paketwort     1977 …  2017 Takte (47 Fälle)
+  Lauf c3_390 (Tafel 4, Regel 2):
+    Fenster vollständig → t_ld_valid               3 …     3 Takte (47 Fälle)
+    t_ld_valid → t_ld_ready                        2 …     2 Takte (47 Fälle)
+    t_ld_ready → t_ld_done                       454 …   454 Takte (47 Fälle)
+    t_ld_ready → t_fft_done                      937 …   937 Takte (47 Fälle)
+    Fenster vollständig → t_fft_done             942 …   942 Takte (47 Fälle)
+    t_fft_done → k_req (Rechnung)                840 …   880 Takte (47 Fälle)
+    k_req → k_start                                0 …     0 Takte (47 Fälle)
+    k_start → letztes Paketwort                  195 …   195 Takte (47 Fälle)
+    Fenster vollständig → letztes Paketwort     1977 …  2017 Takte (47 Fälle)
+  Lauf c3_stoer (Tafel 4, Regel 2; zweiter Auftraggeber, Datenpakete – nur gemessen):
+    Fenster vollständig → t_ld_valid               3 …     3 Takte (24 Fälle)
+    t_ld_valid → t_ld_ready                        2 …   813 Takte (24 Fälle)
+    t_ld_ready → t_ld_done                       454 …   454 Takte (24 Fälle)
+    t_ld_ready → t_fft_done                      937 …   937 Takte (24 Fälle)
+    Fenster vollständig → t_fft_done             942 …  1753 Takte (24 Fälle)
+    t_fft_done → k_req (Rechnung)                840 …   880 Takte (24 Fälle)
+    k_req → k_start                                0 …  1530 Takte (24 Fälle)
+    k_start → letztes Paketwort                  195 …   201 Takte (24 Fälle)
+    Fenster vollständig → letztes Paketwort     1977 …  3510 Takte (24 Fälle)
+
+NG_TB_RESULT ton PASS checks=167 failed=0

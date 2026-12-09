@@ -1,0 +1,9 @@
+1 Ton, Pfa 1e-03: Pd 0,99 ab Ton-SNR 12.46 dB
+   UE sendet 1 Ton/Toene -> noetiges Es/N0 je Datenzelle (40 Traeger) -3.56 dB
+   UE sendet 2 Ton/Toene -> noetiges Es/N0 je Datenzelle (40 Traeger) -0.55 dB
+   UE sendet 5 Ton/Toene -> noetiges Es/N0 je Datenzelle (40 Traeger) 3.43 dB
+1 Ton, Pfa 1e-04: Pd 0,99 ab Ton-SNR 13.28 dB
+   UE sendet 1 Ton/Toene -> noetiges Es/N0 je Datenzelle (40 Traeger) -2.74 dB
+   UE sendet 2 Ton/Toene -> noetiges Es/N0 je Datenzelle (40 Traeger) 0.27 dB
+   UE sendet 5 Ton/Toene -> noetiges Es/N0 je Datenzelle (40 Traeger) 4.25 dB
+Es/N0 -3.5 dB, 1 Ton volle Leistung (12.5 dB): Pd(Pfa1e-3) 0.9910  Pd(Pfa1e-4) 0.9629

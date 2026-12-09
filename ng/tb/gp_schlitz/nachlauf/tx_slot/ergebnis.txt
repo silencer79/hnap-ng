@@ -1,0 +1,165 @@
+# ng/tb/tx_slot – Prüfstand Sender des Datenschlitzes ng/rtl/ng_tx_slot.v (ng_mapper, ng_cellmap, ng_ofdm_tx, ng_txlp; hnap_fft64 und hnap_rate_tx aus fpga/rtl) gegen ng/sim/schlitz_fest.py
+Lauf:       2026-11-27 09:37
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/tx_slot all
+Werkzeuge:  Verilator 5.020 2024-01-01 rev (Debian 5.020-1), Python 3.12.3, numpy 1.26.4
+Ergebnis:   NG_TB_RESULT tx_slot PASS checks=119 failed=0
+
+Läufe (Takte gesamt = Takte des ganzen Simulationslaufs; Werte = je Vergleichsart verglichene Werte):
+  einzeln_128    NG_TB_SIM PASS slots=18/18 bits=41600/41600 bitfehler=0 zellen=9360/9360 zellfehler=0 ifft_ein=16128/16128 (252 Symbole) ifft_ein_fehler=0 ifft_aus=16128/16128 ifft_aus_fehler=0 vor=18564/18564 vor_fehler=0 nach=18564/18564 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=959 reserve_min=7744 map_qm2=165..165 map_qm4=245..245 map_qm6=325..325 map_qm8=405..405 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=-1 takte=2376114  [1 s; Sättigungen vor/nach G33 im Sollstrom 40/24]
+  einzeln_390    NG_TB_SIM PASS slots=18/18 bits=41600/41600 bitfehler=0 zellen=9360/9360 zellfehler=0 ifft_ein=16128/16128 (252 Symbole) ifft_ein_fehler=0 ifft_aus=16128/16128 ifft_aus_fehler=0 vor=18564/18564 vor_fehler=0 nach=18564/18564 nach_fehler=0 d2m=148512/148512 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=1083 reserve_min=25470 map_qm2=-1..-1 map_qm4=-1..-1 map_qm6=-1..-1 map_qm8=-1..-1 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=-1 takte=7249035  [3 s; Sättigungen vor/nach G33 im Sollstrom 40/24]
+  folge_128      NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=1085 reserve_min=7618 map_qm2=-1..-1 map_qm4=-1..-1 map_qm6=-1..-1 map_qm8=-1..-1 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=-1 takte=1897394  [1 s; Sättigungen vor/nach G33 im Sollstrom 0/0]
+  folge_390      NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=118592/118592 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=1086 reserve_min=25467 map_qm2=-1..-1 map_qm4=-1..-1 map_qm6=-1..-1 map_qm8=-1..-1 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=-1 takte=5788565  [3 s; Sättigungen vor/nach G33 im Sollstrom 0/0]
+  ohne_fenster   NG_TB_SIM PASS slots=4/4 bits=10400/10400 bitfehler=0 zellen=2080/2080 zellfehler=0 ifft_ein=3584/3584 (56 Symbole) ifft_ein_fehler=0 ifft_aus=3584/3584 ifft_aus_fehler=0 vor=4080/4080 vor_fehler=0 nach=4080/4080 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=1069 reserve_min=7634 map_qm2=-1..-1 map_qm4=-1..-1 map_qm6=-1..-1 map_qm8=-1..-1 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=-1 takte=522162  [0 s; Sättigungen vor/nach G33 im Sollstrom 0/0]
+  ohne_tiefpass  NG_TB_SIM PASS slots=4/4 bits=10400/10400 bitfehler=0 zellen=2080/2080 zellfehler=0 ifft_ein=3584/3584 (56 Symbole) ifft_ein_fehler=0 ifft_aus=3584/3584 ifft_aus_fehler=0 vor=4080/4080 vor_fehler=0 nach=4080/4080 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=959 reserve_min=7744 map_qm2=165..165 map_qm4=245..245 map_qm6=325..325 map_qm8=405..405 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=-1 takte=522162  [0 s; Sättigungen vor/nach G33 im Sollstrom 0/0]
+  kodierer_128   NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=959 reserve_min=7744 map_qm2=165..165 map_qm4=245..245 map_qm6=325..325 map_qm8=405..405 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=9687 takte=1897394  [1 s; Sättigungen vor/nach G33 im Sollstrom 0/0]
+  kodierer_390   NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=118592/118592 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1 job_ref_max=554 job_dat_max=959 reserve_min=25594 map_qm2=165..165 map_qm4=245..245 map_qm6=325..325 map_qm8=405..405 lp_max=70 lat_pre=3..3 lat_tx=4..4 kodierer_vorlauf_min=45533 takte=5788565  [3 s; Sättigungen vor/nach G33 im Sollstrom 0/0]
+
+Zeit je Symbol (Takte bei 100 MHz; Symbolzeit 26 562 Takte, kleinste Symbolzeit 68 · CPS_MIN = 8 704,
+fpga/docs/ARCHITEKTUR.md:354, 1194). Symbol-Auftrag = Annahme durch ng_ofdm_tx bis job_done (Mapper, Vorbelegen,
+IFFT); Reserve = job_done bis zum sym_start, an dem das Symbol gesendet wird (hängt von der Annahmezeit ab).
+Lauf            REF max  DATA max  Anteil an 8 704 / 26 562   Reserve min   G33 je Wert   tb_stb→pre/tx
+  einzeln_128       554       959      11.0 % /   3.6 %             7744       70 Takte   3 / 4
+  einzeln_390       554      1083      12.4 % /   4.1 %            25470       70 Takte   3 / 4
+  folge_128         554      1085      12.5 % /   4.1 %             7618       70 Takte   3 / 4
+  folge_390         554      1086      12.5 % /   4.1 %            25467       70 Takte   3 / 4
+  ohne_fenster      554      1069      12.3 % /   4.0 %             7634       70 Takte   3 / 4
+  ohne_tiefpass     554       959      11.0 % /   3.6 %             7744       70 Takte   3 / 4
+  kodierer_128      554       959      11.0 % /   3.6 %             7744       70 Takte   3 / 4
+  kodierer_390      554       959      11.0 % /   3.6 %            25594       70 Takte   3 / 4
+
+Symbol-Auftrag DATA je Modulation und Mapper je Datensymbol (Lauf kodierer_128: ng_ldpc_enc im Lauf, 128 Takte
+je Abtastwert, Schlitze unmittelbar nacheinander; kleinster … größter Wert):
+  Qm 2: Symbol-Auftrag 719 … 719 Takte (8.3 % von 8 704, 2.7 % von 26 562), Mapper 165 … 165 Takte (Formel 5 + 40·(Qm + 2) = 165)
+  Qm 4: Symbol-Auftrag 799 … 799 Takte (9.2 % von 8 704, 3.0 % von 26 562), Mapper 245 … 245 Takte (Formel 5 + 40·(Qm + 2) = 245)
+  Qm 6: Symbol-Auftrag 879 … 879 Takte (10.1 % von 8 704, 3.3 % von 26 562), Mapper 325 … 325 Takte (Formel 5 + 40·(Qm + 2) = 325)
+  Qm 8: Symbol-Auftrag 959 … 959 Takte (11.0 % von 8 704, 3.6 % von 26 562), Mapper 405 … 405 Takte (Formel 5 + 40·(Qm + 2) = 405)
+  Wartetakte am Biteingang je Datensymbol: größter Wert 0, Datensymbole mit Wartetakten 0 von 195
+  Kodierer-Vorlauf kodierer_128 (Takte vom ersten angebotenen Bit eines Kodierauftrags bis zur ersten Bitanfrage des Mappers für diesen Schlitz), je Schlitz in Folge: St 1: 23000, St 6: 12446, St 11: 10260, St 14: 9687, St 0: 22122, St 9: 11748, St 13: 27211, St 5: 13373, St 3: 14459, St 8: 12321, St 12: 11337, St 10: 10503, St 7: 21267, St 2: 14462, St 4: 12771
+  Kodierer-Vorlauf kodierer_390 (Takte vom ersten angebotenen Bit eines Kodierauftrags bis zur ersten Bitanfrage des Mappers für diesen Schlitz), je Schlitz in Folge: St 1: 76552, St 6: 48223, St 11: 46064, St 14: 45533, St 0: 75672, St 9: 47529, St 13: 98772, St 5: 49118, St 3: 50186, St 8: 48089, St 12: 47160, St 10: 46293, St 7: 74872, St 2: 50186, St 4: 48478
+
+Prüfpunkte:
+  K1   lint ng_tx_slot (verilator -Wall)                          OK   rc=0, Meldungen=0 Zeilen
+  K1   lint ng_mapper (verilator -Wall)                           OK   rc=0, Meldungen=0 Zeilen
+  K1   lint ng_cellmap (verilator -Wall)                          OK   rc=0, Meldungen=0 Zeilen
+  K1   lint ng_ofdm_tx (verilator -Wall)                          OK   rc=0, Meldungen=0 Zeilen
+  K1   lint ng_txlp (verilator -Wall)                             OK   rc=0, Meldungen=0 Zeilen
+  K2   schlitz_rom.py --pruefe                                    OK   rc=0
+  K2   EINHEIT ng_ofdm_tx.v = schlitz_konst.hex = Modell          OK   316312 / 316312 / 316312
+  K2   twiddle64_tx_s20p18.hex = fft64.twiddle_table(18)          OK   32 Worte
+  K2   Tafeln ref/pilot/g33 wie im RTL gelesen = Modell           OK   22 / 13 / 17 Worte, Σ|G33| = 264975
+  K3   Standardsatz Sender 18 Fälle = schlitz_fest_vektoren.log   OK   Spitze/Sättigungen je Fall, 0.4 s
+  K3   Folge 15 Stufen (Zufallsnutzlast, ldpc_fest rv 0)          OK   Stufen 1 6 11 14 0 9 13 5 3 8 12 10 7 2 4
+  K3   Sollströme einzeln = sender_fall vor.hex/nach.hex (18 Schlitze) OK   953 + 985 Werte je Schlitz
+  K4   Verilator-Bau tb_tx_slot                                   OK   rc=0, 2 s
+  K5   Lauf einzeln_128: Summenzeile                              OK   1 s, 18 Schlitze, 273 Perioden, cps 128
+  K5   einzeln_128: Bitstrom am Eingang (Sendereihenfolge f, last) OK   41600 Werte, 0 Fehler
+  K5   einzeln_128: Zellen ng_mapper                              OK   9360 Werte, 0 Fehler
+  K5   einzeln_128: IFFT-Eingang (64 Plätze je Symbol, je einmal) OK   16128 Werte, 0 Fehler
+  K5   einzeln_128: IFFT-Ausgang s27.8                            OK   16128 Werte, 0 Fehler
+  K5   einzeln_128: Abtastwerte vor G33 {first, sat, I, Q}        OK   18564 Werte, 0 Fehler
+  K5   einzeln_128: Abtastwerte nach G33 {first, sat, I, Q}       OK   18564 Werte, 0 Fehler
+  K5   einzeln_128: err_vec und job_err bleiben 0                 OK   err 0, job_err 0
+  K5   Lauf einzeln_390: Summenzeile                              OK   3 s, 18 Schlitze, 273 Perioden, cps 390/391, Lücken, Ratenwandler
+  K5   einzeln_390: Bitstrom am Eingang (Sendereihenfolge f, last) OK   41600 Werte, 0 Fehler
+  K5   einzeln_390: Zellen ng_mapper                              OK   9360 Werte, 0 Fehler
+  K5   einzeln_390: IFFT-Eingang (64 Plätze je Symbol, je einmal) OK   16128 Werte, 0 Fehler
+  K5   einzeln_390: IFFT-Ausgang s27.8                            OK   16128 Werte, 0 Fehler
+  K5   einzeln_390: Abtastwerte vor G33 {first, sat, I, Q}        OK   18564 Werte, 0 Fehler
+  K5   einzeln_390: Abtastwerte nach G33 {first, sat, I, Q}       OK   18564 Werte, 0 Fehler
+  K5   einzeln_390: hnap_rate_tx-Ausgang (Formel Kopf hnap_rate_tx.v), err_ovr OK   148512 Werte, 0 Fehler, err_ovr 0
+  K5   einzeln_390: err_vec und job_err bleiben 0                 OK   err 0, job_err 0
+  K5   Lauf folge_128: Summenzeile                                OK   1 s, 15 Schlitze, 218 Perioden, cps 128, Lücken
+  K5   folge_128: Bitstrom am Eingang (Sendereihenfolge f, last)  OK   35360 Werte, 0 Fehler
+  K5   folge_128: Zellen ng_mapper                                OK   7800 Werte, 0 Fehler
+  K5   folge_128: IFFT-Eingang (64 Plätze je Symbol, je einmal)   OK   13440 Werte, 0 Fehler
+  K5   folge_128: IFFT-Ausgang s27.8                              OK   13440 Werte, 0 Fehler
+  K5   folge_128: Abtastwerte vor G33 {first, sat, I, Q}          OK   14824 Werte, 0 Fehler
+  K5   folge_128: Abtastwerte nach G33 {first, sat, I, Q}         OK   14824 Werte, 0 Fehler
+  K5   folge_128: err_vec und job_err bleiben 0                   OK   err 0, job_err 0
+  K5   Lauf folge_390: Summenzeile                                OK   3 s, 15 Schlitze, 218 Perioden, cps 390/391, Lücken, Ratenwandler
+  K5   folge_390: Bitstrom am Eingang (Sendereihenfolge f, last)  OK   35360 Werte, 0 Fehler
+  K5   folge_390: Zellen ng_mapper                                OK   7800 Werte, 0 Fehler
+  K5   folge_390: IFFT-Eingang (64 Plätze je Symbol, je einmal)   OK   13440 Werte, 0 Fehler
+  K5   folge_390: IFFT-Ausgang s27.8                              OK   13440 Werte, 0 Fehler
+  K5   folge_390: Abtastwerte vor G33 {first, sat, I, Q}          OK   14824 Werte, 0 Fehler
+  K5   folge_390: Abtastwerte nach G33 {first, sat, I, Q}         OK   14824 Werte, 0 Fehler
+  K5   folge_390: hnap_rate_tx-Ausgang (Formel Kopf hnap_rate_tx.v), err_ovr OK   118592 Werte, 0 Fehler, err_ovr 0
+  K5   folge_390: err_vec und job_err bleiben 0                   OK   err 0, job_err 0
+  K5   Lauf ohne_fenster: Summenzeile                             OK   0 s, 4 Schlitze, 60 Perioden, cps 128, Lücken
+  K5   ohne_fenster: Bitstrom am Eingang (Sendereihenfolge f, last) OK   10400 Werte, 0 Fehler
+  K5   ohne_fenster: Zellen ng_mapper                             OK   2080 Werte, 0 Fehler
+  K5   ohne_fenster: IFFT-Eingang (64 Plätze je Symbol, je einmal) OK   3584 Werte, 0 Fehler
+  K5   ohne_fenster: IFFT-Ausgang s27.8                           OK   3584 Werte, 0 Fehler
+  K5   ohne_fenster: Abtastwerte vor G33 {first, sat, I, Q}       OK   4080 Werte, 0 Fehler
+  K5   ohne_fenster: Abtastwerte nach G33 {first, sat, I, Q}      OK   4080 Werte, 0 Fehler
+  K5   ohne_fenster: err_vec und job_err bleiben 0                OK   err 0, job_err 0
+  K5   Lauf ohne_tiefpass: Summenzeile                            OK   0 s, 4 Schlitze, 60 Perioden, cps 128
+  K5   ohne_tiefpass: Bitstrom am Eingang (Sendereihenfolge f, last) OK   10400 Werte, 0 Fehler
+  K5   ohne_tiefpass: Zellen ng_mapper                            OK   2080 Werte, 0 Fehler
+  K5   ohne_tiefpass: IFFT-Eingang (64 Plätze je Symbol, je einmal) OK   3584 Werte, 0 Fehler
+  K5   ohne_tiefpass: IFFT-Ausgang s27.8                          OK   3584 Werte, 0 Fehler
+  K5   ohne_tiefpass: Abtastwerte vor G33 {first, sat, I, Q}      OK   4080 Werte, 0 Fehler
+  K5   ohne_tiefpass: Abtastwerte nach G33 {first, sat, I, Q}     OK   4080 Werte, 0 Fehler
+  K5   ohne_tiefpass: err_vec und job_err bleiben 0               OK   err 0, job_err 0
+  K5   Lauf kodierer_128: Summenzeile                             OK   1 s, 15 Schlitze, 218 Perioden, cps 128, Lücken, Kodierer
+  K5   kodierer_128: Bitstrom am Eingang (Sendereihenfolge f, last) OK   35360 Werte, 0 Fehler
+  K5   kodierer_128: Zellen ng_mapper                             OK   7800 Werte, 0 Fehler
+  K5   kodierer_128: IFFT-Eingang (64 Plätze je Symbol, je einmal) OK   13440 Werte, 0 Fehler
+  K5   kodierer_128: IFFT-Ausgang s27.8                           OK   13440 Werte, 0 Fehler
+  K5   kodierer_128: Abtastwerte vor G33 {first, sat, I, Q}       OK   14824 Werte, 0 Fehler
+  K5   kodierer_128: Abtastwerte nach G33 {first, sat, I, Q}      OK   14824 Werte, 0 Fehler
+  K5   kodierer_128: err_vec und job_err bleiben 0                OK   err 0, job_err 0
+  K5   Lauf kodierer_390: Summenzeile                             OK   3 s, 15 Schlitze, 218 Perioden, cps 390/391, Kodierer, Ratenwandler
+  K5   kodierer_390: Bitstrom am Eingang (Sendereihenfolge f, last) OK   35360 Werte, 0 Fehler
+  K5   kodierer_390: Zellen ng_mapper                             OK   7800 Werte, 0 Fehler
+  K5   kodierer_390: IFFT-Eingang (64 Plätze je Symbol, je einmal) OK   13440 Werte, 0 Fehler
+  K5   kodierer_390: IFFT-Ausgang s27.8                           OK   13440 Werte, 0 Fehler
+  K5   kodierer_390: Abtastwerte vor G33 {first, sat, I, Q}       OK   14824 Werte, 0 Fehler
+  K5   kodierer_390: Abtastwerte nach G33 {first, sat, I, Q}      OK   14824 Werte, 0 Fehler
+  K5   kodierer_390: hnap_rate_tx-Ausgang (Formel Kopf hnap_rate_tx.v), err_ovr OK   118592 Werte, 0 Fehler, err_ovr 0
+  K5   kodierer_390: err_vec und job_err bleiben 0                OK   err 0, job_err 0
+  K6   einzeln_128: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 959 Takte (REF 554), kleinste Reserve 7744 Takte von 8704
+  K6   einzeln_128: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte OK   pre (3, 3), tx (4, 4)
+  K6   einzeln_128: G33 je Abtastwert ≤ CPS_MIN                   OK   70 Takte
+  K6   einzeln_128: Mapper sym_start → sym_done = 5 + 40·(Qm + 2) Takte OK   234 Datensymbole ohne Wartetakte am Biteingang geprüft
+  K6   einzeln_390: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 1083 Takte (REF 554), kleinste Reserve 25470 Takte von 26520
+  K6   einzeln_390: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte OK   pre (3, 3), tx (4, 4)
+  K6   einzeln_390: G33 je Abtastwert ≤ CPS_MIN                   OK   70 Takte
+  K6   folge_128: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 1085 Takte (REF 554), kleinste Reserve 7618 Takte von 8704
+  K6   folge_128: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte   OK   pre (3, 3), tx (4, 4)
+  K6   folge_128: G33 je Abtastwert ≤ CPS_MIN                     OK   70 Takte
+  K6   folge_390: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 1086 Takte (REF 554), kleinste Reserve 25467 Takte von 26520
+  K6   folge_390: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte   OK   pre (3, 3), tx (4, 4)
+  K6   folge_390: G33 je Abtastwert ≤ CPS_MIN                     OK   70 Takte
+  K6   ohne_fenster: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 1069 Takte (REF 554), kleinste Reserve 7634 Takte von 8704
+  K6   ohne_fenster: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte OK   pre (3, 3), tx (4, 4)
+  K6   ohne_fenster: G33 je Abtastwert ≤ CPS_MIN                  OK   70 Takte
+  K6   ohne_tiefpass: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 959 Takte (REF 554), kleinste Reserve 7744 Takte von 8704
+  K6   ohne_tiefpass: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte OK   pre (3, 3), tx (4, 4)
+  K6   ohne_tiefpass: G33 je Abtastwert ≤ CPS_MIN                 OK   70 Takte
+  K6   ohne_tiefpass: Mapper sym_start → sym_done = 5 + 40·(Qm + 2) Takte OK   52 Datensymbole ohne Wartetakte am Biteingang geprüft
+  K6   kodierer_128: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 959 Takte (REF 554), kleinste Reserve 7744 Takte von 8704
+  K6   kodierer_128: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte OK   pre (3, 3), tx (4, 4)
+  K6   kodierer_128: G33 je Abtastwert ≤ CPS_MIN                  OK   70 Takte
+  K6   kodierer_128: Mapper sym_start → sym_done = 5 + 40·(Qm + 2) Takte OK   195 Datensymbole ohne Wartetakte am Biteingang geprüft
+  K6   kodierer_128: Kodierer-Vorlauf > 0 (erstes Bit bereit, bevor der Mapper es verlangt) OK   kleinster Vorlauf 9687 Takte (Stufe 14)
+  K6   kodierer_390: Symbol-Aufträge fertig vor dem nächsten sym_start OK   längster 959 Takte (REF 554), kleinste Reserve 25594 Takte von 26520
+  K6   kodierer_390: Laufzeit tb_stb → pre_stb 3, → tx_stb 4 Takte OK   pre (3, 3), tx (4, 4)
+  K6   kodierer_390: G33 je Abtastwert ≤ CPS_MIN                  OK   70 Takte
+  K6   kodierer_390: Mapper sym_start → sym_done = 5 + 40·(Qm + 2) Takte OK   195 Datensymbole ohne Wartetakte am Biteingang geprüft
+  K6   kodierer_390: Kodierer-Vorlauf > 0 (erstes Bit bereit, bevor der Mapper es verlangt) OK   kleinster Vorlauf 45533 Takte (Stufe 14)
+  K7   einzeln_128 und einzeln_390: gleiche Ausgaben (beide bitgleich zu denselben Sollwerten) OK   vor 18564 / nach 18564 Werte
+  K7   folge_128 und folge_390: gleiche Ausgaben (beide bitgleich zu denselben Sollwerten) OK   vor 14824 / nach 14824 Werte
+  K7   kodierer_128 und kodierer_390: gleiche Ausgaben (beide bitgleich zu denselben Sollwerten) OK   vor 14824 / nach 14824 Werte
+  K8   Mutant fenster_ohne_halbierung erkannt                     OK   Fehler Zellen/IFFT-Ein/IFFT-Aus/vor/nach 0/0/0/57/1851
+  K8   Mutant pilotzeile_versetzt erkannt                         OK   Fehler Zellen/IFFT-Ein/IFFT-Aus/vor/nach 0/48/3012/3212/3512
+  K8   Mutant achsen_vertauscht erkannt                           OK   Fehler Zellen/IFFT-Ein/IFFT-Aus/vor/nach 1576/52/3328/3539/3668
+  K8   Mutant pilotplatz_falsch erkannt                           OK   Fehler Zellen/IFFT-Ein/IFFT-Aus/vor/nach 0/52/3276/3484/3644
+  K8   Mutant g33_spiegel_falsch erkannt                          OK   Fehler Zellen/IFFT-Ein/IFFT-Aus/vor/nach 0/0/0/0/3824
+  K8   Mutant g33_ohne_rundung erkannt                            OK   Fehler Zellen/IFFT-Ein/IFFT-Aus/vor/nach 0/0/0/0/2839
+
+--- Synthese (make synth)
+noch nicht gelaufen
+--- Ende Synthese
+
+NG_TB_RESULT tx_slot PASS checks=119 failed=0

@@ -1,0 +1,4 @@
+[  5]   0.00-100.00 sec  9.54 MBytes   800 Kbits/sec  0.000 ms  0/8334 (0%)  sender
+[  5]   0.00-137.51 sec  4.21 MBytes   257 Kbits/sec  41.865 ms  4569/8252 (55%)  receiver
+
+iperf Done.

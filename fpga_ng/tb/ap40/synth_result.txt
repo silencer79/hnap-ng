@@ -1,0 +1,9 @@
+hnap_top (HNAP_DBG = 1), xc7z020clg400-1, out-of-context, nur Synthese
+WNS_clk_NS=0.781
+WNS_l_clk_NS=0.042
+LUT=22218
+LUTRAM=1036
+FF=15701
+DSP=21
+RAMB36=45
+RAMB18=21

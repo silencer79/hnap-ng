@@ -1,0 +1,7 @@
+   Anmeldungen in diesem Start: 0
+   Anmeldungen in diesem Start: 0
+   Anmeldungen in diesem Start: 0
+   Anmeldungen in diesem Start: 0
+== BS: Anfragen je Sekunde mit Eingang (rach_timing, Referenz)
+== BS: Zeitlage des UL je Sekunde (TA und tau)
+

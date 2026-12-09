@@ -1,0 +1,3 @@
+[submodule "HNAP4PlutoSDR"]
+	path = HNAP4PlutoSDR
+	url = https://github.com/HAMNET-Access-Protocol/HNAP4PlutoSDR.git

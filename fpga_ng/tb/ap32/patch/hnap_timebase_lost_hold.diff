@@ -1,0 +1,19 @@
+--- rtl/hnap_timebase.v
++++ rtl/hnap_timebase.v
+@@ -83,6 +83,7 @@
+     input  wire [47:0] epoch_t,
+     input  wire        tx_idle,          // von hnap_ptt: Sprung der Sendezeitbasis erlaubt
+     input  wire        tx_quiet,         // von hnap_tx_ctl: kein Sendeauftrag steht aus (grosser Sprung erlaubt)
++    input  wire        lost_hold,        // 1: keine Ausfallerkennung (Einspeisung mit angehaltener Zeit, AP-32)
+ 
+     // ---- Zaehlerstaende (gueltig mit tb_stb) ---------------------------------------
+     output reg         tb_stb,
+@@ -381,6 +382,8 @@
+                 m_r  <= minc(m_r);
+                 tm_r <= tm_r + 48'd1;
+             end
++        end else if (lost_hold) begin
++            wd_r <= 16'd0;
+         end else if (started_r && !tb_lost) begin
+             if (wd_r == LOST_M1)
+                 tb_lost <= 1'b1;

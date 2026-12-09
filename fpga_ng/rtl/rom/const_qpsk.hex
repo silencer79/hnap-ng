@@ -1,0 +1,7 @@
+// const_qpsk.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// Konstellation bps=2: Adresse = Symbolindex, Wort = {I[17:0], Q[17:0]} s18.6 in I16-Einheiten = round(Pegel*alpha*g_data*8196*64)
+// WIDTH=36 DEPTH=4
+39458e516
+c6ba8e516
+3945b1aea
+c6bab1aea

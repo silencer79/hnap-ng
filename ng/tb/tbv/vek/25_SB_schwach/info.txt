@@ -1,0 +1,16 @@
+name = SB_schwach
+art = SB
+fall = SB
+K = 64
+L = 192
+E = 720
+T = 256
+t0 = 96
+ek = None
+gesendet = 12480414313662698009
+best = 25
+pm_best = 0
+block = 12480414313662698009
+pruef = 1
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

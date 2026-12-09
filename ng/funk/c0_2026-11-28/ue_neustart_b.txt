@@ -1,0 +1,35 @@
+=== Runde 1 (ue, Pause 1 s) 05:18:04
+CNT_SYNC 0x000002f2 -> 0x00000300  AFIFO 0x008f89c9
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 820ms rtt min/avg/max/mdev = 106.805/164.309/253.064/53.047 ms, pipe 2 
+=== Runde 2 (ue, Pause 1 s) 05:18:20
+CNT_SYNC 0x00000355 -> 0x00000364  AFIFO 0x00b49b2f
+[ 2  2][MAC UE] successfully associated! userid: 3
+[PL UE] angemeldet als Nutzer 3, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 823ms rtt min/avg/max/mdev = 93.000/168.053/278.781/65.508 ms, pipe 2 
+=== Runde 3 (ue, Pause 1 s) 05:18:35
+CNT_SYNC 0x000003b5 -> 0x000003c1  AFIFO 0x00d94f7d
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 811ms rtt min/avg/max/mdev = 88.783/156.845/290.980/73.479 ms, pipe 2 
+=== Runde 4 (ue, Pause 1 s) 05:18:51
+CNT_SYNC 0x0000041c -> 0x0000042a  AFIFO 0x00fdde3e
+[ 2  2][MAC UE] successfully associated! userid: 3
+[PL UE] angemeldet als Nutzer 3, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 816ms rtt min/avg/max/mdev = 107.821/164.556/249.585/51.563 ms, pipe 2 
+=== Runde 5 (ue, Pause 1 s) 05:19:06
+CNT_SYNC 0x00000481 -> 0x00000490  AFIFO 0x0121c7fe
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 807ms rtt min/avg/max/mdev = 116.784/184.079/315.198/72.136 ms, pipe 2 
+=== Runde 1 (ue, Pause 6 s) 05:19:22
+CNT_SYNC 0x000004e9 -> 0x000004f8  AFIFO 0x01e1d1c7
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 818ms rtt min/avg/max/mdev = 91.823/149.326/236.612/52.367 ms, pipe 2 
+=== Runde 2 (ue, Pause 6 s) 05:19:42
+CNT_SYNC 0x00000551 -> 0x00000560  AFIFO 0x02a26e53
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+5 packets transmitted, 5 received, 0% packet loss, time 815ms rtt min/avg/max/mdev = 112.927/181.960/319.912/75.330 ms, pipe 2 

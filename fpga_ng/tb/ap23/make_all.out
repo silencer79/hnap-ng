@@ -1,0 +1,54 @@
+make: Verzeichnis „/home/kevin/claude-ralph/hnap/fpga/tb/ap23“ wird betreten
+PYTHONDONTWRITEBYTECODE=1 python3 /home/kevin/claude-ralph/hnap/fpga/tb/ap23/run_ap23.py
+K0   sha256_vectors                                             OK   rc=0
+K0   sha256_vectors_ext                                         OK   rc=0
+K0   hnap_arbeitsbaum_unveraendert                              OK   rc=0, 0 Zeilen
+K11  lint_hnap_rx_backend                                       OK   PASS failed=0 iverilog=OK verilator=OK xvlog=OK
+K11  lint_hnap_cellfifo                                         OK   PASS failed=0 iverilog=OK verilator=OK xvlog=OK
+K11  lint_hnap_softbuf                                          OK   PASS failed=0 iverilog=OK verilator=OK xvlog=OK
+K11  lint_hnap_descr_crc                                        OK   PASS failed=0 iverilog=OK verilator=OK xvlog=OK
+K11  lint_tb_ap23                                               OK   PASS failed=0 iverilog=OK verilator=OK xvlog=OK
+LAUF stimulus_und_sollwerte                                     OK   rc=0
+LAUF verilator_kompilat                                         OK   rc=0
+LAUF simulationen                                               OK   158 Laeufe, 0 mit rc != 0
+K1   bytes_basis_r4_b4                                          OK   Einzelpruefungen 1856, Fehler 0
+K1   bytes_ext_inject_kanal                                     OK   Einzelpruefungen 2144, Fehler 0
+K1   bytes_konstruiert_szenarien                                OK   Einzelpruefungen 690, Fehler 0
+K2   klartext_s0_s1                                             OK   Einzelpruefungen 2322, Fehler 0
+K3   crc_ok_r5_i5_u1_konstruktion                               OK   Einzelpruefungen 5074, Fehler 0
+K4   dlctrl_zuweisungen_dl_assign                               OK   Einzelpruefungen 354, Fehler 0
+K4   dlctrl_crc_falsch_alles_0                                  OK   Einzelpruefungen 192, Fehler 0
+K4   dlctrl_register_rohbytes                                   OK   Einzelpruefungen 2012, Fehler 0
+K4   syncinfo_register                                          OK   Einzelpruefungen 322, Fehler 0
+K5   keine_kollision_softbuf                                    OK   Einzelpruefungen 8480, Fehler 0
+K5   pingpong_ueberlappung                                      OK   Einzelpruefungen 4, Fehler 0
+K6   vorrang_steuerkanal                                        OK   Einzelpruefungen 3, Fehler 0
+K7   rxq_paketformat                                            OK   Einzelpruefungen 9886, Fehler 0
+K8   ebene_b_model                                              OK   Einzelpruefungen 42670, Fehler 0
+K10  budget                                                     OK   Einzelpruefungen 1930, Fehler 0
+K12  x_port_fec_auftrag                                         OK   Einzelpruefungen 524, Fehler 0
+K13  rach_b3_b4                                                 OK   Einzelpruefungen 40, Fehler 0
+LAUF protokoll_zuordnung                                        OK   Einzelpruefungen 474, Fehler 0
+INFO crc_ok_bestaetigt_je_quelle                                OK   {"i5_crc1": 928, "konstruktion_crc0": 340, "konstruktion_crc1": 224, "r5_crc1": 1284, "s0_crc1": 474, "u1_crc1": 1824}
+INFO kanaele_je_gruppe_ueber_alle_laeufe                        OK   {"base": 1856, "ext": 2144, "scen": 88, "syn": 580, "uid": 38}
+K8   softbits_qpsk_gegen_r2_b2_r3_exakt                         OK   verglichen 1748032, max |d| 0, verschieden 0
+K8   softbits_qam_gegen_r2_b2_max1                              OK   verglichen 4243296, max |d| 1, verschieden 88424
+INFO softbits_qpsk_saetze_mit_kanal_dlch_mix_loop_mcs6_ch       OK   verglichen 76832, max |d| 1, verschieden 4 (Float-Eingang der Referenz)
+INFO softbits_qam_saetze_mit_kanal_dlch_mix_loop_mcs6_ch        OK   verglichen 1011488, max |d| 1, verschieden 14472 (Float-Eingang der Referenz)
+K9   gleiche_ausgaben_alle_modi                                 OK   54 von 54 Saetzen in allen Modi gleich
+INFO pingpong_ueberlappungstakte_je_modus                       OK   {"0": 8055, "1": 7539, "2": 320, "3": 0}
+INFO vorrang_reihenfolge_modus0                                 OK   [0, 2, 1, 3, 4, 5, 7, 6, 8]
+INFO zellen_fifo_max_fuellstand_raster                          OK   base m2: 506, base m3: 506, ext m2: 506, scen m2: 66, scen m3: 29, syn m2: 506, syn m3: 506
+K15  iverilog_kompilat                                          OK   rc=0
+K15  iverilog_gleich_verilator                                  OK   7 Laeufe, bestanden 7, Digest gleich 7
+K14  rtl_mutanten_erkannt                                       OK   17 von 17 (build/mutants.txt)
+     Sollwert-Probe A_dec      -> 1 Fehler
+     Sollwert-Probe B_soft     -> 1 Fehler
+     Sollwert-Probe B_fec      -> 1 Fehler
+     Sollwert-Probe cfo        -> 1 Fehler
+     Sollwert-Probe A_assign   -> 1 Fehler
+     Sollwert-Probe A_plain    -> 1 Fehler
+K14  verfaelschte_sollwerte_erkannt                             OK   6 von 6
+HNAP_TB_RESULT ap23 PASS checks=36 failed=0 (13.6 min)
+make: Verzeichnis „/home/kevin/claude-ralph/hnap/fpga/tb/ap23“ wird verlassen
+EXIT=0

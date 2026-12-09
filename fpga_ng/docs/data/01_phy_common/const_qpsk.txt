@@ -1,0 +1,5 @@
+# sym(dez) bits(MSB zuerst = zuerst gesendetes Bit)  I_level Q_level (ganzzahlig, x alpha)  re im
+  0 00  +1  +1  0.707106769  0.707106769
+  1 01  -1  +1 -0.707106769  0.707106769
+  2 10  +1  -1  0.707106769 -0.707106769
+  3 11  -1  -1 -0.707106769 -0.707106769

@@ -1,0 +1,1014 @@
+# ng_regs.yaml - Registertabelle der PS/PL-Naht von HNAP-NG Stufe A (neuer Datenschlitz im alten Rahmen,
+# ng/fpga/einbau_plan.md §1.5). Ausgangspunkt ist fpga/rtl/hnap_regs.yaml (unverändert im eingefrorenen Baum);
+# maschinenlesbare Fassung von fpga_ng/docs/ARCHITEKTUR.md §8.1 (Adressfenster), §8.2 (Register) und §8.3
+# (RXQ-Paketformate).
+#
+# Änderungen gegenüber hnap_regs.yaml (alle übrigen Einträge unverändert):
+#   txmem.tbs_bytes   15 Paketgrößen der Stufen 0 ... 14 (ng/sim/stufen.py, k/8 inkl. CRC16)
+#   usertab           [4:1] ul_stufe, [5] ctx_valid (war [3:1] ul_mcs, [4] ctx_valid)
+#   rxq_ng            neues Paketformat 0xA6 mit 5 Kopfworten für NG-Datenpakete; 0xA5 bleibt für Steuerkanäle
+#   VERSION           Vorgabe 0x0002_0000 (Parameter VERSION von ng_axil_regs)
+#   FEATURES          [5] ng (war trace; trace nach [6], im Bestand nie gesetzt)
+#   UE_ID             [11:8] stufe_dl (war [10:8] mcs_dl)
+#   TX_DESC0/1        je Slot ein Byte {valid, stufe[3:0], rv[1:0], 0} (war {valid, mcs[2:0], 4'b0})
+#   NG_CFG 0x150      neu: [3:0] bc_stufe, [8] win_en, [9] txlp_en; Reset 0, Pflichtschritt der Software
+#
+# Stufe C, Meilenstein C1 (ng/fpga/einbau_plan_c.md §3; Signale und Formate: ng/fpga/c1_naht.md). Mit
+# NG_CFG.sw_en = 0 wirkt keiner der neuen Einträge (Stand M2: Symboltafel symtab_ng1, Pakete 0xA6, alte MAC):
+#   VERSION           Vorgabe 0x0003_0000; FEATURES [7] sw (Steuerworte, ng_core setzt es)
+#   NG_CFG 0x150      + [4] sw_en; [5] harq_en und [6] ton_en waren in C1 reserviert (gespeichert, ohne Wirkung; C2 unten)
+#   IRQ_STATUS[2]     bei sw_en = 1: "Steuerbereich des Unterrahmens ausgewertet" (jeder Unterrahmen, auch ohne Treffer)
+#   CNT_SW_TREFFER … CNT_VERLOREN_DEKODER 0x180–0x194   sechs Zähler (0x198, 0x19C waren in C1 frei; C2 unten)
+#   RX_DESC<p>_LO/HI 0x1A0–0x1AC   BS: je UL-Schlitz 16 bit {stufe, rv, neu, platz, nutzer}; Latch mit lat_mask[4]
+#   SW_TAB<p> 0x1B0/0x1B4          BS: drei Einträge {valid, kand} und die Ringlänge; Latch mit lat_mask[4]
+#   NG_UE_ID 0x1E4, NG_KTX 0x1E8, NG_KTX_ST 0x1EC   UE: Kennung, Empfangskontext (Δθ, n)
+#   rxq_c             Pakete 0xA7 mit 6 Kopfworten (W5), Typen 0/1/4 und 10 (Steuerworte); rxq.types + SW
+# Alle Adressen gegen die belegten geprüft (belegt waren 0x000–0x030, 0x040–0x0EC, 0x100–0x144, 0x150); die im Plan
+# genannten Adressen sind frei und übernommen.
+#
+# Stufe C, Meilenstein C2 (ng/fpga/einbau_plan_c.md §3, §5.2 Zeile C2.5; Signale, Formate und Zeitverhalten:
+# ng/fpga/c2_naht.md §1, §6, §7). Nur ergänzt, nichts umbenannt oder verschoben. Mit NG_CFG.harq_en = ton_en = 0
+# wirkt keiner der neuen Einträge (Stand C1), mit sw_en = 0 keiner (Stand M2):
+#   VERSION           Vorgabe 0x0004_0000; FEATURES [8] ton_harq (Töne und HARQ, ng_core setzt es: 0x1BF / 0x1A3)
+#   NG_CFG 0x150      [5] harq_en, [6] ton_en wirken jetzt (nur zusammen mit sw_en, nur bei CTRL.tb_run = 0 ändern)
+#   CNT_TON 0x198, CNT_HARQ_KOMB 0x19C   zwei Zähler an cnt_ng[6], cnt_ng[7] (cnt_ng jetzt 8 bit)
+#   UE_TON 0x1E0      UE: Anforderungs- und Quittungston (sr, sr_t1, qart, srton); lesen: zuletzt gesendete Töne
+#   NG_TON 0x1F0      BS: Schwellen der Tonerkennung (c16, xn, xm), Reset 0x003C_2480 (Messung C2.2; vorher 0x003C_2A71)
+#   NG_HARQ 0x1F4     UE: Merker je DL-Prozess (ndi, bekannt, gilt) lesen, [31] clr als Puls (neu, c2_naht.md §0 Nr. 4)
+#   RX_DESC<p>        Felder unverändert; rv wirkt an der BS seit C1 (c1_naht.md §6.2), neu und platz mit harq_en = 1
+#   TX_DESC0/1        unverändert; rv wird ab C2 gesetzt (die RV selbst, nicht der Index)
+#   rxq / rxq_c       Typ 8 TON (BS, je Tonsymbol T1/T2, 52 Byte); rxq_c.verloren + 5 NICHT_HOERBAR (Klasse KTU, UE);
+#                     W5.neu/sendungen/platz und W1.rv tragen bei harq_en = 1 die Werte des Dekodierauftrags
+# Die Adressen 0x198, 0x19C, 0x1E0, 0x1F0 sind die des Plans §3 (vorher frei), 0x1F4 war frei (c2_naht.md §6).
+# FESTLEGUNGEN (C2), die Plan und Naht offen lassen:
+#   - UE_TON.sr ist rwhc: ue_sr_done löscht es; ein Schreibzugriff im selben Takt gewinnt nur für die Bytes, die er
+#     schreibt (WSTRB[0] = 0: die Löschung bleibt).
+#   - NG_HARQ.clr braucht WSTRB[3] (wie NG_KTX_ST.clr WSTRB[1]); NG_HARQ liest in [31] immer 0.
+#   - Typ 8 steht wie Typ 10 auch unter rxq.types (-> HNAP_RXQ_TYPE_TON), weil der Generator rxq_c nicht ausgibt;
+#     der Verlustkode 5 steht nur in rxq_c.verloren (die Software führt ihn als PL_VERL_NICHT_HOERBAR, c2_naht.md §9).
+#
+# Stufe C, Meilenstein C3 (ng/fpga/einbau_plan_c.md §5.3 Zeile C3.5; Register, Ports und Formate: ng/fpga/c3_naht.md
+# §1 Nr. 8, §7, §9, §10). C3.5 legt nur an: nichts umbenannt, verschoben oder entfernt (das kommt erst mit Stufe 3,
+# C3.19), damit hnap_pl und die Programme des Stands C2 mit hnap_regs.h weiter übersetzen. Mit unbeschriebenen neuen
+# Feldern (sb_valid = sb_l = sb_lesen = 0) und den neuen Eingängen auf 0 bleibt jeder alte Ausgang wie im Stand C2:
+#   VERSION           Vorgabe 0x0005_0000; FEATURES [10] c3 (ng_core setzt es: 0x5BF / 0x5A3 in Stufe 1 und 2; mit Stufe 3
+#                     werden [5] ng und [2] fec_job zu 0: 0x59B / 0x583, c3_naht.md §0 Nr. 5)
+#   SYNC_CFO_ROH 0x148  ro: Frequenzwort der letzten Akquisition von hnap_sync, auch einer verworfenen (Eingang sync_cfo_roh)
+#   NG_SYNC 0x154     rw, Reset 0x0001_0410: halt, fenster, ra_vorw; [31] neu als Puls (freie Neusuche am UE)
+#   SYNC_ST 0x158     ro: Zustand von ng_slotctl (Eingang sync_st[26:0], Lage wie im Register)
+#   CNT_SYNC_FREI … CNT_SYNC_S1FEHL 0x15C … 0x16C   fünf Zähler an cnt_sy[0 … 4]
+#   SW_TAB<p>         + [12] sb_valid (rwlc), [31:24] sb_l (Ringlänge des Systemblocks); ring_l bleibt 7 bit (T3: 108)
+#   NG_UE_ID          + [18] sb_lesen (UE liest den Systemblock in DL-SF0)
+#   rxq / rxq_c       Typ 11 SB (Systemblock, UE, 8 Nutzbytes) und Typ 12 RA (Anfrage, BS, 5 Nutzbytes, W5[31:16] =
+#                     rach_timing statt kennung); gen_regs_h.py gibt rxq_c jetzt aus (HNAP_RXQ_C_*)
+# Erst ab Stufe 2 (C3.17) wirken, ohne dass sich hier eine Feldlage ändert: STATUS.sync_state = {0, zustand[2:0], 0,
+# sy_state[2:0]}, IRQ_STATUS.rach = Paket Typ 12 steht in der RXQ, sync_gain/sync_loss aus ng_slotctl, neue Quellen der
+# Zähler 0x110 … 0x124 (c3_naht.md §9), NG_CFG.sw_en ohne Wirkung. UE_RACH 0x084 trägt ab C3 in den Bits 6 … 0 die
+# Ringlänge der Anfrage (102, Feld rachuserid) und heißt erst mit Stufe 3 UE_RA. Frei für C4 bleiben 0x170 … 0x17C.
+# FESTLEGUNGEN (C3), die Plan und Naht offen lassen:
+#   - NG_SYNC.neu braucht WSTRB[3] (wie NG_HARQ.clr) und liest 0; gespeichert werden nur halt, fenster, ra_vorw.
+#   - SW_TAB<p>.sb_valid löscht die PL bei jedem Latch mit lat_mask[4] und bei einem verworfenen COMMIT[p] wie
+#     valid<k>; dass es nur in SF0 wirkt, entscheidet der Sender (ng_tx_ctl), nicht der Registerblock.
+#   - Typ 11 und 12 stehen wie Typ 8 und 10 auch unter rxq.types (-> HNAP_RXQ_TYPE_SB 11u, HNAP_RXQ_TYPE_RA 12u, wortgleich
+#     zu c3_naht.md §12).
+# FESTLEGUNGEN (C1), die der Plan offen lässt:
+#   - RX_DESC<p>: Reset 0xF000F000 (alle Schlitze Stufe 15 = kein Empfang); ohne COMMIT latcht die PL ebenfalls
+#     "kein Empfang" (nicht 0: das hieße Stufe 0 von Nutzer 0).
+#   - SW_TAB<p>.valid<k> wird wie TX_DESC.valid auch bei einem verworfenen COMMIT gelöscht.
+#   - NG_UE_ID: die Gruppenfelder [23:20], [24] des Plans kommen erst mit C4 (in C1 von niemandem gelesen).
+#     associated = 1: gesucht wird mit ek; associated = 0: mit 0xFFFE (Anmeldeantwort); bc = 1: zusätzlich 0xFFFF.
+#   - NG_KTX: Lesen liefert den Kontext der PL (Speicher in ng_rx_chain), Schreiben setzt ihn (nicht geschriebene
+#     Bytes behalten den Kontextwert) und n = 1; NG_KTX_ST.clr braucht WSTRB[1].
+#   - W5.maske [2:0] (nur Typ 10): die gehörten SE; in Datenpaketen 0.
+#   - Der vorhandene Generator gibt nur rxq und rxq_ng aus. W5 steht deshalb auch unter rxq_ng (-> HNAP_RXQ_NG_W5_*),
+#     der Typ 10 unter rxq.types (-> HNAP_RXQ_TYPE_SW); Magic 0xA7 und die Kopflänge 6 stehen nur in rxq_c und
+#     kommen erst mit einer Erweiterung des Generators in die Kopfdatei (bis dahin: c1_naht.md §8).
+#
+# Stufe C, Meilenstein C3, Stufe 3 „Abbau“ (C3.19, ng/fpga/c3_naht.md §8.3, §9): entfallen sind die Register UE_ID 0x080,
+# BS_SYNCINFO 0x088, UE_SYNCINFO 0x08C, ASSIGN0/1_LO/HI 0x090 … 0x09C, UE_ULCTRL 0x0A8, UE_DLCTRL_RAW0/1
+# 0x0B8/0x0BC, CTX_CMD 0x0C0, FEC_JOB 0x0D8, CNT_CRC_OK_CTRL/_BAD_CTRL 0x108/0x10C, CNT_VIT_QMAX 0x13C und die Fenster
+# USERTAB, CTX, FEC_IN, FEC_OUT (samt Abschnitt usertab): Lesen liefert 0, Schreiben wirkt nicht, kein Busfehler; die
+# Adressen werden nicht neu vergeben. 0x084 heißt UE_RA ([6:0] ring_l, [16] send). FEATURES des Kerns 0x59B / 0x583.
+# ABWEICHUNG von der Naht: UE_DLCTRL 0x0B4 bleibt (die Andockschicht des UE liest daraus sf, phy_ng_ue.c ue_steuer).
+#
+# Stufe C, Meilenstein C4 (C4.10; Register, Ports und Formate: ng/fpga/c4_naht.md §1, §6, §7 Nr. 4, §17). Nur ergänzt;
+# mit unbeschriebenen neuen Feldern und den neuen Eingängen auf 0 bleibt jeder alte Ausgang wie im Stand C3:
+#   VERSION           Vorgabe 0x0006_0000; FEATURES [9] stell (ng_core setzt es: 0x79B / 0x783)
+#   CNT_SOND 0x0F0, CNT_KTX_NEU 0x0F4   zwei Zähler an cnt_c4[0], cnt_c4[1]
+#   NG_KTX_CFG 0x14C  Reset 0x0000_0020: mitteln, ktx_bs, pu_mitte, sh_max, tau_sprung
+#   NG_TA 0x170, NG_PEGEL 0x174, NG_STELL_AB 0x17C   UE: Zeitvorhalt, Sendedämpfung, Stellauftrag (NG_FREQ 0x178 reserviert)
+#   NG_MITTEL_LO/HI 0x1B8/0x1BC, RX_SOND 0x1C0       BS: Kanalmittelung je Nutzer, Sondierung je Parität
+#   UE_TON            + [2] sond (rwhc), [30] sond_st (ro)
+#   NG_UE_ID          + [23:20] gruppe, [24] g_gilt
+#   NG_KTX_ST         + [7:4] m (ro), [9] hg_neu, [10] alle (wp), [21:16] idx, [27:22] idx_akt (ro)
+#   rxq / rxq_c       Typ 9 SOND (BS, Sondierung, len 0, W5 = {0, nutzer[5:0], 0, verloren, 0}, "w5_sond");
+#                     rxq_c.kennungsart GRUPPE 3 (Format G, Treffer nur im Paket Typ 10) – C4.8, Schritt B2
+# FESTLEGUNGEN (C4), die die Naht offen lässt:
+#   - hg_neu und alle brauchen WSTRB[1] wie clr; die Pulse ng_stell_wr und ta_alt_wr (samt NG_TA.soll = {ta, 3'd0} und dem
+#     Löschen von scharf) nur bei einem Schreibzugriff mit WSTRB != 0.
+#   - stell_done/ue_sond_done gegen einen Schreibzugriff im selben Takt wie UE_TON.sr (der Zugriff gewinnt für seine Bytes).
+#
+# Hieraus entstehen:  fpga_ng/sw/hnap_regs.h   (fpga_ng/sw/tools/gen_regs_h.py)
+#                     Soll-Werte von tb/ap31    (tb/ap31/ap31_model.py, NG-Fassung)
+# Abgleich gegen den Text von fpga_ng/docs/ARCHITEKTUR.md §8.2: tb/ap31/check_yaml_arch.py.
+#
+# access (Register bzw. Feld; Feld erbt vom Register):
+#   rw    lesen/schreiben            ro    nur lesen (Schreiben wirkungslos)
+#   w1c   1 schreiben loescht; gleichzeitiges Hardware-Setzen hat Vorrang
+#   wo    nur schreiben, liest 0, Schreiben loest eine Aktion aus
+#   wp    Schreib-Puls in einem sonst lesbaren Register (liest 0)
+#   rwhc  rw, die PL loescht das Bit selbst (Software-Schreiben hat Vorrang)
+#   rwlc  rw, die PL loescht das Bit beim Latch-Punkt (PL hat Vorrang)
+# reset: Wert nach rst bei Eingaengen = 0 und leerer RXQ. Nicht genannte Bits lesen 0.
+# "praez" kennzeichnet Festlegungen, die ARCH offen laesst (docs/abweichungen/ap31.md).
+
+base: 0x43C00000
+size: 0x40000
+addr_bits: 18
+
+windows:
+  - {name: REG,     offset: 0x00000, size: 0x1000, impl: intern, desc: "Register §8.2"}
+  - {name: SYMTAB,  offset: 0x01000, size: 0x1000, impl: xbus,   desc: "4 x 64 Worte (DL, DL-SF0, UL, UL-SF0), Bits [11:0] nach §5.3"}
+  - {name: TXMEM,   offset: 0x02000, size: 0x1000, impl: intern, desc: "Paritaet*0x800 + Slot*0x200; Byte i in Bits [8*(i%4)+7 : 8*(i%4)] von Wort i/4"}
+  # C4q: Spitzenbegrenzung ng_spitze (ng_top.u_spitze). Worte 0 ... 511 = Tafel (nur schreiben, [15:0] = 1 - Schwelle/Betrag
+  # mit 16 Bruchbits fuer die Stufe m2 >> 22, 0 = keine Begrenzung; lesen 0); Wort 512 (0x04800) = Steuerwort: schreiben
+  # [0] en, lesen {cnt_verw[31:24], cnt_gipfel[23:8], 0, en}. FEATURES.spitze zeigt, dass das Fenster da ist.
+  - {name: SPITZE,  offset: 0x04000, size: 0x1000, impl: xbus,   desc: "512 Tafelworte, Steuerwort bei 0x800"}
+  # C4r: Vorverzerrung ng_vorverz (ng_top.u_vorverz, hinter u_spitze). Worte 0 ... 511 = Tafel (nur schreiben, [31:16] gr,
+  # [15:0] gi, je s16 mit 14 Bruchbits, 16384 = 1,0; Index min(m2 >> 21, 511); lesen 0); Wort 512 (0x05800) = Steuerwort:
+  # schreiben [0] en, jedes Schreiben loescht sat; lesen {0, sat, en}. FEATURES.vorverz zeigt, dass das Fenster da ist.
+  - {name: VORVERZ, offset: 0x05000, size: 0x1000, impl: xbus,   desc: "512 Tafelworte, Steuerwort bei 0x800"}
+  - {name: RXRING,  offset: 0x10000, size: 0x8000, impl: xbus,   desc: "8192 Worte {I[31:16], Q[15:0]}"}
+  - {name: TXRING,  offset: 0x18000, size: 0x8000, impl: xbus,   desc: "8192 Worte {I[31:16], Q[15:0]}"}
+
+txmem:
+  parity_stride: 0x800
+  slot_stride: 0x200
+  # Stufe 0 ... 14 inkl. CRC16 = k/8 aus ng/sim/stufen.py (groessen(): k = floor(Rate*520*Qm/8)*8)
+  tbs_bytes: [26, 43, 65, 86, 97, 130, 173, 195, 216, 260, 292, 325, 346, 390, 433]
+
+# C3 Stufe 3: Abschnitt usertab entfällt mit dem Fenster USERTAB (ng_usertab)
+
+rxq:
+  depth_words: 4096
+  reserve_words: 4          # praez: fuer die Ueberlaufmarke freigehaltene Worte
+  magic: 0xA5
+  header_words: 4
+  w0:
+    - {name: magic,  lsb: 24, width: 8}
+    - {name: type,   lsb: 20, width: 4}
+    - {name: userid, lsb: 16, width: 4}
+    - {name: mcs,    lsb: 13, width: 3}
+    - {name: crc_ok, lsb: 12, width: 1}
+    - {name: len,    lsb: 0,  width: 12}
+  w1:
+    - {name: frame,  lsb: 16, width: 16}
+    - {name: sf,     lsb: 13, width: 3}
+    - {name: slot,   lsb: 11, width: 2}
+    - {name: kind,   lsb: 8,  width: 3}
+    - {name: parity, lsb: 7,  width: 1}
+    - {name: flags,  lsb: 0,  width: 7}
+  w2:
+    - {name: cfo,    lsb: 0,  width: 32}
+  w3:
+    - {name: timing, lsb: 16, width: 16}
+    - {name: rssi_e_hi, lsb: 0, width: 16}          # SYNC_RSSI_E >> 16 = E[37:22]
+  # C1: SW = 10 (Steuerworte des Unterrahmens, UE) gibt es nur als Paket 0xA7 (rxq_c); 9, 11, 12 folgen mit C3–C4
+  # C2: TON = 8 (Tonsymbol T1/T2, BS) ebenso nur als Paket 0xA7
+  # C3: SB = 11 (Systemblock, UE) und RA = 12 (Anfrage, BS) ebenso nur als Paket 0xA7
+  # C4: SOND = 9 (Sondierung, BS) ebenso nur als Paket 0xA7 (-> HNAP_RXQ_TYPE_SOND, c4_naht.md §7 Nr. 3)
+  types: {DL_UNICAST: 0, DL_BROADCAST: 1, SYNCINFO: 2, DLCTRL: 3, UL_DATA: 4, ULCTRL: 5, ASSOC_REQ: 6, SYNC_EVENT: 7, TON: 8, SOND: 9, SW: 10, SB: 11, RA: 12, TRACE: 14, OVERFLOW: 15}
+  kinds: {BYTES: 0, SOFTBITS: 1, CELLS: 2, SYNC_METRICS: 3, PILOT_FIT: 4}
+  # praez: Ueberlaufmarke = 4 Worte, len = 0:
+  #   W0 = 0xA5F00000, W1 = 0, W2 = W0 des ersten verworfenen Pakets, W3 = Zahl der bis dahin verworfenen Pakete
+  # NG: 0xA5 tragen nur noch Steuerkanäle (Typ 2, 3, 5, 6), die Überlaufmarke und TRACE; NG-Datenpakete siehe rxq_ng.
+
+# NG-Datenpakete (einbau_plan.md §1.5, §5 Nr. 9): eigener Kopf 0xA6 mit 5 Worten, Nutzdaten ab W5.
+# Typen wie rxq.types (0 DL-Unicast, 1 DL-Broadcast, 4 UL-Daten); immer Bytes (kein kind), auch bei CRC-Fehler.
+# FESTLEGUNG (NG): sum_yg und sum_yu sind Mantissen mit GEMEINSAMEM Exponenten (zusammen normiert), damit die PS
+# das SNR je Datenzelle ohne Exponent rechnet: SNR = (sum_yg - sum_yu)/(2*sum_yu) (Matrixwahl R7,
+# ng/fpga/schlitz_architektur.md:61). Wie normiert wird, legt ng_rxq_pack fest.
+rxq_ng:
+  magic: 0xA6
+  header_words: 5
+  w0: &rxq_ng_w0
+    - {name: magic,  lsb: 24, width: 8}
+    - {name: type,   lsb: 20, width: 4}
+    - {name: userid, lsb: 16, width: 4}
+    - {name: stufe,  lsb: 12, width: 4}
+    - {name: len,    lsb: 0,  width: 12}
+  w1: &rxq_ng_w1
+    - {name: frame,       lsb: 16, width: 16}
+    - {name: sf,          lsb: 13, width: 3}
+    - {name: slot,        lsb: 11, width: 2}
+    - {name: rv,          lsb: 9,  width: 2}
+    - {name: crc_ok,      lsb: 8,  width: 1}
+    - {name: parity,      lsb: 7,  width: 1}
+    - {name: syn_ok,      lsb: 6,  width: 1}       # Syndrom aller benutzten Zeilen erfüllt (out_merker des Decoders)
+    - {name: durchlaeufe, lsb: 0,  width: 6}       # LDPC-Durchläufe (out_its)
+  w2: &rxq_ng_w2
+    - {name: cfo,    lsb: 0,  width: 32}           # s32 Δθ' des Schlitzes
+  w3: &rxq_ng_w3
+    - {name: tau,       lsb: 16, width: 16}        # s16 Zeitlage in 1/8 Abtastwert
+    - {name: rssi_e_hi, lsb: 0,  width: 16}        # E[37:22] wie rxq.w3
+  w4: &rxq_ng_w4
+    - {name: sum_yg, lsb: 16, width: 16}           # Mantisse Σ|Y|² der 22 geraden Träger des Referenzsymbols
+    - {name: sum_yu, lsb: 0,  width: 16}           # Mantisse Σ|Y|² der 22 ungeraden Träger (Rauschen)
+  # C1: W5 gibt es NUR in Paketen 0xA7 (rxq_c, 6 Kopfworte) - ein Paket 0xA6 hat weiter 5 Kopfworte. Es steht hier,
+  # weil der vorhandene Generator nur die Worte von rxq_ng ausgibt (-> HNAP_RXQ_NG_W5_*).
+  w5: &rxq_c_w5
+    - {name: kennung,   lsb: 16, width: 16}        # UE: getroffene Kennung (EK, 0xFFFF, 0xFFFE); BS: Nutzerindex; Typ 10: NG_UE_ID.ek
+    - {name: prozess,   lsb: 13, width: 3}         # HARQ-Prozess des Schlitzes aus dem Steuerwort (BS: 0)
+    - {name: neu,       lsb: 12, width: 1}         # job_neu des Decoders (harq_en = 0: immer 1)
+    - {name: sendungen, lsb: 10, width: 2}         # vorher auf dem Platz kombinierte Sendungen 0 … 3, sättigend (harq_en = 0: 0)
+    - {name: platz,     lsb: 7,  width: 3}         # Pufferplatz des Decoders, UE: = Prozess (harq_en = 0: 0)
+    - {name: verloren,  lsb: 4,  width: 3}         # rxq_c.verloren; ≠ 0: len = 0, W2 … W4 = 0
+    - {name: maske,     lsb: 0,  width: 3}         # nur Typ 10: Bit s = SE s gehört; Datenpakete 0
+
+# Pakete der Stufe C (einbau_plan_c.md §3; nur bei NG_CFG.sw_en = 1, dann gibt es keine Pakete 0xA6 mehr): Kopf 0xA7
+# mit 6 Worten, Nutzdaten ab W6. W0 … W4 Feld für Feld wie rxq_ng (W0.magic = 0xA7), dazu W5.
+#   Typ 0/1/4 (Datenschlitz, ng_rxq_pack): wie rxq_ng. Typ 0 = Zuteilung mit der EK, Typ 1 = mit 0xFFFF oder 0xFFFE,
+#     Typ 4 = UL an der BS. W0.userid: UE 0, BS Nutzerindex[3:0]. Für jeden angeordneten, aber verlorenen Schlitz ein
+#     Paket mit len = 0, W1.crc_ok = syn_ok = durchlaeufe = 0, W2 … W4 = 0 und W5.verloren ≠ 0.
+#   Typ 10 SW (UE, je Unterrahmen genau eines, vor IRQ_STATUS[2]): W0.userid = stufe = 0, len = 8 × Treffer (0 … 40);
+#     W1: frame/sf des Steuerbereichs, slot = rv = 0, crc_ok = 1 bei mindestens einem Treffer, parity = sf[0],
+#     syn_ok = 0, durchlaeufe = Zahl der ausgewerteten Kandidaten (0 … 5); W2 … W4 = Messwerte der Steuerreferenz
+#     SREF in der Form der Datenpakete. Je Treffer zwei Nutzworte nach "treffer" (Reihenfolge der Kandidaten).
+#   C2 (c2_naht.md §5.3, §7.5 … §7.7):
+#   Typ 0/1/4 bei harq_en = 1: W1.rv = RV des Dekodierauftrags, W5.neu = job_neu, W5.sendungen = Zahl der vorher auf
+#     dem Platz kombinierten Sendungen, W5.platz = Pufferplatz (UE: = Prozess); verlorene Schlitze tragen neu und
+#     sendungen so, wie sie der Auftrag gehabt hätte.
+#   Typ 10 bei Klasse KTU (UE sendet in U2 und T2): len = 0, W2 … W4 = 0, W5.verloren = 5, W5.maske = 0; KT: maske = 100.
+#   Typ 8 TON (BS, je Tonsymbol T1/T2 genau eines, Erzeuger ng_ton_det): W0.userid = stufe = 0, len = 52 (verloren:
+#     0); W1: frame/sf = UL-Unterrahmen des Tonsymbols, slot = 0 T1 / 1 T2, rv = 0, crc_ok = mindestens ein Ton
+#     erkannt, parity = sf[0], syn_ok = 0, durchlaeufe = Zahl der erkannten Töne (0 … 44); W2 = 0, W3 = {0, E[37:22]}
+#     des Tonfensters, W4 = 0; W5 = {0, verloren (0 oder 1 = Fenster), 0}. Nutzdaten nach "ton".
+#   C3 (c3_naht.md §0 Nr. 6, §6.1, §10 Nr. 2, 3; Erzeuger ng_sw_rx, über den k-Eingang von ng_rxq_pack):
+#   Typ 11 SB (UE, je Auftrag Form 2 und je "nicht hörbar" genau eines): W0.userid = stufe = 0, len = sb_bytes (bei
+#     verloren ≠ 0: 0); W1: frame des Ereignisses, sf = slot = rv = 0, crc_ok = gültig (Prüfsumme stimmt UND block ≠ 0),
+#     parity = syn_ok = 0, durchlaeufe = 1 (bei verloren ≠ 0: crc_ok = durchlaeufe = 0); W2 … W4 = Messwerte der
+#     Referenz DL-SF0/49 (bei verloren ≠ 0: 0); W5 = {ek, 0, verloren, 0}. Nutzbyte b = block[8b+7:8b], b = 0 … 7, auch
+#     bei falscher Prüfsumme.
+#   Typ 12 RA (BS, je ra_stb genau eines): wie Typ 11, aber len = ra_bytes, W1.frame = Rahmen des RA-Fensters, W2 =
+#     Frequenzwort und W3 = {τ8, E[37:22]} der Referenz UL-SF0/53, W4 = Summen der Referenz und W5 = {rach_timing (s16,
+#     "w5_ra"), 0, verloren, 0}. Nutzbyte 0 … 3 = block[7:0] … block[31:24], Byte 4 = {0, block[33:32]}.
+#   C4 (c4_naht.md §7 Nr. 1, 2; Erzeuger ng_sw_rx, über den k-Eingang von ng_rxq_pack):
+#   Typ 9 SOND (BS, je gültigem lat_sond-Eintrag und Typ-14-Symbol genau eines): W0 = 0xA7900000 (userid = stufe = len
+#     = 0); W1: frame/sf des UL-Unterrahmens, slot = rv = 0, crc_ok = (verloren = 0), parity = sf[0], syn_ok = 0,
+#     durchlaeufe = 0; W2 = Frequenzwort der Referenz, W3 = {τ8, E[37:22]}, W4 = {sum_yg, sum_yu} wie Typ 0/1/4 (bei
+#     verloren ≠ 0: 0); W5 = {0, nutzer[5:0] ("w5_sond"), 0, verloren (0, 1 Fenster, 3 Auftrag), 0}. Keine Nutzdaten.
+#   Typ 10 mit kennungsart = 3 (GRUPPE): Treffer eines Worts Format G (Kennung 0xFFF0 + Gruppe), sonst unverändert.
+rxq_c:
+  magic: 0xA7
+  header_words: 6
+  w0: *rxq_ng_w0
+  w1: *rxq_ng_w1
+  w2: *rxq_ng_w2
+  w3: *rxq_ng_w3
+  w4: *rxq_ng_w4
+  w5: *rxq_c_w5
+  w5_ra:                                           # C3: W5 von Typ 12 - rach_timing statt kennung, die übrigen Felder wie w5
+    - {name: rach_timing, lsb: 16, width: 16}      # s16 in Abtastwerten: n0 − Beginn von UL-SF0/53 im Raster der BS
+  w5_sond:                                         # C4: W5 von Typ 9 - Nutzer laut Sondierplan statt kennung; verloren wie w5
+    - {name: nutzer,      lsb: 16, width: 6}       # lat_sond[5:0] (RX_SOND.nutzer der Parität)
+  types: {DL_UNICAST: 0, DL_BROADCAST: 1, UL_DATA: 4, TON: 8, SOND: 9, SW: 10, SB: 11, RA: 12}
+  verloren: {GUELTIG: 0, FENSTER: 1, STAU: 2, AUFTRAG: 3, DEKODER: 4, NICHT_HOERBAR: 5}    # C2: 5 = Klasse KTU (Typ 10); C3: auch Typ 11 bei ue_u1_akt
+  kand: {SE0: 0, SE1: 1, SE2: 2, SE01: 3, SE012: 4}              # wie SW_TAB.kand<k>
+  kennungsart: {EK: 0, RUNDSENDUNG: 1, ANMELDEANTWORT: 2, GRUPPE: 3}
+  treffer_bytes: 8
+  treffer:                                         # wort 0 = erstes, wort 1 = zweites Nutzwort des Treffers
+    - {name: block_lo,    wort: 0, lsb: 0,  width: 32}   # block[31:0]; block[35:16] = 20 Nutzbit, [15:0] = CRC16 xor Kennung
+    - {name: block_hi,    wort: 1, lsb: 0,  width: 4}    # block[35:32]
+    - {name: kand,        wort: 1, lsb: 8,  width: 3}
+    - {name: kennungsart, wort: 1, lsb: 16, width: 2}
+  ton_bytes: 52                                    # C2: Nutzdaten eines Pakets Typ 8 (ng/sim/ton_fest.py E-T10)
+  ton:                                             # Byte-Lage der Nutzdaten von Typ 8 (c2_naht.md §7.7)
+    - {name: maske,  byte: 0,  bytes: 6}           # Bit (t mod 8) von Byte (t div 8) = Ton t erkannt; Bits 44 … 47 = 0
+    - {name: pegel,  byte: 6,  bytes: 44}          # u8 je Ton t (Byte 6 + t): 0,5 dB über dem Rauschen je Platz
+    - {name: rausch, byte: 50, bytes: 2}           # u16 Rauschbezug RB, niederwertiges Byte zuerst; 0 = keiner
+  sb_bytes: 8                                      # C3: Nutzdaten eines Pakets Typ 11 (Systemblock, block[63:0])
+  ra_bytes: 5                                      # C3: Nutzdaten eines Pakets Typ 12 (Anfrage, block[33:0])
+
+registers:
+  - name: ID
+    offset: 0x000
+    access: ro
+    reset: 0x484E4150
+    fields:
+      - {name: id, lsb: 0, width: 32}
+  - name: VERSION
+    offset: 0x004
+    access: ro
+    reset: 0x00060000        # Parameter VERSION von ng_axil_regs (C4: {major, minor} = 0x0006; C3: 0x0005; C2: 0x0004; C1: 0x0003; M2: 0x0002)
+    fields:
+      - {name: build, lsb: 0,  width: 16}
+      - {name: minor, lsb: 16, width: 8}
+      - {name: major, lsb: 24, width: 8}
+  - name: FEATURES
+    offset: 0x008
+    access: ro
+    reset: 0x00000000        # Parameter FEATURES von ng_axil_regs (ng_core setzt ng = 1)
+    fields:
+      - {name: tx,      lsb: 0, width: 1}
+      - {name: rx,      lsb: 1, width: 1}
+      - {name: fec_job, lsb: 2, width: 1}       # C3 Stufe 3: 0 (FEC-Job ohne Dekoder)
+      - {name: rings,   lsb: 3, width: 1}
+      - {name: loop,    lsb: 4, width: 1}
+      - {name: ng,      lsb: 5, width: 1}       # NG-Datenschlitz (Stufe A); C3 Stufe 3: 0 (alter Empfang entfernt, hnap_ng prüft [10])
+      - {name: trace,   lsb: 6, width: 1}       # war Bit 5, im Bestand nie gesetzt (ARCH §8.2 [Stufe 4])
+      - {name: sw,      lsb: 7, width: 1}       # C1: Steuerworte (NG_CFG.sw_en, SW_TAB, RX_DESC, Pakete 0xA7)
+      - {name: ton_harq, lsb: 8, width: 1}      # C2: Töne und HARQ (NG_CFG.harq_en/ton_en, UE_TON, NG_TON, NG_HARQ, Typ 8)
+      - {name: stell,    lsb: 9, width: 1}      # C4: Stellwerk, Kontextspeicher, Sondierung (ng_core setzt es: 0x79B / 0x783)
+      - {name: c3,       lsb: 10, width: 1}     # C3: T3, Systemblock, Anfrage, NG_SYNC/SYNC_ST (hnap_ng startet nur damit)
+      - {name: spitze,   lsb: 11, width: 1}     # C4q: Spitzenbegrenzung im Sender (Fenster SPITZE; ng_core setzt es: 0xF9B / 0xF83)
+      - {name: vorverz,  lsb: 12, width: 1}     # C4r: Vorverzerrung im Sender (Fenster VORVERZ; ng_core setzt es: 0x1F9B / 0x1F83)
+  - name: SCRATCH
+    offset: 0x00C
+    access: rw
+    reset: 0
+    fields:
+      - {name: scratch, lsb: 0, width: 32}
+  - name: CTRL
+    offset: 0x010
+    access: rw
+    reset: 0
+    fields:
+      - {name: rf_enable, lsb: 0,  width: 1}
+      - {name: tb_run,    lsb: 1,  width: 1}
+      - {name: tx_enable, lsb: 2,  width: 1}
+      - {name: rx_enable, lsb: 3,  width: 1}
+      - {name: rst_tx,    lsb: 8,  width: 1}
+      - {name: rst_rx,    lsb: 9,  width: 1}
+      - {name: rst_tb,    lsb: 10, width: 1}
+      - {name: rst_fifo,  lsb: 11, width: 1}
+  - name: ROLE
+    offset: 0x014
+    access: rw
+    reset: 0
+    lock: {reg: CTRL, field: tb_run}       # nur bei tb_run = 0 aenderbar
+    fields:
+      - {name: role_tx, lsb: 0, width: 1}
+      - {name: role_rx, lsb: 1, width: 1}
+  - name: STATUS
+    offset: 0x018
+    access: ro
+    reset: 0x00000020
+    fields:
+      - {name: lclk_alive,    lsb: 0,  width: 1}
+      - {name: synced,        lsb: 1,  width: 1}
+      - {name: synced_once,   lsb: 2,  width: 1}
+      - {name: timebase_lost, lsb: 3,  width: 1}
+      - {name: ptt,           lsb: 4,  width: 1}
+      - {name: rxq_empty,     lsb: 5,  width: 1}
+      - {name: sync_state,    lsb: 8,  width: 8}
+      - {name: s1_tries,      lsb: 16, width: 8}
+  - name: COMPAT
+    offset: 0x01C
+    access: rw
+    reset: 0
+    fields:
+      - {name: last_cell_erasure, lsb: 0, width: 1}
+      - {name: tx_wrap,           lsb: 1, width: 1}
+      - {name: ue_no_clear,       lsb: 2, width: 1}
+      - {name: rach_drop_k68,     lsb: 3, width: 1}
+      - {name: ptt_gap,           lsb: 4, width: 1}
+      - {name: nco_extra_step,    lsb: 5, width: 1}
+      - {name: dl_blank_idle,     lsb: 8, width: 1}
+  - name: RXSEL
+    offset: 0x020
+    access: rw
+    reset: 0
+    fields:
+      - {name: rx_src,       lsb: 0, width: 2}
+      - {name: inject_stall, lsb: 4, width: 1}
+  - name: LOOP_DELAY
+    offset: 0x024
+    access: rw
+    reset: 0
+    fields:
+      - {name: delay, lsb: 0, width: 12}
+  - name: LOOP_CFO
+    offset: 0x028
+    access: rw
+    reset: 0
+    fields:
+      - {name: dtheta, lsb: 0, width: 32}
+  - name: LOOP_GAIN
+    offset: 0x02C
+    access: rw
+    reset: 0
+    fields:
+      - {name: shift, lsb: 0, width: 4}
+      - {name: noise, lsb: 8, width: 8}
+  - name: RATE_SHIFT
+    offset: 0x030
+    access: rw
+    reset: 0                 # praez: ARCH nennt keine Vorgabe
+    fields:
+      - {name: rx, lsb: 0, width: 5}
+      - {name: tx, lsb: 8, width: 5}
+  - name: IRQ_STATUS
+    offset: 0x040
+    access: w1c
+    reset: 0
+    fields:
+      - {name: sf_tick,   lsb: 0,  width: 1}
+      - {name: rxq_ne,    lsb: 1,  width: 1}      # praez: Pegelquelle (RXQ_LEVEL != 0)
+      - {name: dlctrl,    lsb: 2,  width: 1}      # C1, sw_en = 1: Steuerbereich des Unterrahmens ausgewertet (UE)
+      - {name: rach,      lsb: 3,  width: 1}
+      - {name: sync_gain, lsb: 4,  width: 1}
+      - {name: sync_loss, lsb: 5,  width: 1}
+      - {name: late,      lsb: 6,  width: 1}
+      - {name: err,       lsb: 7,  width: 1}
+      - {name: fec_done,  lsb: 8,  width: 1}      # C3 Stufe 3: bleibt 0 (FEC_JOB entfällt)
+      - {name: smp_tick,  lsb: 9,  width: 1}
+      - {name: trig,      lsb: 10, width: 1}
+  - name: IRQ_ENABLE
+    offset: 0x044
+    access: rw
+    reset: 0
+    fields:
+      - {name: mask, lsb: 0, width: 11}
+  - name: ERR_STATUS
+    offset: 0x048
+    access: w1c
+    reset: 0
+    fields:
+      - {name: late_commit,  lsb: 0, width: 1}
+      - {name: rxq_ovf,      lsb: 1, width: 1}
+      - {name: afifo_rx_ovf, lsb: 2, width: 1}
+      - {name: afifo_tx_unf, lsb: 3, width: 1}
+      - {name: tx_sat,       lsb: 4, width: 1}
+      - {name: ring_ovr,     lsb: 5, width: 1}
+      - {name: lclk_stopped, lsb: 6, width: 1}
+      - {name: budget,       lsb: 7, width: 1}
+  - name: SCHED_SNAP
+    offset: 0x04C
+    access: ro
+    reset: 0
+    fields:
+      - {name: smp,   lsb: 0,  width: 7}
+      - {name: sym,   lsb: 8,  width: 6}
+      - {name: sf,    lsb: 16, width: 3}
+      - {name: frame, lsb: 20, width: 12}
+  - name: TB_TX
+    offset: 0x050
+    access: ro
+    reset: 0
+    fields:
+      - {name: smp,   lsb: 0,  width: 7}
+      - {name: sym,   lsb: 8,  width: 6}
+      - {name: sf,    lsb: 16, width: 3}
+      - {name: frame, lsb: 20, width: 12}
+  - name: TB_RX
+    offset: 0x054
+    access: ro
+    reset: 0
+    fields:
+      - {name: smp,   lsb: 0,  width: 7}
+      - {name: sym,   lsb: 8,  width: 6}
+      - {name: sf,    lsb: 16, width: 3}
+      - {name: frame, lsb: 20, width: 12}
+  - name: T_ABS_LO
+    offset: 0x058
+    access: ro
+    reset: 0
+    fields:
+      - {name: t_abs_lo, lsb: 0, width: 32}
+  - name: T_ABS_HI
+    offset: 0x05C
+    access: ro
+    reset: 0
+    fields:
+      - {name: t_abs_hi, lsb: 0, width: 16}
+  - name: TB_SET_EPOCH_LO
+    offset: 0x060
+    access: rw
+    reset: 0
+    fields:
+      - {name: t_abs_lo, lsb: 0, width: 32}
+  - name: TB_SET_EPOCH_HI
+    offset: 0x064
+    access: wo
+    reset: 0
+    fields:
+      - {name: t_abs_hi, lsb: 0, width: 16}
+  - name: RX_OFFSET_SMP
+    offset: 0x068
+    access: rw
+    reset: 0
+    fields:
+      - {name: offset, lsb: 0, width: 16}
+  - name: UL_OFFSET_SMP
+    offset: 0x06C
+    access: rw
+    reset: 0
+    fields:
+      - {name: offset, lsb: 0, width: 16}
+  - name: TIMING_ADVANCE
+    offset: 0x070
+    access: rw
+    reset: 0
+    fields:
+      - {name: ta, lsb: 0, width: 13}
+  - name: SCHED
+    offset: 0x074
+    access: rw
+    reset: 0x00880228        # SCHED_SYM 40, LATCH_LEAD 2, SMP_TICK_N 136
+    fields:
+      - {name: sched_sym,  lsb: 0,  width: 6}
+      - {name: latch_lead, lsb: 8,  width: 4}
+      - {name: smp_tick_n, lsb: 16, width: 13}
+  - name: PTT
+    offset: 0x078
+    access: rw
+    reset: 0                 # praez: ARCH nennt keine Vorgabe
+    fields:
+      - {name: lead,  lsb: 0,  width: 12}
+      - {name: tail,  lsb: 12, width: 12}
+      - {name: pol,   lsb: 24, width: 1}
+      - {name: force, lsb: 25, width: 1}
+      - {name: src,   lsb: 26, width: 1}
+  - name: SYNC_THR
+    offset: 0x07C
+    access: rw
+    reset: 0x5C297D71        # S0 32113/64 = 501,7656; S1 23593/64 = 368,6406
+    fields:
+      - {name: s0_thr2, lsb: 0,  width: 16}
+      - {name: s1_thr2, lsb: 16, width: 16}
+  # C3 (c3_naht.md §2.3, §9): Ringlänge der Anfrage (102); der Ring steht im TXMEM der Parität 0 ab Byte 448 von Slot 3
+  # (0x7C0). Die Software schreibt 0x0001_0066. Stufe 3: Name UE_RA (war UE_RACH mit rachuserid [7:0], rach_try_cnt
+  # [15:8], send_ra [16]); [15:7] lesen 0, Schreibmaske 0x0001_007F.
+  - name: UE_RA
+    offset: 0x084
+    access: rw
+    reset: 0
+    fields:
+      - {name: ring_l, lsb: 0,  width: 7}
+      - {name: send,   lsb: 16, width: 1, access: rwhc}
+  # je Slot s ein Byte [8s+7:8s] = {valid, stufe[3:0], rv[1:0], 0}; rv = 0 bis Stufe B (Belegung festgelegt)
+  - name: TX_DESC0
+    offset: 0x0A0
+    access: rw
+    reset: 0
+    fields:
+      - {name: rv0,    lsb: 1,  width: 2}
+      - {name: stufe0, lsb: 3,  width: 4}
+      - {name: valid0, lsb: 7,  width: 1, access: rwlc}
+      - {name: rv1,    lsb: 9,  width: 2}
+      - {name: stufe1, lsb: 11, width: 4}
+      - {name: valid1, lsb: 15, width: 1, access: rwlc}
+      - {name: rv2,    lsb: 17, width: 2}
+      - {name: stufe2, lsb: 19, width: 4}
+      - {name: valid2, lsb: 23, width: 1, access: rwlc}
+      - {name: rv3,    lsb: 25, width: 2}
+      - {name: stufe3, lsb: 27, width: 4}
+      - {name: valid3, lsb: 31, width: 1, access: rwlc}
+  - name: TX_DESC1
+    offset: 0x0A4
+    access: rw
+    reset: 0
+    fields:
+      - {name: rv0,    lsb: 1,  width: 2}
+      - {name: stufe0, lsb: 3,  width: 4}
+      - {name: valid0, lsb: 7,  width: 1, access: rwlc}
+      - {name: rv1,    lsb: 9,  width: 2}
+      - {name: stufe1, lsb: 11, width: 4}
+      - {name: valid1, lsb: 15, width: 1, access: rwlc}
+      - {name: rv2,    lsb: 17, width: 2}
+      - {name: stufe2, lsb: 19, width: 4}
+      - {name: valid2, lsb: 23, width: 1, access: rwlc}
+      - {name: rv3,    lsb: 25, width: 2}
+      - {name: stufe3, lsb: 27, width: 4}
+      - {name: valid3, lsb: 31, width: 1, access: rwlc}
+  - name: COMMIT
+    offset: 0x0AC
+    access: wo
+    reset: 0
+    fields:
+      - {name: parity0, lsb: 0, width: 1}
+      - {name: parity1, lsb: 1, width: 1}
+  - name: COMMIT_STATUS
+    offset: 0x0B0
+    access: ro
+    reset: 0
+    fields:
+      - {name: pending,  lsb: 0, width: 2}
+      - {name: late,     lsb: 2, width: 1}
+      - {name: open,     lsb: 4, width: 2}      # praez: Commit-Fenster je Paritaet offen
+      - {name: cnt_late, lsb: 8, width: 8}
+  # C3 Stufe 3 (C3.19, ABWEICHUNG von c3_naht.md §9): UE_DLCTRL bleibt. Die Andockschicht des UE liest im Interrupt des
+  # Steuerbereichs das Feld sf (fpga_ng/sw/phy_ng_ue.c ue_steuer); die Quelle ist ng_sw_rx (alte Form), wie seit C1.
+  - name: UE_DLCTRL
+    offset: 0x0B4
+    access: ro
+    reset: 0
+    fields:
+      - {name: dl,     lsb: 0,  width: 8}
+      - {name: ul,     lsb: 8,  width: 4}
+      - {name: ulctrl, lsb: 12, width: 2}
+      - {name: crc_ok, lsb: 16, width: 1}
+      - {name: sf,     lsb: 24, width: 3}
+  - name: RXQ_LEVEL
+    offset: 0x0C4
+    access: ro
+    reset: 0
+    fields:
+      - {name: level, lsb: 0, width: 13}
+  - name: RXQ_DATA
+    offset: 0x0C8
+    access: ro
+    reset: 0                 # praez: Lesen bei leerer RXQ liefert 0 und entnimmt nichts
+    fields:
+      - {name: data, lsb: 0, width: 32}
+  - name: RING_CTRL
+    offset: 0x0D0
+    access: rw
+    reset: 0
+    fields:
+      - {name: freeze,       lsb: 0, width: 1}
+      - {name: trigger,      lsb: 1, width: 3}
+      - {name: tx_ring_play, lsb: 4, width: 1}
+  - name: RING_WPTR
+    offset: 0x0D4
+    access: ro
+    reset: 0
+    fields:
+      - {name: wptr,     lsb: 0,  width: 13}
+      - {name: t_abs_lo, lsb: 16, width: 16}
+  - name: TRACE_SEL
+    offset: 0x0DC
+    access: rw
+    reset: 0
+    fields:
+      - {name: sel, lsb: 0, width: 8}           # praez: Breite 8 bit
+  - name: SYNC_CFO
+    offset: 0x0E0
+    access: ro
+    reset: 0
+    fields:
+      - {name: dtheta, lsb: 0, width: 32}
+  - name: SYNC_RSSI_E
+    offset: 0x0E4
+    access: ro
+    reset: 0
+    fields:
+      - {name: e_37_6, lsb: 0, width: 32}       # E[37:6]
+  - name: SYNC_T
+    offset: 0x0E8
+    access: ro
+    reset: 0
+    fields:
+      - {name: t_abs_lo, lsb: 0, width: 32}
+  - name: LAT_LOOP
+    offset: 0x0EC
+    access: ro
+    reset: 0
+    fields:
+      - {name: samples, lsb: 0, width: 32}
+  # CNT_*: praez - ARCH nennt nur den Bereich 0x100-0x13C und die Inhalte; Belegung hier.
+  # C4 (c4_naht.md §6): Zähler wie CNT_* (32 bit, umlaufend, nur durch rst gelöscht) an cnt_c4[0], cnt_c4[1]
+  - {name: CNT_SOND,             offset: 0x0F0, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # BS: Pakete Typ 9; UE: gesendete Sondiersymbole (cnt_c4[0])
+  - {name: CNT_KTX_NEU,          offset: 0x0F4, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Kontext neu begonnen (cnt_c4[1])
+  - {name: CNT_CRC_OK_DATA,      offset: 0x100, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_DATA,     offset: 0x104, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_OK_SYNCINFO,  offset: 0x110, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_SYNCINFO, offset: 0x114, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_OK_RACH,      offset: 0x118, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_RACH,     offset: 0x11C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_SYNC,             offset: 0x120, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_RACH,             offset: 0x124, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_LATE,             offset: 0x128, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_COMMIT_DROP,      offset: 0x12C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_RXQ_OVF,          offset: 0x130, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_AFIFO_ERR,        offset: 0x134, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_TX_SAT,           offset: 0x138, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - name: STAT_LCLK_HZ
+    offset: 0x140
+    access: ro
+    reset: 0
+    fields:
+      - {name: edges, lsb: 0, width: 32}
+  - name: STAT_STROBE
+    offset: 0x144
+    access: ro
+    reset: 0
+    fields:
+      - {name: adc_period, lsb: 0,  width: 8}
+      - {name: dac_period, lsb: 8,  width: 8}
+      - {name: phase,      lsb: 16, width: 2}
+  # C3 (c3_naht.md §3.1, §9): Frequenzwort sy_cfo der letzten Akquisition von hnap_sync überhaupt, auch einer von
+  # ng_slotctl verworfenen (SYNC_CFO trägt nur angenommene); s32 wie SYNC_CFO. Eingang sync_cfo_roh, bis Stufe 2 = 0.
+  - name: SYNC_CFO_ROH
+    offset: 0x148
+    access: ro
+    reset: 0
+    fields:
+      - {name: dtheta, lsb: 0, width: 32}
+  # C4 (c4_naht.md §6): Kanalschätzung und Kontext; wirkt mit dem nächsten Auftrag (die Software setzt es vor CTRL und
+  # darf es im Betrieb ändern). Reset sh_max 2; tau_sprung in Achteln, 0 = aus. Schreibmaske 0x0000_0F37.
+  - name: NG_KTX_CFG
+    offset: 0x14C
+    access: rw
+    reset: 0x00000020        # sh_max 2
+    fields:
+      - {name: mitteln,    lsb: 0, width: 1}
+      - {name: ktx_bs,     lsb: 1, width: 1}
+      - {name: pu_mitte,   lsb: 2, width: 1}
+      - {name: sh_max,     lsb: 4, width: 2}
+      - {name: tau_sprung, lsb: 8, width: 4}
+  # NG (einbau_plan.md §1.5, §5 Nr. 10): Reset 0 = Altverhalten für die alten Vektoren (W1 und G33 aus);
+  # Pflichtschritt der Software vor rx_enable/tx_enable wie RATE_SHIFT (Betriebswert bc_stufe 2, win_en 1, txlp_en 1)
+  - name: NG_CFG
+    offset: 0x150
+    access: rw
+    reset: 0
+    fields:
+      - {name: bc_stufe, lsb: 0, width: 4}      # Stufe der DL-Broadcast-Schlitze am UE (= Stufe von MAC-Index 0)
+      - {name: sw_en,    lsb: 4, width: 1}      # C1: Steuerworte, SW_TAB, RX_DESC, Pakete 0xA7 (0 = Stand M2)
+      - {name: harq_en,  lsb: 5, width: 1}      # C2: Wiederholung mit Soft-Kombination (nur mit sw_en; in C1 ohne Wirkung)
+      - {name: ton_en,   lsb: 6, width: 1}      # C2: Tonsymbole T1/T2, Typ 13 der Tafel symtab_ng3 (nur mit sw_en)
+      - {name: win_en,   lsb: 8, width: 1}      # Fenster W1 an den IFFT-Symbolen (ng_ofdm_tx)
+      - {name: txlp_en,  lsb: 9, width: 1}      # Sendetiefpass G33 (ng_txlp); 0 reicht durch
+  # ---- Stufe C, Meilenstein C3 (c3_naht.md §3, §9) --------------------------------------------------------------------
+  # Vorgaben der Synchronisation für ng_slotctl (beide Rollen), Ausgang ng_sync[11:0] = {ra_vorw, fenster[5:0], halt[4:0]}
+  # = {[16], [13:8], [4:0]}. halt: so viele Rahmen ohne angenommene Akquisition hält das UE die Epoche (Freilauf; 0 =
+  # Verlust beim ersten verfehlten Rahmen); fenster: eine Akquisition der Neusuche gilt nur ± fenster Abtastwerte um die
+  # erwartete Lage; ra_vorw: die BS dekodiert die Anfrage mit Vorwissen "Ablage 0". neu: 1 schreiben (braucht WSTRB[3])
+  # gibt den Puls ng_sync_neu - das UE verwirft die Epoche und sucht frei neu; liest 0. Reset = Vorgaben halt 16,
+  # fenster 4, ra_vorw 1 (bis C3.2 sie misst). Schreibmaske 0x8001_3F1F, Lesemaske 0x0001_3F1F.
+  - name: NG_SYNC
+    offset: 0x154
+    access: rw
+    reset: 0x00010410        # halt 16, fenster 4, ra_vorw 1 (c3_naht.md §9, §15 Nr. 5)
+    fields:
+      - {name: halt,    lsb: 0,  width: 5}
+      - {name: fenster, lsb: 8,  width: 6}
+      - {name: ra_vorw, lsb: 16, width: 1}
+      - {name: neu,     lsb: 31, width: 1, access: wp}
+  # Zustand von ng_slotctl (Eingang sync_st[26:0], dieselbe Lage; bis Stufe 2 = 0). frei: Rahmen seit der letzten
+  # angenommenen Akquisition (hält bei 31); zustand: 0 Ruhe, 1 Suche, 2 folgt, 3 Neusuche (UE), 4 läuft, 5 RA-Suche (BS);
+  # dt (s8): Lage der letzten angenommenen Akquisition einer Neusuche gegen die Soll-Epoche; dt_abgel (s8, gesättigt):
+  # die der letzten verworfenen (BS: rach_timing außerhalb −16 … +64); letzte: Ausgang der letzten Neusuche, 001
+  # angenommen, 010 verworfen, 100 keine Akquisition.
+  - name: SYNC_ST
+    offset: 0x158
+    access: ro
+    reset: 0
+    fields:
+      - {name: frei,     lsb: 0,  width: 5}
+      - {name: zustand,  lsb: 5,  width: 3}
+      - {name: dt,       lsb: 8,  width: 8}
+      - {name: dt_abgel, lsb: 16, width: 8}
+      - {name: letzte,   lsb: 24, width: 3}
+  # Zähler wie CNT_* oben (32 bit, umlaufend, nur durch rst gelöscht) an cnt_sy[0 … 4] von ng_slotctl (bis Stufe 2 = 0)
+  - {name: CNT_SYNC_FREI,        offset: 0x15C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Rahmen ohne angenommene Akquisition (cnt_sy[0])
+  - {name: CNT_SYNC_ABGEL,       offset: 0x160, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Akquisition verworfen (UE: außerhalb fenster; BS: rach_timing außerhalb)
+  - {name: CNT_SYNC_VERLUST,     offset: 0x164, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Verlust der Synchronisation (frei > halt)
+  - {name: CNT_SYNC_DET,         offset: 0x168, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # SEEK-Detektion von hnap_sync (sy_ev_kind = 1)
+  - {name: CNT_SYNC_S1FEHL,      offset: 0x16C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # S1-Reihe ohne Akquisition (sy_ev_reset)
+  # ---- Stufe C, Meilenstein C4 (c4_naht.md §6, §7 Nr. 4) --------------------------------------------------------------
+  # UE: Zeitvorhalt. soll u16 = 13.3 (in 1/8 Abtastwert) -> ng_ta_soll; ist (ro) <- ng_ta_ist. Schreiben von
+  # TIMING_ADVANCE setzt soll = {ta, 3'd0} und löscht NG_STELL_AB.scharf (Puls ta_alt_wr). Schreibmaske 0x0000_FFFF.
+  - name: NG_TA
+    offset: 0x170
+    access: rw
+    reset: 0
+    fields:
+      - {name: soll, lsb: 0,  width: 16}
+      - {name: ist,  lsb: 16, width: 16, access: ro}
+  # UE: Sendedämpfung in 0,25 dB. soll -> ng_pegel_soll; ist (ro) <- ng_pegel_ist. Schreibmaske 0x0000_007F.
+  - name: NG_PEGEL
+    offset: 0x174
+    access: rw
+    reset: 0
+    fields:
+      - {name: soll, lsb: 0,  width: 7}
+      - {name: ist,  lsb: 16, width: 7, access: ro}
+  # NG_FREQ 0x178: reserviert, liest 0 (c4_naht.md §0 Nr. 4) - kein Eintrag.
+  # UE: Stellauftrag ab (frame, sf). scharf: rwhc, die PL löscht es bei der Übernahme (Puls stell_done) und beim
+  # Schreiben von TIMING_ADVANCE; wirksam (ro) <- stell_wirksam. Schreiben gibt den Puls ng_stell_wr.
+  # ng_stell_ab[19:0] = {scharf, frame[15:0], sf[2:0]}. Schreibmaske 0x8007_FFFF.
+  - name: NG_STELL_AB
+    offset: 0x17C
+    access: rw
+    reset: 0
+    fields:
+      - {name: sf,      lsb: 0,  width: 3}
+      - {name: frame,   lsb: 3,  width: 16}
+      - {name: wirksam, lsb: 30, width: 1, access: ro}
+      - {name: scharf,  lsb: 31, width: 1, access: rwhc}
+  # ---- Stufe C, Meilenstein C1 (einbau_plan_c.md §3; c1_naht.md) -----------------------------------------------------
+  # Zähler wie CNT_* oben: 32 bit, umlaufend, nur durch rst gelöscht; Eingänge cnt_ng[0 … 5] (je Puls + 1; C2: [6], [7])
+  - {name: CNT_SW_TREFFER,       offset: 0x180, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # UE: gültige Steuerworte (Treffer im Paket Typ 10)
+  - {name: CNT_SW_LEER,          offset: 0x184, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # UE: Steuerbereich ausgewertet, kein Treffer
+  - {name: CNT_VERLOREN_FENSTER, offset: 0x188, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Schlitz/Steuerbereich: Fenster nicht mehr im Ringpuffer
+  - {name: CNT_VERLOREN_STAU,    offset: 0x18C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Rückstau vor dem Entzerrer
+  - {name: CNT_VERLOREN_AUFTRAG, offset: 0x190, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Schlitzauftrag verfallen oder abgelehnt
+  - {name: CNT_VERLOREN_DEKODER, offset: 0x194, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # Dekodierauftrag abgelehnt, Bank nicht frei
+  # C2 (c2_naht.md §6): cnt_ng[6] = cnt_ton (BS) ODER cnt_ton_tx (UE), cnt_ng[7] = cnt_komb (ng_rx_ctl)
+  - {name: CNT_TON,              offset: 0x198, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # C2: BS je erkanntem Ton, UE je gesendetem Ton
+  - {name: CNT_HARQ_KOMB,        offset: 0x19C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}   # C2: Dekodieraufträge mit job_neu = 0 (kombiniert)
+  # BS: Empfangsbeschreibung je UL-Schlitz s der Parität p, 16 bit in [16(s mod 2)+15 : 16(s mod 2)] von _LO (s = 0, 1)
+  # bzw. _HI (s = 2, 3): {stufe[3:0] (15 = kein Empfang), rv[1:0], neu, platz[2:0], nutzer[5:0]}. Latch mit SW_TAB
+  # (lat_mask[4]) nach lat_rxd<p>; das Register wird von der PL nie gelöscht (wie ASSIGNp). rv wirkt an der BS seit C1
+  # (Decoder und W1.rv, c1_naht.md §6.2); neu und platz wirken ab C2 mit NG_CFG.harq_en = 1 (sonst neu 1, platz 0).
+  - name: RX_DESC0_LO
+    offset: 0x1A0
+    access: rw
+    reset: 0xF000F000        # Stufe 15 in beiden Schlitzen: kein Empfang
+    fields:
+      - {name: nutzer0, lsb: 0,  width: 6}
+      - {name: platz0,  lsb: 6,  width: 3}
+      - {name: neu0,    lsb: 9,  width: 1}
+      - {name: rv0,     lsb: 10, width: 2}
+      - {name: stufe0,  lsb: 12, width: 4}
+      - {name: nutzer1, lsb: 16, width: 6}
+      - {name: platz1,  lsb: 22, width: 3}
+      - {name: neu1,    lsb: 25, width: 1}
+      - {name: rv1,     lsb: 26, width: 2}
+      - {name: stufe1,  lsb: 28, width: 4}
+  - name: RX_DESC0_HI
+    offset: 0x1A4
+    access: rw
+    reset: 0xF000F000
+    fields:
+      - {name: nutzer2, lsb: 0,  width: 6}
+      - {name: platz2,  lsb: 6,  width: 3}
+      - {name: neu2,    lsb: 9,  width: 1}
+      - {name: rv2,     lsb: 10, width: 2}
+      - {name: stufe2,  lsb: 12, width: 4}
+      - {name: nutzer3, lsb: 16, width: 6}
+      - {name: platz3,  lsb: 22, width: 3}
+      - {name: neu3,    lsb: 25, width: 1}
+      - {name: rv3,     lsb: 26, width: 2}
+      - {name: stufe3,  lsb: 28, width: 4}
+  - name: RX_DESC1_LO
+    offset: 0x1A8
+    access: rw
+    reset: 0xF000F000
+    fields:
+      - {name: nutzer0, lsb: 0,  width: 6}
+      - {name: platz0,  lsb: 6,  width: 3}
+      - {name: neu0,    lsb: 9,  width: 1}
+      - {name: rv0,     lsb: 10, width: 2}
+      - {name: stufe0,  lsb: 12, width: 4}
+      - {name: nutzer1, lsb: 16, width: 6}
+      - {name: platz1,  lsb: 22, width: 3}
+      - {name: neu1,    lsb: 25, width: 1}
+      - {name: rv1,     lsb: 26, width: 2}
+      - {name: stufe1,  lsb: 28, width: 4}
+  - name: RX_DESC1_HI
+    offset: 0x1AC
+    access: rw
+    reset: 0xF000F000
+    fields:
+      - {name: nutzer2, lsb: 0,  width: 6}
+      - {name: platz2,  lsb: 6,  width: 3}
+      - {name: neu2,    lsb: 9,  width: 1}
+      - {name: rv2,     lsb: 10, width: 2}
+      - {name: stufe2,  lsb: 12, width: 4}
+      - {name: nutzer3, lsb: 16, width: 6}
+      - {name: platz3,  lsb: 22, width: 3}
+      - {name: neu3,    lsb: 25, width: 1}
+      - {name: rv3,     lsb: 26, width: 2}
+      - {name: stufe3,  lsb: 28, width: 4}
+  # BS: Steuerworte der Parität p. Eintrag k = 0 … 2: kand<k> (rxq_c.kand: 0 SE0, 1 SE1, 2 SE2, 3 SE0+SE1, 4 SE0+SE1+SE2)
+  # und valid<k>; ring_l = Ringlänge L in Bit (C1: 72). Der Ring des Eintrags k steht im TXMEM der Parität ab Byte
+  # 448 + 16k von Slot 3 (Fensteroffset p*0x800 + 0x7C0 + 0x10*k), Ringbit j = Bit (j mod 8) von Byte (j div 8).
+  # Latch mit lat_mask[4] nach lat_sw<p>; valid<k> wird dabei und bei einem verworfenen COMMIT gelöscht.
+  # C3 (c3_naht.md §0 Nr. 10, §2.2, §7, §9): ring_l = 108 (T3) bleibt 7 bit. sb_valid: Systemblock senden (wirkt nur in
+  # SF0; ohne sb_valid bleiben DL-SF0/49 … 58 leer), gelöscht wie valid<k>; sb_l = Ringlänge des Systemblocks (192, im
+  # Rückfall T2 128). Der Ring des Systemblocks steht im TXMEM der Parität 0 ab Byte 448 von Slot 2 (Fensteroffset
+  # 0x5C0, 24 Byte). lat_sw<p>[27:0] = {sb_l, sb_valid, ring_l, Einträge [11:0]} = SW_TABp[31:24], [12], [22:16], [11:0].
+  # Schreibmaske 0xFF7F_1FFF.
+  - name: SW_TAB0
+    offset: 0x1B0
+    access: rw
+    reset: 0
+    fields:
+      - {name: kand0,  lsb: 0,  width: 3}
+      - {name: valid0, lsb: 3,  width: 1, access: rwlc}
+      - {name: kand1,  lsb: 4,  width: 3}
+      - {name: valid1, lsb: 7,  width: 1, access: rwlc}
+      - {name: kand2,  lsb: 8,  width: 3}
+      - {name: valid2, lsb: 11, width: 1, access: rwlc}
+      - {name: sb_valid, lsb: 12, width: 1, access: rwlc}   # C3
+      - {name: ring_l, lsb: 16, width: 7}
+      - {name: sb_l,   lsb: 24, width: 8}                   # C3
+  - name: SW_TAB1
+    offset: 0x1B4
+    access: rw
+    reset: 0
+    fields:
+      - {name: kand0,  lsb: 0,  width: 3}
+      - {name: valid0, lsb: 3,  width: 1, access: rwlc}
+      - {name: kand1,  lsb: 4,  width: 3}
+      - {name: valid1, lsb: 7,  width: 1, access: rwlc}
+      - {name: kand2,  lsb: 8,  width: 3}
+      - {name: valid2, lsb: 11, width: 1, access: rwlc}
+      - {name: sb_valid, lsb: 12, width: 1, access: rwlc}   # C3
+      - {name: ring_l, lsb: 16, width: 7}
+      - {name: sb_l,   lsb: 24, width: 8}                   # C3
+  # C4, BS (c4_naht.md §6): Bit u = Kanalmittelung für Nutzer u (LO: 0 … 31, HI: 32 … 63) -> ng_mittel[63:0]
+  - name: NG_MITTEL_LO
+    offset: 0x1B8
+    access: rw
+    reset: 0
+    fields:
+      - {name: mittel, lsb: 0, width: 32}
+  - name: NG_MITTEL_HI
+    offset: 0x1BC
+    access: rw
+    reset: 0
+    fields:
+      - {name: mittel, lsb: 0, width: 32}
+  # C4, BS (c4_naht.md §6, §7 Nr. 4): Sondierung je Parität p ein Byte in [8p+7:8p]: nutzer, valid (rwlc). Latch mit
+  # lat_mask[4] nach lat_sond<p> = {valid, nutzer} (ohne pending der Parität 0); valid wird dabei und bei einem
+  # verworfenen COMMIT[p] gelöscht (wie SW_TAB.valid<k>). Schreibmaske 0x0000_BFBF.
+  - name: RX_SOND
+    offset: 0x1C0
+    access: rw
+    reset: 0
+    fields:
+      - {name: nutzer0, lsb: 0,  width: 6}
+      - {name: valid0,  lsb: 7,  width: 1, access: rwlc}
+      - {name: nutzer1, lsb: 8,  width: 6}
+      - {name: valid1,  lsb: 15, width: 1, access: rwlc}
+  # C2, UE (c2_naht.md §2.2, §2.3, §3.1, §6): Anforderung (SR) und Quittungsart für die Tonsymbole T1 (UL 14) und T2
+  # (UL 30); wirkt nur mit NG_CFG.ton_en = 1. Abgetastet am Punkt P des Tonsymbols (PTT-Vorschau). sr = 1: einmal
+  # anfordern; das PL löscht sr, sobald die Anforderung in ein Tonsymbol aufgenommen ist (Puls ue_sr_done; ein
+  # Schreibzugriff im selben Takt gewinnt für die Bytes, die er schreibt). Lesen [29:16] = ue_ton_st: die Töne des
+  # zuletzt ausgewerteten T1 (Töne 0 … 3 und SR) und T2 (Töne 0 … 7 und SR), 0 wenn ohne Ton.
+  - name: UE_TON
+    offset: 0x1E0
+    access: rw
+    reset: 0
+    fields:
+      - {name: sr,       lsb: 0,  width: 1, access: rwhc}   # SR senden (PL löscht mit ue_sr_done)
+      - {name: sond,     lsb: 2,  width: 1, access: rwhc}   # C4: Sondiersymbol senden (PL löscht mit ue_sond_done)
+      - {name: sr_t1,    lsb: 1,  width: 1}    # SR in T1 erlaubt (ohne Quittungsgelegenheit; c2_naht.md §0 Nr. 6)
+      - {name: qart,     lsb: 4,  width: 2}    # Quittungsart: 0 E einzeln (T2), 1 B gebündelt (T2), 2 F früh (T1), 3 aus
+      - {name: srton,    lsb: 8,  width: 6}    # eigener SR-Ton 8 … 43 (0 = keiner; C2 vergibt nur die 22 freien)
+      - {name: t2_q,     lsb: 16, width: 8, access: ro}     # Quittungstöne 0 … 7 des letzten T2 (Bit t = Ton t)
+      - {name: t2_sr,    lsb: 24, width: 1, access: ro}     # SR-Ton im letzten T2 gesendet
+      - {name: t1_q,     lsb: 25, width: 4, access: ro}     # Quittungstöne 0 … 3 des letzten T1
+      - {name: t1_sr,    lsb: 29, width: 1, access: ro}     # SR-Ton im letzten T1 gesendet
+      - {name: sond_st,  lsb: 30, width: 1, access: ro}     # C4: Zustand der Sondierung (Eingang ue_sond_st)
+  # UE: Kennung für die Suche nach Steuerworten (wirkt nur bei sw_en = 1; UE_ID.stufe_dl und NG_CFG.bc_stufe wirken
+  # dann nicht mehr - die Stufe steht im Steuerwort)
+  - name: NG_UE_ID
+    offset: 0x1E4
+    access: rw
+    reset: 0
+    fields:
+      - {name: ek,         lsb: 0,  width: 16}  # Kennung des Endgeräts
+      - {name: associated, lsb: 16, width: 1}   # 1: mit ek suchen; 0: mit 0xFFFE (Anmeldeantwort)
+      - {name: bc,         lsb: 17, width: 1}   # 1: zusätzlich mit 0xFFFF (Rundsendung) suchen
+      - {name: sb_lesen,   lsb: 18, width: 1}   # C3: Systemblock in DL-SF0/49 … 58 lesen (Auftrag Form 2, Paket Typ 11)
+      - {name: gruppe,     lsb: 20, width: 4}   # C4: Gruppe 0 … 13 (ng_ue_grp = {g_gilt, gruppe})
+      - {name: g_gilt,     lsb: 24, width: 1}   # C4: Gruppe gilt
+  # UE: Empfangskontext (eine Verbindung; der Speicher liegt in ng_rx_chain und wird von der PL nach jedem Schlitz und
+  # jedem Steuerbereich fortgeschrieben). Lesen: Frequenzwort Δθ des Kontexts (s32 wie rxq_ng.w2), gültig bei
+  # NG_KTX_ST.n >= 1. Schreiben: setzt Δθ und n = 1 (nach einem LO-Schritt zieht die Software den Schritt ab).
+  - name: NG_KTX
+    offset: 0x1E8
+    access: rw
+    reset: 0
+    fields:
+      - {name: dtheta, lsb: 0, width: 32}
+  - name: NG_KTX_ST
+    offset: 0x1EC
+    access: rw
+    reset: 0
+    fields:
+      - {name: n,   lsb: 0, width: 4, access: ro}   # Zählerstand des Kontexts (0 = kein Vorwissen, nächster Empfang schätzt neu)
+      - {name: m,       lsb: 4,  width: 4, access: ro}   # C4: Zählerstand m (Eingang ktx_m)
+      - {name: clr,     lsb: 8,  width: 1, access: wp}   # 1 schreiben setzt n = 0 (C4: und m = 0; liest 0)
+      - {name: hg_neu,  lsb: 9,  width: 1, access: wp}   # C4: Puls ng_ktx_hg_neu (braucht WSTRB[1], liest 0)
+      - {name: alle,    lsb: 10, width: 1, access: wp}   # C4: Puls ng_ktx_alle (braucht WSTRB[1], liest 0)
+      - {name: idx,     lsb: 16, width: 6}               # C4: Verbindung, auf die NG_KTX wirkt -> ng_ktx_idx
+      - {name: idx_akt, lsb: 22, width: 6, access: ro}   # C4: Verbindung des laufenden Auftrags (Eingang ktx_idx_akt)
+  # C2, BS (c2_naht.md §4.1, §6; ng/sim/ton_fest.py E-T9): Schwellen der Tonerkennung ng_ton_det, übernommen mit dem
+  # Ereignis des Tonsymbols. Je Kriterium 255 = aus. Reset = Vorgaben des Modells (C16_VORGABE, XN_VORGABE, XM_VORGABE);
+  # ändert die Messung C2.2 sie, ziehen dieser Reset und pl_write_ng_ton nach.
+  - name: NG_TON
+    offset: 0x1F0
+    access: rw
+    reset: 0x003C2480        # c16 128 (c = 8,0), xn 36 (−18 dB), xm 60 (−30 dB), C2.2 ng/sim/ergebnis/ton_c2.txt Teil H
+    fields:
+      - {name: c16, lsb: 0,  width: 8}    # absolute Schwelle c in 1/16 (C16 ≥ 64 verwenden, ton_fest E-T9)
+      - {name: xn,  lsb: 8,  width: 8}    # gegen die Nachbarträger, in 0,5 dB
+      - {name: xm,  lsb: 16, width: 8}    # gegen den stärksten Ton, in 0,5 dB
+  # C2, UE (c2_naht.md §0 Nr. 4, §5.3): Merker je DL-Prozess p = 0 … 7 in ng_rx_ctl (Bit p): ndi = NDI der laufenden
+  # Sendung, bekannt = Prozess seit dem letzten Rücksetzen gesehen, gilt = Pufferplatz p trägt den laufenden Block.
+  # BS liest 0. clr: 1 schreiben (braucht WSTRB[3]) macht alle Prozesse unbekannt (Puls ng_harq_clr), liest 0.
+  - name: NG_HARQ
+    offset: 0x1F4
+    access: rw
+    reset: 0
+    fields:
+      - {name: ndi,     lsb: 0,  width: 8, access: ro}
+      - {name: bekannt, lsb: 8,  width: 8, access: ro}
+      - {name: gilt,    lsb: 16, width: 8, access: ro}
+      - {name: clr,     lsb: 31, width: 1, access: wp}

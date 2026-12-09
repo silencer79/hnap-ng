@@ -1,0 +1,40 @@
+2.10 s bis angemeldet;  EK 0x0002, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+2.10 s bis angemeldet;  EK 0x0003, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+3.10 s bis angemeldet;  EK 0x0004, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+3.09 s bis angemeldet;  EK 0x0005, Zeitvorhalt der BS 17 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+2.09 s bis angemeldet;  EK 0x0006, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+3.11 s bis angemeldet;  EK 0x0007, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+3.10 s bis angemeldet;  EK 0x0008, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+3.12 s bis angemeldet;  EK 0x0009, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+== BS: Anfragen je Sekunde mit Eingang (rach_timing, Referenz)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 15 (15 … 15), Referenz SNR 30.5 dB (30.5 … 30.5), Ablage +0 Hz (+0 … +0), tau -2.0/8 (-2 … -2)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 14 (14 … 15), Referenz SNR 31.2 dB (31.2 … 31.2), Ablage +0 Hz (+0 … +0), tau +0.0/8 (0 … 0)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 14 (14 … 15), Referenz SNR 30.7 dB (30.7 … 30.7), Ablage +0 Hz (+0 … +0), tau +3.0/8 (3 … 3)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 16 (14 … 16), Referenz SNR 30.7 dB (30.7 … 30.7), Ablage +0 Hz (+0 … +0), tau +2.0/8 (2 … 2)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 14 (14 … 16), Referenz SNR 32.0 dB (32.0 … 32.0), Ablage +0 Hz (+0 … +0), tau +2.0/8 (2 … 2)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 15 (14 … 16), Referenz SNR 32.0 dB (32.0 … 32.0), Ablage +0 Hz (+0 … +0), tau -1.0/8 (-1 … -1)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 15 (14 … 16), Referenz SNR 31.5 dB (31.5 … 31.5), Ablage +0 Hz (+0 … +0), tau -1.0/8 (-1 … -1)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 14 (14 … 16), Referenz SNR 29.8 dB (29.8 … 29.8), Ablage +0 Hz (+0 … +0), tau +0.0/8 (0 … 0)
+== BS: Zeitlage des UL je Sekunde (TA und tau)
+TA 121/8] tau -3.8/8 (-4 … -3) TA 121/8] TA 121/8] TA 122/8] tau -4.1/8 (-5 … -4) TA 122/8] tau -4.2/8 (-12 … -3) TA 122/8] tau -4.0/8 (-4 … -3) TA 122/8] tau -4.2/8 (-12 … -3) TA 122/8] tau -4.0/8 (-5 … -3) TA 122/8] 
+tau -4.1/8 (-5 … -3) TA 122/8] tau -4.1/8 (-12 … -3) TA 122/8] tau -4.0/8 (-5 … -3) TA 122/8] tau -3.9/8 (-5 … -3) TA 122/8] tau -4.2/8 (-12 … -3) TA 122/8] tau -4.3/8 (-5 … -4) TA 122/8] TA 122/8] TA 116/8] tau -4.1/8
+ (-5 … -3) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.1/8 (-12 … -3) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.1/8 (-12 … -3) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.
+0/8 (-5 … -3) TA 116/8] tau -4.1/8 (-12 … -3) TA 116/8] tau -4.1/8 (-5 … -3) TA 116/8] TA 116/8] TA 116/8] TA 119/8] tau -4.1/8 (-5 … -3) TA 119/8] tau -4.0/8 (-5 … -3) TA 119/8] tau -4.1/8 (-12 … -3) TA 119/8] tau -4.
+0/8 (-5 … -3) TA 119/8] tau -4.1/8 (-5 … -4) TA 119/8] tau -4.2/8 (-12 … -3) TA 119/8] tau -4.0/8 (-5 … -3) TA 119/8] tau -4.1/8 (-5 … -3) TA 119/8] tau -4.2/8 (-12 … -3) TA 119/8] tau -4.0/8 (-5 … -4) TA 119/8] TA 1
+19/8] TA 134/8] tau -3.9/8 (-4 … -3) TA 134/8] tau -4.0/8 (-5 … -3) TA 134/8] tau -4.2/8 (-12 … -3) TA 134/8] tau -4.0/8 (-12 … 4) TA 134/8] tau -3.9/8 (-5 … -3) TA 134/8] tau -4.1/8 (-12 … -3) TA 134/8] tau -4.0/8 (-5
+ … -3) TA 134/8] tau -4.0/8 (-5 … -3) TA 134/8] tau -4.1/8 (-12 … -3) TA 134/8] tau -3.9/8 (-4 … -3) TA 134/8] TA 134/8] TA 118/8] TA 134/8] tau -4.0/8 (-4 … -4) TA 118/8] tau -4.1/8 (-5 … -3) TA 118/8] tau -4.1/8 (-5 
+… -3) TA 118/8] tau -4.2/8 (-12 … -3) TA 118/8] tau -4.0/8 (-5 … -3) TA 118/8] tau -4.2/8 (-12 … -3) TA 118/8] tau -4.0/8 (-5 … -3) TA 118/8] tau -4.0/8 (-5 … -3) TA 118/8] tau -4.2/8 (-12 … -3) TA 118/8] tau -4.0/8 
+(-5 … -3) TA 118/8] tau -3.9/8 (-5 … -3) TA 118/8] TA 118/8] TA 123/8] tau -4.0/8 (-4 … -4) TA 123/8] tau -4.1/8 (-12 … -3) TA 123/8] tau -4.0/8 (-5 … -3) TA 123/8] tau -4.0/8 (-5 … -3) TA 123/8] tau -4.2/8 (-12 … -3
+) TA 123/8] tau -4.0/8 (-5 … -3) TA 123/8] tau -4.1/8 (-12 … -3) TA 123/8] tau -4.0/8 (-5 … -3) TA 123/8] tau -4.0/8 (-5 … -3) TA 123/8] tau -4.1/8 (-12 … -3) TA 123/8] tau -4.0/8 (-4 … -4) TA 123/8] TA 123/8] TA 123/8
+] tau -4.0/8 (-4 … -4) TA 132/8] tau -3.3/8 (-12 … 5) TA 132/8] tau -4.1/8 (-5 … -3) TA 132/8] tau -4.0/8 (-5 … -3) TA 132/8] tau -4.1/8 (-12 … -3) TA 132/8] tau -4.0/8 (-5 … -3) TA 132/8] tau -4.1/8 (-12 … -3) TA 13
+2/8] tau -4.0/8 (-5 … -3) TA 132/8] tau -4.0/8 (-5 … -3) TA 132/8] tau -4.2/8 (-12 … -3) TA 132/8] TA 132/8] TA 132/8] TA 116/8] tau -4.0/8 (-4 … -4) TA 116/8] tau -4.0/8 (-5 … -4) TA 116/8] tau -4.0/8 (-5 … -3) TA 116
+/8] tau -3.8/8 (-5 … 4) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -3.9/8 (-5 … 4) TA 116/8] tau -4.1/8 (-5 … -3) TA 116/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.2/8 (-12 … -3) TA 116
+/8] tau -4.0/8 (-5 … -3) TA 116/8] tau -4.1/8 (-12 … -3)

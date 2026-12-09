@@ -1,0 +1,16 @@
+name = AL3_kennung_ffff
+art = SW
+fall = AL3
+K = 36
+L = 108
+E = 240
+T = 144
+t0 = 54
+ek = 65535
+gesendet = 33132205340
+best = 28
+pm_best = 0
+block = 33132205340
+pruef = 65535
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

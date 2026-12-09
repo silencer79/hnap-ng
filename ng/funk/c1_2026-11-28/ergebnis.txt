@@ -1,0 +1,99 @@
+# Luftprobe 2, Vorab-Lauf (C1.18): neue MAC über die Luft, 2026-11-28 14:34–15:10
+
+Aufbau wie ng/funk/c1a_2026-11-28/ergebnis.txt (Board 1 = BS, Board 2 = UE, TX1 −10 dB, Bitstrom C1a 956aa1ee…).
+Programm: hnap_ng_mac sha256 1105f286… aus ng/stand/c1a_bau/sw – das ist der Stand VOR dem Abschluss der Systemprobe C1.16
+(die lief währenddessen noch). Die Messpunkte sind mit dem Endstand kurz zu wiederholen.
+BS: hnap_ng_mac -r bs -d mem --no-rf-enable -g 22 -t -10 [--wechsel 2]; UE: … -r ue … -g 40 -t -10 --lo-correct.
+Board 1 war vorher bei Kevin anderweitig im Einsatz und kam um 14:31 frisch gestartet zurück (Antennenlage leicht anders,
+Empfangspegel am UE rund 4 dB höher als mittags). Danach Neustart beider Boards – TETRA läuft wieder.
+Auswertung der Sekundenzeilen mit mac_sum.py; Mitschriften <punkt>_ue.txt / <punkt>_bs.txt.
+
+ERGEBNIS: Die neue MAC läuft über die Luft – Anmeldung, IP-Verkehr in beiden Richtungen, Stufe vom Planer, Stufenwechsel
+ohne Aushandlung, Wiederanmeldung nach Neustart jeder Seite. Vier Punkte sind nachzubessern (Befunde 1–4).
+
+(f) Anmeldung und Ping
+    Kaltstart des UE (frisch hochgefahren, LO 720 Hz daneben, vorab4_kalt_ue.txt): Anmeldung gesperrt bei 4,6 dB und
+    +717 Hz, LO-Nachstimmung um 721 Hz, „bereit zur Anmeldung nach 2,5 s“, angemeldet mit dem ersten RA-Burst, danach
+    26,5 dB. Ping UE→BS 50/50, BS→UE 50/50 (f_ping_*.txt).
+(g) iperf3 UDP je Richtung, 800 kbit/s angeboten, 10 s, Stufe vom Planer (= 14 in beiden Richtungen)
+    DL 624 kbit/s empfangen (M2: 608), UL 715 kbit/s (M2: 592), UL ohne einen verlorenen Rahmen.
+    Blöcke in der Phase (32 s, g_*.txt): DL am UE 2083 richtig / 25 falsch (1,2 %, 26,5 dB), UL an der BS 3337 / 0.
+(h) Stufe alle 2 s wechseln (--wechsel 2: 2, 5, 7, 10, 12, 14 reihum; 40 s, je Richtung 300 kbit/s angeboten, 20 Wechsel)
+    UL an der BS 5115 richtig / 0 falsch über alle sechs Stufen. DL am UE 2522 richtig / 17 falsch, alle 17 in den
+    Stufen 12 und 14 (8 von 475, 9 von 449), in den Stufen 2, 5, 7, 10 keiner von 1615. Soll „kein Fehlpaket am Wechsel“:
+    im UL erfüllt, im DL nach der Verteilung auf die Stufen ebenfalls (die 17 sind die Fehlerquote der hohen Stufen bei
+    26 dB, wie in g). M2: 27 falsche je Start und 10 s Rückfall.
+(i) Zeitlage über 8 Neuanmeldungen (UE-Programm 8-mal neu gestartet, i_anmeldungen.txt)
+    8 von 8 mit dem ersten RA-Burst angemeldet, „bereit“ nach 0,3 … 0,4 s; Zeitvorhalt der BS 14 oder 15 Abtastwerte.
+    tau an der BS danach: Sekundenmittel −7,6 … −2,3 /8, Einzelwerte −9 … +1, ein Ausreißer +8 (Soll −8 … 0; M2: −9 … +16).
+    Ping direkt danach (5 Stück, 9 s nach dem Start): 5/5, 5/5, 5/5, 5/5, 4/5, 1/5, 0/5, 0/5 – siehe Befund 1.
+(j) Ping-Laufzeit: UE→BS Mittel 32,4 ms (21,6 … 54,8), BS→UE Mittel 42,4 ms (34,6 … 50,7). M2: 143 … 168 ms im Mittel.
+(k) Zähler: CNT_LATE, CNT_COMMIT_DROP, CNT_VERLOREN_* (Fenster/Stau/Auftrag/Dekoder), „Pläne ohne COMMIT/verworfen“,
+    „zu spät“, „ohne COMMIT“ in allen Phasen 0 auf beiden Seiten (SCHED_SYM 50). Die Rechenzeit des Planers zeigt dieser
+    Programmstand noch nicht an.
+(l) Zusatz, abgesenkter Pegel (TX1 der BS −30 / −38 / −41 dB, je 15 s, 60 kbit/s je Richtung; l_t*_*.txt)
+    SREF-SNR 13,8 / 6,0 / 3,2 dB. Das UE blieb durchgehend angemeldet. Bündelung: AL1 bei 13,8 dB, AL3 bei 6,0 und 3,2 dB.
+    DL-Stufen 7–9 / 0–5 / 0–3; DL-Blöcke richtig/falsch 386/165, 730/338, 648/267 (Befund 3). UL (unverändert 34 dB an
+    der BS) Stufe 14: 511/0, 328/12, 268/84 – die „falschen“ sind erteilte Schlitze, deren Zuteilungswort das UE
+    verfehlt hat (ohne Signal). iperf3 über die ganze Reihe: DL 18,9 von 60 kbit/s, UL 56,4 von 60 kbit/s.
+    Neustart der BS bei laufendem UE (für h): UE meldet „Anmeldung beendet“, 4 RA-Bursts in der Anlaufsperre der BS,
+    wieder angemeldet nach rund 2 s.
+
+Befunde
+1. LO-Nachstimmung nach einem Neustart des Programms: pl_radio_frame_ctl zählt die Korrektur ab 0 (fpga_ng/sw/pl_radio.c:
+   lo_d, erste Runde stimmt immer nach). Steht der LO von vorher schon richtig, setzt die erste Runde ihn auf den
+   Nennwert + Rest zurück – 3 s lang 720 Hz Ablage und 4 dB statt 26 dB (vorab3_ue.txt, Sekunden 3–5), erst die zweite
+   Runde holt es zurück. Das trifft jeden Neustart ohne hnap_up.sh und erklärt die verlorenen Pings in (i).
+2. Fehlstart 14:35 (vorab1_*.txt): Direkt nach der Rückgabe und dem ersten Hochlauf von Board 1 empfing das UE kaum
+   etwas (SREF −3 dB, Synchronisation fünfmal neu, gemessene Ablage +3,6 kHz), die Nachstimmung verstellte den LO um
+   +3615 Hz, danach kein Empfang mehr – auch nicht im Musterbetrieb. Nach erneutem Hochlauf der BS (14:40) war alles
+   normal (Ablage +729 Hz wie mittags, 25 dB). Ursache nicht geklärt. Gemessen dazu: Der Abgleichwert des Quarzes
+   (--vcxo, DAC per Skript geschrieben, nicht rücklesbar) zieht rund 50 Hz je Stufe (vcxo_reihe.txt: 145 → +190 … +235 Hz,
+   133 → −397 Hz); in 1 von 6 Probe-Hochläufen lag die BS 12 s danach 90 Hz daneben mit 151 von 220 falschen DL-Blöcken
+   (hochlauf_reihe.txt). Ein falsch geschriebener Abgleichwert würde kHz erklären, belegt ist das nicht.
+   Unabhängig von der Ursache: Die Nachstimmung darf nicht auf Messwerte bei schlechtem Empfang hin verstellen.
+3. Stufenwahl im DL zu forsch: Bei 13,8 dB wählt der Planer Stufe 7/8 (Stufe 8: 151 von 340 falsch), bei 6,0 dB Stufe 3/4
+   (Stufe 4: 259 von 463 falsch). Die Schwellen stammen aus dem Modell ohne Schwund; an dieser Strecke liegen die
+   1-%-Punkte rund 2,5 dB höher (Luftprobe 1). Ohne Wiederholung ist jeder falsche Block ein verlorener Rahmen. Abhilfe
+   bis C2 (HARQ, Quittung, äußere Schleife): Abstand der DL-Stufenwahl einstellbar machen und um rund 3 dB anheben.
+4. Adresse der TAP-Schnittstelle: Nach dem Neustart nur der BS ging 8 s nach der Wiederanmeldung kein Ping durch (0/5),
+   der IP-Verkehr lief erst später wieder. Vermutung: tap0 bekommt bei jedem Programmstart eine neue Hardware-Adresse,
+   die Gegenseite hat noch die alte im ARP-Speicher. Nicht nachgemessen.
+5. Statistik der BS: „DL-Blöcke je Stufe“ zeigt in (h) bei Stufe 2 und 5 weniger Blöcke (241, 255), als das UE richtig
+   empfangen hat (363, 373); bei den Stufen 7–14 stimmen beide überein. Zählweise prüfen.
+
+Nicht gemessen: Rechenzeit des Planers am ARM (Anzeige kommt mit C1.16); zwei UE; Dauerlauf; iperf3 mit TCP.
+
+Dateien: vorab1_* Fehlstart, vorab2_* Musterbetrieb mit Nachstimmung, vorab3_* Start mit nachgestimmtem LO, vorab4_* Kaltstart,
+f_*, g_*, h_*, i_*, l_* Messpunkte, roh_dl_*.txt.gz Rohaufnahmen am UE, hochlauf_reihe.txt, vcxo_reihe.txt, status_*.txt,
+mac_sum.py Auswertung.
+
+# Nachtrag: Endstand, 2026-11-28 16:00–16:20
+
+Programme aus ng/stand/c1c_sw (programme.sha256): hnap_ng_mac ad305c90… = Stand der Systemprobe C1.16 (Nutzlast geweißt,
+Anzeige der Rechenzeit) + die Nachbesserungen zu den Befunden 1–4 + erweiterter Meldebereich der Kanalgüte (siehe unten).
+Bitstrom unverändert C1a. Danach Neustart beider Boards – TETRA läuft wieder.
+
+Neuer Befund 6 (behoben): Die Kanalgüte-Meldung des UE reichte nur bis +23,5 dB (6 bit in 0,5 dB, Protokollentwurf :115).
+Jede Meldung ab 23,25 dB kam als „am Rand“ an, die BS rechnete dann mit 30 dB und wählte Stufe 14 auch bei 24,6 dB:
+17 von 32 DL-Blöcken falsch, Ping 31/50 und 29/50 (e1_*, e2_*). Am Mittag fiel das nicht auf, weil die Strecke da 26,5 dB
+hatte. Jetzt 0,75 dB je Schritt, −8 … +39,25 dB (ng/mac/src/ngm_se.c, ngm_bs.c; mac_sim 186/0).
+
+Messwerte mit dem Endstand (SREF-SNR 24,6 … 24,8 dB):
+  Kaltstart: LO-Nachstimmung 712 Hz, bereit nach 2,7 s, angemeldet mit dem ersten RA-Burst (e1_kalt_*.txt).
+  Ping UE→BS 50/50, Mittel 31,4 ms (21,6 … 70,9); BS→UE 50/50, Mittel 42,8 ms (34,7 … 50,8). DL dabei Stufe 12/13,
+  89 Blöcke richtig, 0 falsch (e3_*.txt).
+  iperf3 UDP, 800 kbit/s angeboten, 10 s: DL 535 kbit/s (Stufen 11–14, überwiegend 12 und 13; 1846 Blöcke richtig,
+  0 falsch), UL 715 kbit/s ohne Verlust (Stufe 14, 3150 richtig, 0 falsch) (e5_*.txt).
+  Rechenzeit am ARM unter dieser Last: Planer der BS vom Interrupt bis COMMIT im Mittel 93 µs, größter Wert 323 µs
+  (Budget 2,92 ms); COMMIT spätestens in Symbol 50 oder 51 (Grenze 61). UE vom Interrupt Steuerbereich bis COMMIT im
+  Mittel 154 µs, größter Wert 347 µs. CNT_LATE, CNT_COMMIT_DROP, CNT_RXQ_OVF, ERR_STATUS 0 auf beiden Seiten.
+  Befund 1 behoben: 6 Neustarts des UE-Programms, jedes Mal „LO steht schon +7xx Hz … übernommen“, erste Runde der
+  Nachstimmung 0 … 2 Hz, Ping ab 5 s nach dem Start 20/20 in allen sechs Runden (e4_neustarts.txt).
+  Befund 4 behoben: tap0 hat eine feste Adresse (02:48:4e:01:cd:05 am UE); Neustart nur der BS, 7 s später Ping 20/20.
+  Befund 2: Wächter eingebaut (Nachstimmung nur mit stehendem Kontext, Spanne der 16 Werte höchstens 200 Hz, Betrag
+  höchstens 1800 Hz); der Fehlstart selbst trat nicht wieder auf, der Wächter ist am Gerät also nicht ausgelöst worden.
+  Befund 3 gemildert: zusätzlicher Abstand der DL-Stufenwahl 3 dB (--rand-dl). Abgesenkter Pegel (e6_*.txt):
+  13,5 dB → Stufen 4–7, 596 richtig / 90 falsch (vorher 386 / 165); 5,9 dB → Stufen 0–4, 1030 / 91 (vorher 730 / 338).
+  Die restlichen Fehler fallen in die jeweils höchsten gewählten Stufen: das gemeldete SNR ist ein Schnappschuss eines
+  schwankenden Werts. Ganz weg bekommt das erst C2 (Wiederholung und äußere Schleife).

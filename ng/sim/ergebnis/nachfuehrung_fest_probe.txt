@@ -1,0 +1,158 @@
+Kurzprobe nachfuehrung_fest_messung.py --probe, 2026-11-29 09:13; ein Prozess, je Teil ein Punkt mit Stapeln zu 100
+Verbindungen und 3 s Frist (mindestens ein Stapel). Die Zahlen belegen nur, dass jeder Teil rechnet – die Messung
+ist C4.2. Spalten: teil | fall | empf | groesse | es_db | n | k | wert | lauf | zeit_s
+
+A.s0 (6.5 s)
+  A | bs s0 | ohne | block | -1.50 | 600 | 87 | 518.903 | 0 | 7
+  A | bs s0 | aus1 | block | -1.50 | 600 | 29 | 15.5475 | 0 | 7
+  A | bs s0 | aus2 | block | -1.50 | 600 | 28 | 10.2774 | 0 | 7
+  A | bs s0 | aus3 | block | -1.50 | 600 | 25 | 9.14289 | 0 | 7
+  A | bs s0 | ein1 | block | -1.50 | 600 | 3 | 13.15 | 0 | 7
+  A | bs s0 | ein2 | block | -1.50 | 600 | 1 | 8.759 | 0 | 7
+  A | bs s0 | ein3 | block | -1.50 | 600 | 1 | 8.38607 | 0 | 7
+B.al3 (2.2 s)
+  B | al3 sref | AL3 K0 aus | wort | -2.00 | 1200 | 25 | 65.9537 | 0 | 2
+  B | al3 sref | AL3 K0 ein | wort | -2.00 | 1200 | 7 | 59.1105 | 0 | 2
+  B | al3 sref | AL2 K0 aus | wort | -2.00 | 1200 | 267 | 65.9537 | 0 | 2
+  B | al3 sref | AL2 K0 ein | wort | -2.00 | 1200 | 117 | 59.1105 | 0 | 2
+  B | al3 sref | AL2 KU aus | wort | -2.00 | 1200 | 312 | 125.339 | 0 | 2
+  B | al3 sref | AL2 KU ein | wort | -2.00 | 1200 | 152 | 105.828 | 0 | 2
+C.s0 (3.7 s)
+  C | s0 f30 | aus1 | block | 6.00 | 600 | 11 | 43.098 | 0 | 4
+  C | s0 f30 | aus1 | wort | 6.00 | 600 | 2 | 43.098 | 0 | 4
+  C | s0 f30 | aus2 | block | 6.00 | 600 | 10 | 28.9344 | 0 | 4
+  C | s0 f30 | aus2 | wort | 6.00 | 600 | 2 | 28.9344 | 0 | 4
+  C | s0 f30 | ein1 | block | 6.00 | 600 | 3 | 34.7285 | 0 | 4
+  C | s0 f30 | ein1 | wort | 6.00 | 600 | 2 | 34.7285 | 0 | 4
+  C | s0 f30 | ein2 | block | 6.00 | 600 | 3 | 23.2788 | 0 | 4
+  C | s0 f30 | ein2 | wort | 6.00 | 600 | 2 | 23.2788 | 0 | 4
+D.r (3.0 s)
+  D | ab4 ruhend | ohne | block | -1.50 | 600 | 81 | 541.442 | 0 | 3
+  D | ab4 ruhend | aus2 | block | -1.50 | 600 | 15 | 13.7785 | 0 | 3
+  D | ab4 ruhend | ein2 | block | -1.50 | 600 | 0 | 12.2972 | 0 | 3
+E.s0 (8.6 s)
+  E | s0 zeit8 | aus | block@vor | -1.50 | 400 | 14 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+0 | -1.50 | 100 | 5 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+1 | -1.50 | 100 | 5 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+2 | -1.50 | 100 | 5 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+3 | -1.50 | 100 | 2 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+4 | -1.50 | 100 | 4 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+5 | -1.50 | 100 | 3 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+6 | -1.50 | 100 | 4 | 0 | 0 | 9
+  E | s0 zeit8 | aus | block@+7 | -1.50 | 100 | 7 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@vor | -1.50 | 400 | 5 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+0 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+1 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+2 | -1.50 | 100 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+4 | -1.50 | 100 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+5 | -1.50 | 100 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+6 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | aus | wort@+7 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@vor | -1.50 | 400 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+0 | -1.50 | 100 | 98 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+1 | -1.50 | 100 | 8 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+2 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+4 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+5 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+6 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | block@+7 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@vor | -1.50 | 400 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+0 | -1.50 | 100 | 83 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+1 | -1.50 | 100 | 6 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+2 | -1.50 | 100 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+4 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+5 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+6 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein | wort@+7 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@vor | -1.50 | 400 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+0 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+1 | -1.50 | 100 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+2 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+4 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+5 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+6 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | block@+7 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@vor | -1.50 | 400 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+0 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+1 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+2 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+4 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+5 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+6 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+hg | wort@+7 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@vor | -1.50 | 400 | 13 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+0 | -1.50 | 100 | 4 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+1 | -1.50 | 100 | 5 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+2 | -1.50 | 100 | 2 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+4 | -1.50 | 100 | 1 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+5 | -1.50 | 100 | 3 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+6 | -1.50 | 100 | 2 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | block@+7 | -1.50 | 100 | 2 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@vor | -1.50 | 400 | 4 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+0 | -1.50 | 100 | 8 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+1 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+2 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+3 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+4 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+5 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+6 | -1.50 | 100 | 0 | 0 | 0 | 9
+  E | s0 zeit8 | ein+w4 | wort@+7 | -1.50 | 100 | 0 | 0 | 0 | 9
+F (0.2 s)
+  F | buckel n1 ohne Signal | - | PUS/PU | 0.00 | 2000 | 0 | 0.819767 | 0 | 0
+  F | buckel n1 ohne Signal | - | streu PU | 0.00 | 2000 | 0 | 0.38984 | 0 | 0
+  F | buckel n1 ohne Signal | - | streu PUS | 0.00 | 2000 | 0 | 0.428921 | 0 | 0
+F (0.1 s)
+  F | buckel n0 ohne Signal | - | PUS/PU | 0.00 | 2000 | 0 | 0.887579 | 0 | 0
+  F | buckel n0 ohne Signal | - | streu PU | 0.00 | 2000 | 0 | 0.400288 | 0 | 0
+  F | buckel n0 ohne Signal | - | streu PUS | 0.00 | 2000 | 0 | 0.435053 | 0 | 0
+G.fa (2.9 s)
+  G | fa | w3 | falsch | -2.00 | 4500 | 3446 | 6.85075 | 0 | 3
+  G | fa | w4 | falsch | -2.00 | 4500 | 3046 | 6.85075 | 0 | 3
+  G | fa | w6 | falsch | -2.00 | 4500 | 2287 | 6.85075 | 0 | 3
+  G | fa | w8 | falsch | -2.00 | 4500 | 1714 | 6.85075 | 0 | 3
+  G | fa | w12 | falsch | -2.00 | 4500 | 832 | 6.85075 | 0 | 3
+  G | fa | w15 | falsch | -2.00 | 4500 | 483 | 6.85075 | 0 | 3
+  G | fa | H3 | falsch | -2.00 | 4500 | 67 | 1.2249 | 0 | 3
+  G | fa | H4 | falsch | -2.00 | 4500 | 9 | 1.2249 | 0 | 3
+  G | fa | H6 | falsch | -2.00 | 4500 | 2 | 1.2249 | 0 | 3
+G.fa (2.8 s)
+  G | fa | w3 | falsch | 8.00 | 4500 | 334 | 1.00957 | 0 | 3
+  G | fa | w4 | falsch | 8.00 | 4500 | 60 | 1.00957 | 0 | 3
+  G | fa | w6 | falsch | 8.00 | 4500 | 0 | 1.00957 | 0 | 3
+  G | fa | w8 | falsch | 8.00 | 4500 | 0 | 1.00957 | 0 | 3
+  G | fa | w12 | falsch | 8.00 | 4500 | 0 | 1.00957 | 0 | 3
+  G | fa | w15 | falsch | 8.00 | 4500 | 0 | 1.00957 | 0 | 3
+  G | fa | H3 | falsch | 8.00 | 4500 | 0 | 0.3442 | 0 | 3
+  G | fa | H4 | falsch | 8.00 | 4500 | 0 | 0.3442 | 0 | 3
+  G | fa | H6 | falsch | 8.00 | 4500 | 0 | 0.3442 | 0 | 3
+G.erk (2.8 s)
+  G | erk+8 | w3 | erkannt | 0.00 | 500 | 419 | 4.01956 | 0 | 3
+  G | erk+8 | w4 | erkannt | 0.00 | 500 | 386 | 4.01956 | 0 | 3
+  G | erk+8 | w6 | erkannt | 0.00 | 500 | 336 | 4.01956 | 0 | 3
+  G | erk+8 | w8 | erkannt | 0.00 | 500 | 271 | 4.01956 | 0 | 3
+  G | erk+8 | w12 | erkannt | 0.00 | 500 | 140 | 4.01956 | 0 | 3
+  G | erk+8 | w15 | erkannt | 0.00 | 500 | 61 | 4.01956 | 0 | 3
+  G | erk+8 | H3 | erkannt | 0.00 | 500 | 500 | 0.91721 | 0 | 3
+  G | erk+8 | H4 | erkannt | 0.00 | 500 | 499 | 0.91721 | 0 | 3
+  G | erk+8 | H6 | erkannt | 0.00 | 500 | 484 | 0.91721 | 0 | 3
+G.preis (6.6 s)
+  G | preis | aus | block | -1.50 | 600 | 19 | 46.0512 | 0 | 7
+  G | preis | aus | wort | -1.50 | 600 | 3 | 46.0512 | 0 | 7
+  G | preis | ein w0 | block | -1.50 | 600 | 2 | 42.1276 | 0 | 7
+  G | preis | ein w0 | wort | -1.50 | 600 | 0 | 42.1276 | 0 | 7
+  G | preis | ein w3 | block | -1.50 | 600 | 12 | 45.2962 | 0 | 7
+  G | preis | ein w3 | wort | -1.50 | 600 | 3 | 45.2962 | 0 | 7
+  G | preis | ein w4 | block | -1.50 | 600 | 14 | 44.9787 | 0 | 7
+  G | preis | ein w4 | wort | -1.50 | 600 | 3 | 44.9787 | 0 | 7
+  G | preis | ein w6 | block | -1.50 | 600 | 13 | 44.3279 | 0 | 7
+  G | preis | ein w6 | wort | -1.50 | 600 | 2 | 44.3279 | 0 | 7
+  G | preis | ein w15 | block | -1.50 | 600 | 2 | 42.6628 | 0 | 7
+  G | preis | ein w15 | wort | -1.50 | 600 | 0 | 42.6628 | 0 | 7
+
+Laufzeit 39.3 s, größter Speicher des Prozesses 114 MB

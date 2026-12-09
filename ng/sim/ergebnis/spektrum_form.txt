@@ -1,0 +1,157 @@
+HNAP-NG – Spektrumsformung des OFDM-Signals (Simulation)
+============================================================
+Erzeugt von ng/sim/spektrum_form.py („messen“ → ergebnis/spektrum_form.tsv, „bericht“ → diese Datei);
+Laufprotokoll ergebnis/spektrum_form_lauf.log. Alle Zahlen ohne Quellenangabe stammen aus der TSV.
+10000 OFDM-Symbole je Formung (64QAM-Zufallsdaten auf allen Trägern, ohne Piloten); Leistungsspitzen 15000 Symbole je Fall.
+
+KURZFASSUNG
+- Ist (40 Träger −20…+19, ohne Fenster): −18,4 dB bei 100 kHz, Reserve zur Maske 8,4 dB; 0,21 % der Leistung liegen außerhalb ±100 kHz.
+- Fensterung senkt die Dichte bei 100 kHz nur um 1,7 dB (W = 1) bis 3,5 dB (W = 4), bei 120 kHz um 4,4 bis 9,3 dB. W = 1 und 2 erzeugen bei r ≤ 2 keinen Fehler, kürzen aber die nutzbare Schutzzeit auf 3 bzw. 2 Abtastwerte; W = 3 und 4 verderben das um 2 Abtastwerte vorgezogene Fenster.
+- Ein Tiefpass ist das wirksame Mittel: 257 Abgriffe bei 2,048 MS/s (−57,8 dB bei 100 kHz) kosten einen festen Fehler von EVM −33,9 dB, unabhängig von der Fensterlage. Derselbe Tiefpass bei 256 kS/s vor dem Ratenwandler (33 Abgriffe) liefert dasselbe (−56,9 dB, EVM −33,9 dB) mit rund 1/62 der Multiplikationen.
+- Trägerzahl: N = 22 (44 Träger) ist die größte Zahl, die mit vertretbarem Aufwand mehr Reserve als heute behält: W1+G33 → 15,7 dB Reserve (heute 8,4 dB), EVM −36,8 dB. N = 23: Grenzfall, bestenfalls gleichauf mit heute (8,4 dB). N = 24 hält die Maske nur knapp (2,4 dB) – nicht vertretbar.
+- Gewinn: 44 statt 40 Träger = +10,0 % Träger, +11,1 % Datenzellen bei gleicher Pilotzahl (Rechnung unten).
+- Leistungsspitzen (0,1 % der Zeit): OFDM 8,3 dB (QPSK) / 8,3 dB (64QAM); DFT-gespreizt 5,8 dB (QPSK) / 6,5 dB (16QAM); π/2-BPSK 4,5 dB, mit Formung [0,28 1 0,28] 2,2 dB. Mit freier Bandmitte geht der Vorteil großteils verloren (π/2-BPSK mit Formung 6,1 dB).
+
+KETTE, BEZUG, MASKE
+- Sendekette wie im FPGA: OFDM bei 256 kS/s (FFT 64, CP 4), Ratenwandler ×8 mit den 129 Koeffizienten aus
+  fpga/rtl/rom/fir129.hex (gerechnet: −0,18 dB bei 100 kHz, −6,02 dB bei 128 kHz, −42,1 dB bei 160 kHz; deckt
+  sich mit fpga/docs/05_mac_plattform_runtime.md:436). Empfangsseite für die EVM: derselbe FIR als Dezimierer ÷8.
+  Der AD936x-FIR (HNAP4PlutoSDR/AD9361_256kSPS.ftr) ist bis 450 kHz auf ±1 dB flach (gerechnet) und fehlt.
+  Nicht nachgebildet: DAC, Mischer, analoge Filter, Endstufe.
+- Leistungsdichte nach Welch bei 2,048 MS/s (Hann, 4096 Punkte: 500 Hz Raster, Rauschbandbreite 750 Hz), über
+  ±500 Hz geglättet; angegeben ist jeweils die ungünstigere Seite (±f).
+- Maske (fpga/docs/10_hnap_manual.md:80; Thesis fpga/docs/sources_10_manual/pdf/thesis_p.txt:806-829, SM.1541
+  Annex 9, Normalfall, P = 15 W): −10 dB ab 100 kHz, −43 dBc ab 240 kHz, −50 dBc ab 450 kHz.
+- Bezug der dB-Werte: Leistungsdichte relativ zur mittleren Dichte im belegten Band (|f| ≤ Randträger − 16 kHz),
+  beide in derselben Auflösebandbreite. Die Thesis nennt keine Bezugsbandbreite; ihre Maskenachse heißt „Power
+  (dB) relative to the mean power“ (thesis_p.txt:809). Dichte zu Dichte ist die strengere Lesart: gegenüber
+  „Leistung in Bezugsbandbreite B relativ zur Gesamtleistung“ um 10·lg(160 kHz / B) strenger (B = 4 kHz: 16 dB).
+- „Res. st.“ = kleinster Abstand zur Maske über alle |f| ≥ 100 kHz, Stufen wie oben; „lin.“ = strengere
+  Lesart mit Geraden zwischen 100 kHz/−10 dB, 240 kHz/−43 dB, 450 kHz/−50 dB.
+  Die engste Stelle liegt in 106 von 110 Fällen bei 100…110 kHz (Seitenkeulen knapp über 100 kHz können um bis zu 3,0 dB über dem Wert bei 100 kHz liegen).
+  In den übrigen 4 (steile Filter) liegt sie an Spiegelresten des Ratenwandlers (G33 964 kHz, G33 964 kHz, W1+G33 964 kHz, W2+G33 964 kHz);
+  dort ist die Reserve ≥ 33,7 dB.
+- EVM: idealer Empfänger (Zeitlage exakt, je Träger die beste komplexe Verstärkung über alle Symbole), FFT-Fenster
+  am Ende der Schutzzeit (r = 0) oder r = 1, 2 Abtastwerte vorgezogen (schlitz.py arbeitet mit r = 2).
+  „Verl.“ = SNR-Verlust an der Schwelle 256QAM 3/4 (21,59 dB, ergebnis/schlitz.txt:4), wenn der
+  Fehler der schlechtesten Fensterlage wie Rauschen wirkt (Näherung): 10·lg(1 + SNR·EVM).
+
+ABGLEICH MIT DEM GERÄT (Ist-Signal)
+  8-kHz-Bins relativ zum Band, oben / unten:  96 kHz  Sender −19,0 / −18,1 dB, nach Dezimierer −19,1 / −18,2 dB
+                                           128 kHz  Sender −27,4 / −27,6 dB, nach Dezimierer −33,0 / −33,4 dB
+  Gerät (Empfängerseite, laut Aufgabe): −17 dBc bei 96 kHz, −30 dBc bei 128 kHz. Die Rechnung liegt bei 96 kHz
+  1,2 … 2,1 dB unter dem Gerät, bei 128 kHz zwischen Sender und Sender+Dezimierer.
+  Thesis ohne Endstufe gemessen: −16 dB bei 100 kHz, −58 dB bei 240 kHz (thesis_p.txt:2359-2361); Rechnung −18,4 / −90,6 dB.
+  Bei 240 kHz begrenzt am Gerät die analoge Kette, nicht die Formung; bindend für die Formung ist 100 kHz.
+
+1+2 IST-ZUSTAND UND FENSTERUNG (Träger −20…+19, Dichte in dB relativ zum Band, ungünstigere Seite)
+  W = Flankenlänge in Abtastwerten bei 256 kS/s (angehobener Kosinus, Überlappung mit dem Nachbarsymbol,
+  Symbolabstand 68). Die Flanke liegt in der Schutzzeit: CP-Rest = 4 − W Abtastwerte (je 3,9 µs).
+  „>±100“ = Leistungsanteil außerhalb ±100 kHz in dB; „Rand“ = EVM der je zwei äußersten Träger beider Seiten, r = 1.
+  Formung    CP-Rest     100     120     150     240  450 kHz   >±100  Res. st./lin.      EVM r=0 / 1 / 2   Rand  Verl.
+  ohne             4   −18,4   −24,5   −45,6   −90,6    −90,3   −26,8    8,4 / 8,4   −48,0 / −47,6 / −47,4  −44,7   0,01
+  W1               3   −20,1   −29,0   −49,2   −90,7    −90,4   −30,2   10,1 / 10,1  −51,9 / −51,6 / −51,6  −48,7   0,00
+  W2               2   −20,1   −28,4   −48,7   −90,6    −90,5   −29,9   10,1 / 10,1  −51,3 / −51,1 / −51,3  −48,2   0,00
+  W3               1   −21,0   −31,1   −50,9   −90,6    −90,3   −31,9   11,0 / 11,0  −54,1 / −54,1 / −39,7  −51,2   0,07
+  W4               0   −22,0   −33,9   −53,1   −90,6    −90,3   −33,9   11,9 / 11,8  −57,6 / −44,6 / −27,0  −44,5   1,11
+  Ohne Filter ist das Fenster bei W ≤ 4 − r fehlerfrei (Selbsttest „pruefe“); die EVM um −48 dB stammt vom Ratenwandler
+  (Sende- und Empfangs-FIR schneiden die Seitenbänder ab etwa 110 kHz ab: je −1,0 dB bei 110 kHz, −3,0 dB bei
+  120 kHz, gerechnet). Fensterung senkt diesen Boden sogar, weil weniger abzuschneiden ist.
+
+3 ZUSÄTZLICHER SENDETIEFPASS (Träger −20…+19, Kaiser, 40 dB Sperrdämpfung, Durchlassrand = Randträger + 2 kHz)
+  F = nach dem Ratenwandler bei 2,048 MS/s, G = davor bei 256 kS/s. Länge = Abgriffe in 256-kS/s-Abtastwerten;
+  99,9 % = Spanne mit 99,9 % der Energie; T = Übergangsbreite (Kaiser-Formel); H(100) = Dämpfung bei 100 kHz.
+  Filter  Abgriffe  Länge  99,9 %  T kHz  fc kHz  H(100)  Mult./s
+  F65           65      8     5,9   71,4   117,7    −1,6  133,1 M
+  F129         129     16    11,1   35,7    99,9    −6,1  264,2 M
+  F257         257     32    18,9   17,9    90,9   −42,6  526,3 M
+  G17           17     16    13,0   35,7    99,9    −6,1    4,4 M
+  G33           33     32    19,0   17,9    90,9   −40,5    8,4 M
+  Formung    CP-Rest     100     120     150     240  450 kHz   >±100  Res. st./lin.      EVM r=0 / 1 / 2   Rand  Verl.
+  F65              4   −20,0   −31,4   −76,7  −140,6   −152,2   −30,7   10,0 / 10,0  −41,1 / −41,3 / −41,5  −38,2   0,05
+  F129             4   −24,5   −72,1   −91,7  −145,6   −151,5   −39,3   14,5 / 14,5  −36,9 / −37,3 / −37,8  −33,6   0,13
+  F257             4   −57,8   −82,8  −101,5  −146,7   −155,2   −72,6   47,8 / 47,8  −33,9 / −35,2 / −36,7  −30,6   0,25
+  G17              4   −24,5   −73,2   −57,4   −90,6    −90,4   −39,5   14,5 / 14,5  −37,0 / −37,5 / −38,1  −33,8   0,12
+  G33              4   −56,9   −80,5  −102,1   −90,6    −90,4   −75,4   33,7 / 33,7  −33,9 / −35,2 / −36,7  −30,7   0,25
+  Befund: Die Länge der Impulsantwort frisst die Schutzzeit nicht – das Filter ist über den belegten Trägern
+  flach und linearphasig. Es kostet einen festen Fehler (EVM über r = 0…2 fast gleich), der mit der Steilheit
+  wächst: er stammt aus den abgeschnittenen Seitenbändern der Symbolübergänge und trifft vor allem die Randträger.
+  Für die Mehrwegereserve gilt weiter: W + Verzögerung + Vorzug r ≤ 4 Abtastwerte.
+
+4 TRÄGERZAHL (Träger −N…−1, +1…+N, Bandmitte frei; Filter mit Durchlassrand am jeweiligen Randträger,
+  Endung c = −6 dB genau bei 100 kHz, dafür sinken die Randträger)
+  Zulässig (Kosten): EVM in der schlechtesten Lage r = 0…2 ≤ −35 dB (Verlust ≤ 0,19 dB bei 256QAM 3/4),
+  Randträger höchstens 1 dB abgesenkt, W ≤ 2 (CP-Rest ≥ 2).
+  Vertretbar: Reserve ≥ heutige Reserve in derselben Rechnung (8,4 dB) + 1 dB. Begründung: das heutige Signal hatte am Gerät
+  ohne Endstufe nur 6 dB Reserve (thesis_p.txt:2359-2364), die Endstufe wurde nie geprüft (10_hnap_manual.md:382);
+  das neue Signal soll also nicht schlechter sein als das alte. Die 1 dB Abstand verhindern, dass ein Gleichstand
+  innerhalb der Modellgenauigkeit als Gewinn zählt (Streuung der Welch-Schätzung je Wert grob 0,1 dB: rund
+  2600 Abschnitte je Fall, Schätzung).
+  „EVM Rand“ = je zwei äußerste Träger beider Seiten (r = 1); „Randtr.“ = Pegel des äußersten Trägers.
+    N Träger  Auswahl         Formung      d100  Reserve  EVM max  EVM Rand  Randtr.
+   20     40  ohne Formung    ohne        −18,3      8,3    −47,3     −44,3    −0,01
+   20     40  bestes Fenster  W1          −20,0     10,0    −51,2     −48,1    −0,00
+   20     40  bester Filter   G17         −24,5     14,5    −36,5     −33,3    −0,06
+   20     40  beste Kombi.    W1+F257     −59,5     49,5    −36,6     −32,0    −0,06
+   20     40  ohne Kostengr.  W1+F257     −59,5     49,5    −36,6     −32,0    −0,06
+      → N = 20: vertretbar (beste zulässige: W1+F257, 49,5 dB); günstigste ausreichende: W1 (10,0 dB)
+   22     44  ohne Formung    ohne        −16,7      6,1    −45,8     −41,8    −0,01
+   22     44  bestes Fenster  W2          −17,9      7,1    −48,9     −44,8    −0,01
+   22     44  bester Filter   F129        −18,8      8,3    −37,2     −32,6    −0,05
+   22     44  beste Kombi.    W1+G33      −25,8     15,7    −36,8     −31,6    −0,08
+   22     44  ohne Kostengr.  W1+G33      −25,8     15,7    −36,8     −31,6    −0,08
+      → N = 22: vertretbar (beste zulässige: W1+G33, 15,7 dB); günstigste ausreichende: W1+G33 (15,7 dB)
+   23     46  ohne Formung    ohne        −15,6      4,2    −45,0     −40,3    −0,05
+   23     46  bestes Fenster  W2          −16,6      4,8    −47,8     −43,3    −0,06
+   23     46  bester Filter   G17         −16,6      5,3    −37,4     −32,4    −0,10
+   23     46  beste Kombi.    W1+G33      −19,5      8,4    −36,8     −31,0    −0,10
+   23     46  ohne Kostengr.  W1+G33c     −23,0     12,2    −34,4     −28,3    −0,48
+      → N = 23: Grenzfall (W1+G33: 8,4 dB, gleichauf mit heute 8,4 dB innerhalb ±1 dB)
+   24     48  ohne Formung    ohne        −13,7      1,2    −43,8     −38,7    −0,16
+   24     48  bestes Fenster  W2          −14,2      1,5    −46,2     −41,4    −0,16
+   24     48  bester Filter   F129        −14,1      1,5    −37,4     −31,8    −0,17
+   24     48  beste Kombi.    W2+G33      −14,8      2,4    −36,8     −30,7    −0,22
+   24     48  ohne Kostengr.  W1+G33c     −20,5      9,2    −31,3     −24,3    −2,26
+      → N = 24: nicht vertretbar (beste zulässige 2,4 dB < 8,4 dB)
+  „ohne Kostengr.“ = größte Reserve ohne Rücksicht auf die Kostengrenzen (zeigt, was N = 24 kosten würde).
+  Datenzellen (Rechnung): Schlitz-Entwurf 1 (schlitz.py) hat 13 Datensymbole × (Träger − 4 Piloten);
+  40 Träger → 13 × 36 = 468, 44 Träger → 13 × 40 = 520: +11,1 %. Heutiges HNAP: 504 Zellen je Schlitz bei 36 Datenträgern
+  → 560 (+11,1 %). Rein nach Trägerzahl: +10,0 %.
+
+5 LEISTUNGSSPITZEN (Spitze zu Mittelwert, am Signal bei 2,048 MS/s nach dem Ratenwandler)
+  DFT-Spreizung: M = 40 Symbole je OFDM-Symbol per DFT auf die Träger (Bin −M/2…M/2−1 aufsteigend);
+  Formung [0,28 1 0,28] = Gewicht 1 + 0,56·cos(2πk/M), Rand 0,44, Mitte 1,56 (Selbsttest: gleich der zyklischen
+  Faltung im Symbolbereich).
+  Signal                             Träger      0,1 %  0,01 %   Max.  256 kS/s  Δ zu OFDM 64QAM
+  OFDM QPSK                          −20…+19       8,3     9,4   11,6       8,3              0,1
+  OFDM 64QAM                         −20…+19       8,3     9,5   11,8       8,3              0,0
+  DFT-gespreizt QPSK                 −20…+19       5,8     6,7    7,8       5,8              2,5
+  DFT-gespreizt 16QAM                −20…+19       6,5     7,5    9,2       6,5              1,8
+  DFT-gespreizt QPSK + Formung       −20…+19       4,2     4,9    5,7       4,0              4,1
+  π/2-BPSK DFT-gespreizt             −20…+19       4,5     5,2    6,2       4,5              3,8
+  π/2-BPSK + Formung                 −20…+19       2,2     2,7    3,7       1,8              6,1
+  DFT-gespreizt QPSK, Mitte frei     ±1…±20        6,2     7,0    8,2       6,2              2,1
+  π/2-BPSK + Formung, Mitte frei     ±1…±20        6,1     6,9    8,1       6,1              2,2
+  „Δ“ = so viel mehr mittlere Leistung erlaubt dieselbe Endstufe, wenn sie auf die 0,1-%-Spitze ausgelegt ist
+  (Rechnung, keine Endstufenmessung). Thesis: „PAPR ∼ 10“ verlange für 15 W eine 150-W-Endstufe
+  (thesis_p.txt:2749-2750). Die freie Bandmitte zerstört die Eintrageigenschaft; Abhilfe ohne Rechnung hier:
+  Bandmitte im Eintrageträger-Betrieb belegen oder alle Träger um einen halben Abstand (2 kHz) verschieben –
+  eine Frequenzverschiebung ändert die Hüllkurve nicht.
+
+EMPFEHLUNG
+- Formung: Fenster W = 1 (CP-Rest 3) plus Tiefpass vor dem Ratenwandler bei 256 kS/s, 33 Abgriffe, Kaiser 40 dB,
+  Durchlassrand Randträger + 2 kHz (G33). Für N = 22: −25,8 dB bei 100 kHz, Reserve 15,7 dB, EVM −36,8 dB (Verlust 0,13 dB bei 256QAM 3/4), Randträger −0,08 dB.
+  Der Fehler sitzt vor allem auf den Randträgern (EVM −31,6 dB, dort 0,41 dB Verlust bei 256QAM 3/4; über den Schlitz gemittelt s. o.).
+  Aufwand: 8,4 M Multiplikationen/s je Komponente (F257 nach dem Ratenwandler: 526,3 M) bei gleicher Wirkung; Ratenwandler bleibt unverändert.
+  W = 2 statt 1 ändert die Reserve um −0,1 dB, kostet aber einen weiteren Schutzzeit-Abtastwert; ohne Fenster (G33 allein) steigt der Fehler auf −34,2 dB.
+- Trägerzahl: N = 22, also 44 Träger (−22…−1, +1…+22), +11,1 % Datenzellen, mit mehr Reserve als heute.
+  N = 23 kommt bestenfalls auf die heutige Reserve (W1+G33: 8,4 dB, heute 8,4 dB) – erst nach einer Messung mit Endstufe erwägen.
+- Leistungsspitzen: für Abdeckungsbetrieb (Rand der Zelle, Aufwärtsstrecke) eine Eintrageträger-Stufe mit
+  π/2-BPSK + Formung vorsehen (6,1 dB mehr mittlere Leistung als OFDM 64QAM) bzw. QPSK DFT-gespreizt (+2,5 dB) – dann mit belegter
+  Bandmitte oder Halbträgerversatz.
+
+GRENZEN
+- Nur die digitale Kette. Endstufe (Nachbarkanal durch Intermodulation), DAC und analoge Filter fehlen; die
+  Reserve oben ist die Obergrenze dessen, was am Gerät bleibt.
+- Fenster nur bei 256 kS/s (wie es im FPGA vor hnap_rate_tx entstünde); EVM nur im idealen Kanal ohne Mehrweg.
+- Filter nur eine Familie (Kaiser-Fenster, 40 dB); Leistungsspitzen ohne Fenster/Zusatzfilter.

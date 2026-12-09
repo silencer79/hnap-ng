@@ -1,0 +1,11 @@
+// ilv_base.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// Basisadressen in ilv_tab je MCS 0..6; Wort 7 = Gesamtlaenge (Laenge MCS m = base[m+1] - base[m])
+// WIDTH=16 DEPTH=8
+0000
+03f0
+07d8
+0fb8
+1790
+2360
+2f28
+3ee8

@@ -1,0 +1,42 @@
+# ng/tb/vorverz/synth.txt – Out-of-context-Synthese und Implementierung nur von ng_vorverz (Stand C4r) für
+# xc7z020clg400-1 bei 10 ns (Vivado, synth_ooc.tcl)
+Lauf:       2026-12-04 01:37, 45 s (Synthese 27 s)
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/vorverz synth
+Werkzeug:   Vivado 2022.2, set_param general.maxThreads 4, synth_design -mode out_of_context
+Annahmen:   Takt 10,000 ns, Ein-/Ausgangsverzögerung 2 ns gegen den Takt; LAT = 7 (ng/rtl/ng_vorverz.v)
+Ergebnis:   NG_SYNTH_RESULT vorverz PASS checks=10 failed=0 lut=41 ff=136 ramb18=1 dsp=5 wns=+3.217
+
+Belegung (LUT = Slice LUTs = Logik + LUT als Speicher; LUT als Speicher = LUT-RAM + SRL):
+                           LUT  Logik  LUT-RAM   SRL    FF  RAMB36  RAMB18  DSP48
+  nach Synthese             46     46        0     0   136       0       1      5
+  nach Verdrahtung          41     41        0     0   136       0       1      5
+  LUT as Memory: Synthese 0, Verdrahtung 0 (davon LUT as Distributed RAM 0, LUT as Shift Register 0)
+  LUT nach Art (Verdrahtung): LUT2 2, LUT3 12, LUT4 2, LUT5 30, LUT6 1
+  Grenzen (ng/fpga/c4r_naht.md §2): höchstens 130 LUT, 1 RAMB18, höchstens 6 DSP48, kein LUT-RAM, kein Schieberegister in LUT
+
+Blockspeicher und DSP48 (nach Verdrahtung):
+  tafel_reg: RAMB18E1, Lesebreite 36, Schreibbreite 36, DOA_REG 0, DOB_REG 0
+  c_r_reg: AREG 2 BREG 0 CREG 0 DREG 1 ADREG 1 MREG 1 PREG 1, Voraddierer 1
+  m2_r_reg: AREG 0 BREG 0 CREG 1 DREG 1 ADREG 1 MREG 1 PREG 1, Voraddierer 0
+  pi_r_reg: AREG 0 BREG 2 CREG 1 DREG 0 ADREG 1 MREG 1 PREG 1, Voraddierer 1
+  pq_r_reg: AREG 0 BREG 2 CREG 0 DREG 0 ADREG 1 MREG 1 PREG 1, Voraddierer 1
+  sqi_r_reg: AREG 0 BREG 0 CREG 0 DREG 1 ADREG 1 MREG 0 PREG 1, Voraddierer 0
+
+Zeit (WNS = schlechteste Reserve Setup, WHS = Hold; Pfad: Reserve, Logikstufen, Datenweg, Start -> Ziel):
+  WNS nach Synthese +3.895 ns, nach Verdrahtung +3.217 ns, WHS +0.157 ns, Netze mit Verdrahtungsfehlern 0
+  schlechtester Pfad:                 +3.217 ns, 2 Logikstufen, Datenweg 3.775 ns: pq_r_reg/CLK -> out_q[13]
+  schlechtester Register -> Register: +5.890 ns, 0 Logikstufen, Datenweg 2.270 ns: tb_r_reg[15]/C -> pi_r_reg/A[16]
+
+Prüfpunkte:
+  V1  Synthese: höchstens 130 LUT                      OK   46 LUT
+  V2  Synthese: 1 RAMB18, kein RAMB36                  OK   1 RAMB18, 0 RAMB36
+  V3  Synthese: höchstens 6 DSP48                      OK   5 DSP48
+  V4  Synthese: kein LUT-RAM, kein SRL                 OK   LUT-RAM 0, SRL 0
+  V1  Verdrahtung: höchstens 130 LUT                   OK   41 LUT
+  V2  Verdrahtung: 1 RAMB18, kein RAMB36               OK   1 RAMB18, 0 RAMB36
+  V3  Verdrahtung: höchstens 6 DSP48                   OK   5 DSP48
+  V4  Verdrahtung: kein LUT-RAM, kein SRL              OK   LUT-RAM 0, SRL 0
+  V5  Verdrahtung: vollständig, WNS >= 0, WHS >= 0     OK   0 Netze mit Fehlern, WNS +3.217 ns, WHS +0.157 ns
+  V6  Verdrahtung: Tafel anfangs Einheit (16384 / 0)   OK   0 von 72 INIT-Werten abweichend
+
+NG_SYNTH_RESULT vorverz PASS checks=10 failed=0 lut=41 ff=136 ramb18=1 dsp=5 wns=+3.217

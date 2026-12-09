@@ -1,0 +1,16 @@
+name = AL2_1pc
+art = SW
+fall = AL2
+K = 36
+L = 108
+E = 160
+T = 144
+t0 = 54
+ek = 51810
+gesendet = 7563294182
+best = 38
+pm_best = 184
+block = 7563294182
+pruef = 51810
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

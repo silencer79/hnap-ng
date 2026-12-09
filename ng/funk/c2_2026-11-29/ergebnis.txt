@@ -1,0 +1,112 @@
+# Luftprobe 3 (C2.18): Wiederholung (HARQ) und Töne über die Luft, 2026-11-29 02:43–03:53
+
+Aufbau wie ng/funk/c1a_2026-11-28/ergebnis.txt (Board 1 = BS 192.168.2.156, Board 2 = UE 192.168.2.36, Antennen direkt an den
+Boards, TX1 höchstens −10 dB). Bitstrom C2 aus ng/stand/c2_bau (sha256 aa214fe8…, VERSION 0x00040000, FEATURES 0x1BF),
+Programme aus ng/stand/c2_sw (programme.sha256). Hochlauf: hnap_up.sh start -r bs -b hnap_ng_c2.bit.bin -g 22 -t -10 --vcxo 141
+bzw. -r ue … -g 40 -t -10. Danach beide Boards neu gestartet – TETRA läuft wieder (03:53).
+Auswertung: aus.py (Musterbetrieb), spur.py (Meldungen je Tonplatz), mac_c2.py (MAC), zwang.py (Phasen); Mitschriften
+<punkt>_ue.txt / <punkt>_bs.txt. Werkzeuge: ng/funk/werkzeug/c2_*.sh.
+
+ERGEBNIS: Der Stand C2 läuft über die Luft, im ersten Anlauf und ohne Änderung an Bitstrom oder Programmen. Töne werden
+bis an die Schwelle des Modells erkannt, die Wiederholung hält den Restfehler auf 0 von je über 11 000 Blöcken, die äußere
+Schleife trifft 10 % Erstfehler in beiden Richtungen. Sieben Befunde (unten), keiner verhindert den Betrieb.
+
+## Musterbetrieb mit Tönen (hnap_ng --muster … --ton E|B|F, Stufe 2, DL fehlerfrei bei 28–29 dB)
+
+(a) Quittungsart E (bis 4 Quittungstöne + Anforderungston je T2), Dämpfungsreihe des UE-Senders, je 30 s (a_e_t*):
+    TX1 UE   UL-SNR     verpasst / Soll        falsche Töne 0–7 / 8–43 (je 1770 Tonsymbole)   Rauschbezug
+    −10 dB   33,0 dB    0 / 7965               0 / 0   (40 s, 2360 Tonsymbole)                32,8 dB
+    −30      20,6       0 / 5974               71 / 46                                        25,2
+    −38      12,6       0 / 5972               71 / 52                                        25,0
+    −42       8,4       0 / 5971               80 / 47                                        24,9
+    −44       6,7       0 / 5975               84 / 54                                        24,7
+    −46       4,6       1 / 5974 (0,02 %)      67 / 60                                        24,7
+    −48       2,4       72 / 5972 (1,21 %)     99 / 49                                        24,6
+    −50      (≈ 0,5)    819 / 5974 (13,7 %)    83 / 38                                        24,9
+    −52 / −54 / −56 / −58: verpasst 42,4 % / 74,1 % / 90,0 % / 96,2 % (UL-Pakete nicht mehr lesbar)
+    1-%-Schwelle mit vier Tönen bei rund +2,5 dB. Modell (ng/sim/ergebnis/ton_c2.txt:441): fünf Töne +3,43 dB, das sind
+    für vier Töne +2,5 dB (L: −10·lg(5/4)) – getroffen. Bei −10 dB stimmt die Bilanz genau: UE gesendet 8260 (7965
+    Quittungs- und 295 Anforderungstöne), BS erkannt 8260, CNT_TON beider Seiten +8260, Tonregel abweichend 0.
+(b) Pegel des Einzeltons, Art B (b_b_t*): Tonpegel − UL-SNR = 16,3 dB (−10 dB), 16,7 / 16,6 / 16,8 dB (−30 / −40 / −46 dB);
+    Soll +16,4 dB. Mit vier Tönen (Art E) 10,4 … 10,8 dB (Soll 10,4). Verpasst: 0 von 1180 bis −52 dB, 0,85 % bei −54 dB
+    (UL-SNR rund −4 dB, extrapoliert aus 3,9 dB bei −46 dB), 13,0 % bei −56, 51,5 % bei −58. Modell: 1 % bei −3,46 dB.
+(c) Art F, Töne in T1 neben eigenen UL-Schlitzen (--muster beide, c_f_t*): Tonpegel − UL-SNR 16,2 … 16,7 dB; verpasst 0 von
+    1180 bis −50 dB (UL-SNR 0,3 dB), 0,59 % bei −54, 27,9 % bei −56. Keine zusätzlichen falschen Töne durch U0/U1 daneben.
+    CNT_TX_SAT des UE 0 in allen Läufen (BS 1 … 4 gesamt).
+
+## MAC mit Wiederholung und Tönen (hnap_ng_mac, NG_CFG 0x372)
+
+Anmeldung mit dem ersten RA-Burst, „bereit“ nach 0,3 s (LO stand schon), Zeitvorhalt 14.
+(g) iperf3 UDP, 800 kbit/s angeboten, 70 s, voller Pegel (SREF 28,9 dB; d_dl, d_ul):
+    DL 654 kbit/s (C1: 535, M2: 608), 13 552 Blöcke in Stufe 14, 0 falsch, alle quittiert (13 555 Quittungstöne).
+    UL 719 kbit/s ohne Verlust (C1: 715), 14 978 Blöcke in Stufe 14, 0 falsch.
+(d) Restfehler und Erstfehlerrate, beide Sender −36 dB (SREF 12,9 dB, UL 14,9 dB; d36_dl, d36_ul), je 70 s Last:
+    DL: 11 394 neue Blöcke, 1 270 Wiederholungen, abgebrochen 0 → Restfehler 0; Erstfehler 9,90 % (am UE gezählt 9,85 %);
+        Sendungen je richtigem Block 1/2/3/4: 10 672 / 1 063 / 67 / 36; „nie richtig“ 0, doppelt 0; 195 kbit/s.
+    UL: 12 143 neue Blöcke, 1 213 Wiederholungen, abgebrochen 0 → Restfehler 0; Erstfehler 9,99 %; alle Wiederholungen
+        nach der zweiten Sendung richtig; CNT_HARQ_KOMB +1214; 289 kbit/s.
+    Soll 10 % Erstfehler: getroffen. Ohne Wiederholung (C1, 13,5 dB) waren 90 von 686 DL-Blöcken verloren.
+(e) Erzwungen zwei Stufen über der häufigsten (--zwang 2 --zwang-nach 20, Phasen von 20 s; e_dl, e_ul):
+    DL 5 → 7: 230 … 240 kbit/s gegen 182 … 189 kbit/s mit dem Planer (+25 %), Erstfehler 12 … 15 % (Befund 3).
+    UL 8 → 10: 223 … 241 kbit/s gegen 285 … 287 kbit/s (−20 %); in Stufe 10 scheitert jede Erstsendung und gelingt jede
+    zweite (1920 / 1920). Abgebrochen 0 von 14 638 UL-Blöcken bei 36,5 % Erstfehler.
+(f) Ping-Laufzeit, voller Pegel, 50 Stück je Richtung (f_ping*):
+    mit Anforderungston: UE→BS 50/50, Mittel 47,4 ms (38,8 … 71,7); BS→UE 50/50, Mittel 59,9 ms (51,7 … 84,2).
+    101 Anforderungen gesetzt und als Ton gesendet, im Fenster der BS 91 erkannt und 91 zugeteilt, kein falscher.
+    ohne (--kein-sr, die BS fragt den einen Nutzer jeden Unterrahmen ab): 30,4 ms (21,6 … 50,8) und 42,8 ms – wie C1
+    (31,4 / 42,8). Der Weg über den Ton kostet einen Unterrahmen (Prüfstand: 30,3 ms für den UL-Weg), spart aber die
+    leeren Abfragen (113 statt 1 323 UL-Blöcke in 24 s). Befund 4.
+(h) BS-Sender gedämpft, UE voll, je Schritt beide Programme neu gestartet, 200 kbit/s je Richtung, je 20 s (h_t*):
+    TX1 BS   SREF     DL-Stufen   DL-Erstfehler   DL Restfehler      UL-Worte verfehlt   UL Restfehler     DL / UL kbit/s
+    −42 dB   6,8 dB   1–4         9,95 %          0 von 2 991        7 von 793           0 von 1 358       83 / 199
+    −44      4,7      0–3         9,98 %          0 von 1 917        54 von 824          0 von 1 354       31 / 199
+    −46      2,6      0–2         9,56 %          22 von 1 525       432 von 981         57 von 1 420      11,5 / 190
+    Das UE blieb in allen Schritten angemeldet. Bei 2,6 dB verfehlt das UE 44 % der UL-Zuteilungsworte; die BS zählt
+    solche Schlitze als Sendungen und bricht nach der vierten ab (Befund 6). Ab −44 dB wechselt die BS auf Quittungsart F.
+    C1 bei 3,2 dB: 267 von 915 DL-Blöcken verloren.
+(i) Zähler: CNT_VERLOREN_* (Fenster/Stau/Auftrag/Dekoder), CNT_COMMIT_DROP, CNT_RXQ_OVF, ERR_STATUS in allen Läufen 0 auf
+    beiden Seiten; CNT_LATE der BS 0, des UE +2 in einer Sekunde des ersten Ping-Laufs (14 über alle Programmstarts).
+    Planer der BS vom Interrupt bis COMMIT 57 … 266 µs im Mittel, höchstens 492 µs, spätestens in Symbol 52;
+    Pufferplätze höchstens 6 belegt, nie voll; Tonpakete verloren/ohne Rauschbezug/ungültig 0; CNT_TON und
+    CNT_HARQ_KOMB am Ende BS 273 501 / 9 965, UE 124 614 / 9 690 (status_*.txt).
+Rückfall: hnap_pl (alte MAC, NG_CFG 0x302) auf dem Bitstrom C2: angemeldet, Ping 20/20, Mittel 150 ms (M2: 143 … 168 ms).
+
+## Befunde
+
+1. Rauschbuckel um die Bandmitte im Empfänger der BS. Falsche Töne liegen fast nur auf den Plätzen neben der Mitte:
+   k = ±1 in 3,4 … 5,1 % der Tonsymbole (Ton 5 und Ton 22), k = ±2 in 0,6 … 1,7 % (Töne 32, 39), k = ±3 in 0,1 … 0,4 %
+   (Töne 12, 15); alle übrigen 38 Plätze zusammen rund 3·10⁻⁴ je Platz (Modell: 4,8·10⁻⁴; spur_e_t58_bs.txt). Gleich mit ganz abgeschaltetem
+   UE-Board (spur_ohne_ue_bs.txt), also Eigenrauschen des Empfängers (L: e^(−8/m) = 0,047 → +4 dB über dem Rauschen bei
+   ± 4 kHz), kein Fehler der Tonerkennung. Bei vollem Pegel fällt es nicht auf, weil der Rauschbezug dann 8 dB höher liegt.
+   Betroffen: Quittungston 5 (k = −1) und vier der 22 freien Anforderungstöne. Die MAC verwirft schwache Töne über die
+   Pegelprobe, solange das UL-SNR über rund 0 dB liegt. Abhilfe mit C3 (das Luftformat ändert sich dort ohnehin):
+   Tontafel so legen, dass kein Ton auf k = ±1 … ±3 liegt.
+2. Rauschbezug bleibt nach einem Pegelsprung hängen. Die BS nimmt eine UL-Referenz nur an, wenn ihr Pegel mindestens das
+   Doppelte des Bezugs hat (ton_fest.py E-T4), und der Ring altert nicht. Fällt der Pegel in einem Schritt um mehr als
+   rund 30 dB (gemessen −10 → −46 dB), bleibt der Bezug auf dem alten, bei starkem Signal um 8 dB überhöhten Wert
+   (RB 35550 statt 34850), und von vier Tönen bei 4,6 dB wird kaum einer erkannt (113 von 1549 statt 1549). In Stufen
+   abgesenkt tritt es nicht auf. Dasselbe trifft ein schwaches UE neben einem starken (nicht messbar mit einem UE).
+   Abhilfe im RTL ng_ton_det und im Modell: abgelehnte Referenzen altern lassen.
+3. DL-Stufenwahl auf dieser Strecke zu unruhig: der Planer streut bei 12,9 dB über die Stufen 0 … 11 (Schritt der äußeren
+   Schleife −0,9 dB je falschem Block; die Kanalgüte ist ein Mittel über 4 Unterrahmen). Feste Stufe 7 bringt 25 % mehr.
+   Versuche mit neuen Optionen der BS (Vorgabe aus; hnap_ng_mac.v2, g_*): Glättung der Meldung allein 186 … 191 kbit/s
+   (kein Gewinn), dazu Schritt 1/8: 201 kbit/s bei 10 % und 203 kbit/s bei 20 % Erstfehler (Stufen nur noch 5–8). Ein
+   Teil des Rests: Wiederholungen bekommen eigene Zuteilungsworte (17 % der Worte „nur Wiederholung“ mit weniger Blöcken).
+   Die Strecke schwankte zwischen den Läufen (SREF-Sekundenmittel 9,0 … 15,8 dB im Lauf g_v3), ein sauberer Vergleich
+   braucht ein Streckenmodell im MAC-Prüfstand. Im UL ist die Wahl richtig (Stufe 8 fehlerfrei, 9 mit 35 %, 10 mit 100 %).
+4. Mit einem Nutzer ist die Dauerabfrage schneller als der Anforderungston (30 gegen 47 ms). Bei wenigen Nutzern sollte
+   der Planer freie UL-Schlitze weiter für Abfragen nutzen.
+5. Quittungsart F: In 13 von 1 483 Unterrahmen (b5_ue.txt) sendet das UE keinen Ton, obwohl D0 und D1 zugeteilt und
+   richtig waren („Tonregel abweichend“; immer im Unterrahmen 1 des Rahmens, Zeile „zu 0x3 … ok 0x3 … T1 0x0“). Folge: die
+   BS wiederholt ohne Not (UE zählt „DL doppelt“ 56 / 78 in h_t44 / h_t46), kein Datenverlust. Trat im Musterbetrieb F
+   nicht auf (1180 von 1180). Ursache offen (Verdacht: Prüfsumme von D1 kommt nach dem Punkt B von T1).
+6. An der Wortschwelle zählt die BS UL-Schlitze ohne Signal als Sendungen: 57 von 1 420 UL-Blöcken nach der vierten
+   „Sendung“ abgebrochen, obwohl das UE die Zuteilung gar nicht gehört hat (432 von 981 Worten verfehlt).
+7. Schon aus der Systemprobe bekannt und hier bestätigt: Fällt ein ganzes DL-Wort aus, wiederholt die BS mit rv 0
+   („ohne Nachweis“ 941 von 12 664 DL-Blocksendungen in d36_dl); der Gewinn der Zusatzredundanz fehlt dann.
+
+Nicht gemessen: zwei UE (gleichzeitige Töne, Nah-Fern), Dauerlauf, iperf3 mit TCP, Kaltstart mit verstimmtem LO im Stand C2.
+
+Dateien: a_e_* Reihe Art E, b_b_* Art B, c_f_* Art F, spur_* Meldungen je Tonplatz (auch ohne UE), d_* voller Pegel,
+d36_* Restfehler, e_* Zwang, f_* Ping, h_* gedämpfte BS, g_* Versuche zur Stufenwahl, b5_* Befund 5, rueckfall_hnap_pl.txt,
+status_*.txt, *_iperf_*.txt.

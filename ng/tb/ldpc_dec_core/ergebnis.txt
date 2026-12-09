@@ -1,0 +1,202 @@
+# ng/tb/ldpc_dec_core – Prüfstand LDPC-Decoderkern ng/rtl/ng_ldpc_dec_core.v (+ ng_ldpc_dec_spur.v, ng_ldpc_dec_vz.v,
+# ng_ldpc_dec_ram.v, ng_ldpc_rom.v) gegen das Festkommamodell ng/sim/ldpc_fest.py (HNAP-NG)
+Lauf:       2026-11-27 03:54
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec_core all
+Werkzeuge:  Verilator 5.020 2024-01-01 rev (Debian 5.020-1), Python 3.12.3, numpy 1.26.4
+Ergebnis:   NG_TB_RESULT ldpc_dec_core PASS checks=1361 failed=0
+
+Takte je Stufe (Lauf „voll“: Annahme des Auftrags bis Übernahme des letzten Bytes, beide mitgezählt; Laden
+N Werte mit 1 Wert je Takt und Ausgabe ohne Lücken; Budget 398438 Takte = 15 Symbole). „nur rv0“ und „alle“
+sind die Zusatzblöcke zeit_rv0 und zeit_alle mit 20 Durchläufen (ungünstigster Fall: Abbruch greift nicht);
+„alle“ = alle Zeilen, die nach den Sendungen rv 0, 2, 3, 1 benutzt werden. Rechts die dekodierten Blöcke
+aus ldpc_vektoren (Merker 1, alle Masken): Anzahl, mittlere Durchläufe, mittlere und größte Taktzahl.
+Nr Stufe       BG  Zc P | nur rv0: Zeilen    N   Takte Anteil | alle: Zeilen    N   Takte Anteil | dekodiert:  n  Durchl.  Takte Mittel     max
+ 0 QPSK 1/5     2  26 2 |              34  1144   57015  14.3 % |           42  1352   67983  17.1 % |             9     5.8          19081   34839
+ 1 QPSK 1/3     2  44 4 |              18  1232   31626   7.9 % |           42  2288   61002  15.3 % |             9     8.8          19832   31842
+ 2 QPSK 1/2     2  72 4 |              10  1440   30168   7.6 % |           39  3744   84852  21.3 % |             9     7.3          19185   36516
+ 3 QPSK 2/3     2  72 4 |               7  1224   23619   5.9 % |           39  3744   84999  21.3 % |             9     7.6          16562   32635
+ 4 QPSK 3/4     1  36 4 |              10  1152   29044   7.3 % |           46  2448   78500  19.7 % |             9     5.9          15030   23620
+ 5 16QAM 1/2    2 104 4 |              12  2288   48111  12.1 % |           42  5408  123831  31.1 % |             8     7.4          30507   47508
+ 6 16QAM 2/3    2 144 4 |               7  2448   44172  11.1 % |           39  7488  155952  39.1 % |             8     7.4          32022   60298
+ 7 16QAM 3/4    1  72 4 |              10  2304   52842  13.3 % |           46  4896  138514  34.8 % |             9     7.1          31828   50388
+ 8 16QAM 5/6    1  80 4 |               7  2320   46185  11.6 % |           46  5440  151845  38.1 % |             8     6.5          30373   50485
+ 9 64QAM 2/3    2 208 4 |               7  3536   62509  15.7 % |           32  8736  186569  46.8 % |             8     7.6          42763   63425
+10 64QAM 3/4    1 112 4 |               9  3472   73609  18.5 % |           46  7616  205113  51.5 % |             8     6.9          45473   73609
+11 64QAM 5/6    1 120 4 |               7  3480   67308  16.9 % |           46  8160  218528  54.8 % |             8     6.6          44345   72928
+12 256QAM 2/3   2 288 4 |               7  4896   85271  21.4 % |           21  8928  187843  47.1 % |             8     7.8          53651   85271
+13 256QAM 3/4   1 144 4 |              10  4608  100431  25.2 % |           37  8496  224559  56.4 % |             8     6.8          56278   91131
+14 256QAM 5/6   1 160 4 |               7  4640   88424  22.2 % |           32  8640  225204  56.5 % |             8     6.6          53275   84391
+Größter Wert: Stufe 14, 225204 Takte = 56.5 % des Budgets.
+
+Läufe (Takte = Takte des ganzen Simulationslaufs):
+  voll      NG_TB_SIM PASS bloecke=422/422 bytes=86279 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0 protokoll=0 err=2/2 resets=0 takte=26800921  [19 s]
+  luecken1  NG_TB_SIM PASS bloecke=422/422 bytes=86279 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0 protokoll=0 err=2/2 resets=0 takte=27434825  [20 s]
+  luecken2  NG_TB_SIM PASS bloecke=422/422 bytes=86279 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0 protokoll=0 err=2/2 resets=83 takte=27906215  [20 s]
+
+Prüfpunkte (Einzelblöcke K5j – je Lauf und Block: alle Nutzbytes, out_last, Durchläufe, Merker, ganzer
+Softwertspeicher nach jedem Durchlauf – zusammengefasst):
+  K1   lint_ng_ldpc_dec_core (verilator -Wall)              OK   rc=0, Meldungen=0 Zeilen
+  K1   lint_ng_ldpc_dec_spur (verilator -Wall)              OK   rc=0, Meldungen=0 Zeilen
+  K1   lint_ng_ldpc_dec_vz (verilator -Wall)                OK   rc=0, Meldungen=0 Zeilen
+  K1   lint_ng_ldpc_dec_ram (verilator -Wall)               OK   rc=0, Meldungen=0 Zeilen
+  K2   ROM-Dateien in ng/rtl/rom aktuell                    OK   ldpc_rom.erzeuge()
+  K2   Grenzen Stufe  0                                     OK   Zc 26, P 2, Bankadressen 676 ≤ 4096, Nachrichtenworte 546 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe  1                                     OK   Zc 44, P 4, Bankadressen 572 ≤ 4096, Nachrichtenworte 462 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe  2                                     OK   Zc 72, P 4, Bankadressen 936 ≤ 4096, Nachrichtenworte 756 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe  3                                     OK   Zc 72, P 4, Bankadressen 936 ≤ 4096, Nachrichtenworte 756 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe  4                                     OK   Zc 36, P 4, Bankadressen 612 ≤ 4096, Nachrichtenworte 414 ≤ 2048, Grad 3 … 19
+  K2   Grenzen Stufe  5                                     OK   Zc 104, P 4, Bankadressen 1352 ≤ 4096, Nachrichtenworte 1092 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe  6                                     OK   Zc 144, P 4, Bankadressen 1872 ≤ 4096, Nachrichtenworte 1512 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe  7                                     OK   Zc 72, P 4, Bankadressen 1224 ≤ 4096, Nachrichtenworte 828 ≤ 2048, Grad 3 … 19
+  K2   Grenzen Stufe  8                                     OK   Zc 80, P 4, Bankadressen 1360 ≤ 4096, Nachrichtenworte 920 ≤ 2048, Grad 3 … 19
+  K2   Grenzen Stufe  9                                     OK   Zc 208, P 4, Bankadressen 2184 ≤ 4096, Nachrichtenworte 1664 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe 10                                     OK   Zc 112, P 4, Bankadressen 1904 ≤ 4096, Nachrichtenworte 1288 ≤ 2048, Grad 3 … 19
+  K2   Grenzen Stufe 11                                     OK   Zc 120, P 4, Bankadressen 2040 ≤ 4096, Nachrichtenworte 1380 ≤ 2048, Grad 3 … 19
+  K2   Grenzen Stufe 12                                     OK   Zc 288, P 4, Bankadressen 2232 ≤ 4096, Nachrichtenworte 1512 ≤ 2048, Grad 3 … 10
+  K2   Grenzen Stufe 13                                     OK   Zc 144, P 4, Bankadressen 2124 ≤ 4096, Nachrichtenworte 1332 ≤ 2048, Grad 3 … 19
+  K2   Grenzen Stufe 14                                     OK   Zc 160, P 4, Bankadressen 2160 ≤ 4096, Nachrichtenworte 1280 ≤ 2048, Grad 3 … 19
+  K3   Vektoren Stufe  0 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 9 (Durchläufe 4 … 12), nicht dekodiert 13
+  K3   Zusatzblöcke Stufe  0 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0) maxit31(31,M0)
+  K3   Vektoren Stufe  1 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 9 (Durchläufe 4 … 20), nicht dekodiert 13
+  K3   Zusatzblöcke Stufe  1 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe  2 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 9 (Durchläufe 4 … 15), nicht dekodiert 13
+  K3   Zusatzblöcke Stufe  2 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0)
+  K3   Vektoren Stufe  3 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 9 (Durchläufe 4 … 18), nicht dekodiert 13
+  K3   Zusatzblöcke Stufe  3 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe  4 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 9 (Durchläufe 3 … 16), nicht dekodiert 13
+  K3   Zusatzblöcke Stufe  4 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0) maxit31(31,M0)
+  K3   Vektoren Stufe  5 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 4 … 18), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe  5 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe  6 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 4 … 20), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe  6 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0)
+  K3   Vektoren Stufe  7 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 9 (Durchläufe 3 … 19), nicht dekodiert 13
+  K3   Zusatzblöcke Stufe  7 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe  8 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 3 … 18), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe  8 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0)
+  K3   Vektoren Stufe  9 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 4 … 20), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe  9 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe 10 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 3 … 20), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe 10 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0)
+  K3   Vektoren Stufe 11 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 3 … 19), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe 11 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe 12 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 3 … 20), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe 12 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0)
+  K3   Vektoren Stufe 13 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 3 … 18), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe 13 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(1,M0)
+  K3   Vektoren Stufe 14 (ldpc_vektoren)                    OK   22 Blöcke aus 9 Fällen (ir2 ir3 ir4 ir_nie neu nicht schnell spaet zwei); Maske rv0 allein 11, mehrere Sendungen 11; dekodiert 8 (Durchläufe 3 … 19), nicht dekodiert 14
+  K3   Zusatzblöcke Stufe 14 (ldpc_fest.dekodiere)          OK   zeit_rv0(20,M0) zeit_alle(20,M0) alle46(4,M0) klein(6,M0) null(1,M1) luecke(3,M0)
+  K3   Blockliste                                           OK   422 Blöcke (330 aus ldpc_vektoren, 92 Zusatzblöcke) + 2 leere Aufträge, 64 s
+  K4   Verilator-Bau tb_ldpc_dec_core                       OK   rc=0, 3 s
+  K5   Lauf voll: Summenzeile                               OK   NG_TB_SIM PASS bloecke=422/422 bytes=86279 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0 protokoll=0 err=2/2 resets=0 takte=26800921 (rc=0, 19 s)
+  K5   Lauf luecken1: Summenzeile                           OK   NG_TB_SIM PASS bloecke=422/422 bytes=86279 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0 protokoll=0 err=2/2 resets=0 takte=27434825 (rc=0, 20 s)
+  K5   Lauf luecken2: Summenzeile                           OK   NG_TB_SIM PASS bloecke=422/422 bytes=86279 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0 protokoll=0 err=2/2 resets=83 takte=27906215 (rc=0, 20 s)
+  K5   Lauf luecken2: Resets mitten im Block                OK   83 Blöcke nach einem Reset mitten im Ablauf wiederholt
+  K6   Takte jedes Blocks = Ablauf der Steuerung            OK   422 von 422 Blöcken taktgenau; = Formel im Kopf bei 411 (übrige: Masken mit langen Lücken)
+  K6   Takte Stufe  0 zeit_rv0 ≤ 398438                     OK   57015 Takte = 14.3 % (20 Durchläufe, 34 Zeilen, N 1144)
+  K6   Takte Stufe  0 zeit_alle ≤ 398438                    OK   67983 Takte = 17.1 % (20 Durchläufe, 42 Zeilen, N 1352)
+  K6   Takte Stufe  1 zeit_rv0 ≤ 398438                     OK   31626 Takte = 7.9 % (20 Durchläufe, 18 Zeilen, N 1232)
+  K6   Takte Stufe  1 zeit_alle ≤ 398438                    OK   61002 Takte = 15.3 % (20 Durchläufe, 42 Zeilen, N 2288)
+  K6   Takte Stufe  2 zeit_rv0 ≤ 398438                     OK   30168 Takte = 7.6 % (20 Durchläufe, 10 Zeilen, N 1440)
+  K6   Takte Stufe  2 zeit_alle ≤ 398438                    OK   84852 Takte = 21.3 % (20 Durchläufe, 39 Zeilen, N 3744)
+  K6   Takte Stufe  3 zeit_rv0 ≤ 398438                     OK   23619 Takte = 5.9 % (20 Durchläufe, 7 Zeilen, N 1224)
+  K6   Takte Stufe  3 zeit_alle ≤ 398438                    OK   84999 Takte = 21.3 % (20 Durchläufe, 39 Zeilen, N 3744)
+  K6   Takte Stufe  4 zeit_rv0 ≤ 398438                     OK   29044 Takte = 7.3 % (20 Durchläufe, 10 Zeilen, N 1152)
+  K6   Takte Stufe  4 zeit_alle ≤ 398438                    OK   78500 Takte = 19.7 % (20 Durchläufe, 46 Zeilen, N 2448)
+  K6   Takte Stufe  5 zeit_rv0 ≤ 398438                     OK   48111 Takte = 12.1 % (20 Durchläufe, 12 Zeilen, N 2288)
+  K6   Takte Stufe  5 zeit_alle ≤ 398438                    OK   123831 Takte = 31.1 % (20 Durchläufe, 42 Zeilen, N 5408)
+  K6   Takte Stufe  6 zeit_rv0 ≤ 398438                     OK   44172 Takte = 11.1 % (20 Durchläufe, 7 Zeilen, N 2448)
+  K6   Takte Stufe  6 zeit_alle ≤ 398438                    OK   155952 Takte = 39.1 % (20 Durchläufe, 39 Zeilen, N 7488)
+  K6   Takte Stufe  7 zeit_rv0 ≤ 398438                     OK   52842 Takte = 13.3 % (20 Durchläufe, 10 Zeilen, N 2304)
+  K6   Takte Stufe  7 zeit_alle ≤ 398438                    OK   138514 Takte = 34.8 % (20 Durchläufe, 46 Zeilen, N 4896)
+  K6   Takte Stufe  8 zeit_rv0 ≤ 398438                     OK   46185 Takte = 11.6 % (20 Durchläufe, 7 Zeilen, N 2320)
+  K6   Takte Stufe  8 zeit_alle ≤ 398438                    OK   151845 Takte = 38.1 % (20 Durchläufe, 46 Zeilen, N 5440)
+  K6   Takte Stufe  9 zeit_rv0 ≤ 398438                     OK   62509 Takte = 15.7 % (20 Durchläufe, 7 Zeilen, N 3536)
+  K6   Takte Stufe  9 zeit_alle ≤ 398438                    OK   186569 Takte = 46.8 % (20 Durchläufe, 32 Zeilen, N 8736)
+  K6   Takte Stufe 10 zeit_rv0 ≤ 398438                     OK   73609 Takte = 18.5 % (20 Durchläufe, 9 Zeilen, N 3472)
+  K6   Takte Stufe 10 zeit_alle ≤ 398438                    OK   205113 Takte = 51.5 % (20 Durchläufe, 46 Zeilen, N 7616)
+  K6   Takte Stufe 11 zeit_rv0 ≤ 398438                     OK   67308 Takte = 16.9 % (20 Durchläufe, 7 Zeilen, N 3480)
+  K6   Takte Stufe 11 zeit_alle ≤ 398438                    OK   218528 Takte = 54.8 % (20 Durchläufe, 46 Zeilen, N 8160)
+  K6   Takte Stufe 12 zeit_rv0 ≤ 398438                     OK   85271 Takte = 21.4 % (20 Durchläufe, 7 Zeilen, N 4896)
+  K6   Takte Stufe 12 zeit_alle ≤ 398438                    OK   187843 Takte = 47.1 % (20 Durchläufe, 21 Zeilen, N 8928)
+  K6   Takte Stufe 13 zeit_rv0 ≤ 398438                     OK   100431 Takte = 25.2 % (20 Durchläufe, 10 Zeilen, N 4608)
+  K6   Takte Stufe 13 zeit_alle ≤ 398438                    OK   224559 Takte = 56.4 % (20 Durchläufe, 37 Zeilen, N 8496)
+  K6   Takte Stufe 14 zeit_rv0 ≤ 398438                     OK   88424 Takte = 22.2 % (20 Durchläufe, 7 Zeilen, N 4640)
+  K6   Takte Stufe 14 zeit_alle ≤ 398438                    OK   225204 Takte = 56.5 % (20 Durchläufe, 32 Zeilen, N 8640)
+  K7   Aufträge direkt hintereinander (voll)                OK   421 Aufträge im Takt nach dem letzten Byte des vorigen Blocks angenommen (Pause min 1, max 1); nach leerem Auftrag: [-1, 28] Takte
+  K7   Aufträge direkt hintereinander (luecken1)            OK   421 Aufträge im Takt nach dem letzten Byte des vorigen Blocks angenommen (Pause min 1, max 1); nach leerem Auftrag: [-1, 28] Takte
+  K5j  Einzelblöcke: 1272 von 1272 bestanden
+  fehlgeschlagene Einzelblöcke: keine
+
+--- Mutanten (make mutanten, 2026-11-27 02:00, 233 s): 16 von 16 wie erwartet
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec_core mutanten
+Jede Zeile ändert eine Stelle des RTL und läuft gegen die ganze Blockliste (Lauf ohne Lücken). 14 Mutanten müssen als FAIL
+erkannt werden; 2 gleichwertige Veränderungen (Regeln, die nur die gestauchte Ablage betreffen: „Q = 0 zählt positiv“,
+„t* = erstes Minimum“; Begründung in run_ldpc_dec_core.py) müssen PASS bleiben.
+  norm_aufgerundet                         erkannt (FAIL)             Blöcke mit Abweichung 407 von 422; bytefehler=29854 lastfehler=0 durchlauffehler=10831 merkerfehler=3572 abzuege=5852 speicherworte=22972012 speicherfehler=18035075
+  vorzeichen_ohne_paritaet                 erkannt (FAIL)             Blöcke mit Abweichung 396 von 422; bytefehler=35236 lastfehler=0 durchlauffehler=25644 merkerfehler=25128 abzuege=7458 speicherworte=23110572 speicherfehler=17779180
+  fuellgrenze_eins_spaeter                 erkannt (FAIL)             Blöcke mit Abweichung 295 von 422; bytefehler=983 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=94394
+  bank_ohne_adresse_b                      erkannt (FAIL)             Blöcke mit Abweichung 419 von 422; bytefehler=78575 lastfehler=0 durchlauffehler=25644 merkerfehler=25128 abzuege=7458 speicherworte=23110572 speicherfehler=18448766
+  saettigung_minus256                      erkannt (FAIL)             Blöcke mit Abweichung  88 von 422; bytefehler=2639 lastfehler=0 durchlauffehler=15450 merkerfehler=14407 abzuege=6871 speicherworte=23110572 speicherfehler=430525
+  zweites_minimum_fehlt                    erkannt (FAIL)             Blöcke mit Abweichung 403 von 422; bytefehler=35002 lastfehler=0 durchlauffehler=25644 merkerfehler=25128 abzuege=7458 speicherworte=23110572 speicherfehler=15415001
+  abbruch_ohne_vorzeichenwechsel           erkannt (FAIL)             Blöcke mit Abweichung  86 von 422; bytefehler=0 lastfehler=0 durchlauffehler=15051 merkerfehler=1732 abzuege=5747 speicherworte=22741728 speicherfehler=0
+  abbruch_ohne_paritaet                    erkannt (FAIL)             Blöcke mit Abweichung  56 von 422; bytefehler=10 lastfehler=0 durchlauffehler=14999 merkerfehler=14588 abzuege=5101 speicherworte=20394300 speicherfehler=0
+  fuellbits_ohne_schreibsperre             erkannt (FAIL)             Blöcke mit Abweichung 316 von 422; bytefehler=1951 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=355872
+  erster_durchlauf_mit_alten_nachrichten   erkannt (FAIL)             Blöcke mit Abweichung 421 von 422; bytefehler=66108 lastfehler=0 durchlauffehler=26899 merkerfehler=23640 abzuege=7336 speicherworte=23109220 speicherfehler=20892742
+  schichten_ueberlappen                    erkannt (FAIL)             Blöcke mit Abweichung 413 von 422; bytefehler=76264 lastfehler=0 durchlauffehler=25644 merkerfehler=25128 abzuege=7458 speicherworte=23110572 speicherfehler=19403647
+  rotator_rueckweg                         erkannt (FAIL)             Blöcke mit Abweichung 391 von 422; bytefehler=68518 lastfehler=0 durchlauffehler=25282 merkerfehler=24894 abzuege=7330 speicherworte=23110572 speicherfehler=18149440
+  zeilen_ueber_rl                          erkannt (FAIL)             Blöcke mit Abweichung   9 von 422; bytefehler=1447 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=161231
+  max_it_fest                              erkannt (FAIL)             Blöcke mit Abweichung  47 von 422; bytefehler=3671 lastfehler=0 durchlauffehler=10073 merkerfehler=0 abzuege=6525 speicherworte=23085316 speicherfehler=0
+  null_zaehlt_negativ                      gleichwertig, bleibt PASS  Blöcke mit Abweichung   0 von 422; bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0
+  letztes_minimum                          gleichwertig, bleibt PASS  Blöcke mit Abweichung   0 von 422; bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=5828 speicherworte=23110572 speicherfehler=0
+--- Ende Mutanten
+
+--- Synthese (make synth, 2026-11-27 02:04, 61 s, rc=0)
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec_core synth
+Teil xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzögerung 2 ns
+WNS nach Synthese: 3.680 ns
+WNS nach Verdrahtung: 3.267 ns (6 Logikstufen, u_rom/a_k1_reg_0/CLKBWRCLK -> u_dec/h3_a1_reg[4]/D)
+WNS Register -> Register: 3.267 ns (6 Logikstufen, u_rom/a_k1_reg_0/CLKBWRCLK -> u_dec/h3_a1_reg[4]/D)
+WHS nach Verdrahtung: 0.073 ns
+Belegung nach Verdrahtung (report_utilization -hierarchical, Tiefe 2; Total LUTs = Slice LUTs):
+  |        Instance        |              Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_ldpc_dec_core_synth |                           (top) |       1127 |        986 |      32 |  109 | 1206 |     14 |      1 |          0 |
+  |   u_dec                |                ng_ldpc_dec_core |       1122 |        981 |      32 |  109 | 1202 |     12 |      0 |          0 |
+  |     (u_dec)            |                ng_ldpc_dec_core |        451 |        394 |      32 |   25 |  659 |      0 |      0 |          0 |
+  |     g_sp[0].u_app      |                 ng_ldpc_dec_ram |         31 |         31 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |     g_sp[0].u_spur     |                ng_ldpc_dec_spur |        172 |        162 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |     g_sp[1].u_app      |               ng_ldpc_dec_ram_0 |         13 |         13 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |     g_sp[1].u_spur     |              ng_ldpc_dec_spur_1 |        100 |         90 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |     g_sp[2].u_app      |               ng_ldpc_dec_ram_2 |         31 |         31 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |     g_sp[2].u_spur     |              ng_ldpc_dec_spur_3 |        102 |         92 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |     g_sp[3].u_app      |               ng_ldpc_dec_ram_4 |         14 |         14 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |     g_sp[3].u_spur     |              ng_ldpc_dec_spur_5 |        132 |        114 |       0 |   18 |  144 |      0 |      0 |          0 |
+  |     u_rram             | ng_ldpc_dec_ram__parameterized0 |         47 |         47 |       0 |    0 |    0 |      8 |      0 |          0 |
+  |     u_vz               |  ng_ldpc_dec_vz__parameterized0 |         47 |         11 |       0 |   36 |    6 |      0 |      0 |          0 |
+  |   u_rom                |                     ng_ldpc_rom |          5 |          5 |       0 |    0 |    4 |      2 |      1 |          0 |
+DSP-Zellen: 0, Latches (LDCE/LDPE): 0, SRLC32E: 76, SRL16E: 47
+Blockspeicher (Zelle: Typ, Ausgangsregister DOA_REG/DOB_REG):
+  u_dec/g_sp[0].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/g_sp[1].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/g_sp[2].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/g_sp[3].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_0: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_1: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_2: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_3: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_4: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_5: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_6: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_rram/mem_reg_7: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_rom/a_k1_reg_0: RAMB36E1, DOA_REG 1, DOB_REG 1
+  u_rom/a_k1_reg_1: RAMB36E1, DOA_REG 1, DOB_REG 1
+  u_rom/a_t1_reg: RAMB18E1, DOA_REG 1, DOB_REG 1
+--- Ende Synthese
+
+--- Icarus (make icarus, 2026-11-27 02:02, 143 s)
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec_core icarus
+Icarus Verilog version 12.0 (stable) (); Bau rc=0, Lauf rc=0, 109 s
+29 Blöcke (Stufen 0, 4, 12: je 3 aus ldpc_vektoren und alle Zusatzblöcke), Lücken beim Laden, zufälliges out_ready, Pausen, Resets mitten im Block
+NG_TB_SIM PASS bloecke=29/29 bytes=4344 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=351 speicherworte=947616 speicherfehler=0 protokoll=0 err=0/0 resets=7 takte=1302359
+--- Ende Icarus
+
+NG_TB_RESULT ldpc_dec_core PASS checks=1361 failed=0

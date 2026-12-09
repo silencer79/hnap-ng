@@ -1,0 +1,16 @@
+name = AL1_tief
+art = SW
+fall = AL1
+K = 36
+L = 108
+E = 80
+T = 144
+t0 = 54
+ek = 54572
+gesendet = 39207817891
+best = 48
+pm_best = 109
+block = 64605155760
+pruef = 11138
+richtig = False
+par = VM 12, Skala 3/2^3, W 9, U 4

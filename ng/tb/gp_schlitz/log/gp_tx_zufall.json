@@ -1,0 +1,114 @@
+[
+ {
+  "lauf": "einzeln_128",
+  "zufall": 1,
+  "ok": true,
+  "sek": 1.2,
+  "summe": "NG_TB_SIM PASS slots=18/18 bits=41600/41600 bitfehler=0 zellen=9360/9360 zellfehler=0 ifft_ein=16128/16128 (252 Symbole) ifft_ein_fehler=0 ifft_aus=16128/16128 ifft_aus_fehler=0 vor=18564/18564 vor_fehler=0 nach=18564/18564 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,"
+ },
+ {
+  "lauf": "einzeln_390",
+  "zufall": 1,
+  "ok": true,
+  "sek": 3.5,
+  "summe": "NG_TB_SIM PASS slots=18/18 bits=41600/41600 bitfehler=0 zellen=9360/9360 zellfehler=0 ifft_ein=16128/16128 (252 Symbole) ifft_ein_fehler=0 ifft_aus=16128/16128 ifft_aus_fehler=0 vor=18564/18564 vor_fehler=0 nach=18564/18564 nach_fehler=0 d2m=148512/148512 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst"
+ },
+ {
+  "lauf": "folge_128",
+  "zufall": 1,
+  "ok": true,
+  "sek": 0.9,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,"
+ },
+ {
+  "lauf": "folge_390",
+  "zufall": 1,
+  "ok": true,
+  "sek": 2.8,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=118592/118592 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst"
+ },
+ {
+  "lauf": "ohne_fenster",
+  "zufall": 1,
+  "ok": true,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS slots=4/4 bits=10400/10400 bitfehler=0 zellen=2080/2080 zellfehler=0 ifft_ein=3584/3584 (56 Symbole) ifft_ein_fehler=0 ifft_aus=3584/3584 ifft_aus_fehler=0 vor=4080/4080 vor_fehler=0 nach=4080/4080 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1"
+ },
+ {
+  "lauf": "ohne_tiefpass",
+  "zufall": 1,
+  "ok": true,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS slots=4/4 bits=10400/10400 bitfehler=0 zellen=2080/2080 zellfehler=0 ifft_ein=3584/3584 (56 Symbole) ifft_ein_fehler=0 ifft_aus=3584/3584 ifft_aus_fehler=0 vor=4080/4080 vor_fehler=0 nach=4080/4080 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1"
+ },
+ {
+  "lauf": "kodierer_128",
+  "zufall": 1,
+  "ok": true,
+  "sek": 0.9,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,"
+ },
+ {
+  "lauf": "kodierer_390",
+  "zufall": 1,
+  "ok": true,
+  "sek": 2.8,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=118592/118592 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst"
+ },
+ {
+  "lauf": "einzeln_128",
+  "zufall": 2,
+  "ok": true,
+  "sek": 1.2,
+  "summe": "NG_TB_SIM PASS slots=18/18 bits=41600/41600 bitfehler=0 zellen=9360/9360 zellfehler=0 ifft_ein=16128/16128 (252 Symbole) ifft_ein_fehler=0 ifft_aus=16128/16128 ifft_aus_fehler=0 vor=18564/18564 vor_fehler=0 nach=18564/18564 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,"
+ },
+ {
+  "lauf": "einzeln_390",
+  "zufall": 2,
+  "ok": true,
+  "sek": 3.5,
+  "summe": "NG_TB_SIM PASS slots=18/18 bits=41600/41600 bitfehler=0 zellen=9360/9360 zellfehler=0 ifft_ein=16128/16128 (252 Symbole) ifft_ein_fehler=0 ifft_aus=16128/16128 ifft_aus_fehler=0 vor=18564/18564 vor_fehler=0 nach=18564/18564 nach_fehler=0 d2m=148512/148512 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst"
+ },
+ {
+  "lauf": "folge_128",
+  "zufall": 2,
+  "ok": true,
+  "sek": 0.9,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,"
+ },
+ {
+  "lauf": "folge_390",
+  "zufall": 2,
+  "ok": true,
+  "sek": 2.8,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=118592/118592 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst"
+ },
+ {
+  "lauf": "ohne_fenster",
+  "zufall": 2,
+  "ok": true,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS slots=4/4 bits=10400/10400 bitfehler=0 zellen=2080/2080 zellfehler=0 ifft_ein=3584/3584 (56 Symbole) ifft_ein_fehler=0 ifft_aus=3584/3584 ifft_aus_fehler=0 vor=4080/4080 vor_fehler=0 nach=4080/4080 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1"
+ },
+ {
+  "lauf": "ohne_tiefpass",
+  "zufall": 2,
+  "ok": true,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS slots=4/4 bits=10400/10400 bitfehler=0 zellen=2080/2080 zellfehler=0 ifft_ein=3584/3584 (56 Symbole) ifft_ein_fehler=0 ifft_aus=3584/3584 ifft_aus_fehler=0 vor=4080/4080 vor_fehler=0 nach=4080/4080 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,-1,-1,-1,-1"
+ },
+ {
+  "lauf": "kodierer_128",
+  "zufall": 2,
+  "ok": true,
+  "sek": 0.9,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=0/0 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst=-1,-1,-1,"
+ },
+ {
+  "lauf": "kodierer_390",
+  "zufall": 2,
+  "ok": true,
+  "sek": 2.8,
+  "summe": "NG_TB_SIM PASS slots=15/15 bits=35360/35360 bitfehler=0 zellen=7800/7800 zellfehler=0 ifft_ein=13440/13440 (210 Symbole) ifft_ein_fehler=0 ifft_aus=13440/13440 ifft_aus_fehler=0 vor=14824/14824 vor_fehler=0 nach=14824/14824 nach_fehler=0 d2m=118592/118592 d2m_fehler=0 err=0 job_err=0 rate_ovr=0 erst"
+ }
+]

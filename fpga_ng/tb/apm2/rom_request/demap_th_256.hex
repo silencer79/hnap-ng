@@ -1,0 +1,18 @@
+// demap_th_256.hex - Vorschlag aus AP-M2 (model/hnap_fxp/demap.py)
+// Entscheidungsschwellen je Achse bps=8: Wort k = floor(2*(k-7)*alpha*8192), s16.13; Achsenindex b = Anzahl der Schwellen mit n > TH
+// WIDTH=16 DEPTH=15
+dda3
+e28c
+e775
+ec5d
+f146
+f62e
+fb17
+0000
+04e8
+09d1
+0eb9
+13a2
+188a
+1d73
+225c

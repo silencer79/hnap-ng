@@ -1,0 +1,15 @@
+Latches: 0
+Blockspeicher: 2
+  RAM u_ofdm/obuf_reg RAMB18E1 DOA_REG 0 DOB_REG 0
+  RAM u_ofdm/u_fft/mem_reg RAMB36E1 DOA_REG 0 DOB_REG 0
+LUT-RAM-Zellen: 31
+DSP: 5
+  DSP u_lp/d_p_r_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_ofdm/u_fft/m00 A 2 B 0 M 0 P 0 USE_MULT MULTIPLY
+  DSP u_ofdm/u_fft/m0_reg A 2 B 0 M 0 P 1 USE_MULT MULTIPLY
+  DSP u_ofdm/u_fft/m10 A 2 B 0 M 0 P 0 USE_MULT MULTIPLY
+  DSP u_ofdm/u_fft/m1_reg A 2 B 0 M 0 P 1 USE_MULT MULTIPLY
+FF ohne Reset-/Setzeingang (FDRE mit R = GND) je Instanz der obersten Ebene:
+  u_lp: 116 FF, davon ohne Rücksetzeingang 2
+  u_map: 83 FF, davon ohne Rücksetzeingang 10
+  u_ofdm: 711 FF, davon ohne Rücksetzeingang 329

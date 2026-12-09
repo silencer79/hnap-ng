@@ -1,0 +1,72 @@
+### s5_a  DL 300k  UL 250k  je 10 s
+--- vorher BS
+CNT_CRC_OK_DATA 0x00000a06
+CNT_CRC_BAD_DATA 0x00000000
+CNT_CRC_OK_CTRL 0x000006e5
+CNT_CRC_BAD_CTRL 0x00000042
+CNT_CRC_OK_SYNCINFO 0x00000000
+CNT_CRC_BAD_SYNCINFO 0x00000000
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000031
+--- vorher UE
+CNT_CRC_OK_DATA 0x0000000a
+CNT_CRC_BAD_DATA 0x0000001b
+CNT_CRC_OK_CTRL 0x00000652
+CNT_CRC_BAD_CTRL 0x00000008
+CNT_CRC_OK_SYNCINFO 0x000000cb
+CNT_CRC_BAD_SYNCINFO 0x00000001
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000002
+--- ping UE->BS
+ping: socket: Address family not supported by protocol
+--- 10.123.0.1 ping statistics ---
+50 packets transmitted, 50 received, 0% packet loss, time 9857ms
+rtt min/avg/max/mdev = 73.779/150.036/342.847/60.846 ms, pipe 2
+--- iperf3 DL
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec   367 KBytes   300 Kbits/sec  0.000 ms  0/313 (0%)  sender
+[  5]   0.00-11.84  sec   266 KBytes   184 Kbits/sec  14.575 ms  86/313 (27%)  receiver
+
+iperf Done.
+--- iperf3 UL
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec   306 KBytes   251 Kbits/sec  0.000 ms  0/261 (0%)  sender
+[  5]   0.00-14.01  sec   306 KBytes   179 Kbits/sec  15.175 ms  0/261 (0%)  receiver
+
+iperf Done.
+--- nachher BS
+CNT_CRC_OK_DATA 0x0000149b
+CNT_CRC_BAD_DATA 0x00000000
+CNT_CRC_OK_CTRL 0x00000859
+CNT_CRC_BAD_CTRL 0x00000053
+CNT_CRC_OK_SYNCINFO 0x00000000
+CNT_CRC_BAD_SYNCINFO 0x00000000
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000034
+[BS] NG: +43 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:43/0; Durchläufe 2.0, SNR 35.9 dB, Ablage +6 Hz, tau -4.7/8; gesamt 2609 (falsch 0); PL CNT_CRC_OK_DATA 2609 CNT_CRC_BAD_DATA 0
+[BS] NG: +18 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:18/0; Durchläufe 2.0, SNR 34.5 dB, Ablage +9 Hz, tau -4.9/8; gesamt 2627 (falsch 0); PL CNT_CRC_OK_DATA 2627 CNT_CRC_BAD_DATA 0
+[BS] NG: +12 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:12/0; Durchläufe 2.0, SNR 36.8 dB, Ablage +6 Hz, tau -6.8/8; gesamt 2639 (falsch 0); PL CNT_CRC_OK_DATA 2639 CNT_CRC_BAD_DATA 0
+[BS] NG: +1512 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:1512/0; Durchläufe 2.0, SNR 35.5 dB, Ablage +8 Hz, tau -4.8/8; gesamt 4151 (falsch 0); PL CNT_CRC_OK_DATA 4151 CNT_CRC_BAD_DATA 0
+[BS] NG: +1124 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:1124/0; Durchläufe 2.0, SNR 35.3 dB, Ablage +9 Hz, tau -5.1/8; gesamt 5275 (falsch 0); PL CNT_CRC_OK_DATA 5275 CNT_CRC_BAD_DATA 0
+--- nachher UE
+CNT_CRC_OK_DATA 0x0000094b
+CNT_CRC_BAD_DATA 0x0000001b
+CNT_CRC_OK_CTRL 0x0000128b
+CNT_CRC_BAD_CTRL 0x00000008
+CNT_CRC_OK_SYNCINFO 0x00000252
+CNT_CRC_BAD_SYNCINFO 0x00000001
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x00000008
+[UE] NG: +1392 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:1392/0; Durchläufe 2.0, SNR 30.3 dB, Ablage -10 Hz, tau -0.3/8; gesamt 1481 (falsch 27); PL CNT_CRC_OK_DATA 1454 CNT_CRC_BAD_DATA 27
+[UE]   DL-Stufe 1-mal durch die Rückfallregel gewechselt (Pakete der eigenen Stufe in Folge falsch)
+[UE] NG: +909 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:909/0; Durchläufe 2.0, SNR 30.0 dB, Ablage -12 Hz, tau -0.5/8; gesamt 2390 (falsch 27); PL CNT_CRC_OK_DATA 2363 CNT_CRC_BAD_DATA 27
+[UE] NG: +1 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:1/0; Durchläufe 2.0, SNR 28.9 dB, Ablage -16 Hz, tau +0.0/8; gesamt 2391 (falsch 27); PL CNT_CRC_OK_DATA 2364 CNT_CRC_BAD_DATA 27
+[UE] NG: +15 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 5:15/0; Durchläufe 2.0, SNR 28.4 dB, Ablage -21 Hz, tau +0.2/8; gesamt 2406 (falsch 27); PL CNT_CRC_OK_DATA 2379 CNT_CRC_BAD_DATA 27

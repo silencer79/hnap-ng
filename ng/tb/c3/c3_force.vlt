@@ -1,0 +1,7 @@
+// c3_force.vlt - Verilator-Einstellung des Prüfstands C3 (Kopie von ng/tb/c2/c2_force.vlt; Herkunft ng/tb/c1/c1_force.vlt, Arbeitspaket C1.16, Eingriff slot_halt): die beiden Seiten des
+// Handschlags "Schlitzauftrag" bleiben als eigene Signale im Modell, damit der Eingriff slot_halt von tb_c3.v (force auf
+// beide) wirkt. Ohne diese Zeilen löst Verilator 5.020 sj_fire in seine Verwender auf und lässt das force darauf ohne
+// Meldung fallen (erprobt: nur ng_rx_slot hielt dann an, ng_rx_ctl glaubte an die Annahme). Am RTL ändert das nichts.
+`verilator_config
+forceable -module "ng_rx_ctl" -var "sj_fire"
+forceable -module "ng_rx_slot" -var "job_fire"

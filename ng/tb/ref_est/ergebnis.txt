@@ -1,0 +1,222 @@
+ng/tb/ref_est – Prüfstand ng_ref_est (R2–R7, Kontextfilter) und ng_wiener (R8)
+Stand 2026-11-29 18:07; Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ref_est all
+Sollwerte: ng/sim/schlitz_fest.py (Satz FEST) über ng/sim/schlitz_vektoren.py; Bestand aus fpga/rtl unverändert (hnap_rx_ringbuf, hnap_rx_load, hnap_nco, hnap_fft64, hnap_cordic).
+
+Prüfpunkte
+  K1   lint ng_ref_est (verilator -Wall)                                  OK    rc=0, Meldungen=0 Zeilen
+  K1   lint ng_wiener (verilator -Wall)                                   OK    rc=0, Meldungen=0 Zeilen
+  K2   schlitz_rom.py --pruefe                                            OK    rc=0
+  K2   localparam GROB_SCHWELLE, KF68, CW0–2 = schlitz_konst.hex = Modell OK    RTL [61681, 246724, 771, 4185, 25728] / Datei [61681, 246724, 771, 4185, 25728] / Modell [61681, 246724, 771, 4185, 25728]
+  K2   Tafeln ref/vt/v/w64 wie im RTL gelesen = Modell                    OK    22 / 64 / 1936 (44 × 22 × 4 mit Spiegeladresse) / 64 Worte
+  K2   Rampenindizes (rampe_g, rampe_t) und SHTAB wie im RTL = Modell     OK    22 + 44 + 16 Werte
+  K3   Standardsatz (Startwert 1) = ergebnis/schlitz_fest_vektoren.log    OK    50 Zeilen (45 Empfängerfälle, 5 Folgen), 3.7 s
+  K3   Zusatzfall Z0 erreicht den Eckwert Hg = hg = +2^17, Kontext hg' = 2^17 − 1 (Modell sättigt) OK    Ton Träger −16, Y0 gesättigt, Hg = +2^17 an 1 Stellen, hg = +2^17 an 1, im Kontext hg' = 2^17 − 1 an 1, Fenster über den 32-bit-Umlauf
+  K3   Zusatzfälle Z8–Z11: Grobaufsicht genau an der Schwelle, Zähler n = 15 bleibt 15 OK    p_g 61681 (Ziel 61681), verloren 0, n 15 → n' 15; p_g -61681 (Ziel -61681), verloren 0, n 3 → n' 4; p_g 61682 (Ziel 61682), verloren 1, n 3 → n' 0; p_g -61682 (Ziel -61682), verloren 1, n 15 → n' 0
+  K3   C4-Zusatzsatz vek_c4: Wächter löst aus und nicht aus (beide Vorzeichen), m = 15, Kontext aus ohne Mittelung, verloren OK    10 Fälle (ng/sim/schlitz_vektoren.py --c4)
+  K3   jeder Schlitz aus seinen Dateien mit dem Modell neu gerechnet = Dateien OK    105 Schlitze; Abweichungen: keine
+  K3   Folgen: Kontext ein = Kontext aus des Vorgängers (außer der Verstellung) OK    33 Übergänge, 1 verstellt (folge_004/s04, +3765 Hz)
+  K3   Fälle mit und ohne Vorwissen                                       OK    105 Schlitze: 53 ohne Vorwissen (n = 0), 46 mit Mittelung, 6 mit n > 0 ohne Mittelung
+  K4   Verilator-Bau tb_ref_est                                           OK    rc=0, 8 s
+  K5   Lauf voll_128: Summenzeile                                         OK    1 s, 105 Schlitze, 104663 Abtastwerte, cps 128, 105000 Werte verglichen, 1315352 Takte
+  K5   voll_128: Folgen mit dem Kontext aus dem Prüfling (geschlossene Schleife) OK    32 von 32 Folgeschlitzen (folge_004/s04 nach der Verstellung aus der Datei)
+  K5   voll_128: Rohfenster am Ladeausgang (Kette Ringpuffer → Lader)     OK    13440 Werte, 0 Fehler
+  K5   voll_128: FFT-Ausgang des gemischten Referenzsymbols               OK    13440 Werte, 0 Fehler
+  K5   voll_128: res_exp = e_ref, res_ok, kein FFT-Überlauf               OK    525 Werte, 0 Fehler
+  K5   voll_128: Y0 je Träger (44)                                        OK    9240 Werte, 0 Fehler
+  K5   voll_128: Hg dieses Schlitzes, s19 (22)                            OK    4620 Werte, 0 Fehler
+  K5   voll_128: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    2835 Werte, 0 Fehler
+  K5   voll_128: Frequenzwort dtheta (dtheta_valid)                       OK    105 Werte, 0 Fehler
+  K5   voll_128: Ausgänge bei hg_valid: wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref OK    1155 Werte, 0 Fehler
+  K5   voll_128: Kontext aus hg' (Schreibport und Kontextspeicher danach) OK    9240 Werte, 0 Fehler
+  K5   voll_128: Kontext aus n', dtheta', e', nn', cf'                    OK    840 Werte, 0 Fehler
+  K5   voll_128: ng_wiener: Hg', H', H, gk/gs, nh/SZ                      OK    32550 Werte, 0 Fehler
+  K5   voll_128: ng_wiener: nh, SZ bei done; H und gs über den Leseport   OK    14070 Werte, 0 Fehler
+  K5   voll_128: Ablauf: Ereigniszahlen je Schlitz, Bereitschaft, err_raw, Wachhund OK    2940 Werte, 0 Fehler
+  K5   Lauf voll_390_stoer: Summenzeile                                   OK    2 s, 105 Schlitze, 104663 Abtastwerte, cps 390/391, Störung, 105000 Werte verglichen, 3338334 Takte
+  K5   voll_390_stoer: Folgen mit dem Kontext aus dem Prüfling (geschlossene Schleife) OK    32 von 32 Folgeschlitzen (folge_004/s04 nach der Verstellung aus der Datei)
+  K5   voll_390_stoer: Störung wirksam (fremde CORDIC-Aufträge, frühes a) OK    47956 fremde Aufträge, 3886 Takte Warten auf cq_ready, 9309 Takte auf ca_valid, a vor hg_valid in 26 Schlitzen
+  K5   voll_390_stoer: Rohfenster am Ladeausgang (Kette Ringpuffer → Lader) OK    13440 Werte, 0 Fehler
+  K5   voll_390_stoer: FFT-Ausgang des gemischten Referenzsymbols         OK    13440 Werte, 0 Fehler
+  K5   voll_390_stoer: res_exp = e_ref, res_ok, kein FFT-Überlauf         OK    525 Werte, 0 Fehler
+  K5   voll_390_stoer: Y0 je Träger (44)                                  OK    9240 Werte, 0 Fehler
+  K5   voll_390_stoer: Hg dieses Schlitzes, s19 (22)                      OK    4620 Werte, 0 Fehler
+  K5   voll_390_stoer: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    2835 Werte, 0 Fehler
+  K5   voll_390_stoer: Frequenzwort dtheta (dtheta_valid)                 OK    105 Werte, 0 Fehler
+  K5   voll_390_stoer: Ausgänge bei hg_valid: wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref OK    1155 Werte, 0 Fehler
+  K5   voll_390_stoer: Kontext aus hg' (Schreibport und Kontextspeicher danach) OK    9240 Werte, 0 Fehler
+  K5   voll_390_stoer: Kontext aus n', dtheta', e', nn', cf'              OK    840 Werte, 0 Fehler
+  K5   voll_390_stoer: ng_wiener: Hg', H', H, gk/gs, nh/SZ                OK    32550 Werte, 0 Fehler
+  K5   voll_390_stoer: ng_wiener: nh, SZ bei done; H und gs über den Leseport OK    14070 Werte, 0 Fehler
+  K5   voll_390_stoer: Ablauf: Ereigniszahlen je Schlitz, Bereitschaft, err_raw, Wachhund OK    2940 Werte, 0 Fehler
+  K6   Referenzsymbol gesamt (Fenster vollständig → H fertig) < 8 704 Takte OK    2946 … 3300 Takte (mit Mittelung bis 3300, ohne bis 2981) = höchstens 37.9 % von 8 704; Papierentwurf ≈ 2760
+  K6   dtheta_valid vor dem Ende des Referenzsymbols                      OK    488 … 499 Takte nach dem vollständigen Fenster
+
+Läufe (Summenzeilen des Prüfstands)
+  voll_128: NG_TB_SIM PASS slots=105/105 werte=105000 fehler=0 roh=13440/0 fft=13440/0 lader=525/0 y0=9240/0 hg=4620/0 beob=2835/0 dtheta=105/0 erg=1155/0 khg=9240/0 ktx=840/0 wiener=32550/0 wport=14070/0 prot=2940/0 erst=-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1 cq_warte=0 ca_warte=9309 fremd=0 a_frueh=0 kette=32 takte=1315352
+  voll_390_stoer: NG_TB_SIM PASS slots=105/105 werte=105000 fehler=0 roh=13440/0 fft=13440/0 lader=525/0 y0=9240/0 hg=4620/0 beob=2835/0 dtheta=105/0 erg=1155/0 khg=9240/0 ktx=840/0 wiener=32550/0 wport=14070/0 prot=2940/0 erst=-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1 cq_warte=3886 ca_warte=9309 fremd=47956 a_frueh=26 kette=32 takte=3338334
+
+Fälle (Standardsatz Startwert 1 und Zusatzfälle; Reihenfolge im Lauf)
+    0 std/rx_000             Qm 2 ohne Vorwissen
+    1 std/rx_001             Qm 4 ohne Vorwissen
+    2 std/rx_002             Qm 6 ohne Vorwissen
+    3 std/rx_003             Qm 8 ohne Vorwissen
+    4 std/rx_004             Qm 2 ohne Vorwissen
+    5 std/rx_005             Qm 2 ohne Vorwissen
+    6 std/rx_006             Qm 2 ohne Vorwissen
+    7 std/rx_007             Qm 4 ohne Vorwissen
+    8 std/rx_008             Qm 6 ohne Vorwissen
+    9 std/rx_009             Qm 8 ohne Vorwissen
+   10 std/rx_010             Qm 8 ohne Vorwissen
+   11 std/rx_011             Qm 6 ohne Vorwissen
+   12 std/rx_012             Qm 8 ohne Vorwissen
+   13 std/rx_013             Qm 2 ohne Vorwissen
+   14 std/rx_014             Qm 4 ohne Vorwissen
+   15 std/rx_015             Qm 4 ohne Vorwissen
+   16 std/rx_016             Qm 8 ohne Vorwissen
+   17 std/rx_017             Qm 8 ohne Vorwissen
+   18 std/rx_018             Qm 2 ohne Vorwissen
+   19 std/rx_019             Qm 2 ohne Vorwissen
+   20 std/rx_020             Qm 6 ohne Vorwissen
+   21 std/rx_021             Qm 4 ohne Vorwissen
+   22 std/rx_022             Qm 6 ohne Vorwissen
+   23 std/rx_023             Qm 6 ohne Vorwissen
+   24 std/rx_024             Qm 8 ohne Vorwissen
+   25 std/rx_025             Qm 2 ohne Vorwissen
+   26 std/rx_026             Qm 8 ohne Vorwissen
+   27 std/rx_027             Qm 4 ohne Vorwissen
+   28 std/rx_028             Qm 8 ohne Vorwissen
+   29 std/rx_029             Qm 2 ohne Vorwissen
+   30 std/rx_030             Qm 6 ohne Vorwissen
+   31 std/rx_031             Qm 2 ohne Vorwissen
+   32 std/rx_032             Qm 4 ohne Vorwissen
+   33 std/rx_033             Qm 6 ohne Vorwissen
+   34 std/rx_034             Qm 8 ohne Vorwissen
+   35 std/rx_035             Qm 2 ohne Vorwissen
+   36 std/rx_036             Qm 2 ohne Vorwissen
+   37 std/rx_037             Qm 6 ohne Vorwissen
+   38 std/rx_038             Qm 8 ohne Vorwissen
+   39 std/rx_039             Qm 8 ohne Vorwissen
+   40 std/rx_040             Qm 4 ohne Vorwissen
+   41 std/rx_041             Qm 8 ohne Vorwissen
+   42 std/rx_042             Qm 6 ohne Vorwissen
+   43 std/rx_043             Qm 2 ohne Vorwissen
+   44 std/rx_044             Qm 2 ohne Vorwissen
+   45 std/folge_000/s00      Qm 6 ohne Vorwissen
+   46 std/folge_000/s01      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   47 std/folge_000/s02      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   48 std/folge_000/s03      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   49 std/folge_000/s04      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   50 std/folge_000/s05      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   51 std/folge_000/s06      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   52 std/folge_000/s07      Qm 6 mit Mittelung, Kontext aus dem Prüfling
+   53 std/folge_001/s00      Qm 2 ohne Vorwissen
+   54 std/folge_001/s01      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   55 std/folge_001/s02      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   56 std/folge_001/s03      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   57 std/folge_001/s04      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   58 std/folge_001/s05      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   59 std/folge_001/s06      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   60 std/folge_001/s07      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   61 std/folge_002/s00      Qm 8 ohne Vorwissen
+   62 std/folge_002/s01      Qm 8 mit Mittelung, Kontext aus dem Prüfling
+   63 std/folge_002/s02      Qm 8 mit Mittelung, Kontext aus dem Prüfling
+   64 std/folge_002/s03      Qm 8 mit Mittelung, Kontext aus dem Prüfling
+   65 std/folge_002/s04      Qm 8 mit Mittelung, Kontext aus dem Prüfling
+   66 std/folge_002/s05      Qm 8 mit Mittelung, Kontext aus dem Prüfling
+   67 std/folge_003/s00      Qm 4 ohne Vorwissen
+   68 std/folge_003/s01      Qm 4 n > 0, ohne Mittelung, Kontext aus dem Prüfling
+   69 std/folge_003/s02      Qm 4 n > 0, ohne Mittelung, Kontext aus dem Prüfling
+   70 std/folge_003/s03      Qm 4 n > 0, ohne Mittelung, Kontext aus dem Prüfling
+   71 std/folge_003/s04      Qm 4 n > 0, ohne Mittelung, Kontext aus dem Prüfling
+   72 std/folge_003/s05      Qm 4 n > 0, ohne Mittelung, Kontext aus dem Prüfling
+   73 std/folge_004/s00      Qm 2 ohne Vorwissen
+   74 std/folge_004/s01      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   75 std/folge_004/s02      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   76 std/folge_004/s03      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   77 std/folge_004/s04      Qm 2 mit Mittelung
+   78 std/folge_004/s05      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   79 std/folge_004/s06      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   80 std/folge_004/s07      Qm 2 ohne Vorwissen, Kontext aus dem Prüfling
+   81 std/folge_004/s08      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   82 std/folge_004/s09      Qm 2 mit Mittelung, Kontext aus dem Prüfling
+   83 zusatz/zusatz_000      Qm 2 ohne Vorwissen
+   84 zusatz/zusatz_001      Qm 2 mit Mittelung
+   85 zusatz/zusatz_002      Qm 4 mit Mittelung
+   86 zusatz/zusatz_003      Qm 6 mit Mittelung
+   87 zusatz/zusatz_004      Qm 2 mit Mittelung
+   88 zusatz/zusatz_005      Qm 8 mit Mittelung
+   89 zusatz/zusatz_006      Qm 4 mit Mittelung
+   90 zusatz/zusatz_007      Qm 4 mit Mittelung
+   91 zusatz/zusatz_008      Qm 2 mit Mittelung
+   92 zusatz/zusatz_009      Qm 2 mit Mittelung
+   93 zusatz/zusatz_010      Qm 2 mit Mittelung
+   94 zusatz/zusatz_011      Qm 2 mit Mittelung
+   95 c4/c4_000              Qm 4 mit Mittelung
+   96 c4/c4_001              Qm 4 mit Mittelung
+   97 c4/c4_002              Qm 6 mit Mittelung
+   98 c4/c4_003              Qm 6 mit Mittelung
+   99 c4/c4_004              Qm 2 mit Mittelung
+  100 c4/c4_005              Qm 8 mit Mittelung
+  101 c4/c4_006              Qm 4 mit Mittelung
+  102 c4/c4_007              Qm 6 n > 0, ohne Mittelung
+  103 c4/c4_008              Qm 2 mit Mittelung
+  104 c4/c4_009              Qm 2 ohne Vorwissen
+
+Zeiten je Schritt im Lauf voll_128 (Takte bei 100 MHz; min … max über die Schlitze)
+  R1 Rohfenster laden (Laderauftrag → done, hnap_rx_load)        alle              454 …    454  (105 Schlitze)
+  R2 c fertig nach dem letzten Rohwert                           alle                7 …      7  (105 Schlitze)
+  R3 mant24 + CORDIC p_c → dtheta_valid                          alle               28 …     39  (105 Schlitze)
+  R4 FFT-Laderauftrag → letzter FFT-Wert (Lader + hnap_fft64)    alle              937 …    937  (105 Schlitze)
+  R5 Y0 → PG, PU, Hg (nach dem letzten FFT-Wert)                 alle              139 …    139  (105 Schlitze)
+  R6 ct, CORDIC p_t, tau8                                        alle               98 …    110  (105 Schlitze)
+  K  Kontextfilter (K1, CORDIC p_d und dr, K2) bzw. ohne Mittelung alle                3 …    322  (105 Schlitze)
+  K  Kontextfilter (K1, CORDIC p_d und dr, K2) bzw. ohne Mittelung mit Mittelung       3 …    322  (46 Schlitze)
+  K  Kontextfilter (K1, CORDIC p_d und dr, K2) bzw. ohne Mittelung ohne                3 …      3  (59 Schlitze)
+  R7a PH und Kontext-Schreiben                                   alle               48 …     48  (105 Schlitze)
+  R7b Matrixwahl → hg_valid                                      alle               19 …     35  (105 Schlitze)
+  R8 ng_wiener (hg_valid → done)                                 alle             1213 …   1213  (105 Schlitze)
+  R5–R7 mit K nach dem letzten FFT-Wert (ng_ref_est)             alle              307 …    652  (105 Schlitze)
+  R5–R7 mit K nach dem letzten FFT-Wert (ng_ref_est)             mit Mittelung     323 …    652  (46 Schlitze)
+  R5–R7 mit K nach dem letzten FFT-Wert (ng_ref_est)             ohne              307 …    331  (59 Schlitze)
+  Kontext aus (a_valid → kout_valid)                             alle                9 …      9  (105 Schlitze)
+  Referenzsymbol gesamt (Fenster vollständig im Ringpuffer → ng_wiener done): 2946 … 3300 Takte; mit Mittelung bis 3300, ohne bis 2981; Grenze 8 704 (68 × CPS_MIN), Papierentwurf ≈ 2760
+  dtheta_valid: 488 … 499 Takte nach dem vollständigen Fenster
+
+Synthese (make synth; Vivado 2022.2, out of context, BEOB = 0)
+VERALTET – gemessen mit dem RTL vor den Zeitkorrekturen vom 2026-11-27 (ng_eq, ng_wiener, ng_ref_est, ng_rx_slot); aktuelle Fläche und Zeitreserve: ng/tb/schlitz_synth/ergebnis.txt. Alter Stand: ng_ref_est (90 s, rc 0):
+  Modul ng_ref_est (BEOB = 0), xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+  WNS nach Synthese: 3.086 ns
+  WNS nach Verdrahtung: 1.862 ns (9 Logikstufen, p0_reg/CLK -> hgk_r_reg[5]/S)
+  WNS Register -> Register: 1.862 ns (9 Logikstufen, p0_reg/CLK -> hgk_r_reg[5]/S)
+  WHS nach Verdrahtung: 0.028 ns
+    | Slice LUTs                 | 2550 |     0 |          0 |     53200 |  4.79 |
+    |   LUT as Logic             | 2390 |     0 |          0 |     53200 |  4.49 |
+    |   LUT as Memory            |  160 |     0 |          0 |     17400 |  0.92 |
+    | Slice Registers            | 2126 |     0 |          0 |    106400 |  2.00 |
+    | Slice Registers                            | 2126 |     0 |          0 |    106400 |  2.00 |
+    | Block RAM Tile |    0 |     0 |          0 |       140 |  0.00 |
+    |   RAMB18       |    0 |     0 |          0 |       280 |  0.00 |
+    | DSPs           |    2 |     0 |          0 |       220 |  0.91 |
+  DSP-Zellen: 2, Latches (LDCE/LDPE): 0, Blockspeicher: 0
+    DSP p0_reg: A 1 B 1 M 1 P 1
+    DSP p1_reg: A 1 B 1 M 1 P 1
+ng_wiener (63 s, rc 0):
+  Modul ng_wiener (BEOB = 0), xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+  WNS nach Synthese: 2.170 ns
+  WNS nach Verdrahtung: 1.817 ns (10 Logikstufen, c1_ph_reg[1]/C -> nh_or_reg[8]/D)
+  WNS Register -> Register: 1.817 ns (10 Logikstufen, c1_ph_reg[1]/C -> nh_or_reg[8]/D)
+  WHS nach Verdrahtung: 0.121 ns
+    | Slice LUTs                 |  893 |     0 |          0 |     53200 |  1.68 |
+    |   LUT as Logic             |  695 |     0 |          0 |     53200 |  1.31 |
+    |   LUT as Memory            |  198 |     0 |          0 |     17400 |  1.14 |
+    | Slice Registers            |  335 |     0 |          0 |    106400 |  0.31 |
+    | Slice Registers                            |  335 |     0 |          0 |    106400 |  0.31 |
+    | Block RAM Tile    |    1 |     0 |          0 |       140 |  0.71 |
+    |   RAMB18          |    0 |     0 |          0 |       280 |  0.00 |
+    | DSPs           |    2 |     0 |          0 |       220 |  0.91 |
+  DSP-Zellen: 2, Latches (LDCE/LDPE): 0, Blockspeicher: 1
+    DSP p0_reg: A 1 B 1 M 1 P 1
+    DSP p1_reg: A 1 B 1 M 1 P 1
+    RAM v_q1_reg: RAMB36E1, DOA_REG 1, DOB_REG 0
+
+NG_TB_RESULT ref_est PASS checks=47 failed=0

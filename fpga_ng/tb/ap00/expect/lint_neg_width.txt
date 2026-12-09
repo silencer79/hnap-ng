@@ -1,0 +1,1 @@
+HNAP_LINT_RESULT FAIL failed=1 iverilog=OK verilator=FAIL xvlog=OK

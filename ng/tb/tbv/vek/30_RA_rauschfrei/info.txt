@@ -1,0 +1,16 @@
+name = RA_rauschfrei
+art = RA
+fall = RA
+K = 34
+L = 102
+E = 320
+T = 136
+t0 = 51
+ek = None
+gesendet = 878590641
+best = 49
+pm_best = 0
+block = 878590641
+pruef = 1
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

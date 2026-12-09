@@ -1,0 +1,16 @@
+name = AL1_null
+art = SW
+fall = AL1
+K = 36
+L = 108
+E = 80
+T = 144
+t0 = 54
+ek = 61446
+gesendet = 52270521538
+best = 0
+pm_best = 0
+block = 0
+pruef = 0
+richtig = False
+par = VM 12, Skala 3/2^3, W 9, U 4

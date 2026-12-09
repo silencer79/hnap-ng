@@ -1,0 +1,40 @@
+# Funkversuch M1 (HNAP-NG Stufe A), 2026-11-27 15:25–15:45
+
+Aufbau: Board 1 (192.168.2.156) Basisstation, Board 2 (192.168.2.36) Endgerät, Antennen direkt an den Buchsen, TX1 −10 dB.
+Bitstrom: fpga_ng/tb/ap41/build/m1_versuch/hnap_ng_m1.bit.bin (sha256 fde2428b…5563), geschrieben aus dem verdrahteten Stand
+  fpga_ng/tb/ap41/build/out/post_route.dcp vom 14:42 mit fpga_ng/tb/ap41/m1_versuch_bit.tcl. Zeitvorgabe: clk_fpga_0 +0,514 ns,
+  rx_clk (Vorgabe 4 ns) −0,285 ns in 12 Wegen des Zählers axi_ad9361_0/i_tx/dac_rate_cnt; der Takt läuft im Betrieb mit
+  8,192 MHz (STAT_LCLK_HZ 85901). Versuchsbitstrom, kein Bau mit erfüllter Zeitvorgabe.
+Programme: fpga_ng/sw/build/arm_static (hnap_pl, hnapctl, iqcap), am Board unter /root/hnap_ng, Bitstrom /lib/firmware/hnap_ng_m1.bit.bin.
+BS: hnap_pl -r bs -d mem --no-rf-enable -g 22 -t -10 --ng-muster STUFE.  UE: hnap_pl -r ue --ta-korr -2 -d mem --no-rf-enable
+  -g 40 -t -10 --lo-correct (ohne --agc); Läufe *_stumm mit -t -89.
+Aufnahme: je Lauf 40 × iqcap -d mem -t 0 -n 8192 am UE, Pause 0,15 s; Auswertung ng/sim/m1_auswertung.py --stufe STUFE.
+  (ng_s2_g40: erster Zug ohne Pause – der Ring war nicht neu gefüllt, die Schlitze am Aufnahmebeginn sind dort alte Daten.)
+
+Lauf        Stufe              Schlitze  richtig  Durchläufe  Schwankung des Empfangspegels (Frequenz)
+s2_a         2 QPSK 1/2           259      259       2,1        ~90 Hz
+s7_a         7 16QAM 3/4          259      191       7,7        ~90 Hz
+s10_a       10 64QAM 3/4          254      158       9,3        ~90 Hz
+s10_stumm   10 64QAM 3/4          259      259       2,5        ~33 Hz   (UE-Sender −89 dB)
+s14_stumm   14 256QAM 5/6         257      199       7,5        ~31 Hz   (UE-Sender −89 dB)
+s0_stumm     0 QPSK 1/5           261      261       2,0        ~31 Hz   (UE-Sender −89 dB)
+s10_b       10 64QAM 3/4          263      263       2,4        ~30 Hz   (UE-Sender wieder −10 dB)
+Störabstand aus dem Referenzsymbol im Mittel 24,4 … 24,9 dB, je Schlitz 15 … 35 dB. Kein richtig geprüfter Schlitz mit falschem
+Muster oder Zähler; Zählerfolge in den fehlerfreien Läufen lückenlos.
+
+Ausfälle nach Pegel des Schlitzes (Effektivwert, richtig/gesamt):   <600      600–800   800–1000   ≥1000
+  s7_a   (~90 Hz)                                                    9/44      24/56     61/62      97/97
+  s10_a  (~90 Hz)                                                    0/50       6/46     59/65      93/93
+  s14_stumm (~31 Hz)                                                 4/53      29/38     34/34     132/132
+
+Befund Pegelschwankung: Die Hüllkurve des Empfangssignals schwankt periodisch, 5-%-Wert / 95-%-Wert ≈ 0,27 (etwa 11 dB),
+in der ersten UE-Sitzung (15:27–15:38) mit 89–91 Hz, in allen späteren mit 30–33 Hz. Dieselbe Schwankung steckt in den
+Aufnahmen der Nacht mit dem alten Bitstrom (scratchpad funk/a0, a1, aton: 0,32–0,34 bei 31–34 Hz) – sie kommt nicht vom
+NG-Verfahren. Ursache offen. Der Sendepegel des UE ist es nicht (s10_b). Die AD9361-eigene RSSI-Anzeige schwankt mit
+(83,5 … 92 dB bei fester Verstärkung 40 dB).
+
+Alter Empfang neben den NG-Schlitzen (UE, NG-Bitstrom, etwa 75 s): DLCTRL 4403 richtig / 104 falsch, Sync-Info 559 / 5.
+BS: 579 RA-Bursts des UE erkannt und dekodiert, 0 mit falscher Prüfsumme; CNT_LATE = CNT_COMMIT_DROP = 0 auf beiden Seiten.
+
+Dateien: <lauf>.txt.gz Rohaufnahmen, <lauf>.aus Ausgabe des Dekoders, <lauf>.tsv je Schlitz, *_status_ng.txt hnapctl status.
+Danach beide Boards zurück auf den Bestand (hnap_libresdr.bit.bin, /root/hnap, −10 dB).

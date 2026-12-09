@@ -1,0 +1,14 @@
+verilator Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+== ng_ldpc_enc rc=0 Zeilen=0
+== ng_ldpc_rom rc=0 Zeilen=0
+== ng_ldpc_dec rc=0 Zeilen=0
+== ng_ldpc_dec_in rc=0 Zeilen=0
+== ng_ldpc_dec_harq rc=0 Zeilen=0
+== ng_ldpc_dec_core rc=0 Zeilen=0
+== ng_ldpc_dec_spur rc=0 Zeilen=0
+== ng_ldpc_dec_vz rc=0 Zeilen=0
+== ng_ldpc_dec_ram rc=0 Zeilen=0
+== Suche lint_off / initial / $display / # Verzögerung / force / casex im RTL
+/home/kevin/claude-ralph/hnap/ng/tb/gp_ldpc/../../rtl/ng_ldpc_enc.v:69:// Lint: verilator --lint-only -Wall ohne Warnung, ohne lint_off. Ungenutzte ROM-Bits (rom_tdata[17:14],
+/home/kevin/claude-ralph/hnap/ng/tb/gp_ldpc/../../rtl/ng_ldpc_rom.v:74:    initial begin
+== Ende

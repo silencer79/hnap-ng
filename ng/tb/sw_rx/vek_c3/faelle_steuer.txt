@@ -1,0 +1,46 @@
+sb_000 Steuerbereich maske 7 3al1     Kennungen FFFF/2A5C/713E Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 3 assoc 1 bc 1 | e_ref 0 SZ 16 a 54 vorw 1 verloren 0 | angenommen [(0, 1), (1, 0)], erwartete Worte angenommen 1
+sb_001 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  30.0 dB Pegel  +0.0 dB Ablage  +300 Hz Versatz +1 Schwund  0 Hz Kontext n 0 assoc 1 bc 0 | e_ref 0 SZ 16 a -475 vorw 0 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_002 Steuerbereich maske 3 al2+al1  Kennungen 2A5C/713E Es/N0  30.0 dB Pegel  +0.0 dB Ablage  +120 Hz Versatz +0 Schwund  0 Hz Kontext n 5 assoc 1 bc 0 | e_ref 0 SZ 16 a -36 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_003 Steuerbereich maske 4 3al1     Kennungen 713E/FFFF/2A5C Es/N0  30.0 dB Pegel  +0.0 dB Ablage   -60 Hz Versatz +0 Schwund  0 Hz Kontext n 15 assoc 1 bc 0 | e_ref 0 SZ 16 a -363 vorw 1 verloren 0 | angenommen [(2, 0)], erwartete Worte angenommen 1
+sb_004 Steuerbereich maske 4 3al1     Kennungen 713E/713E/2A5C Es/N0  30.0 dB Pegel  +0.0 dB Ablage  -250 Hz Versatz -1 Schwund  0 Hz Kontext n 0 assoc 1 bc 0 | e_ref 0 SZ 16 a 442 vorw 0 verloren 0 | angenommen [(2, 0)], erwartete Worte angenommen 1
+sb_005 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  -0.5 dB Pegel  -6.0 dB Ablage   +40 Hz Versatz +0 Schwund  0 Hz Kontext n 2 assoc 1 bc 0 | e_ref 0 SZ 14 a 5363 vorw 1 verloren 0 | angenommen [(3, 0)], erwartete Worte angenommen 1
+sb_006 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  -1.5 dB Pegel  -6.0 dB Ablage   -80 Hz Versatz +0 Schwund  0 Hz Kontext n 7 assoc 1 bc 0 | e_ref 0 SZ 14 a -4982 vorw 1 verloren 0 | angenommen [(3, 0)], erwartete Worte angenommen 1
+sb_007 Steuerbereich maske 3 al2+al1  Kennungen 2A5C/2A5C Es/N0   0.5 dB Pegel  -6.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 1 assoc 1 bc 0 | e_ref 0 SZ 14 a 11369 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_008 Steuerbereich maske 7 3al1     Kennungen 2A5C/713E/FFFF Es/N0   3.0 dB Pegel  -6.0 dB Ablage  +200 Hz Versatz -1 Schwund  0 Hz Kontext n 0 assoc 1 bc 1 | e_ref 0 SZ 14 a 12287 vorw 0 verloren 0 | angenommen [(0, 0), (2, 1)], erwartete Worte angenommen 1
+sb_009 Steuerbereich maske 7 leer     Kennungen - Es/N0  10.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 4 assoc 1 bc 1 | e_ref 0 SZ 16 a 5203 vorw 1 verloren 0 | angenommen keine, erwartete Worte angenommen 1
+sb_010 Steuerbereich maske 7 3al1     Kennungen 713E/713F/0001 Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 4 assoc 1 bc 1 | e_ref 0 SZ 16 a 483 vorw 1 verloren 0 | angenommen keine, erwartete Worte angenommen 1
+sb_011 Steuerbereich maske 7 al3      Kennungen FFFE Es/N0  30.0 dB Pegel  +0.0 dB Ablage   +50 Hz Versatz +0 Schwund  0 Hz Kontext n 6 assoc 0 bc 0 | e_ref 0 SZ 16 a -108 vorw 1 verloren 0 | angenommen [(0, 2)], erwartete Worte angenommen 1
+sb_012 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  30.0 dB Pegel  +6.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 3 assoc 1 bc 0 | e_ref 0 SZ 18 a -364 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_013 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  30.0 dB Pegel -30.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 3 assoc 1 bc 0 | e_ref 4 SZ 14 a 149 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_014 Steuerbereich maske 3 al3      Kennungen 2A5C Es/N0  12.0 dB Pegel  +0.0 dB Ablage  -400 Hz Versatz -2 Schwund  0 Hz Kontext n 0 assoc 1 bc 0 | e_ref 0 SZ 16 a -1679 vorw 0 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_015 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  15.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund 90 Hz Kontext n 3 assoc 1 bc 0 | e_ref 1 SZ 16 a -3352 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_016 Steuerbereich maske 7 al3      Kennungen 2A5C Es/N0  20.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 1 (Vorwissen +3765 Hz falsch) assoc 1 bc 0 | e_ref 0 SZ 8 a 33259 vorw 1 verloren 1 | angenommen keine, erwartete Worte angenommen 0
+sb_017 Steuerbereich maske 1 3al1     Kennungen 2A5C/713E/713E Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 2 assoc 1 bc 0 | e_ref 0 SZ 16 a 0 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_018 Steuerbereich maske 2 3al1     Kennungen 713E/2A5C/713E Es/N0  30.0 dB Pegel  +0.0 dB Ablage  +150 Hz Versatz +1 Schwund  0 Hz Kontext n 0 assoc 1 bc 0 | e_ref 0 SZ 16 a -150 vorw 0 verloren 0 | angenommen [(1, 0)], erwartete Worte angenommen 1
+sb_019 Steuerbereich maske 5 3al1     Kennungen 2A5C/713E/2A5C Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 2 assoc 1 bc 0 | e_ref 0 SZ 16 a -189 vorw 1 verloren 0 | angenommen [(0, 0), (2, 0)], erwartete Worte angenommen 1
+sb_020 Steuerbereich maske 6 3al1     Kennungen 713E/2A5C/FFFF Es/N0  30.0 dB Pegel  +0.0 dB Ablage  -150 Hz Versatz +0 Schwund  0 Hz Kontext n 0 assoc 1 bc 1 | e_ref 0 SZ 16 a -239 vorw 0 verloren 0 | angenommen [(1, 0), (2, 1)], erwartete Worte angenommen 1
+sb_021 Steuerbereich maske 3 doppelt  Kennungen 2A5C Es/N0  30.0 dB Pegel  +0.0 dB Ablage    +0 Hz Versatz +0 Schwund  0 Hz Kontext n 2 assoc 1 bc 0 | e_ref 0 SZ 16 a 40 vorw 1 verloren 0 | angenommen [(0, 0)], erwartete Worte angenommen 1
+sb_022 Steuerbereich maske 7 Grenzfall null (kein Sendesignal), Kontext n 0 | e_ref 14 SZ 0 PD 0 DEN0 512 R0 108134 a 0 | angenommen 0
+sb_023 Steuerbereich maske 3 Grenzfall null (kein Sendesignal), Kontext n 2 | e_ref 14 SZ 0 PD 0 DEN0 512 R0 108134 a 0 | angenommen 0
+sb_024 Steuerbereich maske 7 Grenzfall eins (kein Sendesignal), Kontext n 1 | e_ref 13 SZ 14 PD 57790 DEN0 429355188 R0 67606 a -1514 | angenommen 0
+sb_025 Steuerbereich maske 7 Grenzfall voll (kein Sendesignal), Kontext n 0 | e_ref 0 SZ 18 PD 33249 DEN0 84252966 R0 86130 a -46268 | angenommen 0
+sb_026 Steuerbereich maske 4 Grenzfall voll (kein Sendesignal), Kontext n 3 | e_ref 0 SZ 18 PD 47534 DEN0 779000662 R0 74523 a -71178 | angenommen 0
+sbfolge_000 Folge maske 7 al3 Ablage +250 Hz Es/N0 6.0 dB 8 Unterrahmen | je Unterrahmen angenommene Treffer, Zweig (d dreh, w wiener) und Restablage danach in Hz: 1d-20 1w-38 1w-38 1w-39 1w-42 1w-30 1w-16 1w-8
+sbfolge_001 Folge maske 3 3al1 Ablage -150 Hz Es/N0 3.0 dB 10 Unterrahmen | je Unterrahmen angenommene Treffer, Zweig (d dreh, w wiener) und Restablage danach in Hz: 1d+67 1w+6 1w+46 1w+48 1w+59 1w+28 1w+36 1w+25 1w+41 1w+54
+sbfolge_002 Folge maske 4 3al1 Ablage +80 Hz Es/N0 8.0 dB 6 Unterrahmen | je Unterrahmen angenommene Treffer, Zweig (d dreh, w wiener) und Restablage danach in Hz: 1d-100 1w-60 1w-53 1w-6 1w+29 1w+17
+swr_000 ng_sw_rx maske 7 assoc 1 bc 1: 3 × AL1 gesättigt (EK in SE1, 0xFFFF in SE0, fremd in SE2), bc 1 | Treffer [(0, 1), (1, 0)], angenommen [0, 1]
+swr_001 ng_sw_rx maske 7 assoc 1 bc 0: AL3 gesättigt, eigenes Wort: drei Treffer, einer angenommen | Treffer [(0, 0), (3, 0), (4, 0)], angenommen [0]
+swr_002 ng_sw_rx maske 3 assoc 1 bc 0: KU: AL2 eigenes Wort, SE2 Zufall | Treffer [(0, 0), (3, 0)], angenommen [0]
+swr_003 ng_sw_rx maske 4 assoc 1 bc 0: KT: AL1 in SE2, SE0/SE1 Zufall | Treffer [(2, 0)], angenommen [2]
+swr_004 ng_sw_rx maske 7 assoc 1 bc 1: Zufall gleichverteilt −31 … +31 | Treffer keine, angenommen keine
+swr_005 ng_sw_rx maske 7 assoc 1 bc 1: alle Softwerte 0 (Löschung 127) | Treffer keine, angenommen keine
+swr_006 ng_sw_rx maske 7 assoc 1 bc 1: alle +31 (Ringsumme bis +124, u8 0) | Treffer keine, angenommen keine
+swr_007 ng_sw_rx maske 7 assoc 1 bc 1: alle −31 (u8 254) | Treffer keine, angenommen keine
+swr_008 ng_sw_rx maske 7 assoc 1 bc 0: AL3 eigenes Wort verrauscht (Gauß, Es/N0 −1 dB) | Treffer [(3, 0), (4, 0)], angenommen [3]
+swr_009 ng_sw_rx maske 7 assoc 0 bc 0: AL3 Anmeldeantwort 0xFFFE, associated 0 | Treffer [(0, 2), (3, 2), (4, 2)], angenommen [0]
+swr_010 ng_sw_rx maske 7 assoc 1 bc 1: AL3 Anmeldeantwort 0xFFFE, associated 1 (kein Treffer) | Treffer keine, angenommen keine
+swr_011 ng_sw_rx maske 7 assoc 1 bc 0: Doppeltreffer: dasselbe AL1-Wort in SE0 und SE1, Rest Zufall | Treffer [(0, 0), (1, 0)], angenommen [0]
+swr_012 ng_sw_rx maske 1 assoc 1 bc 0: maske 1: AL1 in SE0, Rest Zufall | Treffer [(0, 0)], angenommen [0]
+swr_013 ng_sw_rx maske 2 assoc 1 bc 0: maske 2: AL1 in SE1, Rest Zufall | Treffer [(1, 0)], angenommen [1]
+swr_014 ng_sw_rx maske 5 assoc 1 bc 0: maske 5: AL1 in SE2, Rest Zufall | Treffer [(2, 0)], angenommen [2]
+swr_015 ng_sw_rx maske 6 assoc 1 bc 0: maske 6: AL1 in SE2, Rest Zufall | Treffer [(2, 0)], angenommen [2]

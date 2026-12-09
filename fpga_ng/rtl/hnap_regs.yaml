@@ -1,0 +1,566 @@
+# hnap_regs.yaml - Registertabelle der PS/PL-Naht (AP-31), maschinenlesbare Fassung von
+# ARCHITEKTUR.md §8.1 (Adressfenster), §8.2 (Register) und §8.3 (RXQ-Paketformat).
+#
+# Hieraus entstehen:  sw/hnap_regs.h           (sw/tools/gen_regs_h.py)
+#                     Soll-Werte von tb/ap31    (tb/ap31/ap31_model.py)
+# Abgleich gegen den Text von ARCH §8.2: tb/ap31/check_yaml_arch.py.
+#
+# access (Register bzw. Feld; Feld erbt vom Register):
+#   rw    lesen/schreiben            ro    nur lesen (Schreiben wirkungslos)
+#   w1c   1 schreiben loescht; gleichzeitiges Hardware-Setzen hat Vorrang
+#   wo    nur schreiben, liest 0, Schreiben loest eine Aktion aus
+#   wp    Schreib-Puls in einem sonst lesbaren Register (liest 0)
+#   rwhc  rw, die PL loescht das Bit selbst (Software-Schreiben hat Vorrang)
+#   rwlc  rw, die PL loescht das Bit beim Latch-Punkt (PL hat Vorrang)
+# reset: Wert nach rst bei Eingaengen = 0 und leerer RXQ. Nicht genannte Bits lesen 0.
+# "praez" kennzeichnet Festlegungen, die ARCH offen laesst (docs/abweichungen/ap31.md).
+
+base: 0x43C00000
+size: 0x40000
+addr_bits: 18
+
+windows:
+  - {name: REG,     offset: 0x00000, size: 0x1000, impl: intern, desc: "Register §8.2"}
+  - {name: SYMTAB,  offset: 0x01000, size: 0x1000, impl: xbus,   desc: "4 x 64 Worte (DL, DL-SF0, UL, UL-SF0), Bits [11:0] nach §5.3"}
+  - {name: TXMEM,   offset: 0x02000, size: 0x1000, impl: intern, desc: "Paritaet*0x800 + Slot*0x200; Byte i in Bits [8*(i%4)+7 : 8*(i%4)] von Wort i/4"}
+  - {name: USERTAB, offset: 0x03000, size: 0x1000, impl: intern, desc: "16 Worte: [0] valid, [3:1] ul_mcs, [4] ctx_valid (RO)"}
+  - {name: CTX,     offset: 0x04000, size: 0x2000, impl: xbus,   desc: "Empfaengerkontexte, nur lesen; 16 x 64 x 2 Worte"}
+  - {name: FEC_IN,  offset: 0x08000, size: 0x1000, impl: xbus,   desc: "4096 Softbits (u8, 4 je Wort, erstes in [7:0])"}
+  - {name: FEC_OUT, offset: 0x09000, size: 0x1000, impl: xbus,   desc: "512 Bytes"}
+  - {name: RXRING,  offset: 0x10000, size: 0x8000, impl: xbus,   desc: "8192 Worte {I[31:16], Q[15:0]}"}
+  - {name: TXRING,  offset: 0x18000, size: 0x8000, impl: xbus,   desc: "8192 Worte {I[31:16], Q[15:0]}"}
+
+txmem:
+  parity_stride: 0x800
+  slot_stride: 0x200
+  tbs_bytes: [62, 93, 125, 187, 188, 282, 251]      # MCS 0..6 inkl. CRC16 (D09 §8.7)
+
+usertab:
+  entries: 16
+  fields:
+    - {name: valid,     lsb: 0, width: 1, access: rw}
+    - {name: ul_mcs,    lsb: 1, width: 3, access: rw}
+    - {name: ctx_valid, lsb: 4, width: 1, access: ro}
+
+rxq:
+  depth_words: 4096
+  reserve_words: 4          # praez: fuer die Ueberlaufmarke freigehaltene Worte
+  magic: 0xA5
+  header_words: 4
+  w0:
+    - {name: magic,  lsb: 24, width: 8}
+    - {name: type,   lsb: 20, width: 4}
+    - {name: userid, lsb: 16, width: 4}
+    - {name: mcs,    lsb: 13, width: 3}
+    - {name: crc_ok, lsb: 12, width: 1}
+    - {name: len,    lsb: 0,  width: 12}
+  w1:
+    - {name: frame,  lsb: 16, width: 16}
+    - {name: sf,     lsb: 13, width: 3}
+    - {name: slot,   lsb: 11, width: 2}
+    - {name: kind,   lsb: 8,  width: 3}
+    - {name: parity, lsb: 7,  width: 1}
+    - {name: flags,  lsb: 0,  width: 7}
+  w2:
+    - {name: cfo,    lsb: 0,  width: 32}
+  w3:
+    - {name: timing, lsb: 16, width: 16}
+    - {name: rssi_e_hi, lsb: 0, width: 16}          # SYNC_RSSI_E >> 16 = E[37:22]
+  types: {DL_UNICAST: 0, DL_BROADCAST: 1, SYNCINFO: 2, DLCTRL: 3, UL_DATA: 4, ULCTRL: 5, ASSOC_REQ: 6, SYNC_EVENT: 7, TRACE: 14, OVERFLOW: 15}
+  kinds: {BYTES: 0, SOFTBITS: 1, CELLS: 2, SYNC_METRICS: 3, PILOT_FIT: 4}
+  # praez: Ueberlaufmarke = 4 Worte, len = 0:
+  #   W0 = 0xA5F00000, W1 = 0, W2 = W0 des ersten verworfenen Pakets, W3 = Zahl der bis dahin verworfenen Pakete
+
+registers:
+  - name: ID
+    offset: 0x000
+    access: ro
+    reset: 0x484E4150
+    fields:
+      - {name: id, lsb: 0, width: 32}
+  - name: VERSION
+    offset: 0x004
+    access: ro
+    reset: 0x00010000        # Parameter VERSION von hnap_axil_regs
+    fields:
+      - {name: build, lsb: 0,  width: 16}
+      - {name: minor, lsb: 16, width: 8}
+      - {name: major, lsb: 24, width: 8}
+  - name: FEATURES
+    offset: 0x008
+    access: ro
+    reset: 0x00000000        # Parameter FEATURES von hnap_axil_regs
+    fields:
+      - {name: tx,      lsb: 0, width: 1}
+      - {name: rx,      lsb: 1, width: 1}
+      - {name: fec_job, lsb: 2, width: 1}
+      - {name: rings,   lsb: 3, width: 1}
+      - {name: loop,    lsb: 4, width: 1}
+      - {name: trace,   lsb: 5, width: 1}
+  - name: SCRATCH
+    offset: 0x00C
+    access: rw
+    reset: 0
+    fields:
+      - {name: scratch, lsb: 0, width: 32}
+  - name: CTRL
+    offset: 0x010
+    access: rw
+    reset: 0
+    fields:
+      - {name: rf_enable, lsb: 0,  width: 1}
+      - {name: tb_run,    lsb: 1,  width: 1}
+      - {name: tx_enable, lsb: 2,  width: 1}
+      - {name: rx_enable, lsb: 3,  width: 1}
+      - {name: rst_tx,    lsb: 8,  width: 1}
+      - {name: rst_rx,    lsb: 9,  width: 1}
+      - {name: rst_tb,    lsb: 10, width: 1}
+      - {name: rst_fifo,  lsb: 11, width: 1}
+  - name: ROLE
+    offset: 0x014
+    access: rw
+    reset: 0
+    lock: {reg: CTRL, field: tb_run}       # nur bei tb_run = 0 aenderbar
+    fields:
+      - {name: role_tx, lsb: 0, width: 1}
+      - {name: role_rx, lsb: 1, width: 1}
+  - name: STATUS
+    offset: 0x018
+    access: ro
+    reset: 0x00000020
+    fields:
+      - {name: lclk_alive,    lsb: 0,  width: 1}
+      - {name: synced,        lsb: 1,  width: 1}
+      - {name: synced_once,   lsb: 2,  width: 1}
+      - {name: timebase_lost, lsb: 3,  width: 1}
+      - {name: ptt,           lsb: 4,  width: 1}
+      - {name: rxq_empty,     lsb: 5,  width: 1}
+      - {name: sync_state,    lsb: 8,  width: 8}
+      - {name: s1_tries,      lsb: 16, width: 8}
+  - name: COMPAT
+    offset: 0x01C
+    access: rw
+    reset: 0
+    fields:
+      - {name: last_cell_erasure, lsb: 0, width: 1}
+      - {name: tx_wrap,           lsb: 1, width: 1}
+      - {name: ue_no_clear,       lsb: 2, width: 1}
+      - {name: rach_drop_k68,     lsb: 3, width: 1}
+      - {name: ptt_gap,           lsb: 4, width: 1}
+      - {name: nco_extra_step,    lsb: 5, width: 1}
+      - {name: dl_blank_idle,     lsb: 8, width: 1}
+  - name: RXSEL
+    offset: 0x020
+    access: rw
+    reset: 0
+    fields:
+      - {name: rx_src,       lsb: 0, width: 2}
+      - {name: inject_stall, lsb: 4, width: 1}
+  - name: LOOP_DELAY
+    offset: 0x024
+    access: rw
+    reset: 0
+    fields:
+      - {name: delay, lsb: 0, width: 12}
+  - name: LOOP_CFO
+    offset: 0x028
+    access: rw
+    reset: 0
+    fields:
+      - {name: dtheta, lsb: 0, width: 32}
+  - name: LOOP_GAIN
+    offset: 0x02C
+    access: rw
+    reset: 0
+    fields:
+      - {name: shift, lsb: 0, width: 4}
+      - {name: noise, lsb: 8, width: 8}
+  - name: RATE_SHIFT
+    offset: 0x030
+    access: rw
+    reset: 0                 # praez: ARCH nennt keine Vorgabe
+    fields:
+      - {name: rx, lsb: 0, width: 5}
+      - {name: tx, lsb: 8, width: 5}
+  - name: IRQ_STATUS
+    offset: 0x040
+    access: w1c
+    reset: 0
+    fields:
+      - {name: sf_tick,   lsb: 0,  width: 1}
+      - {name: rxq_ne,    lsb: 1,  width: 1}      # praez: Pegelquelle (RXQ_LEVEL != 0)
+      - {name: dlctrl,    lsb: 2,  width: 1}
+      - {name: rach,      lsb: 3,  width: 1}
+      - {name: sync_gain, lsb: 4,  width: 1}
+      - {name: sync_loss, lsb: 5,  width: 1}
+      - {name: late,      lsb: 6,  width: 1}
+      - {name: err,       lsb: 7,  width: 1}
+      - {name: fec_done,  lsb: 8,  width: 1}
+      - {name: smp_tick,  lsb: 9,  width: 1}
+      - {name: trig,      lsb: 10, width: 1}
+  - name: IRQ_ENABLE
+    offset: 0x044
+    access: rw
+    reset: 0
+    fields:
+      - {name: mask, lsb: 0, width: 11}
+  - name: ERR_STATUS
+    offset: 0x048
+    access: w1c
+    reset: 0
+    fields:
+      - {name: late_commit,  lsb: 0, width: 1}
+      - {name: rxq_ovf,      lsb: 1, width: 1}
+      - {name: afifo_rx_ovf, lsb: 2, width: 1}
+      - {name: afifo_tx_unf, lsb: 3, width: 1}
+      - {name: tx_sat,       lsb: 4, width: 1}
+      - {name: ring_ovr,     lsb: 5, width: 1}
+      - {name: lclk_stopped, lsb: 6, width: 1}
+      - {name: budget,       lsb: 7, width: 1}
+  - name: SCHED_SNAP
+    offset: 0x04C
+    access: ro
+    reset: 0
+    fields:
+      - {name: smp,   lsb: 0,  width: 7}
+      - {name: sym,   lsb: 8,  width: 6}
+      - {name: sf,    lsb: 16, width: 3}
+      - {name: frame, lsb: 20, width: 12}
+  - name: TB_TX
+    offset: 0x050
+    access: ro
+    reset: 0
+    fields:
+      - {name: smp,   lsb: 0,  width: 7}
+      - {name: sym,   lsb: 8,  width: 6}
+      - {name: sf,    lsb: 16, width: 3}
+      - {name: frame, lsb: 20, width: 12}
+  - name: TB_RX
+    offset: 0x054
+    access: ro
+    reset: 0
+    fields:
+      - {name: smp,   lsb: 0,  width: 7}
+      - {name: sym,   lsb: 8,  width: 6}
+      - {name: sf,    lsb: 16, width: 3}
+      - {name: frame, lsb: 20, width: 12}
+  - name: T_ABS_LO
+    offset: 0x058
+    access: ro
+    reset: 0
+    fields:
+      - {name: t_abs_lo, lsb: 0, width: 32}
+  - name: T_ABS_HI
+    offset: 0x05C
+    access: ro
+    reset: 0
+    fields:
+      - {name: t_abs_hi, lsb: 0, width: 16}
+  - name: TB_SET_EPOCH_LO
+    offset: 0x060
+    access: rw
+    reset: 0
+    fields:
+      - {name: t_abs_lo, lsb: 0, width: 32}
+  - name: TB_SET_EPOCH_HI
+    offset: 0x064
+    access: wo
+    reset: 0
+    fields:
+      - {name: t_abs_hi, lsb: 0, width: 16}
+  - name: RX_OFFSET_SMP
+    offset: 0x068
+    access: rw
+    reset: 0
+    fields:
+      - {name: offset, lsb: 0, width: 16}
+  - name: UL_OFFSET_SMP
+    offset: 0x06C
+    access: rw
+    reset: 0
+    fields:
+      - {name: offset, lsb: 0, width: 16}
+  - name: TIMING_ADVANCE
+    offset: 0x070
+    access: rw
+    reset: 0
+    fields:
+      - {name: ta, lsb: 0, width: 13}
+  - name: SCHED
+    offset: 0x074
+    access: rw
+    reset: 0x00880228        # SCHED_SYM 40, LATCH_LEAD 2, SMP_TICK_N 136
+    fields:
+      - {name: sched_sym,  lsb: 0,  width: 6}
+      - {name: latch_lead, lsb: 8,  width: 4}
+      - {name: smp_tick_n, lsb: 16, width: 13}
+  - name: PTT
+    offset: 0x078
+    access: rw
+    reset: 0                 # praez: ARCH nennt keine Vorgabe
+    fields:
+      - {name: lead,  lsb: 0,  width: 12}
+      - {name: tail,  lsb: 12, width: 12}
+      - {name: pol,   lsb: 24, width: 1}
+      - {name: force, lsb: 25, width: 1}
+      - {name: src,   lsb: 26, width: 1}
+  - name: SYNC_THR
+    offset: 0x07C
+    access: rw
+    reset: 0x5C297D71        # S0 32113/64 = 501,7656; S1 23593/64 = 368,6406
+    fields:
+      - {name: s0_thr2, lsb: 0,  width: 16}
+      - {name: s1_thr2, lsb: 16, width: 16}
+  - name: UE_ID
+    offset: 0x080
+    access: rw
+    reset: 0
+    fields:
+      - {name: userid,     lsb: 0, width: 4}
+      - {name: associated, lsb: 4, width: 1}
+      - {name: mcs_dl,     lsb: 8, width: 3}
+  - name: UE_RACH
+    offset: 0x084
+    access: rw
+    reset: 0
+    fields:
+      - {name: rachuserid,   lsb: 0,  width: 8}
+      - {name: rach_try_cnt, lsb: 8,  width: 8}
+      - {name: send_ra,      lsb: 16, width: 1, access: rwhc}
+  - name: BS_SYNCINFO
+    offset: 0x088
+    access: rw
+    reset: 0
+    fields:
+      - {name: rxgain, lsb: 0, width: 8}
+      - {name: txgain, lsb: 8, width: 8}
+  - name: UE_SYNCINFO
+    offset: 0x08C
+    access: ro
+    reset: 0
+    fields:
+      - {name: bs_rxgain, lsb: 0,  width: 8}
+      - {name: bs_txgain, lsb: 8,  width: 8}
+      - {name: crc_ok,    lsb: 16, width: 1}
+      - {name: frame_lsb, lsb: 24, width: 8}
+  - name: ASSIGN0_LO
+    offset: 0x090
+    access: rw
+    reset: 0
+    fields:
+      - {name: dl0, lsb: 0,  width: 4}
+      - {name: dl1, lsb: 4,  width: 4}
+      - {name: dl2, lsb: 8,  width: 4}
+      - {name: dl3, lsb: 12, width: 4}
+      - {name: ul0, lsb: 16, width: 4}
+      - {name: ul1, lsb: 20, width: 4}
+      - {name: ul2, lsb: 24, width: 4}
+      - {name: ul3, lsb: 28, width: 4}
+  - name: ASSIGN0_HI
+    offset: 0x094
+    access: rw
+    reset: 0
+    fields:
+      - {name: ulctrl0, lsb: 0, width: 4}
+      - {name: ulctrl1, lsb: 4, width: 4}
+  - name: ASSIGN1_LO
+    offset: 0x098
+    access: rw
+    reset: 0
+    fields:
+      - {name: dl0, lsb: 0,  width: 4}
+      - {name: dl1, lsb: 4,  width: 4}
+      - {name: dl2, lsb: 8,  width: 4}
+      - {name: dl3, lsb: 12, width: 4}
+      - {name: ul0, lsb: 16, width: 4}
+      - {name: ul1, lsb: 20, width: 4}
+      - {name: ul2, lsb: 24, width: 4}
+      - {name: ul3, lsb: 28, width: 4}
+  - name: ASSIGN1_HI
+    offset: 0x09C
+    access: rw
+    reset: 0
+    fields:
+      - {name: ulctrl0, lsb: 0, width: 4}
+      - {name: ulctrl1, lsb: 4, width: 4}
+  - name: TX_DESC0
+    offset: 0x0A0
+    access: rw
+    reset: 0
+    fields:
+      - {name: mcs0,   lsb: 4,  width: 3}
+      - {name: valid0, lsb: 7,  width: 1, access: rwlc}
+      - {name: mcs1,   lsb: 12, width: 3}
+      - {name: valid1, lsb: 15, width: 1, access: rwlc}
+      - {name: mcs2,   lsb: 20, width: 3}
+      - {name: valid2, lsb: 23, width: 1, access: rwlc}
+      - {name: mcs3,   lsb: 28, width: 3}
+      - {name: valid3, lsb: 31, width: 1, access: rwlc}
+  - name: TX_DESC1
+    offset: 0x0A4
+    access: rw
+    reset: 0
+    fields:
+      - {name: mcs0,   lsb: 4,  width: 3}
+      - {name: valid0, lsb: 7,  width: 1, access: rwlc}
+      - {name: mcs1,   lsb: 12, width: 3}
+      - {name: valid1, lsb: 15, width: 1, access: rwlc}
+      - {name: mcs2,   lsb: 20, width: 3}
+      - {name: valid2, lsb: 23, width: 1, access: rwlc}
+      - {name: mcs3,   lsb: 28, width: 3}
+      - {name: valid3, lsb: 31, width: 1, access: rwlc}
+  - name: UE_ULCTRL
+    offset: 0x0A8
+    access: rw
+    reset: 0
+    fields:
+      - {name: bytes,  lsb: 0,  width: 24}
+      - {name: valid,  lsb: 24, width: 1, access: rwlc}
+      - {name: slot,   lsb: 25, width: 1}
+      - {name: parity, lsb: 26, width: 1}
+  - name: COMMIT
+    offset: 0x0AC
+    access: wo
+    reset: 0
+    fields:
+      - {name: parity0, lsb: 0, width: 1}
+      - {name: parity1, lsb: 1, width: 1}
+  - name: COMMIT_STATUS
+    offset: 0x0B0
+    access: ro
+    reset: 0
+    fields:
+      - {name: pending,  lsb: 0, width: 2}
+      - {name: late,     lsb: 2, width: 1}
+      - {name: open,     lsb: 4, width: 2}      # praez: Commit-Fenster je Paritaet offen
+      - {name: cnt_late, lsb: 8, width: 8}
+  - name: UE_DLCTRL
+    offset: 0x0B4
+    access: ro
+    reset: 0
+    fields:
+      - {name: dl,     lsb: 0,  width: 8}
+      - {name: ul,     lsb: 8,  width: 4}
+      - {name: ulctrl, lsb: 12, width: 2}
+      - {name: crc_ok, lsb: 16, width: 1}
+      - {name: sf,     lsb: 24, width: 3}
+  - name: UE_DLCTRL_RAW0
+    offset: 0x0B8
+    access: ro
+    reset: 0
+    fields:
+      - {name: bytes0_3, lsb: 0, width: 32}
+  - name: UE_DLCTRL_RAW1
+    offset: 0x0BC
+    access: ro
+    reset: 0
+    fields:
+      - {name: byte4, lsb: 0, width: 8}
+      - {name: crc,   lsb: 8, width: 8}
+  - name: CTX_CMD
+    offset: 0x0C0
+    access: wo
+    reset: 0
+    fields:
+      - {name: userid, lsb: 0, width: 4}
+      - {name: cmd,    lsb: 4, width: 2}
+  - name: RXQ_LEVEL
+    offset: 0x0C4
+    access: ro
+    reset: 0
+    fields:
+      - {name: level, lsb: 0, width: 13}
+  - name: RXQ_DATA
+    offset: 0x0C8
+    access: ro
+    reset: 0                 # praez: Lesen bei leerer RXQ liefert 0 und entnimmt nichts
+    fields:
+      - {name: data, lsb: 0, width: 32}
+  - name: RING_CTRL
+    offset: 0x0D0
+    access: rw
+    reset: 0
+    fields:
+      - {name: freeze,       lsb: 0, width: 1}
+      - {name: trigger,      lsb: 1, width: 3}
+      - {name: tx_ring_play, lsb: 4, width: 1}
+  - name: RING_WPTR
+    offset: 0x0D4
+    access: ro
+    reset: 0
+    fields:
+      - {name: wptr,     lsb: 0,  width: 13}
+      - {name: t_abs_lo, lsb: 16, width: 16}
+  - name: FEC_JOB
+    offset: 0x0D8
+    access: rw
+    reset: 0
+    fields:
+      - {name: mcs,        lsb: 0,  width: 3}
+      - {name: ctrl_kind,  lsb: 3,  width: 1}
+      - {name: descramble, lsb: 4,  width: 1}
+      - {name: deintlv,    lsb: 5,  width: 1}
+      - {name: start,      lsb: 16, width: 1, access: wp}
+      - {name: done,       lsb: 30, width: 1, access: ro}
+      - {name: crc_ok,     lsb: 31, width: 1, access: ro}
+  - name: TRACE_SEL
+    offset: 0x0DC
+    access: rw
+    reset: 0
+    fields:
+      - {name: sel, lsb: 0, width: 8}           # praez: Breite 8 bit
+  - name: SYNC_CFO
+    offset: 0x0E0
+    access: ro
+    reset: 0
+    fields:
+      - {name: dtheta, lsb: 0, width: 32}
+  - name: SYNC_RSSI_E
+    offset: 0x0E4
+    access: ro
+    reset: 0
+    fields:
+      - {name: e_37_6, lsb: 0, width: 32}       # E[37:6]
+  - name: SYNC_T
+    offset: 0x0E8
+    access: ro
+    reset: 0
+    fields:
+      - {name: t_abs_lo, lsb: 0, width: 32}
+  - name: LAT_LOOP
+    offset: 0x0EC
+    access: ro
+    reset: 0
+    fields:
+      - {name: samples, lsb: 0, width: 32}
+  # CNT_*: praez - ARCH nennt nur den Bereich 0x100-0x13C und die Inhalte; Belegung hier.
+  - {name: CNT_CRC_OK_DATA,      offset: 0x100, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_DATA,     offset: 0x104, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_OK_CTRL,      offset: 0x108, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_CTRL,     offset: 0x10C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_OK_SYNCINFO,  offset: 0x110, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_SYNCINFO, offset: 0x114, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_OK_RACH,      offset: 0x118, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_CRC_BAD_RACH,     offset: 0x11C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_SYNC,             offset: 0x120, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_RACH,             offset: 0x124, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_LATE,             offset: 0x128, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_COMMIT_DROP,      offset: 0x12C, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_RXQ_OVF,          offset: 0x130, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_AFIFO_ERR,        offset: 0x134, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_TX_SAT,           offset: 0x138, access: ro, reset: 0, fields: [{name: cnt, lsb: 0, width: 32}]}
+  - {name: CNT_VIT_QMAX,         offset: 0x13C, access: ro, reset: 0, fields: [{name: max, lsb: 0, width: 8}]}
+  - name: STAT_LCLK_HZ
+    offset: 0x140
+    access: ro
+    reset: 0
+    fields:
+      - {name: edges, lsb: 0, width: 32}
+  - name: STAT_STROBE
+    offset: 0x144
+    access: ro
+    reset: 0
+    fields:
+      - {name: adc_period, lsb: 0,  width: 8}
+      - {name: dac_period, lsb: 8,  width: 8}
+      - {name: phase,      lsb: 16, width: 2}

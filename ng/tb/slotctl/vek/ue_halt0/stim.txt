@@ -1,0 +1,11 @@
+# ue_halt0 – halt 0: Verlust beim ersten verfehlten Rahmen; verworfene Akquisition gibt ebenfalls Verlust
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=0 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 20005 20000 0x123456 0x12345678 20006
+lauf 53869
+ende 54905
+akq 63910 63905 0x123456 0x12345678 63911
+lauf 97774
+akq 98735 98730 0x123456 0x12345678 98736
+lauf 99035

@@ -1,0 +1,3 @@
+[  5]   0.00-76.25  sec   176 KBytes  18.9 Kbits/sec  144.666 ms  635/936 (68%)  receiver
+
+iperf Done.

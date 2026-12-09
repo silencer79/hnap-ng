@@ -1,0 +1,16 @@
+name = AL1_schwach
+art = SW
+fall = AL1
+K = 36
+L = 108
+E = 80
+T = 144
+t0 = 54
+ek = 61024
+gesendet = 32338237493
+best = 53
+pm_best = 0
+block = 32338237493
+pruef = 61024
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

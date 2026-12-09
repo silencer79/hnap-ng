@@ -1,0 +1,25 @@
+# sw/deploy/hnap-pl@.service - HNAP-Programm hnap_pl (PL-PHY + MAC) als Vorlage; %i = bs oder ue
+# (KORREKTURPLAN AP-55 Aufgabe 5). Muster: Diensteinheit mit am_hochlauf = ja (TV2 docs/spec/15_BUILD_DEPLOY.md:1081,
+# TV2/scripts/gen_deploy.py:212-241): Requires/After/PartOf auf den Hochlauf, kein ExecStop (15:1084-1089) - SIGTERM
+# beendet hnap_pl geordnet (sw/hnap_pl_main.c:100-101,148,214).
+# Anders als bei TETRA (15:1084-1085: die Beendigung des Dienstes nimmt den Sender zurueck) loescht hnap_pl beim Ende
+# nur tb_run/tx_enable/rx_enable und laesst CTRL.rf_enable und TX1 stehen (sw/hnap_pl_main.c:214, sw/pl_common.c:80);
+# auch bei Kode 1 und 2 bleibt CTRL.rf_enable stehen (sw/pl_common.c:48-51). Gedaempft wird erst mit 'systemctl stop hnap-hochlauf@<rolle>' (ExecStop =
+# hnap_up.sh stopp) bzw. /root/hnap/hnap_up.sh stopp (ANLEITUNG.md H11, H12).
+# Abweichungen von TETRA: Restart=no statt Restart=on-failure (15:1081), damit bei der Erstinbetriebnahme nichts von
+# selbst neu startet, auch nicht nach Kode 3 des Taktwaechters (sw/hnap_pl_main.c:15); Vorlage mit %i; KEIN
+# [Install]-Abschnitt (nicht aktivierbar, ein Neustart bringt TETRA zurueck, docs/11:874).
+# -d mem, bis UIO am Geraet geklaert ist (docs/11:867, R7); --no-rf-enable, weil hnap_up.sh H10 CTRL.rf_enable schon
+# gesetzt hat (hnapctl rf on; sw/hnap_pl_main.c:90). Weitere Optionen in /etc/hnap/hnap.env als HNAP_PL_ARGS.
+# Start:  systemctl start hnap-pl@bs     Protokoll: journalctl -u hnap-pl@bs
+[Unit]
+Description=HNAP hnap_pl Rolle %i (PL-PHY)
+Requires=hnap-hochlauf@%i.service
+After=hnap-hochlauf@%i.service
+PartOf=hnap-hochlauf@%i.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/hnap/hnap.env
+ExecStart=/root/hnap/hnap_pl -r %i -d mem --no-rf-enable $HNAP_PL_ARGS
+Restart=no

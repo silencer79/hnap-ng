@@ -1,0 +1,25 @@
+/* hnap_uio.dtsi - Devicetree-Fragment fuer die HNAP-PL auf dem LibreSDR (ARCH §8, §9; D07 §7.2, §7.4) (AP-50)
+ *
+ * Einbau erst nach stabilem Betrieb mit hnap_pl -d mem (docs/11:276,889-890). Basis ist das LAUFENDE DT des Abbilds
+ * (aus /boot bzw. /proc/device-tree), NICHT kernel.patch: der Patch passt nachweislich nicht zum Board-Kernel (kein
+ * CF_AXI_ADC, Board =y; docs/11:266-268, R7 :276-278). Vorher die Bootpartition sichern. Kein Overlay (OF_OVERLAY nicht
+ * gesetzt): Knoten unter dem AXI-Bus eintragen, DTB neu bauen; SPI 29 hat openwifi an sdr/rx_intf (docs/11:268-269).
+ *
+ * - reg: 256 KiB ab 0x43C00000 (ARCH §8.1, sw/hnap_regs.h HNAP_BASE/HNAP_SIZE)
+ * - Interrupt: IRQ_F2P[0], bei PCW_IRQ_F2P_MODE = DIRECT SPI 29 (GIC 61), Pegel aktiv hoch (irq_o ist ein Pegel:
+ *   (IRQ_STATUS & IRQ_ENABLE) != 0). Bei REVERSE und einer Leitung waere es SPI 59 (D07 §6). OFFEN bis zur Messung
+ *   (/proc/interrupts, D07 O13).
+ * - interrupt-parent 0x1 = GIC, clocks <0x2 0xf> = fclk0 (kernel.patch:154-161, 477); Werte gegen den Board-DTS
+ *   pruefen, die phandles sind dort numerisch.
+ * - generic-uio bindet nur mit dem Bootargument uio_pdrv_genirq.of_id=generic-uio (Kernel-Wissen, im Baum nicht
+ *   belegt, D07 O4): in bootargs aufnehmen (u-boot.patch:305) oder per modprobe uio_pdrv_genirq of_id=generic-uio.
+ *   Rueckfall ohne UIO: hnap_pl -d mem (/dev/mem, Abfrage von IRQ_STATUS statt Interrupt).
+ * Der Name "hnap" ist der Suchschluessel von sw/pl_io_uio.c (/sys/class/uio/uioN/name).
+ */
+hnap@43c00000 {
+	compatible = "generic-uio";
+	reg = <0x43c00000 0x40000>;
+	interrupt-parent = <0x1>;
+	interrupts = <0x0 29 0x4>;
+	clocks = <0x2 0xf>;
+};

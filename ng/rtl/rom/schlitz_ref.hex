@@ -1,0 +1,25 @@
+// schlitz_ref.hex - erzeugt von ng/rtl/gen/schlitz_rom.py aus ng/sim/schlitz_fest.py; nicht von Hand aendern
+// Referenzfolge: 22 gerade Traeger aufsteigend; Bit 0 = Realteil negativ, Bit 1 = Imaginaerteil negativ
+// WIDTH=2 DEPTH=22
+0
+0
+0
+1
+1
+2
+2
+2
+3
+1
+2
+2
+3
+2
+3
+0
+0
+0
+3
+1
+2
+3

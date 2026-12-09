@@ -1,0 +1,83 @@
+// schlitz_ton4.hex - erzeugt von ng/rtl/gen/ton_rom.py aus ng/sim/ton_fest.py (Tontafel 4, C3.25); nicht von Hand aendern
+// Worte 0-63 je FFT-Platz b: [7] Traeger gueltig, [5:0] Ton t der Tafel 4; Worte 64-72 TON_AMP[0..8] (s22.8, I = Q); 73-79 frei (Format wie schlitz_ton.hex: Kopf von ton_rom.py, c2_naht.md 2.1)
+// WIDTH=24 DEPTH=80
+000000
+0000AB // Platz 1: k +1, Ton 43
+0000A9 // Platz 2: k +2, Ton 41
+0000A7 // Platz 3: k +3, Ton 39
+00009D // Platz 4: k +4, Ton 29
+000091 // Platz 5: k +5, Ton 17
+0000A5 // Platz 6: k +6, Ton 37
+000083 // Platz 7: k +7, Ton 3
+000082 // Platz 8: k +8, Ton 2
+0000A3 // Platz 9: k +9, Ton 35
+00008F // Platz 10: k +10, Ton 15
+000093 // Platz 11: k +11, Ton 19
+000089 // Platz 12: k +12, Ton 9
+000099 // Platz 13: k +13, Ton 25
+0000A1 // Platz 14: k +14, Ton 33
+000086 // Platz 15: k +15, Ton 6
+000087 // Platz 16: k +16, Ton 7
+00009F // Platz 17: k +17, Ton 31
+00009B // Platz 18: k +18, Ton 27
+00008B // Platz 19: k +19, Ton 11
+000095 // Platz 20: k +20, Ton 21
+00008D // Platz 21: k +21, Ton 13
+000097 // Platz 22: k +22, Ton 23
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000000
+000096 // Platz 42: k -22, Ton 22
+00008C // Platz 43: k -21, Ton 12
+000094 // Platz 44: k -20, Ton 20
+00008A // Platz 45: k -19, Ton 10
+00009A // Platz 46: k -18, Ton 26
+00009E // Platz 47: k -17, Ton 30
+000081 // Platz 48: k -16, Ton 1
+000080 // Platz 49: k -15, Ton 0
+0000A0 // Platz 50: k -14, Ton 32
+000098 // Platz 51: k -13, Ton 24
+000088 // Platz 52: k -12, Ton 8
+000092 // Platz 53: k -11, Ton 18
+00008E // Platz 54: k -10, Ton 14
+0000A2 // Platz 55: k -9, Ton 34
+000084 // Platz 56: k -8, Ton 4
+000085 // Platz 57: k -7, Ton 5
+0000A4 // Platz 58: k -6, Ton 36
+000090 // Platz 59: k -5, Ton 16
+00009C // Platz 60: k -4, Ton 28
+0000A6 // Platz 61: k -3, Ton 38
+0000A8 // Platz 62: k -2, Ton 40
+0000AA // Platz 63: k -1, Ton 42
+000000 // TON_AMP[0] = 0
+16A373 // TON_AMP[1] = 1483635
+100200 // TON_AMP[2] = 1049088
+0D1201 // TON_AMP[3] = 856577
+0B51B9 // TON_AMP[4] = 741817
+0A1FCE // TON_AMP[5] = 663502
+093DFB // TON_AMP[6] = 605691
+088E79 // TON_AMP[7] = 560761
+080100 // TON_AMP[8] = 524544
+000000 // frei
+000000 // frei
+000000 // frei
+000000 // frei
+000000 // frei
+000000 // frei
+000000 // frei

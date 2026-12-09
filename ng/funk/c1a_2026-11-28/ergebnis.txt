@@ -1,0 +1,93 @@
+# Luftprobe 1 (C1.13): neue Zuteilungsworte im Musterbetrieb über die Luft, 2026-11-28 13:21–13:58
+
+Aufbau wie ng/funk/m2_2026-11-28/ergebnis.txt: Board 1 (192.168.2.156) Basisstation (--vcxo 141, RX-Gain 22), Board 2
+(192.168.2.36) Endgerät (RX-Gain 40, --lo-correct), Antennen direkt an den Boards, TX1 −10 dB auf beiden (in der
+Dämpfungsreihe an der BS weiter abgesenkt, nie darüber).
+Bitstrom C1a: ng/stand/c1a_bau/hnap_libresdr.bit.bin, sha256 956aa1ee…f190, auf den Boards /lib/firmware/hnap_ng_c1a.bit.bin;
+beide melden VERSION 0x00030000, FEATURES 0xBF. Programme aus ng/stand/c1a_bau/sw (programme.sha256): hnap_ng ac206a07…
+(Musterbetrieb, NG_CFG.sw_en = 1), hnap_pl 74d17cca… (auf den Boards hnap_pl.c1a, sw_en = 0), hnapctl 87338d3a….
+Vorher liefen beide Boards mit TETRA (nur angehalten), danach Neustart – TETRA läuft wieder.
+Alle Zahlen stammen aus den Sekundenzeilen von hnap_ng (--zeile 1), summiert mit aus.py; je Lauf liegen die Mitschriften
+<lauf>_ue.txt und <lauf>_bs.txt hier. „Treffer“ = Zuteilungsworte mit richtiger Prüfsumme und eigener Kennung am UE,
+„erwartet“ = Worte, die die BS in den vom UE ausgewerteten Steuerbereichen für es gesendet hat.
+
+ERGEBNIS: Der neue Steuerweg läuft über die Luft auf Anhieb, in beiden Richtungen, ohne eine Änderung an Bitstrom oder Programm.
+
+(a) Treffer je Bündelung bei Prüfplatzpegel (a_dl_al0: DL, Stufe 2, Bündelung je Unterrahmen nach Tafel, 60 s, SNR 28,2 dB)
+    BS gesendet AL1 1328, AL2 885, AL3 1327; UE getroffen 1328 / 885 / 1327 = 100 % / 100 % / 100 %.
+    CNT_SW_TREFFER +3540 = Treffer der Software 3540, CNT_SW_LEER 0, unerwartet 0. DL-Pakete 13 717 richtig, 0 falsch,
+    0 verloren. CNT_LATE, CNT_COMMIT_DROP, CNT_VERLOREN_* 0 auf beiden Seiten, Pläne der BS zu spät 0 (SCHED_SYM 50).
+    Empfangskontext NG_KTX n = 15, −2 … +9 Hz.
+
+(b) Dämpfungsreihe (BS: --al 0 --schritt 20 --stufen 0,2; TX1 der BS je Schritt 43 s, gewertet die letzten 40 s)
+    TX1 BS  SREF-SNR  Typ 10   AL1 Treffer        AL2 Treffer       AL3 Treffer       Stufe 0 richtig    Stufe 2 richtig
+    −10 dB  28,2 dB   2360     885/885            590/590           885/885           4584/4584          4561/4561
+    −20     25,1      2360     885/885            590/590           885/885           4561/4561          4584/4584
+    −26     21,0      2360     885/885            590/590           885/885           4561/4561          4584/4584
+    −30     17,6      2360     885/885            590/590           885/885           4584/4584          4561/4561
+    −32     15,8      2301     863/863            575/575           863/863           4355/4355          4561/4561
+    −36     12,1      2360     885/885            590/590           885/885           4561/4561          4584/4584
+    −40      8,1      2360     884/885 99,89 %    590/590           885/885           4584/4584          4557/4557
+    −42      5,9      2344     873/879 99,32 %    586/586           879/879           4512/4512          4509/4551 99,08 %
+    −44      2,4      1846     588/692 85,0 %     429/461 93,1 %    665/693 96,0 %    2365/2639 89,6 %   3372/3904 86,4 %
+    −45     −1,5      1034     192/387 49,6 %     230/259 88,8 %    334/388 86,1 %    1039/1568 66,3 %    273/1383 19,7 %
+    −46     −3,5       874     135/327 41,3 %     135/219 61,6 %    217/328 66,2 %     526/893  58,9 %     79/996   7,9 %
+    zweiter Durchgang 13:36–13:38 (Strecke inzwischen rund 4 dB schlechter, siehe Befund 1):
+    −41      2,6      1816     525/681 77,1 %     416/454 91,6 %    632/681 92,8 %    2840/3082 92,2 %   2017/3051 66,1 %
+    −43      0,0      1504     321/564 56,9 %     298/376 79,3 %    505/564 89,5 %    1775/2313 76,7 %    961/2085 46,1 %
+    −43,5   −1,8      1385     233/519 44,9 %     277/347 79,8 %    400/519 77,1 %    1369/1784 76,7 %    765/1795 42,6 %
+    „Typ 10“ = ausgewertete Steuerbereiche in 40 s (Soll 2360); fehlt etwas, war das UE nicht synchron.
+    Je SNR-Klasse (snr_klassen.py --nur-sync: nur Sekunden ohne Sync-Verlust, 333 von 551):
+      +8 dB: AL1 861/862, AL2 576/576, AL3 863/863, Stufe 0 4355/4355, Stufe 2 4557/4557
+      +6 dB: AL1 99,2 % (774), AL2 516/516, AL3 775/775, Stufe 0 3730/3730, Stufe 2 99,1 % (4252)
+      +4 dB: AL1 94,0 % (265), AL2 178/178, AL3 265/265, Stufe 0 453/453, Stufe 2 86,9 % (2235)
+      darunter gibt es fast keine Sekunde ohne Sync-Verlust mehr (5 Sekunden).
+    Lesart: Die Reihenfolge ist die des Modells – AL1 und Stufe 2 fallen zuerst, AL2, AL3 und Stufe 0 sind bis +4 dB
+    fehlerfrei. Die 1-%-Punkte von AL1 und Stufe 2 liegen bei etwa +6 dB; das Modell nennt für den Kanal ohne Schwund
+    +3,1 … +3,4 dB (AL1, ng/sim/ergebnis/steuer_c.txt), mit dem periodischen Schwund dieser Strecke mehr (Stufe 0: +4,4 … +6,5).
+    Die Schwellen von AL2, AL3 und Stufe 0 sind hier nicht messbar, weil vorher die alte Synchronisation abreißt (Befund 2).
+    Vergleich mit dem alten DLCTRL bei Prüfplatzpegel: M1 4403 richtig / 104 falsch (ng/funk/m1_2026-11-27/ergebnis.txt:36),
+    M2 8 falsch von 5324 in einem Lauf (m2_2026-11-28/ergebnis.txt:32); neue Worte heute bei ≥ 12 dB: 0 verfehlt von 17 641.
+
+(c) UL über Zuteilungsworte R = 1 mit allen vier Schlitzen (BS --muster ul --stufe 2 --al 1; UE --muster ul)
+    c_ul_al1_ta14 (60 s, --ta 14): Worte 3540/3540 getroffen; „Klasse KU“ 3540 = Typ 10 3540 (das UE wertet jeden
+    Steuerbereich ohne das dritte Steuersymbol aus); UL an der BS 13 717 richtig, 0 falsch; SNR 33,4 dB; tau +3,1/8 (−1 … +7).
+    c_ul_al1_ta15 (60 s, --ta 15): 13 489 richtig, 0 falsch; tau −4,9/8 (−9 … −1) – das ist die Sollmitte.
+    Für C1 gilt am Prüfplatz also --ta 15 (M2: 14).
+
+(d) UL-Ablage an der BS (d_beide_s2: beide Richtungen gleichzeitig, Stufe 2, AL1, 60 s, --ta 15)
+    DL am UE 13 489 richtig / 0 falsch, UL an der BS 13 718 / 0, Worte 6962/6962.
+    UL-Ablage (W2): Mittel +3,1 Hz; Sekundenmittel +1 … +6 Hz (Soll ±30 Hz erfüllt); Einzelpakete −49 … +70 Hz
+    (M2: Mittel +11 Hz, Einzelpakete −73 … +108 Hz). Die Einzelwerte sind Schätzungen aus einem Schlitz.
+    Dazu: d_beide_s14 (Stufe 14 in beiden Richtungen, 45 s): UL 10 289 / 0 bei 35,7 dB; DL 6833 richtig / 3227 falsch bei
+    23,3 dB am UE (die Strecke trägt Stufe 14 im DL heute nicht, Befund 1). d_beide_s10_al2 (Stufe 10, Bündelung AL2,
+    30 s): Worte 1770/1770, DL 3319 / 0, UL 3540 / 0.
+
+(e) Alter Betrieb auf dem neuen Bitstrom (hnap_pl.c1a, NG_CFG.sw_en = 0, alte MAC; Ablauf wie M2: 50 Pings, iperf3 UDP je 10 s)
+    e_s2_a   Stufe 2:  UL an der BS 3499 / 0, DL am UE 2821 / 0, Ping 50/50 (Mittel 171 ms), Durchsatz DL 89,2 / UL 85,5 kbit/s
+                       (M2: 2404 / 0, 2819 / 0, 50/50, 89 / 84 kbit/s) – unverändert.
+    e_s14_a  Stufe 14: DL am UE 1619 richtig / 465 falsch bei 25,5 dB, Ping 34/50, iperf3 DL 278 kbit/s, UL brach ab
+                       (M2: 2142 / 2 bei 30,4 dB, 608 / 592 kbit/s). Ursache ist die Strecke (Befund 1), nicht der Bitstrom:
+                       Im Musterbetrieb zeigt Stufe 14 im DL dieselbe Quote (83 … 85 % bei 23,6 … 23,9 dB).
+
+Befunde
+1. Strecke: Das SNR am UE lag bis 13:33 bei 28 dB und seit etwa 13:36 bei 23,4 … 23,9 dB, ohne dass am Aufbau etwas
+   geändert wurde. Es hängt nicht am eigenen Sender des UE: Stufe 14 in beiden Richtungen mit TX1 des UE −10 / −20 / −30 dB
+   gibt 23,9 / 23,9 / 23,9 dB und 85,2 / 84,9 / 84,9 % (x_s14_uetx10/20/30), nur DL ohne UL 23,6 dB (x_s14_nur_dl).
+   Die Einzelwerte je Unterrahmen streuen um ±8 dB (bekannte periodische Pegelschwankung, m1_2026-11-27/ergebnis.txt:30-34).
+   An der BS 33 … 36 dB. Ursache weiter offen; für Stufe 13/14 im DL reicht die Strecke heute nicht.
+2. Die alte Synchronisation begrenzt die Reichweite: Unter etwa +4 … +5 dB verliert das UE sie immer wieder (ausgewertete
+   Steuerbereiche je Sekunde: 58,6 bei +6 dB, 53,7 bei +4, 43,4 bei +3, 37,9 bei 0 dB; Soll 58,8). Die neuen Worte in AL2/AL3
+   und Stufe 0 sind an dieser Grenze noch fehlerfrei. Das deckt sich mit dem Plan (Sync-Info und RA als letzte alte Kanäle,
+   Meilenstein C3). Nach jedem Neufang läuft die Frequenznachführung neu ein (Ablage bis +1,7 kHz in einer Sekundenzeile).
+3. Neustart: hnap_ng wurde ohne hnap_up.sh an der BS 9-mal und am UE 11-mal neu gestartet (jeder Wechsel des Musters) und lief
+   jedes Mal innerhalb von 10 s wieder; ebenso der Wechsel hnap_ng → hnap_pl → hnap_ng auf demselben geladenen Bitstrom.
+4. CNT_AFIFO_ERR springt bei jedem Neustart der Software (bekannt aus C0) und steht im Betrieb; CNT_TX_SAT der BS 3.
+5. In den Schritten unter +3 dB meldete das UE dreimal einen unerwarteten Treffer (b_t41: 1, b_t43: 2, in rund 3300
+   Steuerbereichen). Nicht untersucht; das Modell erwartet 7,6e-5 je Unterrahmen (steuer_c.txt).
+
+Nicht gemessen: Schwellen von AL2, AL3 und Stufe 0 (Sync reißt vorher ab); Dämpfungsreihe im UL; Vergleich mit dem alten
+DLCTRL bei abgesenktem Pegel am selben Tag; die neue MAC (Luftprobe 2 folgt nach der Systemprobe C1.16).
+
+Dateien: a_*, b_t<Dämpfung>_*, c_*, d_*, x_* Mitschriften je Seite; e_*.txt Läufe mit hnap_pl; status_bs.txt, status_ue.txt
+(hnapctl status am Ende); aus.py, snr_klassen.py Auswertung.

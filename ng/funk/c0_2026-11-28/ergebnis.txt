@@ -1,0 +1,32 @@
+# Geräteprobe C0 (Neustart nur der Software), 2026-11-28 05:12–05:36
+
+Aufbau wie ng/funk/m2_2026-11-28/ergebnis.txt: Board 1 (192.168.2.156) Basisstation, Board 2 (192.168.2.36) Endgerät, TX1 −10 dB,
+Bitstrom unverändert /lib/firmware/hnap_ng_m2.bit.bin (sha256 f2a93461…eae7, VERSION 0x00020000).
+Programm: fpga_ng/sw/build/arm_static/hnap_pl sha256 c7ccea58…4346 (Rücksetzpuls beim Start, Regel „Anmeldung verloren“, ERR_STATUS
+je Bit), auf beiden Boards unter /root/hnap_ng/hnap_pl; die M2-Fassung (5077a0fc…) liegt daneben als hnap_pl.m2.
+Vorher liefen beide Boards mit TETRA; für die Probe angehalten (systemctl stop), danach Neustart – TETRA läuft wieder.
+
+1. Neustart von hnap_pl am Endgerät OHNE hnap_up.sh (Bitstrom und Funk bleiben): 10 von 10 Runden (8 mit 1 s Pause, 2 mit 6 s) –
+   CNT_SYNC zählt weiter, Anmeldung als Nutzer 2 oder 3, Ping 5 von 5 in jeder Runde (ue_neustart_a.txt, ue_neustart_b.txt).
+   Mit der M2-Fassung blieb der Empfang in diesem Fall stehen (m2_2026-11-28/ergebnis.txt Befund 1).
+2. Neustart von hnap_pl an der Basisstation ohne hnap_up.sh: 4 von 4 Runden – das Endgerät meldet „Anmeldung verloren: 24 DLCTRL in
+   Folge ohne Zuweisung“, meldet sich neu an (rach_timing 14/15), Ping 5 von 5 (bs_neustart.txt).
+   CNT_AFIFO_ERR springt in der Pause (Sender-FIFO läuft leer, rund 2 Mio je Sekunde), sonst ohne Wirkung.
+3. Neue Statistik: die NG-Zeile nennt ERR_STATUS je Bit; in der ganzen Probe nur tx_sat, kein budget.
+
+Befund Stufenwechsel der alten MAC (kein Fehler des neuen Programms):
+   Start des Endgeräts mit -m 14 -u 14 nach vollem Hochlauf: in 3 von 7 Versuchen blieb die Verbindung hängen – Basisstation
+   erwartet im UL Stufe 2 (USERTAB ul_stufe 2), Endgerät sendet Stufe 14, alle UL-Pakete falsch, Ping 0 von 5 (stufe_a.txt,
+   bs_journal.txt.gz). Mechanik: Die BS schaltet bei der Anfrage sofort auf die neue UL-Stufe und fällt zurück, wenn die Quittung
+   nicht rechtzeitig kommt (HNAP4PlutoSDR/src/mac/mac_bs.c:170-177, 458-466); kommt die Quittung später doch, bleibt die BS auf der
+   alten Stufe, das Endgerät auf der neuen. Im Versuch M2 trat das in 6 Starts nicht auf.
+   Auslöser heute: In den ersten Sekunden nach dem Hochlauf (LO noch nicht nachgestimmt, Ablage 0,7 kHz und mehr) kommen die
+   meisten Stufe-2-Pakete am Endgerät falsch an (SNR 2 … 11 dB), das Endgerät braucht bis zu 17 Anmeldeversuche (M2: einen). A/B-Vergleich
+   am Endgerät mit altem und neuem Programm im Wechsel (je 3 Starts, ab_a.txt): kein Unterschied – alt 3/4, 10/12, 3/4 falsch,
+   neu 1/2, 0/1, 4/5 falsch. Im Versuch M2 waren es in derselben Phase 0 von 10 je Start.
+   Die Strecke ist heute früh schlechter als in der Nacht: SNR am Endgerät nach der Nachstimmung 21 … 27 dB (M2: im Mittel 30,4 dB;
+   27.11. nachmittags 24,4 … 24,9 dB). An der Basisstation 33 … 38 dB wie im Versuch M2 (Mittel dort 33,6 dB).
+   Folge für C1: Anmeldung und erste Zuteilungen erst nach der LO-Nachstimmung (Rest unter 100 Hz); mit der Stufe in jedem
+   Steuerwort gibt es diesen Hänger nicht mehr.
+
+Dateien: *_neustart*.txt, stufe_a.txt, ab_a.txt Mitschriften der Skripte; bs_/ue_journal.txt.gz Ausgabe von hnap_pl über die Probe.

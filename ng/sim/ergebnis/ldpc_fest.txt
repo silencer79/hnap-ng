@@ -1,0 +1,165 @@
+LDPC-Festkommamodell HNAP-NG (ldpc_fest.py) – Messung ldpc_fest_messung.py, Rohdaten ergebnis/ldpc_fest.tsv (alle
+Messpunkte, Spalte skala = wirksames S), Protokolle ergebnis/ldpc_fest_*.log. Reiner Rauschkanal, 520 Datenzellen
+(stufen.py), echte Zufallsnutzdaten, Kodierer über alle Zeilen (harq.HARQLDPC), Max-Log-Softwerte (qam.py).
+
+======================================================================================================================
+FESTGELEGTE PARAMETER (ldpc_fest.FEST = Param(wk=6, wl=9, wr=6, norm='3/4ab', max_it=20, ncb_max=8192, skala6={2: 5.656854249492381, 4: 4.0, 6: 4.0, 8: 4.0}, skala_faktor=1.0))
+  W_K = 6 bit   Kanal-Softwert q, −31 … +31 (symmetrisch gesättigt), positiv = Bit 0
+  W_L = 9 bit   HARQ-Puffer (gesättigte Summe), Softwertspeicher L und Q, −255 … +255
+  W_R = 6 bit   Betrag der Prüfknoten-Nachricht, R = −63 … +63
+  Normierung    N(x) = ⌊3x/4⌋ = (x + (x << 1)) >> 2   (abgerundet; NICHT x − (x >> 2), siehe Teil A/C)
+  S je Modulation (W_K = 6): QPSK 5.657, 16QAM 4, 64QAM 4, 256QAM 4   q = sat_6(rund(S·λ)), λ = qam.demoduliere(y, N0)
+  max_it = 20 Durchläufe;  NCB_MAX = 8192 Ringpositionen, Ncb = min(Nmutter, NCB_MAX) (wirkt bei Stufen 9, 12, 13, 14)
+  Abbruch im Lauf: Ende nach dem ersten Durchlauf, in dem jeder Prüfknoten gerade Parität der neu geschriebenen
+  Vorzeichen hat und kein Softwert sein Vorzeichen ändert → Merker 1 (Syndrom dann sicher erfüllt); sonst nach
+  max_it, Merker 0. Genaue Rechenvorschrift (Rundung, Sättigung, Vorzeichen von 0, Füllbits): Kopf von ldpc_fest.py.
+  Abweichungen vom Papierentwurf ng/fpga/ldpc_architektur.md §2.4: W_L 9 statt 8, W_R 6 statt 5, Normierung ⌊3x/4⌋
+  statt x − (x >> 2); Speicherbedarf in Blockspeichern gleich (9 bit = native Breite von RAMB18/36), R-Wort +2 bit.
+
+Schwelle = Es/N0 bei 1 % Blockfehlern, linear in log10 zwischen den einschließenden Punkten (0,25-dB-Raster).
+± = Zählstatistik (Fehlerzahl an beiden Punkten um ±√f verschoben; Schätzung). Je Punkt und Variante 100 Fehler oder
+4000 Blöcke. Verlust = Schwelle − Schwelle des Gleitkomma-Decoders G0.8 (nrldpc/harq: alpha 0,8, ideale Syndrom-
+prüfung, 20 Durchläufe) an denselben Blöcken (gemeinsame Zufallszahlen); positiv = Festkomma braucht mehr Es/N0.
+Varianten: F<W_K>.<W_L>.<W_R><Normierung>, a = x − (x>>2) = ⌈3x/4⌉, b = ⌈13x/16⌉, c = ⌊3x/4⌋, d = ⌊(3x+2)/4⌋;
+G<alpha> = Gleitkomma; n<N>: = N Sendungen; /<Ncb> = Ringpuffer begrenzt; + = mit Abbruchstatistik.
+
+======================================================================================================================
+TEIL S – Skala S je Modulation. Blockfehler/Blöcke je S an einem Punkt nahe der Schwelle, alle S an denselben
+Blöcken (G0.8 zum Vergleich). S = wirksamer Faktor für W_K = 6. Abtastung zuerst mit 6/8/5 a (√2-, dann 2^(1/4)-
+Raster), nachgeprüft mit 6/9/6 a und dem festgelegten 6/9/6 c (Faktoren 2^(−1/2) … 2^(1/2) um die Wahl).
+  Stufe  0 QPSK 1/5     -2.50 dB   G0.8 250/8000
+     6/8/5 a  1.41: 1875/4000  2: 1055/4000  2.83: 571/4000  4: 312/4000  4.76: 445/8000  5.66: 394/8000  6.73: 310/8000  8: 305/8000  9.51: 364/8000  11.3: 375/4000  16: 1542/4000
+     6/9/6 a  4.76: 449/8000  5.66: 394/8000  6.73: 306/8000  8: 260/8000  9.51: 267/8000
+     6/9/6 c  4.76: 56/8000  5.66: 51/8000  6.73: 67/8000  8: 70/8000  9.51: 73/8000
+  Stufe  2 QPSK 1/2      1.50 dB   G0.8 471/8000
+     6/8/5 a  1.41: 1471/4000  2: 807/4000  2.83: 460/4000  4: 686/8000  4.76: 626/8000  5.66: 586/8000  6.73: 623/8000  8: 780/8000  11.3: 886/4000  16: 1980/4000
+     6/9/6 a  4.76: 617/8000  5.66: 563/8000  6.73: 585/8000  8: 653/8000  9.51: 859/8000
+     6/9/6 c  4.76: 445/8000  5.66: 418/8000  6.73: 459/8000  8: 549/8000  9.51: 769/8000
+  Stufe  7 16QAM 3/4    10.50 dB   G0.8 211/8000
+     6/8/5 a  0.5: 3702/4000  0.707: 3008/4000  1: 2068/4000  1.41: 1052/4000  2: 502/4000  2.83: 270/4000  3.36: 399/8000  4: 335/8000  4.76: 311/8000  5.66: 339/8000  8: 390/4000  11.3: 1219/4000
+     6/9/6 a  3.36: 409/8000  4: 338/8000  4.76: 312/8000  5.66: 331/8000  6.73: 465/8000
+     6/9/6 c  3.36: 115/8000  4: 118/8000  4.76: 129/8000  5.66: 174/8000  6.73: 269/8000
+  Stufe 10 64QAM 3/4    15.50 dB   G0.8 287/8000
+     6/8/5 a  0.25: 800/800  0.354: 800/800  0.5: 3944/4000  0.707: 3681/4000  1: 2909/4000  1.41: 1787/4000  2: 835/4000  2.83: 418/4000  3.36: 644/8000  4: 533/8000  4.76: 479/8000  5.66: 545/8000  8: 741/4000  11.3: 2368/4000  16: 3712/4000
+     6/9/6 a  3.36: 642/8000  4: 526/8000  4.76: 470/8000  5.66: 527/8000  6.73: 755/8000
+     6/9/6 c  3.36: 231/8000  4: 213/8000  4.76: 224/8000  5.66: 309/8000  6.73: 506/8000
+  Stufe 14 256QAM 5/6   22.40 dB   G0.8 215/8000
+     6/8/5 a  0.125: 800/800  0.177: 800/800  0.25: 800/800  0.354: 3996/4000  0.5: 3863/4000  0.707: 3346/4000  1: 2275/4000  1.41: 1151/4000  2: 494/4000  2.83: 512/8000  3.36: 397/8000  4: 351/8000  4.76: 373/8000  5.66: 492/8000  8: 946/4000  11.3: 2807/4000  16: 3870/4000
+     6/9/6 a  2.83: 512/8000  3.36: 397/8000  4: 349/8000  4.76: 374/8000  5.66: 476/8000
+     6/9/6 c  2.83: 337/8000  3.36: 274/8000  4: 250/8000  4.76: 278/8000  5.66: 407/8000
+  Gewählt auf dem 2^(i/4)-Raster nach der kleinsten Fehlerzahl mit 6/9/6 c (QPSK an Stufe 0 und 2 gleich; 16QAM 3,36
+  und 4 gleichauf, 4 genommen): QPSK 5.657, 16QAM 4, 64QAM 4, 256QAM 4.
+
+======================================================================================================================
+TEIL A – Wortbreiten (W_K, W_L, W_R) und Normierung an Stufe 0, 10, 14: Schwelle (dB) und Verlust gegen G0.8;
+Boden = größte Blockfehlerrate an Punkten ab eigener Schwelle + 0,75 dB (– = kein solcher Punkt gemessen);
+≥ 0,2 % (≥ 8 Fehler in 4000 Blöcken) oder keine 1-%-Schwelle gilt als Fehlerboden. Skala: a/b-Varianten mit der
+zuerst für 6/8/5 a gewählten (QPSK 6,73, 16QAM/64QAM 4,76, 256QAM 4), c-Varianten mit der festgelegten (5,66 / 4 /
+4 / 4), beide nahe dem eigenen Optimum (Teil S); W_K ≠ 6 mit S·2^(W_K−6). Wirksames S je Zeile: Spalte skala der TSV.
+  Variante   | Stufe  0 QPSK 1/5    Schw.   ±    Verl. Boden    | Stufe 10 64QAM 3/4   Schw.   ±    Verl. Boden    | Stufe 14 256QAM 5/6  Schw.   ±    Verl. Boden    | max. Verl.
+  G0.75      |                        -2.46 0.03  -0.16  0.00 %  |                        15.59 0.02  -0.04  0.03 %  |                        22.46 0.02  +0.01  0.00 %  |  +0.01
+  G0.8       |                        -2.29 0.03  +0.00  0.00 %  |                        15.64 0.02  +0.00  0.00 %  |                        22.45 0.02  +0.00  0.00 %  |  +0.00
+  F5.7.4a    |                        -1.97 0.03  +0.33  0.03 %  |                        15.82 0.02  +0.19   –      |                        22.66 0.02  +0.20  0.00 %  |  +0.33
+  F6.8.5a    |                        -2.24 0.03  +0.05  0.00 %  |                        15.68 0.02  +0.04  0.00 %  |                        22.53 0.02  +0.08  0.00 %  |  +0.08
+  F6.8.6a    |                        -2.24 0.03  +0.05  2.35 %  |                        15.68 0.02  +0.04  0.07 %  |                        22.53 0.02  +0.07  0.00 %  |  +0.07
+  F6.9.6a    |                        -2.26 0.03  +0.03  0.00 %  |                        15.67 0.02  +0.03  0.00 %  |                        22.53 0.02  +0.07  0.00 %  |  +0.07
+  F8.10.6a   |                          nan  nan   +nan k.Schw.  |                          nan  nan   +nan k.Schw.  |                        23.24 0.07  +0.79   –      |   +nan
+  F8.10.8a   |                        -2.35 0.03  -0.05  0.35 %  |                        15.63 0.02  -0.01  0.03 %  |                        22.47 0.02  +0.01  0.00 %  |  +0.01
+  F5.7.4b    |                        -1.45 0.04  +0.84   –      |                        15.97 0.02  +0.33   –      |                        22.82 0.02  +0.37   –      |  +0.84
+  F6.8.5b    |                        -1.88 0.04  +0.41  0.03 %  |                        15.80 0.02  +0.16   –      |                        22.64 0.02  +0.19  0.00 %  |  +0.41
+  F6.8.6b    |                          nan  nan   +nan k.Schw.  |                        15.86 0.03  +0.22   –      |                        22.67 0.02  +0.22  0.18 %  |   +nan
+  F8.10.6b   |                          nan  nan   +nan k.Schw.  |                          nan  nan   +nan k.Schw.  |                        23.15 0.07  +0.70   –      |   +nan
+  F5.7.4c    |                        -2.57 0.03  -0.27  0.00 %  |                        15.67 0.02  +0.03  0.03 %  |                        22.61 0.02  +0.16  0.00 %  |  +0.16
+  F5.8.5c    |                        -2.57 0.03  -0.27  0.00 %  |                        15.67 0.02  +0.03  0.00 %  |                        22.61 0.02  +0.16  0.00 %  |  +0.16
+  F6.8.5c    |                        -2.58 0.03  -0.28  0.03 %  |                        15.60 0.02  -0.04  0.00 %  |                        22.50 0.02  +0.05  0.00 %  |  +0.05
+  F6.8.6c    |                        -2.58 0.03  -0.28  0.05 %  |                        15.59 0.02  -0.04  0.00 %  |                        22.50 0.02  +0.05  0.00 %  |  +0.05
+  F6.9.6c    |                        -2.58 0.03  -0.28  0.03 %  |                        15.59 0.02  -0.04  0.00 %  |                        22.50 0.02  +0.05  0.00 %  |  +0.05
+  F8.10.6c   |                        -2.11 0.06  +0.18  0.57 %  |                        15.92 0.06  +0.28   –      |                        23.27 0.07  +0.82   –      |  +0.82
+  Zum Vergleich G0.75 gegen G0.8: Stufe 0 -0.16 dB, Stufe 10 -0.04 dB, Stufe 14 +0.01 dB (kleinere Normierung hilft bei niedriger Rate).
+
+  Wahl:
+   – mit x − (x >> 2) (a)  : kleinster der vier vorgegebenen Sätze mit ≤ 0,15 dB an allen drei Stufen und ohne Boden: F6.8.5a
+   – mit ⌈13x/16⌉ (b)      : kleinster der vier vorgegebenen Sätze mit ≤ 0,15 dB an allen drei Stufen und ohne Boden: keiner
+   – mit ⌊3x/4⌋ (c)        : kleinster der vier vorgegebenen Sätze mit ≤ 0,15 dB an allen drei Stufen und ohne Boden: F6.8.5c
+   – Normierung: 13/16 ist überall schlechter als 3/4 (6/8/5: max. +0.41 gegen +0.08 dB). Abgerundet ⌊3x/4⌋ ist
+     besser als x − (x >> 2): 6/8/5 max. +0.05 gegen +0.08 dB, an Stufe 0 sogar -0.28 dB gegen G0.8, und bei
+     Wiederholung (Teil C) entscheidend. x − (x >> 2) dämpft Beträge 1 … 3 gar nicht (N = 1, 2, 3), bei niedrigem
+     Rauschabstand sind fast alle Nachrichten so klein → wirksames alpha ≈ 1, Min-Sum überschätzt.
+   – Wortbreiten: 5/7/4 c verliert an Stufe 14 +0.16 dB (> 0,15). 6/8/5 hält die Grenze, hat aber RMAX = KMAX = 31:
+     ein gesättigt falscher Kanalwert q = +31 (wahres Bit 1) an einem Paritätsbit vom Grad 1 (Erweiterungsspalten)
+     kommt mit der einen Nachricht R ≥ −31 höchstens auf L = 0 → Bit 0; das Syndrom wird nie erfüllt, kein Abbruch,
+     Merker 0 trotz richtiger Nutzbits: Teil B, Stufe 2 bei 3.50 dB, 6/8/5 c 387 von 4000 Blöcken (9.7 %), festgelegter
+     Satz 0 von 4000; der Anteil wächst mit Es/N0 (mehr gesättigte Kanalwerte).
+     6/8/6 (LMAX/RMAX = 2) und 8/10/6 (RMAX < KMAX) zeigen Fehlerböden (Spalte Boden, k.Schw. = 1 % nie erreicht):
+     ist L gesättigt, löscht ein Vorzeichenwechsel einer großen Nachricht die angesammelte Sicherheit bzw. ein
+     falscher Kanalwert kann nicht überstimmt werden.
+   → Festgelegt 6/9/6 mit ⌊3x/4⌋: RMAX = 63 > KMAX = 31 (Grad-1-Bits korrigierbar), LMAX = 255 ≈ 4·RMAX (kein Boden),
+     Verlust Stufe 0 -0.28 dB, Stufe 10 -0.04 dB, Stufe 14 +0.05 dB; Kosten gegenüber 6/8/5: Datenpfad +1 bit, R-Wort +2 bit,
+     Blockspeicher gleich (9 bit je Wert passt in die 9-bit-Breite von RAMB18/RAMB36, wie 8 bit).
+
+======================================================================================================================
+TEIL E – Empfindlichkeit gegen falsches S (festgelegter Satz, S·0,5 und S·2; S·1 aus Teil B, jeweils gegen das
+G0.8 desselben Teils): Schwelle und Verlust (dB)
+  Stufe            | S·0,5            | S·1              | S·2              | Mehrverlust S·0,5 / S·2 gegen S·1
+   0 QPSK 1/5     |  -2.60 (-0.37)   |  -2.55 (-0.34)   |  -2.46 (-0.23)   | -0.03 / +0.11
+   2 QPSK 1/2     |   1.81 (+0.08)   |   1.73 (-0.03)   |   2.03 (+0.30)   | +0.12 / +0.33
+   7 16QAM 3/4    |  10.57 (-0.04)   |  10.55 (-0.05)   |  10.76 (+0.16)   | +0.01 / +0.20
+  10 64QAM 3/4    |  15.67 (+0.08)   |  15.62 (-0.01)   |  15.85 (+0.26)   | +0.09 / +0.27
+  14 256QAM 5/6   |  22.59 (+0.09)   |  22.52 (+0.02)   |  22.89 (+0.39)   | +0.07 / +0.37
+
+======================================================================================================================
+TEIL B – festgelegter Satz F6.9.6c an fünf Stufen; Schwellen (dB) für Festkomma mit höchstens 10 / 15 / 20 Durchläufen
+(Abbruch im Lauf), mit idealer Syndromprüfung am Durchlaufende statt Abbruch im Lauf, und Gleitkomma G0.8.
+  Stufe          | G0.8          | it≤10   it≤15   it≤20          Verlust | ideal  | Fehler/Blöcke ab Schwelle+0,75 dB
+   0 QPSK 1/5    |  -2.21 ±0.03  |  -2.20   -2.41   -2.55 ±0.03   -0.34  |  -2.55 | 0/24000 (-1.80 … -0.50 dB)
+   2 QPSK 1/2    |   1.76 ±0.02  |   2.04    1.80    1.73 ±0.02   -0.03  |   1.73 | 0/20000 (2.48 … 3.50 dB)
+   7 16QAM 3/4   |  10.60 ±0.02  |  10.81   10.60   10.55 ±0.02   -0.05  |  10.55 | 0/16000 (11.30 … 12.25 dB)
+  10 64QAM 3/4   |  15.62 ±0.02  |  15.93   15.69   15.62 ±0.02   -0.01  |  15.62 | 0/4000 (16.37 … 16.50 dB)
+  14 256QAM 5/6  |  22.50 ±0.02  |  22.85   22.62   22.52 ±0.02   +0.02  |  22.52 | 0/4000 (23.27 … 23.50 dB)
+
+  Durchläufe (Mittel über alle Blöcke, Fehlblöcke zählen max_it) am Punkt nächst 1 % Blockfehlern und 1 dB darüber;
+  Mehr = Mittel(im Lauf) − Mittel(ideale Syndromprüfung). Zähler über alle Punkte der Stufe: nicht bestätigt =
+  ideales Syndrom erreicht, Merker 0; richtig o. M. = Nutzbits richtig, Merker 0; falsch = Merker 1 bzw. ideales
+  Syndrom mit falschen Nutzbits (falsches Kodewort); Syn. verl. = Merker 1, Syndrom verletzt (muss 0 sein).
+  Stufe          | Es/N0  BLER    G0.8   im Lauf ideal  Mehr | Es/N0  G0.8  im Lauf  Mehr | Blöcke  n.best. richtig o.M. falsch L/i Syn.verl.
+   0 QPSK 1/5    | -2.50  0.0077  7.17   7.21    6.22 +0.99 | -1.50   4.23  5.10   +1.00 |  40000    14       29        0/0       0
+   2 QPSK 1/2    |  1.75  0.0085  7.33   8.67    7.68 +0.99 |  2.75   4.23  5.42   +1.00 |  35200    32       65        0/0       0
+   7 16QAM 3/4   | 10.50  0.0165  8.86   9.41    8.43 +0.98 | 11.50   4.20  5.25   +1.00 |  32800    14       20        0/0       0
+  10 64QAM 3/4   | 15.50  0.0262 10.49  11.50   10.54 +0.96 | 16.50   4.99  6.14   +1.00 |  20800    40       77        0/0       0
+  14 256QAM 5/6  | 22.50  0.0130  9.19  10.81    9.83 +0.98 | 23.50   4.68  5.93   +1.00 |  21200    58       99        0/0       0
+  zum Vergleich F6.8.5c (Abschnitt A):
+   0 QPSK 1/5    | -2.50  0.0080  7.17   7.25    6.27 +0.99 | -1.50   4.23  5.24   +0.99 |  40000    13      494        0/0       0
+   2 QPSK 1/2    |  1.75  0.0100  7.33   9.30    8.37 +0.93 |  2.75   4.23  6.52   +0.92 |  35200    32     2601        0/0       0
+  zum Vergleich F6.8.5a (Abschnitt A):
+   0 QPSK 1/5    | -2.25  0.0140  6.06   7.96    7.02 +0.94 | -1.25   3.92  6.42   +0.91 |  36000    26     2925        0/0       0
+   2 QPSK 1/2    |  1.75  0.0158  7.33  10.80    9.99 +0.81 |  2.75   4.23  8.48   +0.79 |  34000    23     6934        0/0       0
+   7 16QAM 3/4   | 10.75  0.0035  6.72   8.43    7.46 +0.97 | 11.75   3.75  5.33   +0.97 |  30800    20      940        0/0       0
+  10 64QAM 3/4   | 15.75  0.0050  8.05   9.91    8.94 +0.97 | 16.50   4.99  6.67   +0.97 |  18400    30      595        0/0       0
+  14 256QAM 5/6  | 22.50  0.0180  9.19  10.96    9.98 +0.98 | 23.50   4.68  5.92   +0.99 |  20800    35      199        0/0       0
+
+======================================================================================================================
+TEIL C – Wiederholung mit Zusatzredundanz, rv 0, 2, 3, 1: Softwerte der ersten n Sendungen im Puffer addiert, einmal
+nach der n-ten dekodiert (an diesen Punkten scheitern die früheren Versuche praktisch immer, Blockfehler nach n =
+Restfehler). Gleitkomma = harq.py-Decoder (G0.8 wie harq.py, G0.75 zum Vergleich), Festkomma = F6.9.6c.
+Verlust gegen G0.8 / G0.75; Ncb: unbegrenzt (Nmutter), 12288 und NCB_MAX = 8192.
+  Stufe          n | G0.8    G0.75  | Fest unbegr.  Verl. G0.8/G0.75 | Fest 12288 | Fest 8192  Verlust durch 8192
+  10 64QAM 3/4   2 |   8.70    8.59 |   8.51 ±0.01   -0.20 / -0.08   |      –     |      –     (Nmutter 7392 ≤ 8192: keine Wirkung)
+  10 64QAM 3/4   4 |   4.39    4.25 |   4.08 ±0.02   -0.31 / -0.17   |      –     |      –     (Nmutter 7392 ≤ 8192: keine Wirkung)
+  12 256QAM 2/3  2 |      –       – |  10.99 ±0.01        – /      –   |  11.31     |  11.81     +0.82
+  12 256QAM 2/3  4 |      –       – |   5.92 ±0.02        – /      –   |   5.69     |   5.54     -0.38
+  14 256QAM 5/6  2 |  13.39   13.27 |  13.19 ±0.02   -0.20 / -0.08   |      –     |  13.55     +0.36
+  14 256QAM 5/6  4 |   7.44    7.27 |   7.09 ±0.02   -0.35 / -0.18   |      –     |   7.38     +0.29
+  – = nicht gemessen (Stufe 12 nur für die Ncb-Frage).
+
+  Normierung und Skala bei Wiederholung, Stufe 10 (Schwelle, Verlust gegen G0.8; S = wirksame Skala laut TSV):
+    n = 2:  F6.9.6a S=4.76 8.87 (+0.16)  F6.9.6a*2 S=9.51 8.80 (+0.10)  F6.9.6a*4 S=19 – ()  F6.9.6a@40 S=4.76 8.78 (+0.08)  F6.9.6c S=4 8.51 (-0.20)  G0.75 8.59 (-0.12)
+    n = 4:  F6.9.6a S=4.76 4.68 (+0.29)  F6.9.6a*2 S=9.51 4.49 (+0.11)  F6.9.6a*4 S=19 4.74 (+0.36)  F6.9.6a@40 S=4.76 4.56 (+0.17)  F6.9.6d S=4.76 4.49 (+0.10)  F6.9.6d*2 S=9.51 4.33 (-0.05)  F6.9.6c S=4 4.08 (-0.31)  G0.75 4.25 (-0.14)  G0.8@40 4.28 (-0.10)
+  x − (x >> 2) (a) verliert bei Wiederholung 0,2–0,3 dB, auch mit 40 Durchläufen oder doppeltem S; gerundet (d)
+  liegt dazwischen; erst ⌊3x/4⌋ (c) macht das Festkomma bei Wiederholung gleichwertig bzw. besser als Gleitkomma.
+  G0.8 ist bei n = 4 mit 20 Durchläufen nicht auskonvergiert: Stufe 10 bei 4,25 dB 116/2000 Fehler, mit 40 Durchläufen 76/4000.
+
+  NCB_MAX = 8192 festgelegt: Puffer je ausstehendem Block 8192 × 9 bit = 2 RAMB36 (12288: 3, unbegrenzt bis 14400
+  Positionen: 4); Decoder dann höchstens bis Spalte ⌊(8192 + 2·Zc − 1)/Zc⌋ (alle vier rv: Stufe 14 32 Zeilen statt 46,
+  Stufe 12 21 statt 39) → kürzere Durchläufe, kleineres R- und Softwert-RAM. Kosten: nur Stufen 9, 12, 13, 14 betroffen
+  (Nmutter > 8192), Erstsendung nie (rv0 endet vor 8192); gemessen bei n = 2 der Verlust oben, bei Stufe 12 n = 4
+  sogar Gewinn (mit 20 Durchläufen konvergiert der volle Graph schlechter, die Grenze wiederholt jede Stelle ≈ 2×).

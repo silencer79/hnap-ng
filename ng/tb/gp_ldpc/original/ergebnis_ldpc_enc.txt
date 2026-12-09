@@ -1,0 +1,93 @@
+# ng/tb/ldpc_enc – Prüfstand LDPC-Kodierer ng/rtl/ng_ldpc_enc.v + ng/rtl/ng_ldpc_rom.v (HNAP-NG)
+Lauf:       2026-11-27 01:09
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_enc all
+Werkzeuge:  Verilator 5.020 2024-01-01 rev (Debian 5.020-1), Python 3.12.3, numpy 1.26.4
+Ergebnis:   NG_TB_RESULT ldpc_enc PASS checks=971 failed=0
+
+Takte je Stufe (Lauf „voll“: Annahme des Auftrags bis Übernahme des letzten Bits, beide mitgezählt; Ein- und
+Ausgabe ohne Lücken; je Stufe 4 rv × 5 Nutzlasten, kleinster … größter Wert; Grenze 53 125 = 2 Symbole):
+Nr Stufe       BG  Zc  W  k/8    E  rl   Takte min   max  Anteil  Formel (Kopf ng_ldpc_enc.v)
+ 0 QPSK 1/5     2  26  2   26 1040  41        4628  4628    8.7 %    4628
+ 1 QPSK 1/3     2  44  4   43 1040  41        4174  4174    7.9 %    4174
+ 2 QPSK 1/2     2  72  8   65 1040  41        3720  3720    7.0 %    3720
+ 3 QPSK 2/3     2  72  8   86 1040  41        3720  3720    7.0 %    3720
+ 4 QPSK 3/4     1  36  4   97 1040  45        5508  5508   10.4 %    5508
+ 5 16QAM 1/2    2 104  8  130 2080  41        5668  5668   10.7 %    5668
+ 6 16QAM 2/3    2 144  8  173 2080  41        6803  6803   12.8 %    6803
+ 7 16QAM 3/4    1  72  8  195 2080  45        6548  6548   12.3 %    6548
+ 8 16QAM 5/6    1  80  8  216 2080  45        6937  6937   13.1 %    6937
+ 9 64QAM 2/3    2 208  8  260 3120  31        8537  8537   16.1 %    8537
+10 64QAM 3/4    1 112  8  292 3120  45        9533  9533   17.9 %    9533
+11 64QAM 5/6    1 120  8  325 3120  45        9922  9922   18.7 %    9922
+12 256QAM 2/3   2 288  8  346 4160  20        9866  9866   18.6 %    9866
+13 256QAM 3/4   1 144  8  390 4160  36       11282 11282   21.2 %   11282
+14 256QAM 5/6   1 160  8  433 4160  31       11413 11413   21.5 %   11413
+
+Läufe (Takte gesamt = Takte des ganzen Simulationslaufs):
+  voll      NG_TB_SIM PASS jobs=302/302 bits=707200/707200 bitfehler=0 lastfehler=0 protokoll=0 err=2/2 bytes=61540/61540 portb=2166718 portb_fehler=0 takte=2165267  [1 s]
+  luecken1  NG_TB_SIM PASS jobs=302/302 bits=707200/707200 bitfehler=0 lastfehler=0 protokoll=0 err=2/2 bytes=61540/61540 portb=2509350 portb_fehler=0 takte=2507674  [1 s]
+  luecken2  NG_TB_SIM PASS jobs=302/302 bits=707200/707200 bitfehler=0 lastfehler=0 protokoll=0 err=2/2 bytes=61540/61540 portb=2505637 portb_fehler=0 takte=2506185  [1 s]
+
+Prüfpunkte (Einzelaufträge K6j/K9j – je Lauf und Auftrag alle E Bits und out_last – zusammengefasst):
+  K1   lint_ng_ldpc_enc (verilator -Wall)             OK   rc=0, Meldungen=0 Zeilen
+  K1   lint_ng_ldpc_rom (verilator -Wall)             OK   rc=0, Meldungen=0 Zeilen
+  K2   ldpc_rom.py --pruefe                           OK   rc=0, Befunde: 0
+  K2   ROM-Dateien in ng/rtl/rom aktuell              OK   rc=0
+  K3   Kanten-ROM = tab/kanten.hex, Merker L          OK   3591 Kanten, 616 Zeilen
+  K3   Zeigertabelle = tab/zeilen.hex, Grad           OK   630 Zeiger ab 384
+  K3   Stufentabelle = tab/stufen.hex                 OK   15 Stufen, Platz 15 leer
+  K4   Sollbits = ldpc_vektoren f.hex (60 Fälle)      OK   1.8 s
+  K4   Aufträge erzeugt                               OK   302 Aufträge (15 Stufen × rv 0–3 × 5 Nutzlasten + 2 leer), 61540 Bytes, 707200 Bits
+  K5   Verilator-Bau tb_ldpc_enc                      OK   rc=0, 2 s
+  K6   Lauf voll: Summenzeile                         OK   NG_TB_SIM PASS jobs=302/302 bits=707200/707200 bitfehler=0 lastfehler=0 protokoll=0 err=2/2 bytes=61540/61540 portb=2166718 portb_fehler=0 takte=2165267 (1 s)
+  K6   Lauf luecken1: Summenzeile                     OK   NG_TB_SIM PASS jobs=302/302 bits=707200/707200 bitfehler=0 lastfehler=0 protokoll=0 err=2/2 bytes=61540/61540 portb=2509350 portb_fehler=0 takte=2507674 (1 s)
+  K6   Lauf luecken2: Summenzeile                     OK   NG_TB_SIM PASS jobs=302/302 bits=707200/707200 bitfehler=0 lastfehler=0 protokoll=0 err=2/2 bytes=61540/61540 portb=2505637 portb_fehler=0 takte=2506185 (1 s)
+  K7   Takte Stufe  0 ≤ 53125, = Formel               OK   4628 … 4628, Formel 4628
+  K7   Takte Stufe  1 ≤ 53125, = Formel               OK   4174 … 4174, Formel 4174
+  K7   Takte Stufe  2 ≤ 53125, = Formel               OK   3720 … 3720, Formel 3720
+  K7   Takte Stufe  3 ≤ 53125, = Formel               OK   3720 … 3720, Formel 3720
+  K7   Takte Stufe  4 ≤ 53125, = Formel               OK   5508 … 5508, Formel 5508
+  K7   Takte Stufe  5 ≤ 53125, = Formel               OK   5668 … 5668, Formel 5668
+  K7   Takte Stufe  6 ≤ 53125, = Formel               OK   6803 … 6803, Formel 6803
+  K7   Takte Stufe  7 ≤ 53125, = Formel               OK   6548 … 6548, Formel 6548
+  K7   Takte Stufe  8 ≤ 53125, = Formel               OK   6937 … 6937, Formel 6937
+  K7   Takte Stufe  9 ≤ 53125, = Formel               OK   8537 … 8537, Formel 8537
+  K7   Takte Stufe 10 ≤ 53125, = Formel               OK   9533 … 9533, Formel 9533
+  K7   Takte Stufe 11 ≤ 53125, = Formel               OK   9922 … 9922, Formel 9922
+  K7   Takte Stufe 12 ≤ 53125, = Formel               OK   9866 … 9866, Formel 9866
+  K7   Takte Stufe 13 ≤ 53125, = Formel               OK   11282 … 11282, Formel 11282
+  K7   Takte Stufe 14 ≤ 53125, = Formel               OK   11413 … 11413, Formel 11413
+  K8   Mutant kern_ohne_drehung erkannt               OK   Bitfehler 57139
+  K8   Mutant fuell_nicht_ueberspringen erkannt       OK   Bitfehler 154443
+  K8   Mutant trichter_ohne_versatz erkannt           OK   Bitfehler 156993
+  K8   Mutant verschachteler_qm1 erkannt              OK   Bitfehler 266904
+  K8   Mutant erste_kante_xor erkannt                 OK   Bitfehler 215814
+  K9   Umlauf-Fälle erzeugt                           OK   Platz 15: BG2 Zc 26, R 1248, E 4160 (3.33 Ringlängen), 12 Aufträge + 2 reguläre
+  K9   Verilator-Bau mit Umlauf-Tabelle               OK   rc=0, 2 s
+  K9   Lauf umlauf_voll: Summenzeile                  OK   NG_TB_SIM PASS jobs=14/14 bits=55120/55120 bitfehler=0 lastfehler=0 protokoll=0 err=0/0 bytes=771/771 portb=109823 portb_fehler=0 takte=109042 (0 s)
+  K9   Lauf umlauf_luecken: Summenzeile               OK   NG_TB_SIM PASS jobs=14/14 bits=55120/55120 bitfehler=0 lastfehler=0 protokoll=0 err=0/0 bytes=771/771 portb=135641 portb_fehler=0 takte=134301 (0 s)
+  K6j  Einzelaufträge: 906 von 906 bestanden
+  K9j  Einzelaufträge: 28 von 28 bestanden
+  fehlgeschlagene Einzelaufträge: keine
+
+--- Synthese (make synth, 2026-11-27 01:04, 61 s, rc=0)
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_enc synth
+Teil xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+WNS nach Synthese: 3.235 ns
+WNS nach Verdrahtung: 2.876 ns (2 Logikstufen, u_enc/state_reg[3]/C -> u_enc/g0_reg[10]/CE)
+WNS Register -> Register: 2.876 ns (2 Logikstufen, u_enc/state_reg[3]/C -> u_enc/g0_reg[10]/CE)
+WHS nach Verdrahtung: 0.125 ns
+Belegung nach Verdrahtung (report_utilization -hierarchical; Total LUTs = Slice LUTs):
+  |      Instance     |    Module   | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_ldpc_enc_synth |       (top) |        577 |        540 |      30 |    7 | 474 |      2 |      2 |          0 |
+  |   u_enc           | ng_ldpc_enc |        567 |        530 |      30 |    7 | 474 |      0 |      1 |          0 |
+  |   u_rom           | ng_ldpc_rom |         11 |         11 |       0 |    0 |   0 |      2 |      1 |          0 |
+DSP-Zellen: 0, Latches (LDCE/LDPE): 0
+Blockspeicher (Zelle: Typ, Ausgangsregister DOA_REG/DOB_REG):
+  u_enc/cmem_reg: RAMB18E1, DOA_REG 0, DOB_REG 1
+  u_rom/a_k1_reg_0: RAMB36E1, DOA_REG 1, DOB_REG 1
+  u_rom/a_k1_reg_1: RAMB36E1, DOA_REG 1, DOB_REG 1
+  u_rom/a_t1_reg: RAMB18E1, DOA_REG 1, DOB_REG 1
+--- Ende Synthese
+
+NG_TB_RESULT ldpc_enc PASS checks=971 failed=0

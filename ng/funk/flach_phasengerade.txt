@@ -1,0 +1,23 @@
+Funkversuch /tmp/claude-1000/-home-kevin-claude-ralph-hnap/0a799b79-c390-411d-bf86-43e0153a7575/scratchpad/funk/f1.json, Aufnahmen /tmp/claude-1000/-home-kevin-claude-ralph-hnap/0a799b79-c390-411d-bf86-43e0153a7575/scratchpad/funk/a1.txt.gz
+Aufnahmen 110, mit ganzer Marke 33, Marke gelesen 33
+Marke: Es/N0 Median 26.3 dB (10 %/90 %: 21.2/28.3), Ablage Median -1 Hz, Rauschleistung je Zelle 1.91e+05
+Marke nach Bezug auf den Median der Rauschleistung: 10 %/90 % 21.2/28.3 dB
+Rauschen in den Sendepausen: 1.58e+04 je Abtastwert; Marke dagegen: Es/N0 Median 39.1 dB (10 %/90 %: 33.6/40.6) -> die
+Differenz zum Wert oben ist Stoerung, die mit dem Signal waechst (kein Rauschen).
+
+Stufe         Schritt  Es/N0 Rausch  Schaetzer | Schlitze  Blockfehler   Rate  | Durchlaeufe  EVM     Zeitlage
+ 0 QPSK 1/5      0      38.8 dB     25.0 dB |     10         0      0.000 |    2.0     -19.3 dB  +0.28
+ 1 QPSK 1/3      0      39.1 dB     26.3 dB |      8         0      0.000 |    2.0     -20.4 dB  +0.20
+ 2 QPSK 1/2      0      39.3 dB     26.9 dB |      9         0      0.000 |    2.0     -20.5 dB  -0.04
+ 3 QPSK 2/3      0      39.4 dB     26.6 dB |      8         0      0.000 |    2.0     -22.6 dB  +0.23
+ 4 QPSK 3/4      0      39.8 dB     27.2 dB |      8         0      0.000 |    2.0     -19.1 dB  +0.06
+ 5 16QAM 1/2     0      39.6 dB     25.0 dB |      9         0      0.000 |    2.1     -19.1 dB  -0.04
+ 6 16QAM 2/3     0      39.9 dB     24.1 dB |      8         0      0.000 |    2.1     -18.1 dB  +0.06
+ 7 16QAM 3/4     0      39.7 dB     26.4 dB |     10         0      0.000 |    2.1     -21.6 dB  -0.02
+ 8 16QAM 5/6     0      39.2 dB     27.5 dB |      9         0      0.000 |    2.0     -22.7 dB  +0.16
+ 9 64QAM 2/3     0      39.3 dB     26.0 dB |     22         2      0.091 |    4.1     -19.4 dB  +0.14
+10 64QAM 3/4     0      39.4 dB     24.7 dB |     20         1      0.050 |    3.7     -21.0 dB  +0.07
+11 64QAM 5/6     0      38.4 dB     24.9 dB |     21         5      0.238 |    6.7     -18.6 dB  +0.19
+12 256QAM 2/3    0      39.0 dB     25.4 dB |     23         6      0.261 |    7.8     -18.9 dB  +0.10
+13 256QAM 3/4    0      39.0 dB     26.1 dB |     20         6      0.300 |    9.5     -19.4 dB  +0.23
+14 256QAM 5/6    0      38.1 dB     26.3 dB |     19         9      0.474 |   11.4     -19.6 dB  +0.01

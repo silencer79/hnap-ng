@@ -1,0 +1,22 @@
+# ue_freilauf – halt 3: drei Rahmen ohne Akquisition im Freilauf (frei 1, 2, 3), dann angenommen
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=3 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 50005 50000 0x123456 0x12345678 50006
+lauf 83869
+det 84265
+s1fehl 84795
+ende 84905
+lauf 118685
+det 119081
+s1fehl 119611
+ende 119721
+lauf 153501
+det 153897
+s1fehl 154427
+ende 154537
+lauf 188317
+akq 189268 189263 0x123456 0x12345678 189269
+lauf 189472
+lauf 223132
+ende 224168

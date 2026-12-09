@@ -1,0 +1,21 @@
+Liste A: 322 Aufträge (318 Sendungen, 4 leer, 0 mit Reset); 126 auf Platz mit vorher anderer Stufe, 73 erste Sendungen mit neu = 0; Fälle 137 (ir 45, leicht 15, maxit0 8, maxit1 8, maxit2 7, maxit31 7, neu 15, null 5, rausch20 8, rausch31 1, satt 15, sattw 3)
+Liste B: 502 Aufträge (478 Sendungen, 4 leer, 20 mit Reset); 102 auf Platz mit vorher anderer Stufe, 89 erste Sendungen mit neu = 0; Fälle 137 (ir 45, leicht 15, maxit0 8, maxit1 8, maxit2 7, maxit31 7, neu 15, null 5, rausch20 8, rausch31 1, satt 15, sattw 3)
+Verilator-Bau rc=0 (2 s)
+Lauf voll       OK: Sendungen 318/318 gleich (Bytes, Durchläufe, Merker), job_err 4/4, Reset 0/0; GP_DEC auftraege=322/322 fertig=318 err=4 rst=0 bytes=68385 protokoll=0 anforderungen=0 takte=17337237 busy=0 (11 s)
+Lauf gegendruck OK: Sendungen 318/318 gleich (Bytes, Durchläufe, Merker), job_err 4/4, Reset 0/0; GP_DEC auftraege=322/322 fertig=318 err=4 rst=0 bytes=68385 protokoll=0 anforderungen=0 takte=24367110 busy=0 (15 s)
+Lauf luecken    OK: Sendungen 478/478 gleich (Bytes, Durchläufe, Merker), job_err 4/4, Reset 20/20; GP_DEC auftraege=502/502 fertig=478 err=4 rst=20 bytes=100197 protokoll=0 anforderungen=0 takte=26132465 busy=0 (17 s)
+Lauf latenz4    OK: Sendungen 318/318 gleich (Bytes, Durchläufe, Merker), job_err 4/4, Reset 0/0; GP_DEC auftraege=322/322 fertig=318 err=4 rst=0 bytes=68385 protokoll=0 anforderungen=0 takte=17338191 busy=0 (11 s)
+Lauf latenz8    OK: Sendungen 318/318 gleich (Bytes, Durchläufe, Merker), job_err 4/4, Reset 0/0; GP_DEC auftraege=322/322 fertig=318 err=4 rst=0 bytes=68385 protokoll=0 anforderungen=0 takte=17437035 busy=0 (11 s)
+Modell: 134 Sendungen mit Merker 1 (ohne null/sattw/rausch), davon falsche Nutzlast: 0
+Takte Lauf voll: 318 von 318 Sendungen gleich der Formel T = 30 + c0 + 1 + E + T_Kern (mit Lückenzuschlag)
+Takte feste Latenz L = 4: gemessen − Formel (T = 30 + c0 + L + E + T_Kern) über 318 Sendungen: +0 (318×)
+Takte feste Latenz L = 8: gemessen − Formel (T = 30 + c0 + L + E + T_Kern) über 318 Sendungen: +129 (104×), +259 (75×), +389 (57×), +519 (82×)
+   grösste Takte: Stufe 14 rv 3 Fall rausch31 Sendung 3 max_it 31 Durchläufe 31: 346832 = 87.0 % von 398438
+   grösste Takte: Stufe 14 rv 1 Fall rausch31 Sendung 4 max_it 31 Durchläufe 31: 346802 = 87.0 % von 398438
+   grösste Takte: Stufe 14 rv 2 Fall rausch31 Sendung 2 max_it 31 Durchläufe 31: 339896 = 85.3 % von 398438
+   grösste Takte: Stufe 14 rv 3 Fall rausch20 Sendung 3 max_it 20 Durchläufe 20: 229440 = 57.6 % von 398438
+   grösste Takte: Stufe 14 rv 3 Fall rausch20 Sendung 4 max_it 20 Durchläufe 20: 229440 = 57.6 % von 398438
+   grösste Takte: Stufe 14 rv 1 Fall rausch20 Sendung 4 max_it 20 Durchläufe 20: 229410 = 57.6 % von 398438
+   grösste Takte: Stufe 13 rv 3 Fall rausch20 Sendung 3 max_it 20 Durchläufe 20: 228800 = 57.4 % von 398438
+   grösste Takte: Stufe 13 rv 3 Fall rausch20 Sendung 4 max_it 20 Durchläufe 20: 228800 = 57.4 % von 398438
+Befunde: 0

@@ -1,0 +1,448 @@
+# ng/tb/m1 – Generalprobe Funkversuch M1: zwei Kerne ng_core (BS, UE) mit der PS-Software fpga_ng/sw
+Lauf:       2026-11-28 04:52, 1107 s
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/m1 teil1 (danach teil2, teil3, teil4; jeder Schritt unter 600 s)
+Werkzeuge:  Verilator 5.020 2024-01-01 rev (Debian 5.020-1), Python 3.12.3, numpy 1.26.4
+Ergebnis:   NG_TB_RESULT m1 PASS checks=326 failed=0
+
+Läufe (128 Takte je Abtastwert, Kanal: Verzögerung 3 Abtastwerte je Richtung, ohne Rauschen – wenn nicht anders genannt):
+  m0      muster Stufe  0  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [142 s]
+  m2      muster Stufe  2  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [145 s]
+  m7      muster Stufe  7  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [146 s]
+  m10     muster Stufe 10  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [140 s]
+  m14     muster Stufe 14  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [143 s]
+  m2_390  muster Stufe  2  20 Unterrahmen  Takte=33997089  BS-Werte=87046  Schlitze=74   DLCTRL=11/11 Sync-Info=2/2 RA=2/2 [204 s]  (cps=390)
+  rausch  muster Stufe  2  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [138 s]  (snr=15.0, cfo_hz=300.0, delay=5.0, gain=0.5)
+  f_p100  muster Stufe  7  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [137 s]  (cfo_step_hz=100.0)
+  f_m100  muster Stufe  7  40 Unterrahmen  Takte=22290016  BS-Werte=174097 Schlitze=152  DLCTRL=31/31 Sync-Info=4/4 RA=4/4 [134 s]  (cfo_step_hz=-100.0, cfo_step_sym=4)
+  w1l0    muster Stufe  7   6 Unterrahmen  Takte=3350112   BS-Werte=26129  Schlitze=20   DLCTRL=? Sync-Info=? RA=? [20 s]  (ng_cfg=258)
+  w0l1    muster Stufe 10   6 Unterrahmen  Takte=3350112   BS-Werte=26129  Schlitze=20   DLCTRL=? Sync-Info=? RA=? [20 s]  (ng_cfg=514)
+  ul      ul     Stufe  2  56 Unterrahmen  Takte=31202912  BS-Werte=243729 Schlitze=-    DLCTRL=47/47 Sync-Info=6/6 RA=1/1 [186 s]
+  top14   muster Stufe 14  32 Unterrahmen  Takte=22290083  BS-Werte=139277 Schlitze=121  DLCTRL=23/23 Sync-Info=3/3 RA=3/3 [152 s]  (top=1, cps=160, rx_off=35)
+
+Sender (Läufe m0 … m14): Abtaststrom der BS am Kernausgang bitgleich zu ng/sim/rahmen_fest.py; Offline-Dekoder
+  ng/sim/m1_auswertung.py auf dem ungestörten Strom:
+  Stufe  0: 174097 Werte, 152 Schlitze gefunden und richtig, Störabstand der Formung (W1 + G33) 42.2 dB, Durchläufe 2.0; Sättigungen 0; Aufnahmen: 41 Schlitze in 6 Aufnahmen
+  Stufe  2: 174097 Werte, 152 Schlitze gefunden und richtig, Störabstand der Formung (W1 + G33) 41.6 dB, Durchläufe 2.0; Sättigungen 0; Aufnahmen: 41 Schlitze in 6 Aufnahmen
+  Stufe  7: 174097 Werte, 152 Schlitze gefunden und richtig, Störabstand der Formung (W1 + G33) 42.6 dB, Durchläufe 2.0; Sättigungen 0; Aufnahmen: 41 Schlitze in 6 Aufnahmen
+  Stufe 10: 174097 Werte, 152 Schlitze gefunden und richtig, Störabstand der Formung (W1 + G33) 43.4 dB, Durchläufe 2.0; Sättigungen 0; Aufnahmen: 41 Schlitze in 6 Aufnahmen
+  Stufe 14: 174097 Werte, 152 Schlitze gefunden und richtig, Störabstand der Formung (W1 + G33) 43.0 dB, Durchläufe 2.0; Sättigungen 1; Aufnahmen: 41 Schlitze in 6 Aufnahmen
+
+Offline-Dekoder mit Kanal (je Stufe 60 Stücke zu 8192 Abtastwerten mit zufälligem Beginn aus dem Sendestrom,
+  Es/N0 = Schwelle (ng/sim/ergebnis/schlitz_fest.txt Teil A, Festkomma ohne Vorwissen) + 3 dB, Ablage gleichverteilt
+  ±400 Hz, Pegel −18 … +1 dB gegen Nennpegel, Zeitversatz 0 … 1 Abtastwert, Gleichanteil 30 − 20j):
+  Stufe  0  Es/N0   2.65 dB: 387 Schlitze ganz enthalten, 388 gefunden und richtig, fehlt 0, falsch 0; gemessener Störabstand 2.9 dB, Durchläufe 3.1 (max 4), Ablage je Schlitz gegen Soll +8 Hz (Streuung 237 Hz)
+  Stufe  2  Es/N0   5.85 dB: 380 Schlitze ganz enthalten, 380 gefunden und richtig, fehlt 0, falsch 0; gemessener Störabstand 6.0 dB, Durchläufe 3.1 (max 4), Ablage je Schlitz gegen Soll -6 Hz (Streuung 147 Hz)
+  Stufe  7  Es/N0  14.38 dB: 384 Schlitze ganz enthalten, 386 gefunden und richtig, fehlt 0, falsch 0; gemessener Störabstand 14.6 dB, Durchläufe 3.1 (max 4), Ablage je Schlitz gegen Soll -5 Hz (Streuung 54 Hz)
+  Stufe 10  Es/N0  19.50 dB: 382 Schlitze ganz enthalten, 382 gefunden und richtig, fehlt 0, falsch 0; gemessener Störabstand 20.0 dB, Durchläufe 3.4 (max 5), Ablage je Schlitz gegen Soll -2 Hz (Streuung 28 Hz)
+  Stufe 14  Es/N0  26.53 dB: 387 Schlitze ganz enthalten, 388 gefunden und richtig, fehlt 0, falsch 0; gemessener Störabstand 26.4 dB, Durchläufe 3.8 (max 6), Ablage je Schlitz gegen Soll -4 Hz (Streuung 13 Hz)
+  Echte Aufnahmen (ng/funk/aufnahmen/flach_nennpegel.txt.gz, nur die Suche): 36 Aufnahmen mit Strom: 36 mit allen Lagen richtig, 258 Schlitze, kleinste Güte 0.61; 74 Aufnahmen ohne Strom (alter Betrieb): 0 Kandidaten, größte Güte 0.22 (Schwelle 0,25)
+
+Endgerät, alter Empfang (je Lauf: DLCTRL dekodiert/erwartet, Sync-Info, Rahmen seit der Synchronisation,
+  Symbole Typ 11/12 ohne Kanal, Frequenzwort nach dem Einschwingen min/max in Hz gegen den Sollwert):
+  m0      DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -1.1 … +0.3 Hz (Soll +0)
+  m2      DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -1.1 … +0.6 Hz (Soll +0)
+  m7      DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -1.1 … +0.3 Hz (Soll +0)
+  m10     DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -1.0 … +0.3 Hz (Soll +0)
+  m14     DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -1.0 … +0.3 Hz (Soll +0)
+  m2_390  DLCTRL 11/11, Sync-Info 2/2, 1.4 Rahmen, 602 NG-Symbole, 691 Symbole bitgleich zum Modell, Frequenzwort -0.9 … +0.2 Hz (Soll +0)
+  rausch  DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort +224.0 … +305.6 Hz (Soll +300)
+  f_p100  DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -0.2 … +100.2 Hz (Soll +0), Sprung +100 Hz: auf ±10 Hz nach 211 Symbolen
+  f_m100  DLCTRL 31/31, Sync-Info 4/4, 3.9 Rahmen, 1694 NG-Symbole, 1943 Symbole bitgleich zum Modell, Frequenzwort -101.0 … +0.2 Hz (Soll +0), Sprung -100 Hz: auf ±10 Hz nach 222 Symbolen
+  ul      DLCTRL 47/47, Sync-Info 6/6, 5.9 Rahmen, 2562 NG-Symbole, 2939 Symbole bitgleich zum Modell, Frequenzwort -1.0 … +0.2 Hz (Soll +0)
+  top14   DLCTRL 23/23, Sync-Info 3/3, 2.9 Rahmen, 1260 NG-Symbole, 1445 Symbole bitgleich zum Modell, Frequenzwort -0.3 … +0.1 Hz (Soll +0)
+
+S0-Suche gegen das neue Format (einbau_m1.md §7 Nr. 10; fpga/model/hnap_fxp/sync.py, Schwelle |P| > 22,4·E,
+  ein Rahmen = 34 816 Fensterlagen je Strom; Spalten: größtes |P|/(22,4·E) / Zahl der Detektionen):
+  m0   ohne Rauschen      NG_REF 0.872 / 0   NG_DATA 0.866 / 0   alte Symbole ohne S0 0.760 / 0   S0A/S0B 2.715 / 120
+  m14  ohne Rauschen      NG_REF 0.739 / 0   NG_DATA 0.739 / 0   alte Symbole ohne S0 0.760 / 0   S0A/S0B 2.715 / 120
+  m7   Rauschen 10 dB     NG_REF 0.835 / 0   NG_DATA 0.866 / 0   alte Symbole ohne S0 0.654 / 0   S0A/S0B 2.503 / 114
+  m2   Rauschen 3 dB      NG_REF 0.833 / 0   NG_DATA 0.784 / 0   alte Symbole ohne S0 0.611 / 0   S0A/S0B 1.956 / 109
+  m2   UE-Modell, 64 Lagen des SEEK-Rasters, Unterrahmen 0 … 16: Detektionen je Lage [2], Akquisitionen [2], erste Akquisition in Unterrahmen [8]
+  m14  UE-Modell, 64 Lagen des SEEK-Rasters, Unterrahmen 0 … 16: Detektionen je Lage [2], Akquisitionen [2], erste Akquisition in Unterrahmen [8]
+
+Nachführung der Frequenzablage (einbau_m1.md §7 Nr. 9; Modell des alten Empfangs, Sprung in Unterrahmen 18,
+  neue Synchronisation in Unterrahmen 24): DLCTRL richtig bis zur neuen Synchronisation / danach, Sync-Info,
+  Symbole bis das Frequenzwort auf ±10 Hz am neuen Wert bleibt, Restfehler am Ende des Rahmens:
+  Sprung am Anfang des Unterrahmens (Piloten in Symbol 0, 1, 3 folgen):
+    +25 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 82 Symbolen, Rest 1 Hz
+    -50 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 131 Symbolen, Rest 1 Hz
+    +50 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 146 Symbolen, Rest 2 Hz
+    +75 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 192 Symbolen, Rest 3 Hz
+   -100 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 195 Symbolen, Rest 3 Hz
+   +100 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 210 Symbolen, Rest 4 Hz
+   +110 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 225 Symbolen, Rest 5 Hz
+   -117 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 210 Symbolen, Rest 4 Hz
+   +117 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 225 Symbolen, Rest 5 Hz
+   -125 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 225 Symbolen, Rest 4 Hz
+   +125 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 240 Symbolen, Rest 5 Hz
+   +135 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 256 Symbolen, Rest 5 Hz
+   -150 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 256 Symbolen, Rest 5 Hz
+   +150 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach 256 Symbolen, Rest 6 Hz
+   +200 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 182 Hz
+   -250 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 182 Hz
+   +250 Hz: DLCTRL 6/6, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 184 Hz
+  Sprung hinter dem Pilotsymbol 3 (15 Symbole bis zum nächsten Piloten):
+    +25 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 108 Symbolen, Rest 2 Hz
+    -50 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 157 Symbolen, Rest 2 Hz
+    +50 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 172 Symbolen, Rest 3 Hz
+    +75 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 206 Symbolen, Rest 4 Hz
+   -100 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 221 Symbolen, Rest 4 Hz
+   +100 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 236 Symbolen, Rest 5 Hz
+   +110 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 252 Symbolen, Rest 6 Hz
+   -117 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 252 Symbolen, Rest 5 Hz
+   +117 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 252 Symbolen, Rest 6 Hz
+   -125 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 252 Symbolen, Rest 5 Hz
+   +125 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach 253 Symbolen, Rest 6 Hz
+   +135 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 181 Hz
+   -150 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 180 Hz
+   +150 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 182 Hz
+   +200 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 184 Hz
+   -250 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 185 Hz
+   +250 Hz: DLCTRL 5/5, danach 15/15, Sync-Info 2/2, eingeschwungen nach - Symbolen, Rest 186 Hz
+
+Mit Plattformrand (Lauf top14: zwei ng_top, Ratenwandler x8 / :8, Async-FIFOs, l_clk 20 MHz, Stufe 14):
+  Kern antwortet (10, 10) Takte nach ant_stb (Vertrag < 16); rach_timing [6] bei Verzögerung 3 mit RX_OFFSET_SMP = UL_OFFSET_SMP = 35
+  -> Laufzeit Kernausgang BS -> Kerneingang (LAT_LOOP) = 35 Abtastwerte (18 Ratenwandler + 17 Sendetiefpass);
+  Offline-Dekoder: 121 Schlitze im Sendestrom, Empfangsstrom des UE hinter beiden Ratenwandlern: Störabstand 41.5 dB, Aufnahmen 21 Schlitze
+
+Basisstation als Empfänger (Lauf ul): ULCTRL gesendet/dekodiert 5/5, UL-Schlitze des UE 61 (offline dekodiert 61, Prüfsumme 61),
+  RA gesendet/erkannt 1/1, UL-Symbole Typ 11/12 an der BS 3038 ohne Auftrag; DL-Schlitze der MAC offline 46 mit Daten, Prüfsumme 46, 168 leere erkannt
+
+Mutanten:
+  M1 ng_core: win_en aus NG_CFG[9] statt [8]                                erkannt  1 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga
+  M2 ng_core: lp_en aus NG_CFG[8] statt [9]                                 erkannt  2 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga; m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-
+  M3 ng_core: FEATURES ohne Bit 5 (NG)                                      erkannt  6 von 7 Prüfpunkten schlagen fehl: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), S; Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit
+  M4 ng_core: Tabellenadresse von ng_ldpc_rom Port a verfälscht             erkannt  2 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga; m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-
+  M5 ng_axil_regs: TX_DESC mit der alten Maske (Stufenbit 0 und rv fehlen)  erkannt  3 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga; Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell
+  M6 ng_core: Symboltafel-Vorgabe symtab_v1 (alte Tafel im ROM)             erkannt  1 von 12 Prüfpunkten schlagen fehl: Symboltafel der PL nach Reset = Tafel der Software (symtab_n
+  M7 ng_core: gelatchte Zuweisungen mit vertauschter Parität an die Empfangskette (ULCTRL-Nutzer falsch) erkannt  6 von 26 Prüfpunkten schlagen fehl: Lauf ul: Anmeldung gesetzt, UE sendet ULCTRL (einen je Rahme; Lauf ul: BS dekodiert jeden ULCTRL des UE (Prüfsumme richtig
+
+Prüfpunkte:
+  K1   lint ng_top mit Untermodulen (verilator -Wall)                                                                         OK   rc=0, 0 Zeilen
+  K1   lint ng_top mit HNAP_DBG = 0 (FEATURES 0x23)                                                                           OK   rc=0, 0 Zeilen
+  K1   lint Prüfstandshülle tb_m1 (zwei ng_core, hierarchische Abgriffe)                                                      OK   rc=0, 0 Zeilen
+  K1   Bau: Verilator-Modell tb_m1, Rahmen, PS-Software fpga_ng/sw mit HNAP-MAC                                               OK   rc=0, 29 s
+  K1   Bau mit zwei ng_top (Kern + Ratenwandler, Async-FIFOs, l_clk-Logik)                                                    OK   rc=0, 25 s
+  K2   m0: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)     OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   m0: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   m0: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                               OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   m0: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                       OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   m0: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                  OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   m0: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                    OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   m0: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                       OK   174097 Werte, 0 abweichend
+  K3   m0: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                            OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   m0: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                         OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   m0: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                            OK   Pulse 0, Modell {}
+  K3   m0: jeder Scheduler-Lauf der Software endet mit COMMIT                                                                 OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   m0: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                        OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   m0: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                               OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 42.2 dB, Ablage Mittel -4 Hz, Durchläufe Mittel 2.0
+  K4   m0: Aufnahmen mit hnap_iqcap (RXRING, Textformat von iqcap): Inhalt = Empfangsstrom am Kern                            OK   6 Aufnahmen, 6 bitgleich zum Kernstrom
+  K4   m0: m1_auswertung auf den Aufnahmen: jeder ganz enthaltene Schlitz richtig, kein falscher                              OK   41 Schlitze in 6 Aufnahmen gefunden, 41 soll, abgeschnitten 3
+  K5   m0: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                                OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   m0: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                                  OK   4 von 4
+  K5   m0: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                        OK   31 von 31, Prüfsumme falsch 0
+  K5   m0: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   m0: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                              OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   m0: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag    OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   m0: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                            OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   m0: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K6   m0: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                               OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   m0: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                           OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   m0: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                             OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   m2: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)     OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   m2: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   m2: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                               OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   m2: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                       OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   m2: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                  OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   m2: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                    OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   m2: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                       OK   174097 Werte, 0 abweichend
+  K3   m2: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                            OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   m2: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                         OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   m2: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                            OK   Pulse 0, Modell {}
+  K3   m2: jeder Scheduler-Lauf der Software endet mit COMMIT                                                                 OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   m2: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                        OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   m2: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                               OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 41.6 dB, Ablage Mittel -4 Hz, Durchläufe Mittel 2.0
+  K4   m2: Aufnahmen mit hnap_iqcap (RXRING, Textformat von iqcap): Inhalt = Empfangsstrom am Kern                            OK   6 Aufnahmen, 6 bitgleich zum Kernstrom
+  K4   m2: m1_auswertung auf den Aufnahmen: jeder ganz enthaltene Schlitz richtig, kein falscher                              OK   41 Schlitze in 6 Aufnahmen gefunden, 41 soll, abgeschnitten 3
+  K5   m2: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                                OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   m2: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                                  OK   4 von 4
+  K5   m2: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                        OK   31 von 31, Prüfsumme falsch 0
+  K5   m2: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   m2: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                              OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   m2: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag    OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   m2: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                            OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   m2: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K6   m2: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                               OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   m2: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                           OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   m2: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                             OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   m7: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)     OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   m7: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   m7: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                               OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   m7: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                       OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   m7: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                  OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   m7: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                    OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   m7: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                       OK   174097 Werte, 0 abweichend
+  K3   m7: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                            OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   m7: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                         OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   m7: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                            OK   Pulse 0, Modell {}
+  K3   m7: jeder Scheduler-Lauf der Software endet mit COMMIT                                                                 OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   m7: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                        OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   m7: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                               OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 42.6 dB, Ablage Mittel -3 Hz, Durchläufe Mittel 2.0
+  K4   m7: Aufnahmen mit hnap_iqcap (RXRING, Textformat von iqcap): Inhalt = Empfangsstrom am Kern                            OK   6 Aufnahmen, 6 bitgleich zum Kernstrom
+  K4   m7: m1_auswertung auf den Aufnahmen: jeder ganz enthaltene Schlitz richtig, kein falscher                              OK   41 Schlitze in 6 Aufnahmen gefunden, 41 soll, abgeschnitten 3
+  K5   m7: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                                OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   m7: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                                  OK   4 von 4
+  K5   m7: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                        OK   31 von 31, Prüfsumme falsch 0
+  K5   m7: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   m7: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                              OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   m7: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag    OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   m7: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                            OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   m7: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K6   m7: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                               OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   m7: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                           OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   m7: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                             OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   m10: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)    OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   m10: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   m10: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                              OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   m10: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                      OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   m10: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                 OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   m10: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                   OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   m10: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                      OK   174097 Werte, 0 abweichend
+  K3   m10: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                           OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   m10: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                        OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   m10: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                           OK   Pulse 0, Modell {}
+  K3   m10: jeder Scheduler-Lauf der Software endet mit COMMIT                                                                OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   m10: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                       OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   m10: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                              OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 43.4 dB, Ablage Mittel -3 Hz, Durchläufe Mittel 2.0
+  K4   m10: Aufnahmen mit hnap_iqcap (RXRING, Textformat von iqcap): Inhalt = Empfangsstrom am Kern                           OK   6 Aufnahmen, 6 bitgleich zum Kernstrom
+  K4   m10: m1_auswertung auf den Aufnahmen: jeder ganz enthaltene Schlitz richtig, kein falscher                             OK   41 Schlitze in 6 Aufnahmen gefunden, 41 soll, abgeschnitten 3
+  K5   m10: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                               OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   m10: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                                 OK   4 von 4
+  K5   m10: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                       OK   31 von 31, Prüfsumme falsch 0
+  K5   m10: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   m10: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                             OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   m10: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag   OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   m10: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                           OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   m10: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K6   m10: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                              OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   m10: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                          OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   m10: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                            OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   m14: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)    OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   m14: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   m14: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                              OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   m14: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                      OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   m14: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                 OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   m14: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                   OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   m14: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                      OK   174097 Werte, 0 abweichend
+  K3   m14: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                           OK   ist 1, CNT_TX_SAT 1, soll 1
+  K3   m14: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                        OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   m14: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                           OK   Pulse 0, Modell {}
+  K3   m14: jeder Scheduler-Lauf der Software endet mit COMMIT                                                                OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   m14: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                       OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   m14: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                              OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 43.1 dB, Ablage Mittel -3 Hz, Durchläufe Mittel 2.0
+  K4   m14: Aufnahmen mit hnap_iqcap (RXRING, Textformat von iqcap): Inhalt = Empfangsstrom am Kern                           OK   6 Aufnahmen, 6 bitgleich zum Kernstrom
+  K4   m14: m1_auswertung auf den Aufnahmen: jeder ganz enthaltene Schlitz richtig, kein falscher                             OK   41 Schlitze in 6 Aufnahmen gefunden, 41 soll, abgeschnitten 3
+  K5   m14: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                               OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   m14: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                                 OK   4 von 4
+  K5   m14: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                       OK   31 von 31, Prüfsumme falsch 0
+  K5   m14: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   m14: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                             OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   m14: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag   OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   m14: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                           OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   m14: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K6   m14: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                              OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   m14: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                          OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   m14: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                            OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   m2_390: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden) OK   stop=ende, Takte=33997089, 0 Zeilen Ausgabe
+  K2   m2_390: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   m2_390: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                           OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   m2_390: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                   OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   m2_390: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                              OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   m2_390: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   m2_390: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                   OK   87046 Werte, 0 abweichend
+  K3   m2_390: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                        OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   m2_390: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                     OK   96 ist, 101 soll (letzter Unterrahmen angeschnitten)
+  K3   m2_390: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                        OK   Pulse 0, Modell {}
+  K3   m2_390: jeder Scheduler-Lauf der Software endet mit COMMIT                                                             OK   20 Läufe, 20 COMMIT, 78 Muster-Schlitze
+  K4   m2_390: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                    OK   74 gefunden, 74 richtig, 74 soll; verworfen 0, abgeschnitten 0
+  K4   m2_390: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                           OK   74 gefunden, 74 richtig, 74 soll; Versatz 3 Abtastwerte; Störabstand Mittel 41.5 dB, Ablage Mittel -4 Hz, Durchläufe Mittel 2.0
+  K5   m2_390: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                            OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 2 Akquisitionen, 2 Sync-Blöcke
+  K5   m2_390: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                              OK   2 von 2
+  K5   m2_390: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                    OK   11 von 11, Prüfsumme falsch 0
+  K5   m2_390: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 2, über 1.4 Rahmen
+  K5   m2_390: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                          OK   2 Detektionen, 2 Akquisitionen, 620 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   m2_390: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag OK   602 Symbole Typ 11/12, Backend-Aufträge 13 (Typen [2, 3]) = Pakete 0xA5 13
+  K5   m2_390: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                        OK   letzter DLCTRL 1637489 Takte vor dem Ende, letztes Symbol 18288 Takte
+  K5   m2_390: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 10/10, Symbole 691/691, Kanäle 13/13, SEEK 620/620
+  K6   m2_390: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                           OK   1078 Symbole Typ 11/12, Aufträge darin 0
+  K6   m2_390: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                       OK   2 Bursts gesendet, 2 erkannt, 2 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   m2_390: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                         OK   bind=1 rebind=1, Pakete an der BS 2
+  K2   rausch: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden) OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   rausch: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   rausch: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                           OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   rausch: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                   OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   rausch: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                              OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   rausch: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   rausch: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                   OK   174097 Werte, 0 abweichend
+  K3   rausch: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                        OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   rausch: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                     OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   rausch: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                        OK   Pulse 0, Modell {}
+  K3   rausch: jeder Scheduler-Lauf der Software endet mit COMMIT                                                             OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   rausch: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                    OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   rausch: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                           OK   152 gefunden, 152 richtig, 152 soll; Versatz 5 Abtastwerte; Störabstand Mittel 16.7 dB, Ablage Mittel +296 Hz, Durchläufe Mittel 2.0
+  K5   rausch: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                            OK   erste Akquisition bei Empfangsindex 39053 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   rausch: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                              OK   4 von 4
+  K5   rausch: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                    OK   31 von 31, Prüfsumme falsch 0
+  K5   rausch: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   rausch: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                          OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   rausch: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   rausch: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                        OK   letzter DLCTRL 535520 Takte vor dem Ende, letztes Symbol 5169 Takte
+  K5   rausch: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K6   rausch: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                           OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   rausch: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                       OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [10] (soll 10)
+  K6   rausch: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                         OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   f_p100: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden) OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   f_p100: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   f_p100: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                           OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   f_p100: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                   OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   f_p100: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                              OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   f_p100: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   f_p100: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                   OK   174097 Werte, 0 abweichend
+  K3   f_p100: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                        OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   f_p100: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                     OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   f_p100: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                        OK   Pulse 0, Modell {}
+  K3   f_p100: jeder Scheduler-Lauf der Software endet mit COMMIT                                                             OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   f_p100: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                    OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   f_p100: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                           OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 42.6 dB, Ablage Mittel +53 Hz, Durchläufe Mittel 2.0
+  K5   f_p100: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                            OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   f_p100: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                              OK   4 von 4
+  K5   f_p100: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                    OK   31 von 31, Prüfsumme falsch 0
+  K5   f_p100: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   f_p100: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                          OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   f_p100: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   f_p100: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                        OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   f_p100: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K5   f_p100: Sprung der Frequenzablage um +100 Hz: DLCTRL weiter in jedem Unterrahmen, Regler folgt                         OK   auf ±10 Hz nach 211 Symbolen, größter Fehler nach dem Sprung 100 Hz, DLCTRL danach 22 ohne Fehler
+  K6   f_p100: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                           OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   f_p100: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                       OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   f_p100: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                         OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   f_m100: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden) OK   stop=ende, Takte=22290016, 0 Zeilen Ausgabe
+  K2   f_m100: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   f_m100: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                           OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   f_m100: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                   OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   f_m100: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                              OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   f_m100: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   f_m100: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                   OK   174097 Werte, 0 abweichend
+  K3   f_m100: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                        OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   f_m100: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                     OK   196 ist, 201 soll (letzter Unterrahmen angeschnitten)
+  K3   f_m100: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                        OK   Pulse 0, Modell {}
+  K3   f_m100: jeder Scheduler-Lauf der Software endet mit COMMIT                                                             OK   40 Läufe, 40 COMMIT, 155 Muster-Schlitze
+  K4   f_m100: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                    OK   152 gefunden, 152 richtig, 152 soll; verworfen 0, abgeschnitten 0
+  K4   f_m100: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                           OK   152 gefunden, 152 richtig, 152 soll; Versatz 3 Abtastwerte; Störabstand Mittel 42.7 dB, Ablage Mittel -60 Hz, Durchläufe Mittel 2.0
+  K5   f_m100: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                            OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 4 Akquisitionen, 4 Sync-Blöcke
+  K5   f_m100: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                              OK   4 von 4
+  K5   f_m100: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                    OK   31 von 31, Prüfsumme falsch 0
+  K5   f_m100: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 4, über 3.9 Rahmen
+  K5   f_m100: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                          OK   4 Detektionen, 4 Akquisitionen, 646 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   f_m100: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag OK   1694 Symbole Typ 11/12, Backend-Aufträge 35 (Typen [2, 3]) = Pakete 0xA5 35
+  K5   f_m100: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                        OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   f_m100: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 20/20, Symbole 1943/1943, Kanäle 35/35, SEEK 646/646
+  K5   f_m100: Sprung der Frequenzablage um -100 Hz: DLCTRL weiter in jedem Unterrahmen, Regler folgt                         OK   auf ±10 Hz nach 222 Symbolen, größter Fehler nach dem Sprung 100 Hz, DLCTRL danach 21 ohne Fehler
+  K6   f_m100: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                           OK   2170 Symbole Typ 11/12, Aufträge darin 0
+  K6   f_m100: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                       OK   4 Bursts gesendet, 4 erkannt, 4 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   f_m100: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                         OK   bind=1 rebind=3, Pakete an der BS 4
+  K2   w1l0: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)   OK   stop=ende, Takte=3350112, 0 Zeilen Ausgabe
+  K2   w1l0: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['102', '102']
+  K2   w1l0: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                             OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   w1l0: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                     OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   w1l0: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   w1l0: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                  OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   w1l0: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                     OK   26129 Werte, 0 abweichend
+  K3   w1l0: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                          OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   w1l0: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                       OK   26 ist, 31 soll (letzter Unterrahmen angeschnitten)
+  K3   w1l0: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                          OK   Pulse 0, Modell {}
+  K3   w1l0: jeder Scheduler-Lauf der Software endet mit COMMIT                                                               OK   6 Läufe, 6 COMMIT, 24 Muster-Schlitze
+  K4   w1l0: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                      OK   20 gefunden, 20 richtig, 20 soll; verworfen 0, abgeschnitten 0
+  K2   w0l1: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)   OK   stop=ende, Takte=3350112, 0 Zeilen Ausgabe
+  K2   w0l1: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['202', '202']
+  K2   w0l1: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                             OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   w0l1: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                     OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   w0l1: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                                OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   w0l1: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                  OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   w0l1: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                     OK   26129 Werte, 0 abweichend
+  K3   w0l1: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                          OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   w0l1: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                       OK   26 ist, 31 soll (letzter Unterrahmen angeschnitten)
+  K3   w0l1: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                          OK   Pulse 0, Modell {}
+  K3   w0l1: jeder Scheduler-Lauf der Software endet mit COMMIT                                                               OK   6 Läufe, 6 COMMIT, 24 Muster-Schlitze
+  K4   w0l1: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                      OK   20 gefunden, 20 richtig, 20 soll; verworfen 0, abgeschnitten 0
+  K2   ul: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)     OK   stop=ende, Takte=31202912, 2 Zeilen Ausgabe
+  K2   ul: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   ul: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                               OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   ul: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                       OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   ul: BS: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                              OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], skip BS/UE ['0', '0']
+  K3   ul: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                    OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   ul: Sendepositionen der BS lückenlos ab 0                                                                              OK   243729 Werte
+  K5   ul: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                                OK   erste Akquisition bei Empfangsindex 39051 (BS-Unterrahmen 8), 6 Akquisitionen, 6 Sync-Blöcke
+  K5   ul: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                                  OK   6 von 6
+  K5   ul: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                        OK   47 von 47, Prüfsumme falsch 0
+  K5   ul: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 6, über 5.9 Rahmen
+  K5   ul: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                              OK   6 Detektionen, 6 Akquisitionen, 672 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   ul: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag    OK   2562 Symbole Typ 11/12, Backend-Aufträge 53 (Typen [2, 3]) = Pakete 0xA5 53
+  K5   ul: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                            OK   letzter DLCTRL 535776 Takte vor dem Ende, letztes Symbol 5425 Takte
+  K5   ul: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 30/30, Symbole 2939/2939, Kanäle 53/53, SEEK 672/672
+  K6   ul: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                               OK   3038 Symbole Typ 11/12, Aufträge darin 0
+  K6   ul: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung                           OK   1 Bursts gesendet, 1 erkannt, 1 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   ul: Lauf ul: Anmeldung gesetzt, UE sendet ULCTRL (einen je Rahmen) und UL-Schlitze (NG, Stufe 2)                       OK   ULCTRL gesendet 5 in 5 Rahmen seit der Anmeldung, UL-Schlitze gesendet 61, Stufen [2]
+  K6   ul: Lauf ul: BS dekodiert jeden ULCTRL des UE (Prüfsumme richtig)                                                      OK   5 gesendet, 5 empfangen, Prüfsumme falsch 0
+  K6   ul: Lauf ul: die Software trägt die Stufe in die neuen Felder ein (USERTAB[2] = 0x25, UE_ID = 0x212)                   OK   USERTAB[2] = ['25'], UE_ID = 212
+  K6   ul: Lauf ul: an der BS aus dem alten Pfad nur ULCTRL- und RA-Pakete (Backend-Aufträge nur Typ 5/6), aus dem NG-Zweig nur 0xA6 Typ 4 des Nutzers 2 in Stufe 2 (65 Byte) OK   Pakete 0xA5 6, 0xA6 60, andere 0, Backend-Typen [5, 6]
+  K6   ul: Lauf ul (M2): die BS empfängt jeden UL-Schlitz des UE (Zahl der Pakete 0xA6 = gesendete Schlitze, höchstens der letzte fehlt), Prüfsumme richtig, Zeitlage tau = 0 OK   61 gesendet, 60 empfangen, 60 mit richtiger Prüfsumme, tau [0]
+  K6   ul: Lauf ul (M2): das UE empfängt die DL-Schlitze der MAC (0xA6 Typ 0 des Nutzers 2 und Typ 1 Broadcast, Stufe 2), Prüfsumme richtig OK   46 DL-Schlitze kodiert, 46 Pakete 0xA6 am UE (Typen [0, 1])
+  K6   ul: Lauf ul: MAC der BS zählt die ULCTRL-Kanäle und (M2) die UL-Datenkanäle des Nutzers, kein Fehlempfang              OK   chan_rx_succ 65 (ULCTRL 5 + UL-Daten 60), chan_rx_fail 0
+  K6   ul: Lauf ul: m1_auswertung dekodiert die UL-Schlitze des UE aus seinem Sendestrom (Prüfsumme der MAC)                  OK   61 Schlitze gefunden, 61 mit richtiger Prüfsumme, 61 Coder-Aufträge
+  K6   ul: Lauf ul: m1_auswertung dekodiert die DL-Schlitze der MAC aus dem Sendestrom der BS                                 OK   46 Schlitze mit Daten gefunden, 46 mit richtiger Prüfsumme, 46 Coder-Aufträge; 168 leere Schlitze (nur Referenzsymbol und Piloten) erkannt
+  K2   top14: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), Simulation ohne Meldung (alle ROM-Dateien gefunden)  OK   stop=ende, Takte=22290083, 0 Zeilen Ausgabe
+  K2   top14: Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit 6 TRACE = 0), VERSION 0x00020000, NG_CFG zurückgelesen OK   rc={0: 0, 1: 0} FEATURES=['3f', '3f'] VERSION=['00020000', '00020000'] NG_CFG=['302', '302']
+  K2   top14: Symboltafel der PL nach Reset = Tafel der Software (symtab_ng1), am Ende unverändert                            OK   vorher {0: '0', 1: '0'}, nachher {0: '0', 1: '0'}
+  K2   top14: kein Budget-, FIFO-, Ring-, AXI-Fehler, Zeitbasis nie verloren (beide Kerne)                                    OK   err_in[7:2] ohne tx_sat {0: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}, 1: {2: 0, 3: 0, 5: 0, 6: 0, 7: 0}}, rxq_ovf ['0', '0'], slverr ['0', '0']
+  K2   top14: CNT_LATE = CNT_COMMIT_DROP = 0, kein ausgelassener Scheduler-Lauf                                               OK   CNT_LATE [0, 0], CNT_COMMIT_DROP [0, 0], BS skip 0, UE skip 0
+  K3   top14: Kern antwortet 10 Takte nach ant_stb (Vertrag von ng_top: < 16)                                                 OK   BS (10, 10), UE (10, 10) (min, max)
+  K3   top14: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausgang = rahmen_fest                                    OK   139277 Werte, 0 abweichend
+  K3   top14: Sättigungen (tx_sat von ng_tx_top, CNT_TX_SAT) = Modell                                                         OK   ist 0, CNT_TX_SAT 0, soll 0
+  K3   top14: Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell                                                      OK   156 ist, 161 soll (letzter Unterrahmen angeschnitten)
+  K3   top14: kein err_vec (ng_tx_ctl, ng_mapper, ng_txlp), Modell sagt keinen voraus                                         OK   Pulse 0, Modell {}
+  K3   top14: jeder Scheduler-Lauf der Software endet mit COMMIT                                                              OK   32 Läufe, 32 COMMIT, 124 Muster-Schlitze
+  K4   top14: m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-Lage, Prüfsumme, Muster, Zähler                     OK   121 gefunden, 121 richtig, 121 soll; verworfen 0, abgeschnitten 0
+  K4   top14: m1_auswertung auf dem Empfangsstrom des UE (hinter dem Kanal): alle Schlitze richtig                            OK   121 gefunden, 121 richtig, 121 soll; Versatz 21 Abtastwerte; Störabstand Mittel 41.5 dB, Ablage Mittel -3 Hz, Durchläufe Mittel 2.0
+  K4   top14: Aufnahmen mit hnap_iqcap (RXRING, Textformat von iqcap): Inhalt = Empfangsstrom am Kern                         OK   3 Aufnahmen, 3 bitgleich zum Kernstrom
+  K4   top14: m1_auswertung auf den Aufnahmen: jeder ganz enthaltene Schlitz richtig, kein falscher                           OK   21 Schlitze in 3 Aufnahmen gefunden, 21 soll, abgeschnitten 1
+  K5   top14: UE synchronisiert am ersten Sync-Block der BS (Unterrahmen 8), einmal je Rahmen neu                             OK   erste Akquisition bei Empfangsindex 39069 (BS-Unterrahmen 8), 3 Akquisitionen, 3 Sync-Blöcke
+  K5   top14: Sync-Info in jedem Rahmen dekodiert (Prüfsumme, Inhalt 0x80 0x80)                                               OK   3 von 3
+  K5   top14: DLCTRL in jedem Unterrahmen nach der Synchronisation dekodiert (Folge lückenlos, Prüfsumme)                     OK   23 von 23, Prüfsumme falsch 0
+  K5   top14: stabil: kein Sync-Verlust, kein abgebrochener S1-Versuch (16 Fehlversuche), Zeitbasis ohne großen Sprung nach der ersten Epoche OK   Sync-Verlust 0, S1-Reset 0, Epochenbefehle 3, über 2.9 Rahmen
+  K5   top14: S0-Suche: jede Detektion liegt auf S0A/S0B, keine auf einem NG-Symbol                                           OK   3 Detektionen, 3 Akquisitionen, 633 SEEK-Auswertungen ohne Detektion, falsch []
+  K5   top14: UE: Symbole Typ 11/12 laufen im alten Pfad wie LEER durch Lader und Entzerrer (pilot = 0), kein Backend-Auftrag OK   1260 Symbole Typ 11/12, Backend-Aufträge 26 (Typen [2, 3]) = Pakete 0xA5 26
+  K5   top14: UE hängt nicht: letzter DLCTRL im letzten Unterrahmen, Symbole bis zum Ende verarbeitet                         OK   letzter DLCTRL 667200 Takte vor dem Ende, letztes Symbol 4113 Takte
+  K5   top14: UE bitgleich zum Modell (fpga/model/hnap_fxp mit symtab_ng1): Sync-Ereignisse, Frequenzwort nach jedem Symbol, dekodierte Bytes OK   Sync-Ereignisse 16/16, Symbole 1445/1445, Kanäle 26/26, SEEK 633/633
+  K6   top14: BS: UL-Symbole Typ 11/12 ohne Lader-, Entzerrer- und Backend-Auftrag                                            OK   1736 Symbole Typ 11/12, Aufträge darin 0
+  K6   top14: RA: jeder Burst des UE wird an der BS erkannt und dekodiert, rach_timing = 2·Verzögerung (mit RX_OFFSET_SMP = UL_OFFSET_SMP = 35 über die Ratenwandler) OK   3 Bursts gesendet, 3 erkannt, 3 Pakete mit Prüfsumme, rach_timing [6] (soll 6)
+  K6   top14: BS im Prüfmusterbetrieb: Kontext des Nutzers aus dem RA gebunden, keine anderen Pakete                          OK   bind=1 rebind=2, Pakete an der BS 3
+  K3   m2 / m2_390: 128 und 390/391 Takte je Abtastwert liefern denselben Sendestrom                                          OK   87046 Werte verglichen
+  K7   Stufe 0 bei Es/N0 2.65 dB (Schwelle + 3 dB), Ablage ±400 Hz, Pegel −18 … +1 dB, Bruchteil-Zeitversatz, Gleichanteil: 60 Stücke zu 8192 Werten, jeder ganz enthaltene Schlitz richtig OK   387 soll, 388 gefunden, fehlt 0, zu viel 0, falsch dekodiert 0; Störabstand gemessen 2.9 dB, Durchläufe Mittel 3.1 (max 4), Ablage je Schlitz gegen den Sollwert: Mittel +8 Hz, Streuung 237 Hz
+  K7   Stufe 2 bei Es/N0 5.85 dB (Schwelle + 3 dB), Ablage ±400 Hz, Pegel −18 … +1 dB, Bruchteil-Zeitversatz, Gleichanteil: 60 Stücke zu 8192 Werten, jeder ganz enthaltene Schlitz richtig OK   380 soll, 380 gefunden, fehlt 0, zu viel 0, falsch dekodiert 0; Störabstand gemessen 6.0 dB, Durchläufe Mittel 3.1 (max 4), Ablage je Schlitz gegen den Sollwert: Mittel -6 Hz, Streuung 147 Hz
+  K7   Stufe 7 bei Es/N0 14.38 dB (Schwelle + 3 dB), Ablage ±400 Hz, Pegel −18 … +1 dB, Bruchteil-Zeitversatz, Gleichanteil: 60 Stücke zu 8192 Werten, jeder ganz enthaltene Schlitz richtig OK   384 soll, 386 gefunden, fehlt 0, zu viel 0, falsch dekodiert 0; Störabstand gemessen 14.6 dB, Durchläufe Mittel 3.1 (max 4), Ablage je Schlitz gegen den Sollwert: Mittel -5 Hz, Streuung 54 Hz
+  K7   Stufe 10 bei Es/N0 19.50 dB (Schwelle + 3 dB), Ablage ±400 Hz, Pegel −18 … +1 dB, Bruchteil-Zeitversatz, Gleichanteil: 60 Stücke zu 8192 Werten, jeder ganz enthaltene Schlitz richtig OK   382 soll, 382 gefunden, fehlt 0, zu viel 0, falsch dekodiert 0; Störabstand gemessen 20.0 dB, Durchläufe Mittel 3.4 (max 5), Ablage je Schlitz gegen den Sollwert: Mittel -2 Hz, Streuung 28 Hz
+  K7   Stufe 14 bei Es/N0 26.53 dB (Schwelle + 3 dB), Ablage ±400 Hz, Pegel −18 … +1 dB, Bruchteil-Zeitversatz, Gleichanteil: 60 Stücke zu 8192 Werten, jeder ganz enthaltene Schlitz richtig OK   387 soll, 388 gefunden, fehlt 0, zu viel 0, falsch dekodiert 0; Störabstand gemessen 26.4 dB, Durchläufe Mittel 3.8 (max 6), Ablage je Schlitz gegen den Sollwert: Mittel -4 Hz, Streuung 13 Hz
+  K7   echte Aufnahmen des Funkversuchs vom 2026-11-27 (flach_nennpegel, 110 Aufnahmen): Schlitzlagen = funkversuch.zykluslage, kein Kandidat ohne NG-Strom OK   36 Aufnahmen mit Strom: 36 mit allen Lagen richtig, 258 Schlitze, kleinste Güte 0.61; 74 Aufnahmen ohne Strom (alter Betrieb): 0 Kandidaten, größte Güte 0.22 (Schwelle 0,25)
+  K8   S0-Suche an jeder Abtaststelle eines Rahmens (4 Ströme, 139 264 Fenster): keine Detektion auf NG_REF, NG_DATA oder alten Symbolen außer S0 OK   Detektionen auf NG_REF 0, sonst 0, auf S0A/S0B je Strom >= 109; größtes |P|/(22,4·E): NG_REF 0.872, NG_DATA 0.866
+  K8   UE-Modell mit allen 64 Lagen des SEEK-Rasters: erste Akquisition im ersten Sync-Block, jede Detektion führt zur Akquisition OK   m2: Detektionen [2], Akquisitionen [2]; m14: Detektionen [2], Akquisitionen [2]
+  K8   Frequenzsprung bis ±100 Hz (Modell, beide Lagen des Sprungs): DLCTRL in jedem Unterrahmen, Regler schwingt ein         OK   +50 Hz/Symbol 0: 6/6, ein nach 146; +100 Hz/Symbol 0: 6/6, ein nach 210; -50 Hz/Symbol 0: 6/6, ein nach 131; -100 Hz/Symbol 0: 6/6, ein nach 195; +50 Hz/Symbol 4: 5/5, ein nach 172; +100 Hz/Symbol 4: 5/5, ein nach 236; -50 Hz/Symbol 4: 5/5, ein nach 157; -100 Hz/Symbol 4: 5/5, ein nach 221
+  K9   Mutant M1 (ng_core: win_en aus NG_CFG[9] statt [8]) erkannt                                                            OK   1 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga
+  K9   Mutant M2 (ng_core: lp_en aus NG_CFG[8] statt [9]) erkannt                                                             OK   2 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga; m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-
+  K9   Mutant M3 (ng_core: FEATURES ohne Bit 5 (NG)) erkannt                                                                  OK   6 von 7 Prüfpunkten schlagen fehl: Lauf beendet (stop = ende, beide Instanzen mit Abschluss), S; Software beider Seiten startet: FEATURES 0x3F (Bit 5 NG, Bit
+  K9   Mutant M4 (ng_core: Tabellenadresse von ng_ldpc_rom Port a verfälscht) erkannt                                         OK   2 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga; m1_auswertung auf dem Sendestrom: alle Schlitze an der Soll-
+  K9   Mutant M5 (ng_axil_regs: TX_DESC mit der alten Maske (Stufenbit 0 und rv fehlen)) erkannt                              OK   3 von 12 Prüfpunkten schlagen fehl: Sendepositionen lückenlos ab 0, Abtaststrom I/Q am Kernausga; Coder-Aufträge der BS (Art, Stufe) in Reihenfolge = Modell
+  K9   Mutant M6 (ng_core: Symboltafel-Vorgabe symtab_v1 (alte Tafel im ROM)) erkannt                                         OK   1 von 12 Prüfpunkten schlagen fehl: Symboltafel der PL nach Reset = Tafel der Software (symtab_n
+  K9   Mutant M7 (ng_core: gelatchte Zuweisungen mit vertauschter Parität an die Empfangskette (ULCTRL-Nutzer falsch)) erkannt OK   6 von 26 Prüfpunkten schlagen fehl: Lauf ul: Anmeldung gesetzt, UE sendet ULCTRL (einen je Rahme; Lauf ul: BS dekodiert jeden ULCTRL des UE (Prüfsumme richtig
+
+NG_TB_RESULT m1 PASS checks=326 failed=0

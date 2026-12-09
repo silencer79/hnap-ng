@@ -1,0 +1,18 @@
+tb_ldpc_enc  sauber: NG_TB_SIM PASS jobs=3/3 bits=7280/7280 bitfehler=0 lastfehle
+tb_ldpc_enc  ein Sendebit im Soll gekippt: NG_TB_SIM FAIL jobs=3/3 bits=7280/7280 bitfehler=1 lastfehler=0 protok -> erkannt
+Kern-Fälle: Stufe 0 Durchläufe 20 Merker 0; Stufe 12 Durchläufe 20 Merker 0
+tb_ldpc_dec_core sauber: NG_TB_SIM PASS bloecke=2/2 bytes=372 bytefehler=0 lastfehler=0 durchla
+tb_ldpc_dec_core Nutzbyte im Soll verändert: bytefehler=1 -> erkannt
+tb_ldpc_dec_core Durchläufe +1 im Soll verändert: durchlauffehler=26 -> erkannt
+tb_ldpc_dec_core Merker im Soll verändert: merkerfehler=346 -> erkannt
+tb_ldpc_dec_core Softwertspeicher nach Durchlauf 1, ein Wort im Soll verändert: speicherfehler=1 -> erkannt
+Decoder-Fälle: Stufe 0 rv 0 Durchläufe 20 Merker 0; Stufe 0 rv 2 Durchläufe 6 Merker 1; Stufe 12 rv 0 Durchläufe 20 Merker 0; Stufe 12 rv 3 Durchläufe 6 Merker 1
+tb_ldpc_dec sauber: NG_TB_SIM PASS auftraege=4/4 bytes=744 bytefehler=0 lastfehler=0 durch
+tb_ldpc_dec Nutzbyte im Soll verändert: bytefehler=1 -> erkannt
+tb_ldpc_dec Durchläufe +1 im Soll verändert: durchlauffehler=346 -> erkannt
+tb_ldpc_dec Merker im Soll verändert: merkerfehler=346 -> erkannt
+tb_ldpc_dec Softwertspeicher nach Durchlauf 1 im Soll verändert: speicherfehler=1 -> erkannt
+tb_ldpc_dec Startinhalt (letzter geladener Wert) im Soll verändert: speicherfehler=1 -> erkannt
+tb_ldpc_dec Pufferinhalt einer abgedeckten Position im Soll verändert: pufferfehler=1 -> erkannt
+tb_ldpc_dec Zeilenmaske Bit 6 im Soll verändert: maskenfehler=1 -> erkannt
+Befunde: 0

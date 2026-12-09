@@ -1,0 +1,41 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Fri Nov 27 10:19:56 2026
+| Host         : SDR running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_utilization -hierarchical -file /home/kevin/claude-ralph/hnap/ng/tb/gp_schlitz/synth/rx/synth_util_hier.rpt
+| Design       : ng_rx_slot
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+|    Instance    |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+| ng_rx_slot     |           (top) |       9707 |       9038 |     616 |   53 | 6753 |      6 |      2 |         17 |
+|   (ng_rx_slot) |           (top) |        205 |        205 |       0 |    0 |  342 |      0 |      0 |          0 |
+|   u_cor        |     hnap_cordic |        755 |        755 |       0 |    0 |  236 |      0 |      0 |          1 |
+|   u_div        |       hnap_divu |        106 |        106 |       0 |    0 |  111 |      0 |      0 |          0 |
+|   u_dm         |     ng_demap_ml |        716 |        699 |       0 |   17 |  515 |      0 |      0 |          6 |
+|   u_eq         |           ng_eq |       3095 |       2865 |     220 |   10 | 2234 |      1 |      0 |          2 |
+|   u_fft        |      hnap_fft64 |        358 |        345 |       0 |   13 |  288 |      1 |      0 |          2 |
+|   u_ld         |    hnap_rx_load |        638 |        594 |      44 |    0 |  510 |      0 |      1 |          2 |
+|     (u_ld)     |    hnap_rx_load |        430 |        386 |      44 |    0 |  390 |      0 |      0 |          1 |
+|     u_nco      |        hnap_nco |        208 |        208 |       0 |    0 |  120 |      0 |      1 |          1 |
+|   u_rb         | hnap_rx_ringbuf |        117 |        117 |       0 |    0 |   32 |      0 |      1 |          0 |
+|   u_ref        |      ng_ref_est |       2771 |       2606 |     160 |    5 | 2082 |      0 |      0 |          2 |
+|   u_sb         |      ng_softbuf |         42 |         42 |       0 |    0 |   73 |      3 |      0 |          0 |
+|   u_wien       |       ng_wiener |        904 |        704 |     192 |    8 |  330 |      1 |      0 |          2 |
++----------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+
+

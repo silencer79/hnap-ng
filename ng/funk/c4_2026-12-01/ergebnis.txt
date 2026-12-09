@@ -1,0 +1,427 @@
+# Luftprobe 12 (2026-12-01, 15:50 – 16:28): Duplexfilter an der BS, UL 432,1 MHz, Stand C4h
+
+Aufbau: BS (.156) an Kevins Duplex-Bandpass (High-Zweig TX 437,0–442,8 MHz, Low-Zweig RX 428,1–433,8 MHz, Kurven vom
+R&S ZPH), UE (.36) ohne Filter. DL 439,7 MHz, UL 432,1 MHz (Kevin: Ablage -7,6 MHz). Stand C4h = C4g mit UL-Vorgabe
+432,1 MHz (`ng/stand/c4h_sw`, hnap_ng_mac 38312950…), Bitstrom C4b, RX-Gain BS 22 / UE 40, TX -10 dB.
+Start: `c4h_uebertrage.sh`, `c4b_hoch.sh bs|ue` (gibt --dl-lo/--ul-lo an), `c2_pl.sh hnap_ng_mac --fein`.
+
+## Ergebnis
+**Der Filter an der BS beseitigt den zweiten Weg über die Oberwellen. Der Kontext liest die Ablage richtig, das SNR hängt
+nicht mehr von der Ablage ab, der Betrieb unter Last ist so gut wie mit C4g.**
+
+## Messungen
+(1) Oberwellenprobe wie Luftprobe 11 (Empfänger des UE auf Vielfache von 439 700 712 Hz, stärkste Symbole):
+                          mit Filter      ohne Filter (Luftprobe 11)
+      439,7 MHz           87,8 dB         82,0 dB
+      1319,1 MHz (3×)     47,4 dB         70,4 dB
+      2198,5 MHz (5×)     48,4 dB         86,0 dB
+      879,4 MHz (2×)      50,0 dB         42,7 dB   (Rauschen, Gegenprobe)
+    5. Oberwelle gegen Grundwelle: -39 dB statt +4 dB (mindestens 43 dB besser; die Messung endet am Rauschen). Auf
+    2198,5 MHz sind noch schwach Referenzsymbole erkennbar (14 in 4 Aufnahmen, auf der Grundwelle 37).
+(2) RX-LO des UE um +200 Hz verstellt, Rohaufnahme (`filter_d200.txt.gz`): Pilotbeträge ohne Schwebung, Verhältnis
+    größter/kleinster Betrag 1,03 (ohne Filter 2,06 bei 794 Hz). An der Stelle der früheren Kopie (5·f) keine Linie; die
+    Linien bei ± 28 Hz, die `c4h_roh_kopie.py` meldet, stehen genauso ohne Verstimmung da (Fenster von 32 ms).
+(3) Kontext bei +200 Hz (`c4g_folge.sh`): Mittel -198 Hz, alle Werte -196 … -200 Hz, kein Springen.
+(4) SREF-SNR am UE gegen die Ablage: 0 Hz 33,1–33,6 dB, 60 Hz 32,6–33,2 dB, 300 Hz 32,4–33,7 dB
+    (ohne Filter 28,6 / 25 / 15 dB). Direkt nach dem Start waren es 38,6 dB; das SNR schwankt im Raum um einige dB.
+(5) 10 min unter Last (`filter1`, Ping 50, iperf3 UDP 800k je 290 s): Ping 50/50 (21,8/36,5/53,9 ms); UL 726 kbit/s,
+    DL 658 kbit/s; UL 66 322 gut / 24 falsch / 0 verloren (0,04 %); DL Stufe 14 58 000 gut / 0 falsch, dazu 1 falscher
+    Block in Stufe 0; UL-SNR 26,0 dB (21,0 … 31,6); SREF 32,9 dB (26,1 … 43,7); Zeitlage an der BS im Soll 583 von 590 s;
+    0 Zeit- und 0 Frequenzschritte der BS; nichts verloren oder zu spät.
+(6) 8 Neuanmeldungen (`filterneu`): 8 von 8, jede in der ersten Sekunde; der LO-Stand wird bei jedem Start übernommen
+    (RX 439 700 716, TX 432 100 714, also +716 Hz).
+
+## Berichtigung zu Luftprobe 11
+Die Streuung der UL-Ablage je Paket an der BS (rund ± 60 Hz) hatte ich dem zweiten Weg im UL zugeschrieben (nur aus der
+Symmetrie geschlossen). Sie ist mit Filter unverändert (Mittel -5,4 Hz, Sekundenwerte kleinster/größter etwa -60/+60 Hz),
+kommt also nicht von der Oberwelle. Überschlag: ein Schätzer über zwei Symbole mit vier Piloten bei 26 dB streut mit rund
+20 Hz – das ergibt bei 59 Paketen je Sekunde solche Extremwerte. Nicht weiter untersucht; die Frequenzregel der BS arbeitet
+seit C4g mit dem langen Mittel.
+
+## Entscheidungen
+- Totbänder der Frequenzregeln bleiben, wie sie sind: das SNR hängt mit Filter nicht mehr von der Ablage ab, ein engeres
+  Totband der LO-Nachstimmung brächte nichts mehr.
+- RX-Gain der BS bleibt 22: das UL-SNR steht am Soll (26,0 dB), die Leistungsregelung des UE arbeitet (NG_PEGEL 38, grob 16 dB).
+
+## Offen
+- UE ohne Filter: strahlt auf 1296,3 und 2160,5 MHz ab (nicht gemessen), sein Empfänger bleibt für Fremdsignale um 1,3 und
+  2,2 GHz offen. Mit einer zweiten BS ohne Filter käme der zweite Weg zurück.
+- Sperrdämpfung des Filters oberhalb 480 MHz nicht am Messgerät gemessen (die Funkmessung (1) zeigt mindestens 43 dB bei 5×).
+- Bandplan: 432,1 MHz ± 0,1 MHz liegt im Schmalbandbereich – Kevins Entscheidung.
+- Unverändert aus früheren Proben: schwacher DL-Pegel, zwei UE, Sondierung/Gruppenbefehl am Gerät.
+
+
+# Luftprobe 13 (2026-12-01, abends): schwacher DL-Pegel mit Filter; Empfangsverstärkung der BS
+
+Aufbau wie Luftprobe 12 (C4h, BS am Duplexfilter, UE ohne Filter, DL 439,7 / UL 432,1 MHz). Auftrag Kevin "Go für die
+Messreihe"; dazu seine Frage, ob ein fester RX-Gain der BS in der Praxis taugt.
+
+## (1) Schwacher DL-Pegel (`c4e_pegel.sh schwach 60 …`, je 60 s UL- und DL-Last; nur der DL ist abgesenkt, UL bleibt am Soll)
+  BS-TX1   SREF      falsche UL-Schlitze      UL / DL kbit/s   Zeitlage BS im Soll   DL-Stufen (Erstfehler gesamt)
+  -36      19,0 dB   0,03 % (5/14906)         725 / 392        132/132               11–12 (17 %)
+  -40      15,2 dB   0,03 % (4/14807)         725 / 314        130/132               9–10 (17 %)
+  -43      12,2 dB   0,04 % (6/14749)         725 / 257        132/132               8–9 (17 %)
+  -46       8,9 dB   0,00 % (0/14664)         725 / 161        128/132               5–6 (17 %)
+  -48       7,1 dB   0,01 % (1/14521)         725 / 159        127/131               5–6 (17 %)
+  -51       4,1 dB   0,21 % (30/14011)        709 / 84         131/132               2–4 (16 %)
+  -54       1,0 dB   1,95 % (173/8892)        511 / 29         123/132               1–2 (12 %)
+  -57      -2,5 dB   25,6 % (1173/4580)       376 / 2           48/104               0 (3 %) – Grenze, bleibt angemeldet
+Vergleich ohne Filter (Luftprobe 9, C4f): SREF 7 dB 0,40 % (58/14652), SREF 0,7 dB 4,00 % (498/12464).
+Befund: Bei gleichem SREF sind die falschen UL-Schlitze mit Filter bei 7 dB praktisch weg (0,01 % statt 0,40 %) und bei
+1 dB halbiert (1,95 % statt 4,0 %). Bei gleichem Sendepegel kommt 8 dB mehr SREF an (-40 dB: 15,2 statt 7 dB; davon rund
+6 dB stärkere Strecke heute, der Rest die Oberwelle). Unter SREF 4 dB begrenzt der DL selbst (84 kbit/s und weniger), unter
+0 dB bricht die Zeitlage weg. Der DL-Erstfehler liegt auf allen Stufen bei rund 17 % statt 10 % (bekannter Punkt).
+Nicht gemessen: schwacher UL (UE an der Leistungsgrenze).
+
+## (2) Empfänger der BS bei RX-Gain 22 (Rohaufnahme `bs_rx_g22.txt.gz`; der Abgriff ist 16 bit, Vollaussteuerung 32767)
+UE-Signal im Mittel 40 dB unter Vollaussteuerung (größter Wert 800–885), Rauschen 66 dB darunter. UE sendet dabei mit
+TX1 -30 dB und rund 6 dB digitalem Abstand, UL-SNR 26 dB (Soll der Leistungsregelung).
+
+## (3) RX-Gain der BS im laufenden Betrieb gestuft (22 → 64 dB in 6-dB-Schritten, je 5 s, ohne Meldung an den Kontext)
+  Gain   Rauschen−Gain   Signal−Gain   größter Wert   falsche UL-Blöcke in 6 s
+  22       2,7 dB         28,4 dB        800           0
+  28      -0,1            25,5          1167           0
+  34      -2,4            22,2          1533           24 (in der Sekunde, in der die Leistungsregelung nachzog)
+  40      -2,4            22,2          3139           0
+  46      -2,6            22,1          6204           1
+  52      -3,1            21,6         11460           0
+  58      -3,2            21,5         22923           0
+  64      -3,6            21,1         32768 (begrenzt) 7
+  22 (Sprung um -42 dB)                                23 in den ersten 2 s, danach 0
+- Ein Schreibvorgang über sysfs dauert 7,3 – 9,3 ms (mit Shell).
+- Sprünge von 6 dB kosten meist keinen Block: jedes UL-Paket hat seine eigene Referenz.
+- Das auf den Eingang bezogene Rauschen wird von 22 auf 34 dB um 5 dB besser, danach kaum noch (1 dB bis 64). Die
+  Leistungsregelung nimmt das UE entsprechend um rund 6 dB zurück.
+- Übersteuerung beginnt bei 64 dB; bei 52 dB liegt das Signal im Mittel 17 dB, in den Spitzen 9 dB unter Vollaussteuerung.
+
+## (4) Eingebaute Regelung des AD9361 ("slow_attack", Vorgabewerte, 22 s unter UL-Last)
+Die Verstärkung springt alle 0,2 s zwischen 48 und 73 dB (Regelintervall 1 ms, kürzer als die Pause zwischen zwei
+UL-Paketen); rund die Hälfte der UL-Blöcke falsch, UL-Stufe fällt von 14 auf 5 – 12, iperf 434 statt 725 kbit/s. Mit den
+Vorgabewerten unbrauchbar. Nicht versucht: andere Parameter (Intervall, Schwellen, Obergrenze).
+
+## Berichtigungen zu meinen Aussagen an Kevin vom selben Tag
+- "Grundverstärkung nach dem Rauschen, mehr Verstärkung bringt keine Empfindlichkeit": stimmt hier erst ab rund 34 dB;
+  zwischen 22 und 34 dB gewinnt man 5 dB.
+- "Der Kontext muss jeden Verstärkungsschritt erfahren, sonst falsche Blöcke": gemessen kosten 6-dB-Schritte meist nichts.
+- "UE-Signal 16 dB unter Vollaussteuerung": falsch (12 statt 16 bit angenommen), richtig sind 40 dB.
+
+## Folgerung für die Verstärkung der BS
+Kevins Regel (BS richtet sich am stärksten Signal aus) ist mit eigener Software im Rahmentakt machbar: Schreiben dauert
+8 ms, Schritte bis 6 dB stören nicht, der Bereich 22 … rund 58 dB ist nutzbar. Sollpegel etwa 20 dB unter Vollaussteuerung;
+die Leistungsregelung hält dazu das SNR am Soll. Nicht gebaut.
+
+
+# Luftprobe 14 (2026-12-01, 17:40 – 18:06): Stand C4i – die BS regelt ihre Empfangsverstärkung
+
+Auftrag Kevin "Go für die Verstärkungsregelung". Nur Software (ARM), Bitstrom C4b unverändert.
+Code: `fpga_ng/sw/pl_bsagc.h` (Regel, reine Rechnung), eingehängt in `phy_ng_bs.c` (Pegel je Paket in `bs_leeren`, Takt in
+`bs_tick`, Anzeige in der Zeile "[BS] C4") und `hnap_ng_main.c` (Optionen, Schreiben über den Funkfaden). Prüfstand
+`ng/tb/bsagc/test_bsagc.c`: 21 von 21. Eingefroren `ng/stand/c4i_sw` (hnap_ng_mac 2514af77…), auf beiden Boards
+(`c4i_uebertrage.sh`, Rückweg `.c4h`).
+
+## Regel
+- Vorgabe an: BS mit `--fein` und MAC (`--rx-agc 0` = fest wie bisher); `-g` ist der Startwert; Bereich
+  `--rx-gain-min/--rx-gain-max`, Vorgabe 0 … 34 dB. 34 dB ist der kleinste Gain mit voller Empfindlichkeit (Luftprobe 13).
+- Eingang: Pegel jedes vom PL gemeldeten Pakets eines UE (RSSI_E_HI; 16384 = Vollaussteuerung, Energie über 64 Abtastwerte).
+- Herunter sofort (je Unterrahmen): Paket stärker als -12 dB unter Vollaussteuerung → Gain so weit zurück, dass es bei
+  -20 dB landet (ab -3 dB weitere 6 dB). Hinauf langsam: 4 Rahmen in Folge nichts über -26 dB → +3 dB, bis zur Obergrenze.
+  Nach jedem Schritt ein Rahmen ohne Wertung. Die Leistungsregelung der UE (SNR-Soll) bleibt unberührt.
+
+## Messungen
+(1) Maßstab: erster Entwurf nahm 256 = Vollaussteuerung an und lag 18 dB daneben (der Wert ist eine Summe über 64
+    Abtastwerte). Berichtigt und gegen Rohaufnahmen geprüft: Anzeige -33,1 … -33,7 dB bei Gain 34 gegen -33,2 dB aus
+    `agc_g34.txt.gz`; -15,6 dB bei Gain 52 gegen -16,8 dB aus `agc_g52.txt.gz`.
+(2) Start: BS allein steigt von 22 auf 34 dB in 3 s. Erster Burst des UE (volle Leistung) kommt mit -3,5 dB an: ein
+    Schritt von 17 dB herunter, danach in 3-dB-Schritten in rund 4 s zurück auf 34 dB. Anmeldung und Ping 5/5 in Ordnung.
+(3) Zu starkes Signal ausgelöst (Gain von Hand hinter dem Rücken der Regel auf 58 gestellt): ein Schritt herunter, zurück
+    auf 34 dB. Bei 52 von Hand (-15,6 dB, im Haltebereich) kein Schritt.
+(4) 8 Neuanmeldungen (`agcneu`): 8 von 8 beim ersten RA-Burst in 1,10 – 1,14 s; je Anmeldung ein Schritt herunter.
+(5) 10 min unter Last (`agc1`): Ping 50/50; UL 726, DL 656 kbit/s; UL 11 von 66 531 falsch (0,02 %; C4h mit festen 22 dB:
+    24 von 66 346); DL 57 765 gut, 0 falsch; UL-SNR 26,0 dB; Zeitlage an der BS im Soll 589 von 591 s; der Gain stand alle
+    591 s bei 34 dB (kein Schritt). Das UE sendet 31,3 dB unter seiner Einstellung von -10 dB, mit festen 22 dB waren es
+    25,6 dB – 5,7 dB weniger Sendeleistung bei gleichem UL-SNR.
+
+## Grenzen / offen
+- Gewertet wird nur, was das PL als Paket meldet: ein Fremdsignal im Band oder ein Burst, den das PL wegen Begrenzung nicht
+  erkennt, senkt den Gain nicht. Im Labor wird der erste Burst bei -3,5 dB (Spitzen begrenzt) noch erkannt; ein UE, das
+  deutlich stärker ankommt, ist nicht geprüft.
+- Die Obergrenze 34 dB gilt für diesen Aufbau (Filter, kein Vorverstärker); mit anderer Vorstufe neu bestimmen
+  (Rauschen gegen Gain messen wie in Luftprobe 13 (3)).
+- Nicht gemessen mit Regelung: schwacher DL/UL, mehrere UE. Systemprobe (RTL) nicht neu gefahren – ohne Funkteil bleibt
+  die Regel aus, der Weg dort ist unverändert; mac_sim nicht betroffen (ng/mac unverändert).
+
+
+# Luftprobe 15 (2026-12-01, 18:25 – 19:20): Stand C4i bei schwachem Pegel (DL und UL), Wechselversuche zum RX-Gain
+
+Aufträge Kevin "Go für die Messreihe schwacher Pegel mit Regelung" und "Go für den schwachen UL". Stand C4i unverändert.
+Neue Werkzeuge: `c4i_ul_schwach.sh` (Sendeleistungsgrenze des UE je Fall, BS geregelt oder fest), `c4i_ab_gain.sh`
+(Wechselversuch fester Gains im laufenden Betrieb).
+
+## (1) Schwacher DL mit Regelung (`agcdl`, je 60 s UL- und DL-Last; Gain der BS in allen Läufen durchgehend 34 dB)
+  BS-TX1   SREF      falsche UL-Blöcke        UL / DL kbit/s   Zeitlage BS    C4h, fest 22 dB (Luftprobe 13, gleicher TX1)
+  -40      16,8 dB   0,15 % (23/14865)        724 / 358        130/132        0,03 % (4/14807), SREF 15,2
+  -46      11,1 dB   0,15 % (22/14775)        725 / 238        130/132        0,00 % (0/14664), SREF 8,9
+  -48       9,2 dB   0,13 % (19/14487)        724 / 172        131/131        0,01 % (1/14521), SREF 7,1
+  -51       6,1 dB   0,10 % (15/14438)        724 / 120        132/132        0,21 % (30/14011), SREF 4,1
+  -54       2,3 dB   1,07 % (129/12103)       663 / 40         128/131        1,95 % (173/8892), SREF 1,0
+Die zusätzlichen falschen Blöcke der oberen Stufen sind einzelne Blöcke in der UL-Lastphase; kein Schritt der Regelung,
+UL-SNR gleich (25,7 dB), Steuerpakete am UE vollständig.
+
+## (2) Wechselversuche fester Gains (`c4i_ab_gain.sh`, BS mit --rx-agc 0, je 45 s UL-Last, rund 9200 Blöcke)
+  schwacher DL (TX1 -46, SREF 9,5):  Gain 22: 6 / 2 / 3 falsch (0,04 %)     Gain 34: 11 / 8 / 12 (0,11 %)   UL-SNR je 25,5–25,8
+  voller DL, erster Versuch:         Gain 22: 3 / 3 (0,03 %)                Gain 34: 13 / 6 (0,10 %)        UL-SNR 25,6 / 26,6–27,0
+  voller DL, zweiter Versuch:        Gain 22: 6 / 3   34: 3 / 0   46: 3 / 3   52: 3 / 59
+                                     UL-SNR  25,7     27,0–29,0   27,9–29,1   29,2–29,4
+Befund: kein Pegelproblem bis 52 dB (17 dB unter Vollaussteuerung). Die Fehlerzahl hängt am SNR-Abstand der höchsten
+UL-Stufe: mit 1 – 3 dB über dem Soll 0 – 3 Fehler auch bei 34 – 52 dB. Der Ausreißer (59) fällt mit einem groben Schritt
+der Leistungsregelung zusammen (grob 17 → 15 dB) – grobe Schritte kosten jedes Mal einen Fehlerstoß. Nicht geklärt: warum
+bei gleichem gemessenem SNR (25,7 dB) Gain 34 dreimal so viele Fehler hat wie Gain 22 (Vermutung: Rauschen bei 34 dB teils
+von außen und unruhiger; nicht belegt). Wirkung auf den Durchsatz: keine (724 – 726 kbit/s, HARQ).
+Möglich: UL-SNR-Soll 27 statt 26 dB (1 dB mehr Sendeleistung des UE) – nicht geändert.
+
+## (3) Schwacher UL (`c4i_ul_schwach.sh ulschwach`; Sendeleistungsgrenze des UE, je 60 s Last; Durchsatz der unteren Fälle
+##     mit TCP nachgemessen, weil iperf3 UDP 800k den schwachen UL überlastet und abbricht)
+  UE-Grenze   BS             UL-SNR     UL-Stufen   UL-Durchsatz          Zeitlage BS
+  -50 dB      geregelt 34    16,7 dB    9–11        397 kbit/s (UDP)      132/132
+  -56 dB      geregelt 34    10,9 dB    5–7         220 kbit/s (UDP)      132/132
+  -56 dB      fest 22         5,0 dB    2–5         119 kbit/s (TCP)      132/132
+  -62 dB      geregelt 34     4,6 dB    2–4          96 kbit/s (TCP)      132/132
+  -62 dB      fest 22        -1,0 dB    0–2          26 kbit/s (TCP)      120/132
+  -66 dB      geregelt 34     1,1 dB    0–2          35 kbit/s (TCP)      125/132
+Befund: mit Regelung knapp 6 dB mehr UL-SNR bei gleicher Sendeleistung (10,9 gegen 5,0; 4,6 gegen -1,0 dB); bei -62 dB
+96 statt 26 kbit/s. Anmeldung in allen sechs Fällen, Ping je 50/50; DL unberührt (650 kbit/s, 0 falsch). Der Gain blieb
+überall bei 34 dB (Paketpegel unter der Anzeigegrenze).
+
+## Nebenbefunde
+- Erstfehlerrate der Stufenwahl in beiden Richtungen und auf allen Stufen rund 1/6 (16,7 %) statt 10 %: spricht für ein
+  festes Schrittverhältnis 5:1 in der äußeren Schleife. Nicht untersucht.
+- Grobe Schritte der Leistungsregelung (AD9361-Dämpfung des UE) kosten einen Fehlerstoß (hier 59 Blöcke in 45 s).
+
+## Offen
+- Ursache des Unterschieds 22/34 dB bei gleichem SNR; UL-SNR-Soll (Kevin). Starkes UE jenseits des Laborfalls, Fremdsignale.
+
+
+## Berichtigung zum Nebenbefund "Erstfehlerrate 1/6 statt 10 %" (2026-12-01, auf Kevins Nachfrage geprüft)
+Kein Fehler. Das Ziel der äußeren Schleife ist seit Stand C3 20 % Erstfehler (Vorgabe `--erstfehler 20`, `--schleife 3`;
+hnap_ng_main.c NG_C3_ERSTFEHLER, begründet mit Luftprobe 3 und Messlauf C3.13) – 10 % war der Wert bis C2. Die Schleife
+trifft das Ziel genau: eigene Zähler der BS für Erstsendungen im DL 20,0 % (agcdl_t48: 1890 von 9430; agcdl_t40: 1941 von
+9686; schwach_t43: 1942 von 9706), im UL 20,0 – 20,1 % der Erstsendungen wiederholt (ulschwach_u50/u56/u62). Meine 16,7 %
+zählten die Wiederholungen im Nenner mit (20 von 120 Sendungen). Der seit Luftprobe 9 geführte Punkt "DL-Erstfehler 20 %
+statt 10 %" entfällt.
+
+
+# Luftprobe 16 (2026-12-01, spät abends): Sendeverstärker am UE
+
+Kevin: "ue hat jetzt einen amp. Schau mal". Stand C4i unverändert. Neu: `c4i_amp_kennlinie.sh`; `c4b_hoch.sh` nimmt
+`TX1=<dB>` für den Hochlauf; Vorgabe der Sendegrenze des UE in `c2_pl.sh`/`c3_neu_ue.sh` jetzt -25 dB (ohne Verstärker
+`UET=-10` angeben).
+
+## Ergebnis
+**Der Verstärker bringt rund 20 dB im Sendeweg (nicht im Empfangsweg) und arbeitet bis TX1 -25 dB sauber. Ab -20 dB staucht
+er (die Hälfte der UL-Blöcke der Stufe 14 falsch), bei -10 dB kommt kein brauchbares Signal mehr an. Sauber nutzbar sind
+damit nur rund 5 dB mehr Leistung als ohne Verstärker bei -10 dB. Die Ursache liegt auf der Seite des UE, nicht im
+Empfänger der BS (eigens geprüft, siehe (3)).**
+
+## Messungen
+(1) Erste Stufen mit geregelter BS (34 dB): Anmeldung bei Grenze -70 dB mit UL-SNR 20,9 dB (ohne Verstärker wären rund
+    -3 dB zu erwarten). Erster Burst an der BS: -60: -33,1 dB; -50: -22,3; -40: -13,5; -30: -3,7 dB unter Vollaussteuerung
+    (ohne Verstärker bei -10: -3,5 dB) → Verstärkung rund 20 dB. Anmeldung überall in 1,08 – 1,10 s. DL-Pegel am UE
+    unverändert (67,8 gegen 69,6 dB am Abgriff).
+    Bei -20 dB: erster Burst begrenzt (-0,4 dB), die BS nimmt 26 dB zurück, Anmeldung gelingt (einmal 2 RA-Bursts); danach
+    reicht der Stellbereich der Leistungsregelung nicht (höchstens 31,75 dB unter die Grenze): UE zu laut, UL-SNR 31,8 dB.
+    Bei -10 dB: keine Anmeldung bzw. alle UL-Blöcke falsch.
+(2) Kennlinie (`c4i_amp_kennlinie.sh ampkenn`; BS fest 6 dB, UL-SNR-Soll 60 → UE bleibt an der Grenze; UL 432,1 MHz):
+      Grenze   Burstpegel   Schritt   Ruhepegel   UL Stufe 14 gut/falsch
+      -50      -44,4 dB               -69,7       58/1
+      -40      -34,0        +10,4     -69,8       59/0
+      -35      -29,2        +4,8      -69,3       59/0
+      -30      -23,9        +5,3      -69,3       59/0
+      -25      -19,2        +4,7      -65,2       59/0
+      -20      -15,5        +3,7      -59,4       29/30
+      -15      -12,9        +2,6      -56,7       7/52
+      -10      -51,7 (bricht zusammen) -54,1      0/59
+    Das UE meldet in allen Läufen, auch bei -10 dB: angemeldet, SREF 32 – 33 dB, kein Steuerpaket verloren, 59 UL-Blöcke je
+    Sekunde gesendet.
+(3) Gegenprobe zu Kevins Einwand "der Empfänger der BS macht dicht": UL auf 434,9 MHz gelegt – dort dämpft der
+    Empfangszweig des Duplexfilters rund 10 dB vor dem BS-Empfänger, der Verstärker am UE arbeitet unverändert; BS fest
+    16 dB (`ampflanke`):
+      Grenze   Burstpegel   Schritt   UL gut/falsch
+      -40      -35,8 dB               59/0
+      -30      -25,7        +10,1     59/0
+      -25      -21,1        +4,6      59/0
+      -20      -17,2        +3,9      29/30
+      -15      -14,8        +2,4      13/46
+      -10      -46,5 (bricht zusammen) 0/59
+    Gleiche Stauchung und gleicher Einbruch bei denselben Sendeeinstellungen, obwohl am Eingang der BS rund 12 dB weniger
+    ankommen (Pegel am Wandler bei +10 dB Gain 1,7 – 1,9 dB tiefer). Wäre der BS-Empfänger die Ursache, hätte sich alles um
+    10 dB verschoben. Also entsteht beides vor dem Filter: am UE. Ob im Verstärker selbst (Sättigung, Schutzschaltung,
+    Schwingen, Versorgung) oder im Zusammenspiel mit dem Board, ist von hier aus nicht zu trennen.
+(4) 10 min unter Last mit Grenze -25 dB (`amp1`): Ping 50/50, UL 726 / DL 662 kbit/s, UL 22 von 66 406 falsch (0,03 %),
+    DL 0 falsch, Zeitlage 589/590. UL-SNR 32,4 dB (über dem Soll, weil die Leistungsregelung am unteren Anschlag steht).
+
+## Offen
+- Stellbereich der Leistungsregelung (31,75 dB) reicht mit Verstärker im selben Raum nicht; unkritisch, UE nur lauter als nötig.
+- Abstrahlung des UE auf Oberwellen mit Verstärker nicht gemessen (kein Filter am UE).
+- Messmethode merken: die Flanke des Duplexfilters als Dämpfungsglied vor dem BS-Empfänger (`ULLO=`, `UL_LO=`).
+
+
+# Luftprobe 17 (2026-12-01, 20:45 – 21:29): Leistungsregelung des UE – Stand C4k (Stellbereich), verworfener Versuch C4j
+
+Auftrag Kevin "Go für die Leistungsregelung". Verstärker am UE. Bitstrom C4b unverändert, nur MAC.
+
+## Ergebnis
+**Stand C4k = C4i mit Stellbereich 59,75 dB statt 31,75 dB (`NGM_PEGEL_MAX` 239). Mit Verstärker steht das UL-SNR damit
+wieder am Soll. Die zweite geplante Änderung – eine ruhigere Regel – habe ich gebaut, gemessen und verworfen: sie erzeugt
+Fehlerstöße. Die Regelwerte sind die alten.** Eingefroren `ng/stand/c4k_sw` (hnap_ng_mac 9ee77b2d…), auf beiden Boards
+(`c4k_uebertrage.sh`, Rückweg `.c4i`). mac_sim 1458/1458.
+
+## Was die Auswertung der gespeicherten Läufe zeigte
+Die alte Regel (Gewicht 1/4, ± 1 dB) stellt 300 – 800-mal in 10 min (filter1 816, agc1 305, c4k1 711). Grobe Schritte am
+Funkbaustein gibt es dabei 0 – 1 je 10 min – meine frühere Aussage "grobe Schritte kosten Fehlerstöße" war falsch (der
+Stoß von 59 Blöcken in Luftprobe 15 war ein Regelausschlag bei festem Gain 52 an der BS).
+
+## Versuch C4j (verworfen): Gewicht 1/16, lauter ab 1 dB unter dem Soll, leiser erst ab 1,5 dB darüber
+  Lauf                       TPC-Schritte   falsche UL-Blöcke   Stöße (≥ 6 je Sekunde)
+  c4j1  (10 min Last)        18             58 von 66 473       ein Stoß 17 + 9
+  c4jdl (TX1 -46, 132 s)     15             41 von 14 474       ein Stoß 21 + 13 (UL-SNR dabei 24,7 dB)
+  zum Vergleich alte Regel:  agc1 305 / 11, filter1 816 / 24, amp1 0 / 22, agcdl_t46 172 / 22 – keiner mit Stoß
+Die ruhige Regel folgt einem Einbruch zu spät; die höchste UL-Stufe trägt unter rund 25 dB nicht mehr (bei 24,7 dB rund
+10 % der Blöcke falsch). Mein Zwischenschluss "alle falschen UL-Blöcke hängen an Regelschritten" war ein Fehlschluss: die
+alten Läufe hatten in fast jeder zweiten Sekunde einen Schritt. Im Lauf c4j1 liegen die Ursachen getrennt:
+  - Zeitlage: Ereignisse mit je 3 (einmal 5) falschen Blöcken in Sekunden, in denen der UL kurz um einen Abtastwert zu
+    spät ankommt (tau +4/8 statt -4/8) – unter UL-Last trifft das drei Blöcke; mit der alten Regel lösten diese Blöcke
+    Regelschritte aus.
+  - einzelne Schritte der Regel kosten höchstens einen Block.
+
+## Stand C4k (alte Regelwerte, größerer Stellbereich), Verstärker am UE, Sendegrenze -25 dB
+  c4k1 (10 min Last): Ping 50/50; UL 726, DL 665 kbit/s; UL 47 von 66 393 falsch (0,07 %), kein Stoß; DL 0 falsch;
+  UL-SNR 26,0 dB (mit C4i und Verstärker 32,4 dB, weil der Stellbereich nicht reichte); Zeitlage 590/590; TPC-Schritte 711;
+  das UE steht bei grob 28 – 29 dB + rund 11 dB digital = 40 dB unter seiner Grenze.
+  Die 0,07 % liegen in der Streuung der Wechselversuche bei 34 dB und SNR am Soll (0,02 – 0,13 %, Luftprobe 15).
+  Schwacher UL (Grenze -76 dB, mit C4j gemessen, Regel dort am Anschlag): UL-SNR 14,7 dB, 286 kbit/s, kein Regelschritt.
+
+## Anmeldung mit Verstärker
+  Grenze -25 dB: 6 von 6, aber 3 davon mit 2 / 2 / 5 RA-Bursts (bis 3,1 s; mit C4j einmal 5 und 7 s) – der erste Burst
+  kommt bei Gain 34 übersteuert an.   Grenze -30 dB: 6 von 6 mit einem RA-Burst in 1,08 – 1,10 s.
+  → Vorgabe der Sendegrenze in `c2_pl.sh`/`c3_neu_ue.sh` jetzt -30 dB (Entfernung: UET=-25, ohne Verstärker: UET=-10).
+
+## Offen
+- Häufigste Ursache falscher UL-Blöcke unter Last: der Moment des Rasterschritts (UL einen Abtastwert zu spät, 3 Blöcke).
+- Die höchste UL-Stufe hat beim Soll 26 dB wenig Reserve (Kevin: der eine dB bleibt für später).
+- Anmeldung eines nahen, starken UE: besser mit kleiner Leistung beginnen und steigern (nicht gebaut).
+
+
+# Luftprobe 18 (2026-12-01, 21:45 – 22:38): erste Strecke über Entfernung – UE 10 m und mehrere Wände von der BS
+
+Stand C4k. Kevin hat das UE umgesetzt und im Lauf des Abends mehrfach umgebaut; ausgewertet ist der letzte Aufbau:
+BS (.156): Duplexfilter, Antenne Procom CXL 70, kein Sendeverstärker, TX1 -10 dB, RX-Gain geregelt (34 dB).
+UE (.36): Sendeverstärker (~20 dB), kein Filter, Sendegrenze -25 dB, RX-Gain fest 40 dB.
+
+## Ergebnis
+**Die Strecke trägt: UL voll (726 kbit/s, höchste Stufe, in 2 Minuten kein falscher Block, UE 7 dB unter seiner Grenze),
+DL 396 kbit/s bei SREF 18,4 dB (Stufen 11 – 12). Der DL ist die schwächere Richtung.**
+  `fern4_g40` (je 60 s Last): Ping 50/50 (23,7/37,5/86,0 ms); UL 726 kbit/s, 14 755 gut / 0 falsch, UL-SNR 26,0 dB,
+  Zeitlage an der BS 131/131; DL 396 kbit/s, Stufe 11: 7683/64, Stufe 12: 1888/1867, SREF 18,4 dB (15,3 … 22,8).
+  Die BS-Regelung blieb bei 34 dB (Paketpegel unter -39 dB), kein Schritt.
+
+## Empfangsverstärkung des UE
+  RX-Gain   SREF-SNR   Pegel am Abgriff   größter Abtastwert
+  40        18,5 dB    -39 … -41 dB       1430 – 1800
+  48        18,5       -33,2              3761
+  56        18,4       -25,9              8290
+  62        18,4       -19,3              16711
+  73        17,9       -10,2              32768 (begrenzt): DL fällt auf Stufe 8 – 9, 260 kbit/s, Ping 0/50 (`fern4_g73`)
+Das SNR hängt hier nicht an der Empfangsverstärkung: der DL ist am Standort des UE durch Rauschen begrenzt, das über die
+Antenne hereinkommt (Umgebung oder Eigenrauschen des Sendeverstärkers, der in die Empfangsantenne koppelt – nicht getrennt).
+Zu viel Verstärkung (73 dB) übersteuert den Wandler. Bei den ersten Versuchen des Abends (alte BS-Antenne, DL 34 dB
+schwächer als im selben Raum, SREF 7 dB) brachte mehr Verstärkung dagegen 3 – 4 dB: ein fester Wert passt nie überall.
+
+## Verlauf des Abends (für die Einordnung)
+- 1. Versuch (alte BS-Antenne): UL 26 dB mit 9 dB Reserve, DL-SREF 7 dB (Pegel am UE -64 dB unter Vollaussteuerung).
+- 2. Versuch nach Umbau am UE: DL-Pegel +17 dB, aber SREF nur 8 – 10 dB; UL brauchte 15 dB mehr und lief mit Grenze -10 dB in
+  die Stauchung des Verstärkers (bei -19 dB: SNR 26 dB, aber nur Stufe 10, ΔUL -8,6 dB). Mein Schluss "Verstärker nicht
+  mehr im Sendeweg" war falsch (Kevin: er war eingeschleift; die Kennlinie `fernkenn` zeigt den Einbruch bei -10 dB).
+- Gleicher Verstärkertyp auch an der BS: am UE kam kein DL mehr an (bei BS-TX1 -30 … -10 dB nur Rauschen). Das Board der BS
+  sendete richtig (auf der eigenen Sendefrequenz abgehört: Referenzsymbole sauber). Kevin: dieser Verstärker ist defekt,
+  BS wieder ohne.
+- Eine laufende Messung hing, als die BS währenddessen umgebaut wurde (iperf3 am UE wartet endlos) – abgebrochen.
+
+## Offen
+- DL begrenzt die Strecke: mehr Sendeleistung an der BS (heiler Verstärker, höchstens -25 dB) oder weniger Rauschen am UE.
+  Probe: Verstärker am UE kurz stromlos machen und das DL-SNR mitlesen.
+- Das UE braucht eine Regelung seiner Empfangsverstärkung (die Option --agc aus dem alten HNAP ist mit Stand C4 nie erprobt).
+- TETRA: mit einem Verstärker dieses Typs an der BS wären deren -10 dB im TETRA-Betrieb zu viel.
+
+
+# Luftprobe 19 (2026-12-01, 22:50 – 23:12): Stand C4l – das UE regelt seine Empfangsverstärkung
+
+Auftrag Kevin "Go für die Regelung der Empfangsverstärkung am UE". Aufbau wie Luftprobe 18 (UE 10 m und mehrere Wände
+entfernt; BS: Duplexfilter, Procom CXL 70, -10 dB ohne Verstärker; UE: Sendeverstärker, Grenze -25 dB). Nur Software (ARM).
+Code: `fpga_ng/sw/pl_ueagc.h` (Regel, reine Rechnung; Prüfstand `ng/tb/bsagc/test_ueagc.c`, 8 von 8), eingehängt über
+`pl_agc.soll_regel` in `pl_radio.c`/`pl_radio.h`, Vorgabe und Anzeige in `hnap_ng_main.c`, `phy_ng_ue.c`, `phy_pl.h`.
+Eingefroren `ng/stand/c4l_sw` (hnap_ng_mac ede97cac…), auf beiden Boards (`c4l_uebertrage.sh`, Rückweg `.c4k`).
+
+## Regel
+- Vorgabe an: UE mit `--fein` und MAC, nur mit Funkteil (Prüfstände unverändert); `--rx-agc 0` = fest (-g), `--agc` wie bisher.
+- Eingang je Rahmen mit neuer Akquisition: Pegel des Synchronsymbols (SYNC_RSSI_E; am Gerät rund 6 dB über dem mittleren
+  Rohpegel: 40 dB -33,7 gegen -39,6; 56 dB -18,6 gegen -25,8; 62 dB -12,7 gegen -18,3 dB unter Vollaussteuerung).
+- Soll -18 dB (vorher -15), Glättung 1/4, Schwelle 3 dB: weicht das Mittel mehr als 3 dB vom Soll ab, wird der Gain um die
+  ganze Abweichung gestellt und das Mittel mitgeführt; der erste Messwert zählt voll. Nach jedem Schritt wie bisher hg_neu
+  an den Empfangskontext und 8 Rahmen Pause der LO-Mittelung. Jeder Schritt steht im Journal ("[NG UE] RX-Gain a -> b dB"),
+  der Stand in der Zeile "[UE] C4".
+- Die alte Regel (client.c, --agc) vergleicht mit dem Pegel beim letzten Schritt statt mit dem Soll und blieb am Gerät
+  neben dem Soll stehen: von 40 dB kommend 40 → 44 → 51 dB (Soll wären 56), von 73 dB kommend 73 → 69 → 62 dB.
+
+## Messungen
+(1) Start mit 40 dB: ein Schritt 40 → 55/56 dB, Rohpegel -25,1 dB, größter Abtastwert 7946 (12 dB unter dem Anschlag),
+    angemeldet, SREF 18,4 dB. Start mit 73 dB (Wandler am Anschlag): ein Schritt 73 → 58 dB, Rohpegel -23,9 dB, größter
+    Abtastwert 10 796, angemeldet (1,4 s), SREF 18,4 dB.
+(2) BS-TX1 abgesenkt, geregelt gegen fest 40 dB:
+      BS-TX1   geregelt: Gain / SREF     fest 40 dB: SREF
+      -10      58 dB / 18,7 dB           18,6 dB
+      -20      65 dB /  9,0 dB            8,8 dB
+      -28      71 dB /  0,7 dB            0,6 dB
+      -34      71 dB / kein SREF          kein SREF
+    Die Regelung folgt dem Pegel; das SNR ist an diesem Standort mit und ohne gleich (Rauschen von außen begrenzt, es fällt
+    1:1 mit dem Sendepegel der BS). Gewinn bringt sie, wo der Empfänger begrenzt (Luftprobe 18, erster Versuch: 3 – 4 dB),
+    und als Schutz vor Übersteuerung (fest 73 dB: DL 260 statt 396 kbit/s).
+(3) 6 Neuanmeldungen (`c4lneu`): 6 von 6 mit einem RA-Burst in 1,10 – 1,11 s; je Start ein Schritt 40 → 55/56 dB.
+(4) 10 min unter Last (`c4l1`): Ping 50/50; UL 726, DL 393 kbit/s; UL 19 von 66 348 falsch (0,03 %), höchstens einer je
+    Sekunde; DL Stufe 11 35 323/60, Stufe 12 9744/9097, SREF 18,7 dB; UL-SNR 26,0 dB; Zeitlage 588/591; keine Zeit- und
+    Frequenzbefehle. RX-Gain UE durchgehend 56 dB, BS durchgehend 34 dB – kein Schritt auf beiden Seiten.
+    (Mit der alten Regel --agc und Stand C4k, `fern_agc1`, 2 min: UL 725, DL 394 kbit/s, Gain 61 dB.)
+
+## Offen
+- Starker DL (UE nahe an der BS) mit Regelung nur über den Start mit 73 dB nachgestellt, nicht mit wirklich starkem Signal.
+- Schritte der Regelung im laufenden Verkehr kamen in den Läufen nicht vor – ihre Wirkung auf DL-Blöcke ist nicht gemessen.
+- Rauschen am UE-Standort (Umgebung oder eigener Sendeverstärker) weiter ungeklärt; der DL begrenzt die Strecke.
+
+
+# Luftprobe 20 (2026-12-01, 23:25 – 23:46): große PA an der BS, Verstärker am UE (Stand C4l)
+
+Kevin: "bs auf -25 ausgang begrenzen große pa dran", "neuen testlauf, beide verstärker an". UE weiter 10 m und mehrere
+Wände entfernt. BS: Duplexfilter, Procom CXL 70, große PA, TX1 -25 dB. UE: Sendeverstärker, Grenze -25 dB.
+
+## Ergebnis
+**Mit der PA an der BS trägt die Strecke in beiden Richtungen voll, wie im selben Raum: UL 726 kbit/s, DL 661 kbit/s
+(vorher 393), beide in der höchsten Stufe.**
+  `pa1` (10 min Last): Ping 50/50 (21,9/32,8/53,8 ms); UL 726 kbit/s, 66 387 gut / 24 falsch (0,04 %), UL-SNR 26,0 dB;
+  DL 661 kbit/s, Stufe 14, 58 251 gut / 0 falsch, SREF 38,3 dB (28,3 … 45,0); Zeitlage an der BS 590/590; keine Zeit- und
+  Frequenzbefehle. RX-Gain UE durchgehend 15 dB, BS durchgehend 34 dB.
+- Empfangsregelung des UE beim Start: 40 → 22 → 18 → 15 dB (erster Messwert begrenzt), Rohpegel -23,2 dB unter
+  Vollaussteuerung, größter Abtastwert 10 338 – der erste Fall mit wirklich starkem DL. Gegenüber dem Betrieb ohne PA
+  (Gain 56 dB bei gleichem Pegel) kommt der DL rund 41 dB stärker an, obwohl die BS 15 dB weniger ansteuert.
+- UL unverändert: das UE sendet 8 dB unter seiner Grenze.
+
+## Schutz der PA
+- Vorgabe und Sperre in den Skripten: `c2_pl.sh` BST -25 dB, Werte darüber werden abgewiesen; `c4e_pegel.sh` und
+  `c4i_ab_gain.sh` stellen am Ende auf -25 dB und nehmen nur -25 dB und kleiner an; `c4b_hoch.sh` fährt mit -30 dB hoch.
+- TETRA: das BS-Board sendete unter TETRA mit -10 dB (um 23:20 so vorgefunden, sofort auf -25 dB gestellt; der Wert hielt im
+  Betrieb). `/root/tetra/tetra_hochlauf.sh` setzt bei jedem Start wieder den Betriebspegel `hf_tx_betrieb_db` (-10 dB).
+  Deshalb die BS nach dem Lauf NICHT neu gestartet: Programm aus, `hnap_up.sh stopp` (rf_enable aus, TX1/TX2 -89 dB),
+  TETRA-Dienste angehalten. Das UE ist per Neustart zurück auf TETRA (dort -30 dB).
+  Offen (Kevins Entscheidung): TETRA-Betriebspegel der BS dauerhaft auf -25 dB, oder PA vor TETRA-Betrieb abnehmen.
+
+## Offen
+- Leistung und Kennlinie der großen PA nicht vermessen (nur der eine Punkt -25 dB); Oberwellen/Nebenaussendungen nicht gemessen.
+- Kein Filter am UE.

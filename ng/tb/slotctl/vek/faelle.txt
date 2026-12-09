@@ -1,0 +1,15 @@
+ue_naht15_angenommen rolle ue schritte 9 ereignisse 1036 – erster Fang, Neusuche mit b48 = 100 000, s = 100 952: d = +1 angenommen
+ue_naht15_verworfen rolle ue schritte 8 ereignisse 1035 – Neusuche mit b48 = 100 000, s = 100 990: d = +39 verworfen, frei + 1
+ue_fenster rolle ue schritte 24 ereignisse 4111 – fenster 4: d = −4, +4 angenommen, −5, +5 verworfen; fenster 0: nur d = 0; dt_abgel gesättigt
+ue_freilauf rolle ue schritte 19 ereignisse 2582 – halt 3: drei Rahmen ohne Akquisition im Freilauf (frei 1, 2, 3), dann angenommen
+ue_verlust rolle ue schritte 14 ereignisse 2069 – halt 2: dritter verfehlter Rahmen → Verlust, freie Suche, Wiederfinden an anderer Lage
+ue_halt0 rolle ue schritte 8 ereignisse 1043 – halt 0: Verlust beim ersten verfehlten Rahmen; verworfene Akquisition gibt ebenfalls Verlust
+ue_neu rolle ue schritte 9 ereignisse 567 – NG_SYNC.neu in Zustand 1 (nur neuer Start), 2 und 3 (Verlust)
+ue_rx_en rolle ue schritte 12 ereignisse 541 – rx_en = 0 in Zustand 3 (sy_stop), 2 (kein sy_stop), 1 (sy_stop); Start aus der Ruhe mit t + 63
+ue_abbruch rolle ue schritte 9 ereignisse 628 – ng_abbruch in Zustand 2: Verlust, Suche ab 63 der neuen Zählung, neuer Fang
+ue_epoche_sf62 rolle ue schritte 11 ereignisse 1552 – d = −4 wirkt vor dem alten SF0/62 (Ereignis mitten im Symbol), d = −3 danach, d = +3
+ue_ktx rolle ue schritte 10 ereignisse 1547 – sy_cfo_prev = sync_cfo bei ktx_n = 0, sonst ktx_dtheta
+ue_ohne_ende rolle ue schritte 7 ereignisse 1546 – Neusuche ohne akq und ohne ende: das nächste (sf 0, sym 48) startet neu, kein Zähler (E3)
+bs_naht15 rolle bs schritte 9 ereignisse 3994 – b48 = 200 000: s = 200 353 → rach_timing 14, ra_n0 200 354; s = 200 500 → 161, verworfen; davor fünf RA-Fenster ohne Meldung von hnap_sync (E3)
+bs_bereich rolle bs schritte 25 ereignisse 2670 – rach_timing −16, −17, 64, 65 (zwei mit, zwei ohne Auftrag); dt_abgel gesättigt
+bs_rx_en rolle bs schritte 14 ereignisse 618 – rx_en = 0 in Zustand 5 (sy_stop) und 4; ng_abbruch in Zustand 5

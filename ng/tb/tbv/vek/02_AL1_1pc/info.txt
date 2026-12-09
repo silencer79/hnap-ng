@@ -1,0 +1,16 @@
+name = AL1_1pc
+art = SW
+fall = AL1
+K = 36
+L = 108
+E = 80
+T = 144
+t0 = 54
+ek = 24113
+gesendet = 16613079037
+best = 61
+pm_best = 48
+block = 16613079037
+pruef = 24113
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

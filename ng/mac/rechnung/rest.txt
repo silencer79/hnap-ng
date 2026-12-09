@@ -1,0 +1,10 @@
+DCI-Fehlalarm: 7 Kandidaten x 2^-16 = 0.000107 je Teilrahmen und UE; 0.00628/s je UE -> alle 159 s; 14 UE -> alle 11.4 s
+Buendelung k=1 TB, p=0.10: Wiederholungen je Bericht gebuendelt 0.100, einzeln 0.100
+Buendelung k=2 TB, p=0.10: Wiederholungen je Bericht gebuendelt 0.380, einzeln 0.200
+Buendelung k=3 TB, p=0.10: Wiederholungen je Bericht gebuendelt 0.813, einzeln 0.300
+Buendelung k=4 TB, p=0.10: Wiederholungen je Bericht gebuendelt 1.376, einzeln 0.400
+HARQ-Prozesse DL fuer 4 Schlitze dauernd: 3*2 + 1*3 = 9; UL 4*2 = 8
+Falsche SR: 14 UE x 1e-3 x 58.8 Teilrahmen/s x 2 Tonsymbole = 1.65 /s
+Gleichgewicht aeusere Schleife: 0,1/(0,1+0,9) = 0.10
+Ziel-Abstand UE-Planung: DCI dekodiert ab DL 5, U0-Vorlauf (PTT DL 33): 28 Symbole = 7.44 ms
+BS-Planung: Lauf ab DL 50, Uebergabe an PL bis DL 63: 13 Symbole = 3.45 ms

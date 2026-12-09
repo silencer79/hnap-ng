@@ -1,0 +1,40 @@
+=== Runde 1 (bs, Pause 1 s) 05:20:06
+[PL BS] RA: rachuserid 6 Versuch 0 rach_timing 14 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+[MAC BS] add new user! rachuserid 6, new ID 2
+[BS] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 0, Prüfsumme falsch 0); ERR_STATUS seit der letzten Zeile: tx_sat 25; PL CNT_CRC_OK_DATA 559 CNT_CRC_BAD_DATA 16 CNT_TX_SAT 161 CNT_AFIFO_ERR 2
+5 packets transmitted, 5 received, 0% packet loss, time 802ms rtt min/avg/max/mdev = 132.844/198.653/325.925/70.356 ms, pipe 2 
+[PL UE] Anmeldung verloren: 24 DLCTRL in Folge ohne Zuweisung für Nutzer 2 (BS neu gestartet?) - neue Anmeldung mit RA
+[PL UE] Anmeldung beendet
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+CNT_SYNC 0x000005fb
+=== Runde 2 (bs, Pause 1 s) 05:20:24
+[PL BS] RA: rachuserid 11 Versuch 0 rach_timing 15 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+[MAC BS] add new user! rachuserid 11, new ID 2
+[BS] NG: +3 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:3/0; Durchläufe 2.0, SNR 34.6 dB, Ablage +6 Hz, tau -3.3/8; gesamt 3 (falsch 0); ERR_STATUS seit der letzten Zeil
+5 packets transmitted, 5 received, 0% packet loss, time 805ms rtt min/avg/max/mdev = 99.731/166.581/295.845/71.277 ms, pipe 2 
+[PL UE] Anmeldung verloren: 24 DLCTRL in Folge ohne Zuweisung für Nutzer 2 (BS neu gestartet?) - neue Anmeldung mit RA
+[PL UE] Anmeldung beendet
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35
+CNT_SYNC 0x00000674
+=== Runde 3 (bs, Pause 1 s) 05:20:41
+[PL BS] RA: rachuserid 10 Versuch 0 rach_timing 14 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+[MAC BS] add new user! rachuserid 10, new ID 2
+[BS] NG: +3 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:3/0; Durchläufe 2.0, SNR 32.2 dB, Ablage -1 Hz, tau +5.3/8; gesamt 3 (falsch 0); ERR_STATUS seit der letzten Zeil
+5 packets transmitted, 5 received, 0% packet loss, time 809ms rtt min/avg/max/mdev = 96.813/152.508/232.625/49.403 ms, pipe 2 
+[PL UE] Anmeldung beendet
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+[UE]   Anmeldung 3-mal als verloren erkannt (BS wies das UE nicht mehr zu) - neu angemeldet
+CNT_SYNC 0x000006eb
+=== Runde 1 (bs, Pause 6 s) 05:20:59
+[PL BS] RA: rachuserid 10 Versuch 0 rach_timing 15 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+[MAC BS] add new user! rachuserid 10, new ID 2
+[BS] NG: +3 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:3/0; Durchläufe 2.0, SNR 35.4 dB, Ablage -36 Hz, tau -1.0/8; gesamt 3 (falsch 0); ERR_STATUS seit der letzten Zei
+5 packets transmitted, 5 received, 0% packet loss, time 803ms rtt min/avg/max/mdev = 83.858/137.985/213.332/47.540 ms, pipe 2 
+[PL UE] Anmeldung verloren: 24 DLCTRL in Folge ohne Zuweisung für Nutzer 2 (BS neu gestartet?) - neue Anmeldung mit RA
+[PL UE] Anmeldung beendet
+[ 2  2][MAC UE] successfully associated! userid: 2
+[PL UE] angemeldet als Nutzer 2, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35
+CNT_SYNC 0x00000763

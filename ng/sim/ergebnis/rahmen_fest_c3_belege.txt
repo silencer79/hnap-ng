@@ -1,0 +1,258 @@
+rahmen_fest_c3_belege.txt – Belege des Arbeitspakets C3.4 (Rahmenmodell C3: ng/sim/rahmen_fest.py, rahmen_fest_rx.py,
+fpga_ng/tools/gen_symtab_ng4.py), 2026-11-29 07:15. Rohausgaben eigener Python-Läufe (ein Prozess, je unter 60 s).
+Selbsttests: ng/sim/ergebnis/rahmen_fest_selbsttest_c3.log, rahmen_fest_rx_selbsttest_c3.log. Stand C2 = Fassungen vom
+2026-11-28 16:58 (rahmen_fest.py, sha256 d41c279b…) und 2026-11-29 02:02 (rahmen_fest_rx.py, sha256 14eda6e6…).
+
+==== 1. Selbsttest mit --nur-c2 gegen die Ausgabe des Stands C2 (cmp)
+rahmen_fest.py --selbsttest --nur-c2: 29 Zeilen bytegleich zum Stand C2
+rahmen_fest_rx.py --selbsttest --nur-c2: 34 Zeilen bytegleich zum Stand C2
+
+==== 2. Sendemodell: Stand C2 gegen neu auf den Szenarien von ng/tb/tx_top (szenarien, szenarien_sw, szenarien_ton: alle
+     Ausgaben von rahmen()), und neu gegen das Sollmodell modell_c3 von run_tx_top.py (C3.10) auf szenarien_c3
+OK   C2 szenarien      dl_voll            73984 Werte 
+OK   C2 szenarien      dl_leer            56576 Werte 
+OK   C2 szenarien      dl_pace            56576 Werte 
+OK   C2 szenarien      dl_w0l0            47872 Werte 
+OK   C2 szenarien      dl_w1l0            47872 Werte 
+OK   C2 szenarien      dl_w0l1            47872 Werte 
+OK   C2 szenarien      frist_128          47872 Werte 
+OK   C2 szenarien      frist_ll1          47872 Werte 
+OK   C2 szenarien      dl_390             47872 Werte 
+OK   C2 szenarien      dl_390_128         47872 Werte 
+OK   C2 szenarien      fehler             65280 Werte 
+OK   C2 szenarien      ue                 52224 Werte 
+OK   C2 szenarien_sw   sw_a              113152 Werte 
+OK   C2 szenarien_sw   sw_rand            60928 Werte 
+OK   C2 szenarien_sw   sw_ll1             52224 Werte 
+OK   C2 szenarien_sw   sw_390             52224 Werte 
+OK   C2 szenarien_sw   sw_390_128         52224 Werte 
+OK   C2 szenarien_sw   sw_ue              52224 Werte 
+OK   C2 szenarien_sw   sw1_tafel1         56576 Werte 
+OK   C2 szenarien_ton  ton_e              56576 Werte 
+OK   C2 szenarien_ton  ton_b              56576 Werte 
+OK   C2 szenarien_ton  ton_f              47872 Werte 
+OK   C2 szenarien_ton  ton_390            47872 Werte 
+OK   C2 szenarien_ton  ton_e_390          56576 Werte 
+OK   C2 szenarien_ton  ton_b_390          56576 Werte 
+OK   C2 szenarien_ton  ton_aus0           56576 Werte 
+OK   C2 szenarien_ton  ton_ohne_sw        56576 Werte 
+ALT_NEU PASS 27 von 27 Szenarien gleich, 1514496 Abtastwerte
+OK   C3 sb_a          143616 Werte, 5 Blöcke, 2 Aufträge kind 7 
+OK   C3 sb_rand       143616 Werte, 5 Blöcke, 3 Aufträge kind 7 
+OK   C3 sb_390         39168 Werte, 2 Blöcke, 1 Aufträge kind 7 
+OK   C3 sb_390_128     39168 Werte, 2 Blöcke, 1 Aufträge kind 7 
+OK   C3 sb_sw0         39168 Werte, 0 Blöcke, 0 Aufträge kind 7 
+OK   C3 sb_ng3         39168 Werte, 0 Blöcke, 0 Aufträge kind 7 
+OK   C3 ra_a           82688 Werte, 3 Blöcke, 3 Aufträge kind 7 
+OK   C3 ra_rand        82688 Werte, 3 Blöcke, 3 Aufträge kind 7 
+OK   C3 ra_390         13056 Werte, 1 Blöcke, 1 Aufträge kind 7 
+OK   C3 ra_390_128     13056 Werte, 1 Blöcke, 1 Aufträge kind 7 
+MODELL_C3 PASS 10 von 10 Läufen gleich
+
+==== 3. Belege K2/K4/K5/K6 von ng/tb/c2 (run_c2.modell_c2, sende_modell) an den vorhandenen Strömen der Systemprobe C2,
+     gerechnet mit den neuen Modellen; die Ausgabe ist bytegleich zu der mit den Modellen des Stands C2 (cmp)
+OK   K2 Empfangsströme lückenlos (je ein Abschnitt) | Abschnitte UE 1, BS 1
+OK   K4 UE: Pakete 0xA7 Wort für Wort = rahmen_fest_rx (je Erzeuger) | 21 Pakete 0xA7 (21 Soll); Typ 10: 19 ist, 19 Wort für Wort gleich, 19 Soll; Daten: 2 ist, 2 Wort für Wort gleich, 2 Soll
+OK   K4 BS: Pakete 0xA7 Wort für Wort = rahmen_fest_rx (je Erzeuger) | 67 Pakete 0xA7 (67 Soll); Daten: 11 ist, 11 Wort für Wort gleich, 11 Soll; Ton (Typ 8): 56 ist, 56 Wort für Wort gleich, 56 Soll
+OK   K4 BS: Sendestrom am Kernausgang Wert für Wert = rahmen_fest (Steuerbereich aus SW_TAB und den Ringen, DL-Schlitze aus TX_DESC samt rv und TXMEM) | 121862 Werte, 0 abweichend; 2 DL-Schlitze mit Daten, davon 0 mit rv ≠ 0, 11 Unterrahmen mit Steuerworten
+OK   K4 UE: Sendestrom am Kernausgang Wert für Wert = rahmen_fest (UL-Schlitze aus TX_DESC samt rv und TXMEM, Tonsymbole T1/T2 nach der Tonregel aus ue_dlctrl und q_ok_stb, RA-Burst) | 80379 Werte ab K 9, 0 abweichend; 11 UL-Schlitze mit Daten, davon 7 mit rv ≠ 0; Tonsymbole 38, davon gesendet 2 mit zusammen 2 Tönen, unsicher 0; RA-Bursts 1; Sprünge der Sendeposition 1
+OK   K5 UE: CNT_TON = Summe der gesendeten Töne des Modells rahmen_fest (cnt_ton_tx) | CNT_TON 2, Modell 2
+OK   K6 UE: ue_t2_akt (Klasse KT) wie das Modell rahmen_fest – gleich viele Pegel, jeder vom Punkt P von T2 bis zum Latch-Punkt von Symbol 63 (gleiche Dauer in Abtastwerten) | Abgriff 1 Pegel, Modell 1; Dauer Abgriff [2176], Modell [2176] Abtastwerte
+Z [('modell_bs', (67, 67, 67)), ('modell_ue', (21, 21, 21)), ('modell_zaehler', {'cnt_ton_bs': 180, 'cnt_komb_bs': 7, 'cnt_komb_ue': 0}), ('t2_akt', (1, 1, [2176], [2176])), ('tx_bs', (121862, 0, 2, 0)), ('tx_ue', (80379, 0, 11, 2, 0, 1))]
+C2_BELEG harq_14 PASS checks=7 failed=0
+harq_14: Ausgabe mit dem Stand C2 bytegleich
+OK   K2 Empfangsströme lückenlos (je ein Abschnitt) | Abschnitte UE 1, BS 1
+OK   K4 UE: Pakete 0xA7 Wort für Wort = rahmen_fest_rx (je Erzeuger) | 79 Pakete 0xA7 (79 Soll); Typ 10: 21 ist, 21 Wort für Wort gleich, 21 Soll; Daten: 58 ist, 58 Wort für Wort gleich, 58 Soll
+OK   K4 BS: Pakete 0xA7 Wort für Wort = rahmen_fest_rx (je Erzeuger) | 76 Pakete 0xA7 (76 Soll); Daten: 16 ist, 16 Wort für Wort gleich, 16 Soll; Ton (Typ 8): 60 ist, 60 Wort für Wort gleich, 60 Soll
+OK   K4 BS: Sendestrom am Kernausgang Wert für Wert = rahmen_fest (Steuerbereich aus SW_TAB und den Ringen, DL-Schlitze aus TX_DESC samt rv und TXMEM) | 130566 Werte, 0 abweichend; 89 DL-Schlitze mit Daten, davon 0 mit rv ≠ 0, 30 Unterrahmen mit Steuerworten
+OK   K4 UE: Sendestrom am Kernausgang Wert für Wert = rahmen_fest (UL-Schlitze aus TX_DESC samt rv und TXMEM, Tonsymbole T1/T2 nach der Tonregel aus ue_dlctrl und q_ok_stb, RA-Burst) | 89089 Werte ab K 9, 0 abweichend; 16 UL-Schlitze mit Daten, davon 0 mit rv ≠ 0; Tonsymbole 42, davon gesendet 21 mit zusammen 63 Tönen, unsicher 0; RA-Bursts 0; Sprünge der Sendeposition 0
+OK   K5 UE: CNT_TON = Summe der gesendeten Töne des Modells rahmen_fest (cnt_ton_tx) | CNT_TON 63, Modell 63
+OK   K6 UE: ue_t2_akt (Klasse KT) wie das Modell rahmen_fest – gleich viele Pegel, jeder vom Punkt P von T2 bis zum Latch-Punkt von Symbol 63 (gleiche Dauer in Abtastwerten) | Abgriff 20 Pegel, Modell 20; Dauer Abgriff [2176], Modell [2176] Abtastwerte
+Z [('modell_bs', (76, 76, 76)), ('modell_ue', (79, 79, 79)), ('modell_zaehler', {'cnt_ton_bs': 75, 'cnt_komb_bs': 0, 'cnt_komb_ue': 0}), ('t2_akt', (20, 20, [2176], [2176])), ('tx_bs', (130566, 0, 89, 0)), ('tx_ue', (89089, 0, 16, 21, 0, 0))]
+C2_BELEG ton_e_390 PASS checks=7 failed=0
+ton_e_390: Ausgabe mit dem Stand C2 bytegleich
+
+==== 4. rahmen_fest_rx.py --beleg-m2 (Ströme ng/tb/m2/build/lauf) mit dem neuen Modell
+OK   m2 last14_390 UE 0xA6: 24 Pakete der Mitschrift, 24 Wort für Wort = Modell (24 Soll, 0 am Laufende unterwegs)
+OK   m2 last14_390 UE 0xA5: 24 Pakete der Mitschrift, 24 Wort für Wort = Modell (24 Soll, 0 am Laufende unterwegs)
+OK   m2 last14_390 BS 0xA6: 28 Pakete der Mitschrift, 28 Wort für Wort = Modell (29 Soll, 1 am Laufende unterwegs)
+OK   m2 last14_390 BS 0xA5: 3 Pakete der Mitschrift, 3 Wort für Wort = Modell (3 Soll, 0 am Laufende unterwegs)
+OK   m2 muster7 UE 0xA6: 0 Pakete der Mitschrift, 0 Wort für Wort = Modell (0 Soll, 0 am Laufende unterwegs)
+OK   m2 muster7 UE 0xA5: 17 Pakete der Mitschrift, 17 Wort für Wort = Modell (17 Soll, 0 am Laufende unterwegs)
+OK   m2 muster7 BS 0xA6: 0 Pakete der Mitschrift, 0 Wort für Wort = Modell (0 Soll, 0 am Laufende unterwegs)
+OK   m2 muster7 BS 0xA5: 2 Pakete der Mitschrift, 2 Wort für Wort = Modell (2 Soll, 0 am Laufende unterwegs)
+OK   m2 mut UE 0xA6: 45 Pakete der Mitschrift, 45 Wort für Wort = Modell (45 Soll, 0 am Laufende unterwegs)
+OK   m2 mut UE 0xA5: 21 Pakete der Mitschrift, 21 Wort für Wort = Modell (21 Soll, 0 am Laufende unterwegs)
+OK   m2 mut BS 0xA6: 12 Pakete der Mitschrift, 12 Wort für Wort = Modell (12 Soll, 0 am Laufende unterwegs)
+OK   m2 mut BS 0xA5: 3 Pakete der Mitschrift, 3 Wort für Wort = Modell (3 Soll, 0 am Laufende unterwegs)
+OK   m2 t1 UE 0xA6: 39 Pakete der Mitschrift, 39 Wort für Wort = Modell (40 Soll, 1 am Laufende unterwegs)
+OK   m2 t1 UE 0xA5: 17 Pakete der Mitschrift, 17 Wort für Wort = Modell (17 Soll, 0 am Laufende unterwegs)
+OK   m2 t1 BS 0xA6: 8 Pakete der Mitschrift, 8 Wort für Wort = Modell (8 Soll, 0 am Laufende unterwegs)
+OK   m2 t1 BS 0xA5: 2 Pakete der Mitschrift, 2 Wort für Wort = Modell (2 Soll, 0 am Laufende unterwegs)
+RAHMEN_FEST_RX_BELEG_M2 PASS checks=16 failed=0
+beleg-m2: Ausgabe mit dem Stand C2 bytegleich
+
+==== 5. Raster der Stufe 2 (_c3_raster: sync_ablauf.Ablauf am Detektor) an den UE-Empfangsströmen der Systemprobe C2 gegen
+     den alten, am RTL belegten Empfang (UeAltC1): Akzeptanzindizes und Symbolbasen
+harq_14 Werte 121862 alt 1.1 s neu 0.18 s
+  Akquisitionen alt [39051, 73867, 108683]
+  Akquisitionen neu [(39051, True), (73867, True), (108683, True)] dt 0 frei 0 n_akq 3 verzug 14
+  Symbole alt 1189, neu 1217, gleiche Basis 1188, davon gleiche (sf, sym) 1188; nur alt 1, nur neu 29
+  nur alt: [(39052, (0, 62))]  nur neu: [(72916, (0, 48)), (72984, (0, 49)), (73052, (0, 50)), (73120, (0, 51)), (73188, (0, 52)), (73256, (0, 53))]
+ton_e_390 Werte 130566 alt 1.2 s neu 0.17 s
+  Akquisitionen alt [39051, 73867, 108683]
+  Akquisitionen neu [(39051, True), (73867, True), (108683, True)] dt 0 frei 0 n_akq 3 verzug 5
+  Symbole alt 1317, neu 1345, gleiche Basis 1316, davon gleiche (sf, sym) 1316; nur alt 1, nur neu 29
+  nur alt: [(39052, (0, 62))]  nur neu: [(72916, (0, 48)), (72984, (0, 49)), (73052, (0, 50)), (73120, (0, 51)), (73188, (0, 52)), (73256, (0, 53))]
+
+==== 6. Mutanten (Empfindlichkeit der Selbsttests), mit den eingesetzten Fassungen
+==== rahmen_fest.py --mutanten (Stand C2), 2026-11-29 07:10
+OK   unverändert: selbsttest_c2 besteht
+OK   Mutant 0 e23 sperrt T1 nicht: erkannt – Töne Art E (Naht §11 Nr. 4): D0–D2 von DL K und D3 von DL K−1 zugeteil
+OK   Mutant 1 T1 mit Art F lässt z[1:0] stehen: erkannt – Töne, Merker: D3 von DL K steht im T2 von UL K + 1 (seine Prüfsumme zä
+OK   Mutant 2 ok3 nach T2 nicht gelöscht: erkannt – Töne, Merker: D3 von DL K steht im T2 von UL K + 1 (seine Prüfsumme zä
+OK   Mutant 3 sr nicht gelöscht (ue_sr_done): erkannt – Töne Art E (Naht §11 Nr. 4): D0–D2 von DL K und D3 von DL K−1 zugeteil
+OK   Mutant 4 srton ohne Bereichsprüfung: erkannt – Ausnahme IndexError: index 44 is out of bounds for axis 0 with size 44
+OK   Mutant 5 SR in T1 ohne sr_t1: erkannt – Töne, übrige Zeilen der Regel: SR in T1 bei E/B/aus nur mit sr_t1, son
+OK   Mutant 6 T2 ohne PTT-Anforderung: erkannt – Ausnahme AssertionError: (4, 30)
+OK   Mutant 7 PTT folgt oj_send statt la_on: erkannt – Töne Art B (Naht §11 Nr. 5): alle richtig mit SR → ein Ton 1 (FFT-Plat
+OK   Mutant 8 Ereignis am Punkt zählt noch: erkannt – Töne, Merker: D3 von DL K steht im T2 von UL K + 1 (seine Prüfsumme zä
+OK   Mutant 9 ue_t2_akt endet ein Symbol früher: erkannt – Töne Art B (Naht §11 Nr. 5): alle richtig mit SR → ein Ton 1 (FFT-Plat
+OK   Mutant 10 ok[q] ohne Vergleich von q_ok_sf: erkannt – Töne, Merker: D3 von DL K steht im T2 von UL K + 1 (seine Prüfsumme zä
+OK   Mutant 11 ok3 ohne Vergleich von q_ok_sf: erkannt – Töne, Merker: D3 von DL K steht im T2 von UL K + 1 (seine Prüfsumme zä
+OK   Mutant 12 ohne Freigabe senden: erkannt – Töne, Merker: D3 von DL K steht im T2 von UL K + 1 (seine Prüfsumme zä
+OK   Mutant 13 Tafel: T2 als slot 0: erkannt – Ausnahme AssertionError: 
+OK   Mutant 14 Art aus quittiert: erkannt – Töne, übrige Zeilen der Regel: SR in T1 bei E/B/aus nur mit sr_t1, son
+OK   Mutant 15 Tonamplitude halbiert: erkannt – Töne Art E (Naht §11 Nr. 4): D0–D2 von DL K und D3 von DL K−1 zugeteil
+RAHMEN_FEST_MUTANTEN PASS erkannt=16 von 16
+
+==== rahmen_fest.py --mutanten-c3
+OK   unverändert: selbsttest_c3 besteht
+OK   Mutant 0 Systemblock ohne sb_valid aktiv: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 1 Systemblock: Auftrag kind 7 auch bei L = 0: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 2 Anfrage: Auftrag kind 7 nur bei L ≠ 0: erkannt – Anfrage (UE, symtab_ng4): Burst S0A, S0B, S1 (alter Sender, wie der al
+OK   Mutant 3 Sendebit ohne Umlauf des Rings: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 4 Ringbit höchstwertiges zuerst: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 5 Blocksymbole ohne Zellen: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 6 Zellen der Blocksymbole Q vor I: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 7 nicht aktiver Block sendet Referenz und Piloten: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 8 Sync-Info-Auftrag bleibt mit symtab_ng4: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 9 kind 5 im Stand C3 weiter an S0A: erkannt – Stufe 1 (c3 = 1 bzw. stufe_c3 = 1 mit symtab_ng3): Sendestrom, PTT und
+OK   Mutant 10 Tontafel 3 auch mit symtab_ng4: erkannt – Tonsymbole mit Tafel 4: mit symtab_ng4 liegen die Töne 0, 4, 6, 22 auf
+OK   Mutant 11 ue_u1_akt endet ein Symbol später: erkannt – Anfrage (UE, symtab_ng4): Burst S0A, S0B, S1 (alter Sender, wie der al
+OK   Mutant 12 Takte kind 7 ohne Lesetakte: erkannt – Prüfvektoren der C3-Naht §15: drei Steuerworte (Ring T3 14 Byte, die e
+OK   Mutant 13 symtab_ng4 bei sw_en = 0 nicht maskiert: erkannt – symtab_ng4 = ng/rtl/rom/symtab_ng4.hex; gegen symtab_ng3 genau die 25 
+OK   Mutant 14 selbst gerechnete Steuerworte bleiben T2: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 15 Systemblock ohne COMMIT: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+OK   Mutant 16 Anfrage vor der Freigabe: erkannt – Anfrage (UE, symtab_ng4): Burst S0A, S0B, S1 (alter Sender, wie der al
+OK   Mutant 17 cnt_sb_tx zählt jeden aktiven Block: erkannt – Systemblock (BS, symtab_ng4): Auftrag kind 7 (7, 0, 0, 0, 2) am lt-Pun
+RAHMEN_FEST_MUTANTEN_C3 PASS erkannt=18 von 18
+
+OK   unverändert: selbsttest_c2 besteht
+OK   Mutant 0 NDI aus block[4 + k] (Wortlaut der Naht §5.2): erkannt – C2 Formate: symtab_ng3 = rahmen_fest.SYMTAB3 (UL 14/30 Typ 13, UL 32 U
+OK   Mutant 1 Wechsel lässt g stehen: erkannt – C2 Formate: symtab_ng3 = rahmen_fest.SYMTAB3 (UL 14/30 Typ 13, UL 32 U
+OK   Mutant 2 art 2 nicht immer neu: erkannt – C2 UE HARQ (Es/N0 11.5 dB, Stufe 9): V1 drei neue Blöcke fallen (W5 0x
+OK   Mutant 3 Sendungszähler sättigt nicht: erkannt – C2 BS HARQ: rv, neu, platz aus RX_DESC (0x9943 → W1.rv 2, W5 0x0003068
+OK   Mutant 4 art 2 lässt g stehen: erkannt – C2 UE HARQ (Es/N0 11.5 dB, Stufe 9): V1 drei neue Blöcke fallen (W5 0x
+OK   Mutant 5 Stufenwechsel im Decoder übersehen: erkannt – Ausnahme AssertionError: 
+OK   Mutant 6 KTU meldet verloren 3: erkannt – C2 UE Klassen: KT aus ue_t2_akt (maske 100, ein Kandidat, Wort in SE2 
+OK   Mutant 7 Klassenmaske vertauscht (KT = 011): erkannt – Ausnahme KeyError: (17, 0)
+RAHMEN_FEST_RX_MUTANTEN PASS erkannt=8 von 8
+OK   unverändert: selbsttest_c2 besteht
+OK   Mutant 8 BS: neu aus RX_DESC[8]: erkannt – C2 BS HARQ: rv, neu, platz aus RX_DESC (0x9943 → W1.rv 2, W5 0x0003068
+OK   Mutant 9 BS: platz aus RX_DESC[9:7]: erkannt – C2 BS HARQ: rv, neu, platz aus RX_DESC (0x9943 → W1.rv 2, W5 0x0003068
+OK   Mutant 10 Tonfenster einen Abtastwert früher: erkannt – C2 BS Töne (UE-Sendestrom aus rahmen_fest, Es/N0 15 dB, +20 Hz): je To
+OK   Mutant 11 Rauschring ohne Annahmeregel: erkannt – C2 BS Töne (UE-Sendestrom aus rahmen_fest, Es/N0 15 dB, +20 Hz): je To
+OK   Mutant 12 Paket Typ 8 ohne slot: erkannt – C2 Formate: symtab_ng3 = rahmen_fest.SYMTAB3 (UL 14/30 Typ 13, UL 32 U
+OK   Mutant 13 BS: Verlustpaket zählt den Sendungszähler: erkannt – C2 BS HARQ: rv, neu, platz aus RX_DESC (0x9943 → W1.rv 2, W5 0x0003068
+OK   Mutant 14 eingespeister Verlust 5 wirkt: erkannt – Ausnahme KeyError: (18, 1)
+OK   Mutant 15 q_ok auch für Rundsendungen: erkannt – C2 UE HARQ (Es/N0 11.5 dB, Stufe 9): V1 drei neue Blöcke fallen (W5 0x
+RAHMEN_FEST_RX_MUTANTEN PASS erkannt=8 von 8
+OK   unverändert: selbsttest_c2 besteht
+OK   Mutant 16 NG_HARQ.clr löscht nur b: erkannt – C2 Formate: symtab_ng3 = rahmen_fest.SYMTAB3 (UL 14/30 Typ 13, UL 32 U
+OK   Mutant 17 cnt_komb zählt jeden Auftrag: erkannt – C2 Formate: symtab_ng3 = rahmen_fest.SYMTAB3 (UL 14/30 Typ 13, UL 32 U
+OK   Mutant 18 UE: Verlustpaket ohne eigene Kopffelder: erkannt – C2 UE HARQ (Es/N0 11.5 dB, Stufe 9): V1 drei neue Blöcke fallen (W5 0x
+OK   Mutant 19 NG_TON nicht gelesen: erkannt – C2 BS Töne (UE-Sendestrom aus rahmen_fest, Es/N0 15 dB, +20 Hz): je To
+OK   Mutant 20 Paket Typ 8 ohne Energie in W3: erkannt – C2 BS Töne (UE-Sendestrom aus rahmen_fest, Es/N0 15 dB, +20 Hz): je To
+OK   Mutant 21 Ring ohne die vom Dekoder abgelehnten Schlitze: erkannt – C2 BS Töne (UE-Sendestrom aus rahmen_fest, Es/N0 15 dB, +20 Hz): je To
+OK   Mutant 22 kt_modell: D3 des Vorgängers vergessen: erkannt – C2 UE Klasse KT ohne Abgriff (kt_modell aus Schlitzsätzen und UE_TON):
+OK   Mutant 23 kt_modell: Art F zählt: erkannt – C2 UE Klasse KT ohne Abgriff (kt_modell aus Schlitzsätzen und UE_TON):
+RAHMEN_FEST_RX_MUTANTEN PASS erkannt=8 von 8
+OK   unverändert: selbsttest_c3 besteht
+OK   Mutant 0 Paket Typ 11/12 ohne crc_ok: erkannt – C3 Formate: Paket Typ 11 (W0 0xA7B00008, Nutzbytes b3 d9 00 20 64 29 0
+OK   Mutant 1 Paket Typ 12 ohne rach_timing in W5: erkannt – C3 BS Anfrage (Form 3, Blockart 2): RA-Suche je Rahmen ab SF0/48 (b48 
+OK   Mutant 2 Stufe 1 liest die Steuerworte mit T2: erkannt – Ausnahme KeyError: 'kode'
+OK   Mutant 3 Systemblock ohne sb_lesen gelesen: erkannt – C3 UE Systemblock (Form 2, Blockart 1): je gelesenem Block ein Paket T
+OK   Mutant 4 ue_u1_akt sperrt den Systemblock nicht: erkannt – C3 UE Systemblock (Form 2, Blockart 1): je gelesenem Block ein Paket T
+OK   Mutant 5 Systemblock schreibt den Kontext nicht fort: erkannt – C3 UE Systemblock (Form 2, Blockart 1): je gelesenem Block ein Paket T
+OK   Mutant 6 Typ 11: Energie vom Referenzfenster: erkannt – C3 UE Systemblock (Form 2, Blockart 1): je gelesenem Block ein Paket T
+RAHMEN_FEST_RX_MUTANTEN_C3 PASS erkannt=7 von 7
+OK   unverändert: selbsttest_c3 besteht
+OK   Mutant 7 Typ 12: Energie vom Referenzfenster: erkannt – C3 BS Anfrage (Form 3, Blockart 2): RA-Suche je Rahmen ab SF0/48 (b48 
+OK   Mutant 8 Startwert des Kontexts nicht sync_cfo: erkannt – C3 UE Kontext und CFO-Filter: der erste Auftrag nach einem Fang beginn
+OK   Mutant 9 CFO-Filter der Neusuche fehlt: erkannt – C3 UE Kontext und CFO-Filter: der erste Auftrag nach einem Fang beginn
+OK   Mutant 10 CFO-Filter mit sync_cfo statt Kontext: erkannt – C3 UE Kontext und CFO-Filter: der erste Auftrag nach einem Fang beginn
+OK   Mutant 11 CFO-Filter mit dem Kontext nach den späteren Aufträgen: erkannt – C3 UE Kontext und CFO-Filter: der erste Auftrag nach einem Fang beginn
+OK   Mutant 12 Akquisition ohne Verzug gemeldet: erkannt – C3 UE Stufe 2, Raster aus der Epoche: erster Fang bei s = Ende von S1 
+OK   Mutant 13 Suche ohne Grenze sy_lim_n: erkannt – Ausnahme ValueError: not enough values to unpack (expected 3, got 1)
+RAHMEN_FEST_RX_MUTANTEN_C3 PASS erkannt=7 von 7
+OK   unverändert: selbsttest_c3 besteht
+OK   Mutant 14 halt aus NG_SYNC nicht übernommen: erkannt – C3 UE Stufe 2, Raster aus der Epoche: erster Fang bei s = Ende von S1 
+OK   Mutant 15 ng_sync_neu (NG_SYNC[31]) wirkt nicht: erkannt – C3 UE Nachspiel: mit sync_stim = Mitschrift der Pulse von hnap_sync (1
+OK   Mutant 16 Raster der BS ohne rx_offset: erkannt – Ausnahme IndexError: list index out of range
+OK   Mutant 17 Anfrage immer mit Vorwissen: erkannt – C3 BS Anfrage (Form 3, Blockart 2): RA-Suche je Rahmen ab SF0/48 (b48 
+OK   Mutant 18 Anfrage ohne Vorwissen ohne den Startwert ra_cfo: erkannt – C3 BS Anfrage (Form 3, Blockart 2): RA-Suche je Rahmen ab SF0/48 (b48 
+OK   Mutant 19 Referenz der Anfrage nicht im Rauschring: erkannt – Ausnahme KeyError: 'ref_angenommen'
+RAHMEN_FEST_RX_MUTANTEN_C3 PASS erkannt=6 von 6
+OK   unverändert: selbsttest_c3 besteht
+OK   Mutant 20 Tontafel 3 in Stufe 2: erkannt – C3 BS Töne und Datenschlitze in Stufe 2: Ereignisse aus dem Raster von
+OK   Mutant 21 Ringregel 1 in Stufe 2: erkannt – Ausnahme KeyError: 'art'
+OK   Mutant 22 BS: Typ 11 mit Art 3 löst einen Datenschlitz aus: erkannt – C3 BS Töne und Datenschlitze in Stufe 2: Ereignisse aus dem Raster von
+OK   Mutant 23 Typ 10 und Typ 11 nicht in Ereignisfolge: erkannt – C3 UE Systemblock (Form 2, Blockart 1): je gelesenem Block ein Paket T
+OK   Mutant 24 Schlitzlage am UE ohne die Epoche (ein Abtastwert später): erkannt – C3 UE Stufe 2, Raster aus der Epoche: erster Fang bei s = Ende von S1 
+OK   Mutant 25 Verlust eingespeist: Paket Typ 12 mit Messwerten: erkannt – C3 BS: eingespeister Verlust (Rahmen, 0, „ra“) → Paket Typ 12 mit len 
+RAHMEN_FEST_RX_MUTANTEN_C3 PASS erkannt=6 von 6
+
+==== 7. Symboltafel 4
+gen_symtab_ng4: ../ng/rtl/rom/symtab_ng4.hex gleich dem Generator
+gen_symtab_ng4: sw/gen/symtab_ng4.h gleich dem Generator
+Adr  Tafel  Sym  alt (symtab_ng3) -> neu (symtab_ng4)
+ 18  DL     18  0x160 -> 0x000
+ 33  DL     33  0x1A0 -> 0x000
+ 48  DL     48  0x1E0 -> 0x000
+ 82  DL-SF0 18  0x160 -> 0x000
+ 97  DL-SF0 33  0x1A0 -> 0x000
+112  DL-SF0 48  0x1E0 -> 0x000
+113  DL-SF0 49  0x0C0 -> 0xB0A
+114  DL-SF0 50  0x1E0 -> 0xC02
+115  DL-SF0 51  0x0C0 -> 0xC02
+116  DL-SF0 52  0x1E0 -> 0xC02
+117  DL-SF0 53  0x0C0 -> 0xC02
+118  DL-SF0 54  0x1E0 -> 0xC02
+119  DL-SF0 55  0x0C0 -> 0xC02
+120  DL-SF0 56  0x1E0 -> 0xC02
+121  DL-SF0 57  0x0C0 -> 0xC02
+122  DL-SF0 58  0x1E0 -> 0xC06
+126  DL-SF0 62  0x72C -> 0x000
+160  UL     32  0x87C -> 0x000
+224  UL-SF0 32  0x87C -> 0x000
+245  UL-SF0 53  0x92C -> 0xB0B
+246  UL-SF0 54  0xA04 -> 0xC03
+247  UL-SF0 55  0x020 -> 0xC03
+248  UL-SF0 56  0x000 -> 0xC03
+249  UL-SF0 57  0x020 -> 0xC07
+250  UL-SF0 58  0x000 -> 0xA04
+4169f97f73eabf5d9ff2b2eaefd8cb64b1ff5f975cf569d99b9d38d03b9bf198  ../ng/rtl/rom/symtab_ng4.hex
+5a92a34b73ee448062b80fe9c348f042ed857027644b18a8eb0647408ee76b70  sw/gen/symtab_ng4.h
+
+==== 8. Stand der Dateien am Ende
+Nach den Läufen 1 bis 6 wurde in rahmen_fest_rx.py nur noch eine Meldungszeile des Selbsttests C3 umgebrochen (drei
+Zeilen Text, Ausgabe bytegleich, kein Mutanten-Anker berührt: jeder der 24 + 26 Anker steht weiter genau einmal im
+Quelltext). Danach wiederholt: --selbsttest (43 Prüfungen, PASS; Protokoll rahmen_fest_rx_selbsttest_c3.log),
+--selbsttest --nur-c2 (bytegleich zum Stand C2), --selbsttest-c3 (10 Prüfungen, PASS). Die Mutantenläufe von Nr. 6
+wurden mit der Fassung vor diesem Umbruch gefahren und nicht wiederholt.
+bbdcd14401cb5b5669b22af5f38d6eb3e93006a16275bb805f0797e046cbd5f0  ng/sim/rahmen_fest.py
+50417754f7a5e640d1c3beb41453e8997281296e255c65f51f25d99105695edf  ng/sim/rahmen_fest_rx.py
+a5fee192ca126f620e1bc1f585d5c51ff2b2caa90fc74f900361ab922bc1aeb5  fpga_ng/tools/gen_symtab_ng4.py
+4169f97f73eabf5d9ff2b2eaefd8cb64b1ff5f975cf569d99b9d38d03b9bf198  ng/rtl/rom/symtab_ng4.hex
+5a92a34b73ee448062b80fe9c348f042ed857027644b18a8eb0647408ee76b70  fpga_ng/sw/gen/symtab_ng4.h

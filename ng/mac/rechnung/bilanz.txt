@@ -1,0 +1,9 @@
+Systemblock 64 Bit in 9 Symbolen (324 Zellen): NA -6.49 dB, Schaetzung -4.99 dB
+Systemblock 64 Bit in 8 Symbolen (288 Zellen): NA -5.94 dB, Schaetzung -4.44 dB
+Sync-Info heute 24 Bit / 32 Zellen: NA 1.17 dB
+heute DL Daten 15624 (76.3 %)  Steuer  544 ( 2.7 %)  Ref/Pilot 1872 ( 9.1 %)  Sync/RA-Praeambel 120  leer 2320 (11.3 %)  Steueranteil an Daten+Steuer 3.36 %
+heute UL Daten 15624 (76.3 %)  Steuer  544 ( 2.7 %)  Ref/Pilot 1872 ( 9.1 %)  Sync/RA-Praeambel 120  leer 2320 (11.3 %)  Steueranteil an Daten+Steuer 3.36 %
+neu DL   Daten 14508 (70.8 %)  Steuer 1476 ( 7.2 %)  Ref/Pilot 2416 (11.8 %)  Sync/RA-Praeambel 120  leer 1960 ( 9.6 %)  Steueranteil an Daten+Steuer 9.23 %
+neu UL   Daten 14508 (70.8 %)  Steuer  944 ( 4.6 %)  Ref/Pilot 2248 (11.0 %)  Sync/RA-Praeambel 120  leer 2660 (13.0 %)  Steueranteil an Daten+Steuer 6.11 %
+Datenzellen neu/heute: 0.929
+Steuerbits je Teilrahmen DL: heute 40 (DLCTRL), neu bis 4 x 20 (AL1) bzw. 1 x 20 (AL4)

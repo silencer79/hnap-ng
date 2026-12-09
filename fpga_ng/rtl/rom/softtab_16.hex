@@ -1,0 +1,19 @@
+// softtab_16.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// Soft-Demapper-Nachbarn bps=4: Adresse = hart entschiedenes Symbol, Wort = {n0, n1, n2, n3} je 4 bit, n0 oben
+// WIDTH=16 DEPTH=16
+1453
+0534
+3671
+2715
+05c1
+147d
+27e3
+365f
+9cd4
+8dbc
+bef6
+af9d
+8d45
+9c5f
+af67
+be7d

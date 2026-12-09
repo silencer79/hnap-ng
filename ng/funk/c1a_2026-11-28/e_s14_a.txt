@@ -1,0 +1,68 @@
+### e_s14_a  DL 800k  UL 800k  je 10 s
+--- vorher BS
+CNT_CRC_OK_DATA 0x0001794e
+CNT_CRC_BAD_DATA 0x00000669
+CNT_CRC_OK_CTRL 0x00000378
+CNT_CRC_BAD_CTRL 0x0000009d
+CNT_CRC_OK_SYNCINFO 0x00000000
+CNT_CRC_BAD_SYNCINFO 0x00000000
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x000000aa
+--- vorher UE
+CNT_CRC_OK_DATA 0x00033c9f
+CNT_CRC_BAD_DATA 0x00004528
+CNT_CRC_OK_CTRL 0x00001d7f
+CNT_CRC_BAD_CTRL 0x000000cd
+CNT_CRC_OK_SYNCINFO 0x000026d3
+CNT_CRC_BAD_SYNCINFO 0x000001bd
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x0000003f
+--- ping UE->BS
+ping: socket: Address family not supported by protocol
+--- 10.123.0.1 ping statistics ---
+50 packets transmitted, 34 received, 32% packet loss, time 10118ms
+rtt min/avg/max/mdev = 73.965/159.894/317.749/60.439 ms, pipe 2
+--- iperf3 DL
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-10.00  sec   977 KBytes   801 Kbits/sec  0.000 ms  0/834 (0%)  sender
+[  5]   0.00-10.74  sec   364 KBytes   278 Kbits/sec  10.925 ms  521/832 (63%)  receiver
+
+iperf Done.
+--- iperf3 UL
+Connecting to host 10.123.0.1, port 5201
+iperf3: error - unable to read from stream socket: Resource temporarily unavailable
+--- nachher BS
+CNT_CRC_OK_DATA 0x0001799f
+CNT_CRC_BAD_DATA 0x00000669
+CNT_CRC_OK_CTRL 0x0000056d
+CNT_CRC_BAD_CTRL 0x000000a8
+CNT_CRC_OK_SYNCINFO 0x00000000
+CNT_CRC_BAD_SYNCINFO 0x00000000
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x000000b1
+[BS] NG: +7 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:7/0; Durchläufe 2.1, SNR 35.2 dB, Ablage +32 Hz, tau +2.3/8; gesamt 101 (falsch 0); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 96656 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 174 CNT_AFIFO_ERR 16488030
+[BS] NG: +13 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:13/0; Durchläufe 2.4, SNR 34.8 dB, Ablage +19 Hz, tau +3.5/8; gesamt 114 (falsch 0); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 96669 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 174 CNT_AFIFO_ERR 16488030
+[BS] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 114, Prüfsumme falsch 0); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 96669 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 174 CNT_AFIFO_ERR 16488030
+[BS] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 114, Prüfsumme falsch 0); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 96669 CNT_CRC_BAD_DATA 1641 CNT_TX_SAT 174 CNT_AFIFO_ERR 16488030
+--- nachher UE
+CNT_CRC_OK_DATA 0x000342f2
+CNT_CRC_BAD_DATA 0x000046f9
+CNT_CRC_OK_CTRL 0x00002d86
+CNT_CRC_BAD_CTRL 0x000000cd
+CNT_CRC_OK_SYNCINFO 0x000028d4
+CNT_CRC_BAD_SYNCINFO 0x000001bd
+CNT_LATE 0x00000000
+CNT_COMMIT_DROP 0x00000000
+CNT_RXQ_OVF 0x00000000
+CNT_TX_SAT 0x0000004a
+[UE] NG: +1910 Pakete 0xA6, Prüfsumme falsch 419, Syndrom verfehlt 424; Stufe:Zahl/falsch 14:1910/419; Durchläufe 8.1, SNR 25.5 dB, Ablage -12 Hz, tau -0.2/8; gesamt 2044 (falsch 487); ERR_STATUS seit der letzten Zeile: tx_sat 1; PL CNT_CRC_OK_DATA 213660 CNT_CRC_BAD_DATA 18140 CNT_TX_SAT 65 CNT_AFIFO_ERR 16492555
+[UE] NG: +111 Pakete 0xA6, Prüfsumme falsch 26, Syndrom verfehlt 27; Stufe:Zahl/falsch 14:111/26; Durchläufe 8.1, SNR 25.3 dB, Ablage -9 Hz, tau +1.4/8; gesamt 2155 (falsch 513); ERR_STATUS seit der letzten Zeile: tx_sat 4; PL CNT_CRC_OK_DATA 213745 CNT_CRC_BAD_DATA 18166 CNT_TX_SAT 74 CNT_AFIFO_ERR 16492555
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 2155, Prüfsumme falsch 513); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 213745 CNT_CRC_BAD_DATA 18166 CNT_TX_SAT 74 CNT_AFIFO_ERR 16492555
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 2155, Prüfsumme falsch 513); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 213745 CNT_CRC_BAD_DATA 18166 CNT_TX_SAT 74 CNT_AFIFO_ERR 16492555
+[UE] NG: +2 Pakete 0xA6, Prüfsumme falsch 2, Syndrom verfehlt 2; Stufe:Zahl/falsch 14:2/2; Durchläufe 20.0, SNR 23.6 dB, Ablage +61 Hz, tau -4.0/8; gesamt 2157 (falsch 515); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 213745 CNT_CRC_BAD_DATA 18168 CNT_TX_SAT 74 CNT_AFIFO_ERR 16492555

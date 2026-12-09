@@ -1,0 +1,336 @@
+ng/tb/slotctl – Prüfstand ng_slotctl (Ablaufsteuerung des NG-Empfangs, C3.7) am echten hnap_timebase, hnap_symtab, hnap_sync, hnap_rx_ringbuf, hnap_rx_load, hnap_fft64 und hnap_cordic, beide Rollen
+Aufruf: fpga_ng/tb/run_all.sh -d ng/tb slotctl (= make all, K1–K4); in der Slice nacheinander: make -C ng/tb/slotctl echt (K5, K6), mutanten1, mutanten2 (K7)
+Teile: all (K1–K4) 2026-11-29 07:55 (134 s), echt (K5, K6) 2026-11-29 07:57 (148 s), mutanten1 (K7) 2026-11-29 08:00 (86 s), mutanten2 (K7) 2026-11-29 08:01 (86 s)
+Sollwerte: ng/sim/sync_ablauf.py (Rechenvorschrift nach ng/fpga/c3_naht.md §3) auf dem vom Prüfstand mitgeschriebenen Stimulus; Akquisitionen der Echtläufe gegen fpga/model/hnap_fxp/sync.py. Bestand aus fpga_ng/rtl unverändert; Lader-, FFT- und CORDIC-Zuteilung wörtlich aus ng_rx_slot.v (Quelle des letzten Teils: ng/stand/c2_rtl/ng_rx_slot.v; Vorgabe ng/rtl/ng_rx_slot.v, Schalter SLOTCTL_RX_SLOT), der Arbiter davor nach ng_rx_chain.v nachgebildet (bis C3.17).
+
+Prüfpunkte
+  K1   lint ng_slotctl (verilator -Wall wie im Zusammenbau)                           OK    rc=0, 0 Zeilen Ausgabe
+  K2   Selbsttest des Ablaufmodells (sync_ablauf.py --selbsttest)                     OK    SYNC_ABLAUF PASS 48 Prüfungen, 4 s
+  K2   Vektorsatz tb/slotctl/vek: Solldateien = Modell                                OK    15 Fälle, 0 abweichend
+  K2   Vektorsatz: alle Stimuluszeiten aufsteigend (keine Umgehung im Prüfstand)      OK    0 Schritte mit einer Zeit vor dem vorigen Schritt (keiner)
+  K2   Rechenbeispiele der Naht §15 Nr. 7 in den Solldateien                          OK    6 Angaben
+  K2   Zusatzfälle gebaut (E10, Sperre/E7, BS neu, Überlauf 2^32/2^33, halt 31, Sprünge, Zusammentreffen im Takt) OK    ue_e10, ue_sperre, bs_neu, ue_ueberlauf, ue_halt31, ue_spruenge, ue_gleich, ue_gleich_sym, bs_gleich
+  K2   Lader- und CORDIC-Zuteilung wörtlich aus ng_rx_slot.v ausgeschnitten (build/inc) OK    Lader 79 Zeilen, CORDIC 72 Zeilen; Quelle ng/stand/c2_rtl/ng_rx_slot.v
+  K3   Verilator-Bau tb_slotctl                                                       OK    rc=0, 3 s
+  K4   echtes hnap_timebase: Summenzeile PASS in jedem Fall (Protokoll, Zeitgrenze)   OK    22 Fälle, 228 s
+  K4   echtes hnap_timebase: Stimulus am Prüfling wie vorgegeben (Zeiten, Felder, wirk) OK    22 Fälle, 7 zusätzliche ende nach sy_stop
+  K4   echtes hnap_timebase: Ereignisse der Solldatei = Soll aus der Mitschrift       OK    22 Fälle
+  K4   echtes hnap_timebase: Symbolereignisse (t, cur_base, Rahmen, sf, sym)          OK    36812 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: sy_start (sy_start_n, sy_lim_en, sy_lim_n, sy_cfo_filt_en, sy_cfo_prev) OK    145 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: sy_stop                                                  OK    29 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: Epochenbefehl (epoch_t, 48 bit)                          OK    91 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: ra_stb (ra_n0, ra_frame, ra_timing, ra_cfo)              OK    29 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: ev_acq                                                   OK    103 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: ev_gain                                                  OK    61 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: ev_loss                                                  OK    46 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: Zählerpulse cnt_sy[0 … 4]                                OK    93 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: Zeitmarken der Ereignisse (außer sym) auf ± 1 Abtastwert OK    421 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: Register je Stimulus (SYNC_ST, sync_t, sync_e, sync_cfo, sync_cfo_roh, Zähler) OK    5638 Prüfungen, 0 Fehler
+  K4   echtes hnap_timebase: st_req genau 4 Takte nach tb_stb in jedem Fall ohne Zusammentreffen im Takt OK    19 Fälle mit Symbolereignissen, 4 … 4 Takte
+  K4   echtes hnap_timebase: epoch_stb/ra_stb genau 6 Takte nach sy_acq in jedem Fall ohne Zusammentreffen OK    19 Fälle mit Epochenbefehl oder ra_stb, 6 … 6 Takte
+  K4   Zusammentreffen im Takt: st_req höchstens 9 Takte nach tb_stb (hinter einer verworfenen Akquisition ohne Verlust), mehr als 4 erreicht OK    3 Fälle, 4 … 9 Takte
+  K4   Zusammentreffen im Takt: epoch_stb/ra_stb höchstens 12 Takte nach sy_acq (hinter dem Tick), mehr als 6 erreicht OK    6 … 9 Takte
+  K4   ue_e10 am echten hnap_timebase: die Epoche wirkt erst ab t + 2 (E10 gefahren)  OK    wirk = t + 2 beobachtet
+  K4   Zeitraffer: Summenzeile PASS in jedem Fall (Protokoll, Zeitgrenze)             OK    24 Fälle, 1 s
+  K4   Zeitraffer: Stimulus am Prüfling wie vorgegeben (Zeiten, Felder, wirk)         OK    24 Fälle, 7 zusätzliche ende nach sy_stop
+  K4   Zeitraffer: Ereignisse der Solldatei = Soll aus der Mitschrift                 OK    24 Fälle
+  K4   Zeitraffer: Symbolereignisse (t, cur_base, Rahmen, sf, sym)                    OK    54228 Prüfungen, 0 Fehler
+  K4   Zeitraffer: sy_start (sy_start_n, sy_lim_en, sy_lim_n, sy_cfo_filt_en, sy_cfo_prev) OK    189 Prüfungen, 0 Fehler
+  K4   Zeitraffer: sy_stop                                                            OK    31 Prüfungen, 0 Fehler
+  K4   Zeitraffer: Epochenbefehl (epoch_t, 48 bit)                                    OK    100 Prüfungen, 0 Fehler
+  K4   Zeitraffer: ra_stb (ra_n0, ra_frame, ra_timing, ra_cfo)                        OK    31 Prüfungen, 0 Fehler
+  K4   Zeitraffer: ev_acq                                                             OK    112 Prüfungen, 0 Fehler
+  K4   Zeitraffer: ev_gain                                                            OK    66 Prüfungen, 0 Fehler
+  K4   Zeitraffer: ev_loss                                                            OK    48 Prüfungen, 0 Fehler
+  K4   Zeitraffer: Zählerpulse cnt_sy[0 … 4]                                          OK    130 Prüfungen, 0 Fehler
+  K4   Zeitraffer: Zeitmarken der Ereignisse (außer sym) auf ± 1 Abtastwert           OK    515 Prüfungen, 0 Fehler
+  K4   Zeitraffer: Register je Stimulus (SYNC_ST, sync_t, sync_e, sync_cfo, sync_cfo_roh, Zähler) OK    7494 Prüfungen, 0 Fehler
+  K3   Verilator-Bau tb_slotctl (Teil echt)                                           OK    rc=0, 3 s
+  K5   Lauf ue_echt_128: Summenzeile PASS (Protokoll, kein doppeltes Symbolereignis, Zeitgrenze) OK    NG_TB_SIM PASS kmd=19 stim=42 sym=5897 prot=0 wd=0 sjobs=0, 34 s
+  K5   ue_echt_128: Ereignisse und Register = Modell auf dem mitgeschriebenen Stimulus OK    6751 Prüfungen, 0 Fehler, 1 von 42 Zustandszeilen gestört
+  K5   ue_echt_128: je Suche (sy_start der Mitschrift) Akquisition (s, Frequenzwort, E) bzw. keine = sync.py OK    10 Akquisitionen, 3 Suchen ohne, 13 gleich, 0 abweichend, 0 Suchen abgebrochen
+  K5   ue_echt_128: Abdeckung des Szenarios wie geplant                               OK    Ist:  9 Epochenbefehle, 3 Gewinne, 2 Verluste, cnt_sy [4, 1, 2, 10, 0], dt [-3, 0, 2], dt_abgel [0, 9]; 10 Akq
+  K5   ue_echt_128: hnap_sync ohne Fensterfehler (win_err; höchstens einer je Neustart der Rechenwerke) OK    win_err 0, Neustarts 1
+  K5   Lauf bs_echt_128: Summenzeile PASS (Protokoll, kein doppeltes Symbolereignis, Zeitgrenze) OK    NG_TB_SIM PASS kmd=10 stim=25 sym=4156 prot=0 wd=0 sjobs=0, 21 s
+  K5   bs_echt_128: Ereignisse und Register = Modell auf dem mitgeschriebenen Stimulus OK    4674 Prüfungen, 0 Fehler, 0 von 25 Zustandszeilen gestört
+  K5   bs_echt_128: je Suche (sy_start der Mitschrift) Akquisition (s, Frequenzwort, E) bzw. keine = sync.py OK    7 Akquisitionen, 1 Suchen ohne, 8 gleich, 0 abweichend, 0 Suchen abgebrochen
+  K5   bs_echt_128: Abdeckung des Szenarios wie geplant                               OK    Ist:  ra_timing [14, 0, 35, -10, 60], verworfen 2, dt_abgel [-40, 0, 100]; 7 Akquisitionen, 1 Suchen ohne
+  K5   bs_echt_128: hnap_sync ohne Fensterfehler (win_err; höchstens einer je Neustart der Rechenwerke) OK    win_err 0, Neustarts 0
+  K5   Lauf ue_stoer_128: Summenzeile PASS (Protokoll, kein doppeltes Symbolereignis, Zeitgrenze) OK    NG_TB_SIM PASS kmd=19 stim=42 sym=5897 prot=0 wd=0 sjobs=26940, 35 s
+  K5   ue_stoer_128: Ereignisse und Register = Modell auf dem mitgeschriebenen Stimulus OK    6751 Prüfungen, 0 Fehler, 1 von 42 Zustandszeilen gestört
+  K5   ue_stoer_128: je Suche (sy_start der Mitschrift) Akquisition (s, Frequenzwort, E) bzw. keine = sync.py OK    10 Akquisitionen, 3 Suchen ohne, 13 gleich, 0 abweichend, 0 Suchen abgebrochen
+  K5   ue_stoer_128: Abdeckung des Szenarios wie geplant                              OK    Ist:  9 Epochenbefehle, 3 Gewinne, 2 Verluste, cnt_sy [4, 1, 2, 10, 0], dt [-3, 0, 2], dt_abgel [0, 9]; 10 Akq
+  K5   ue_stoer_128: hnap_sync ohne Fensterfehler (win_err; höchstens einer je Neustart der Rechenwerke) OK    win_err 0, Neustarts 1
+  K5   ue_stoer_128: Nachbar-Aufträge an Lader und CORDIC bedient (eigener Anschluss) OK    Lader 26940 (ausgelassen 0, Wartezeit ≤ 938 Takte), CORDIC 136202/136202
+  K5   Lauf bs_stoer_128: Summenzeile PASS (Protokoll, kein doppeltes Symbolereignis, Zeitgrenze) OK    NG_TB_SIM PASS kmd=10 stim=25 sym=4156 prot=0 wd=0 sjobs=16620, 22 s
+  K5   bs_stoer_128: Ereignisse und Register = Modell auf dem mitgeschriebenen Stimulus OK    4674 Prüfungen, 0 Fehler, 0 von 25 Zustandszeilen gestört
+  K5   bs_stoer_128: je Suche (sy_start der Mitschrift) Akquisition (s, Frequenzwort, E) bzw. keine = sync.py OK    7 Akquisitionen, 1 Suchen ohne, 8 gleich, 0 abweichend, 0 Suchen abgebrochen
+  K5   bs_stoer_128: Abdeckung des Szenarios wie geplant                              OK    Ist:  ra_timing [14, 0, 35, -10, 60], verworfen 2, dt_abgel [-40, 0, 100]; 7 Akquisitionen, 1 Suchen ohne
+  K5   bs_stoer_128: hnap_sync ohne Fensterfehler (win_err; höchstens einer je Neustart der Rechenwerke) OK    win_err 0, Neustarts 0
+  K5   bs_stoer_128: Nachbar-Aufträge an Lader und CORDIC bedient (eigener Anschluss) OK    Lader 16620 (ausgelassen 0, Wartezeit ≤ 938 Takte), CORDIC 84023/84023
+  K5   Lauf ue_echt_390: Summenzeile PASS (Protokoll, kein doppeltes Symbolereignis, Zeitgrenze) OK    NG_TB_SIM PASS kmd=7 stim=16 sym=2534 prot=0 wd=0 sjobs=2640, 40 s
+  K5   ue_echt_390: Ereignisse und Register = Modell auf dem mitgeschriebenen Stimulus OK    2798 Prüfungen, 0 Fehler, 4 von 16 Zustandszeilen gestört
+  K5   ue_echt_390: je Suche (sy_start der Mitschrift) Akquisition (s, Frequenzwort, E) bzw. keine = sync.py OK    4 Akquisitionen, 1 Suchen ohne, 5 gleich, 0 abweichend, 0 Suchen abgebrochen
+  K5   ue_echt_390: Abdeckung des Szenarios wie geplant                               OK    Ist:  3 Epochenbefehle, 1 Gewinne, 0 Verluste, cnt_sy [2, 1, 0, 4, 0], dt [-1, 0, 1], dt_abgel [0, 8]; 4 Akqui
+  K5   ue_echt_390: hnap_sync ohne Fensterfehler (win_err; höchstens einer je Neustart der Rechenwerke) OK    win_err 0, Neustarts 0
+  K5   ue_echt_390: Nachbar-Aufträge an Lader und CORDIC bedient (eigener Anschluss)  OK    Lader 2640 (ausgelassen 0, Wartezeit ≤ 938 Takte), CORDIC 162946/162946
+  K5   Lauf bs_echt_390: Summenzeile PASS (Protokoll, kein doppeltes Symbolereignis, Zeitgrenze) OK    NG_TB_SIM PASS kmd=5 stim=10 sym=1596 prot=0 wd=0 sjobs=1595, 25 s
+  K5   bs_echt_390: Ereignisse und Register = Modell auf dem mitgeschriebenen Stimulus OK    1750 Prüfungen, 0 Fehler, 3 von 10 Zustandszeilen gestört
+  K5   bs_echt_390: je Suche (sy_start der Mitschrift) Akquisition (s, Frequenzwort, E) bzw. keine = sync.py OK    2 Akquisitionen, 1 Suchen ohne, 3 gleich, 0 abweichend, 0 Suchen abgebrochen
+  K5   bs_echt_390: Abdeckung des Szenarios wie geplant                               OK    Ist:  ra_timing [14], verworfen 1, dt_abgel [0, 100]; 2 Akquisitionen, 1 Suchen ohne
+  K5   bs_echt_390: hnap_sync ohne Fensterfehler (win_err; höchstens einer je Neustart der Rechenwerke) OK    win_err 0, Neustarts 0
+  K5   bs_echt_390: Nachbar-Aufträge an Lader und CORDIC bedient (eigener Anschluss)  OK    Lader 1595 (ausgelassen 0, Wartezeit ≤ 938 Takte), CORDIC 98207/98206
+  K6   ue_echt_128: st_req 4 Takte nach tb_stb, hinter einer anderen Sache höchstens 9 OK    4 … 4 Takte, 5897 Symbolereignisse
+  K6   bs_echt_128: st_req 4 Takte nach tb_stb, hinter einer anderen Sache höchstens 9 OK    4 … 4 Takte, 4156 Symbolereignisse
+  K6   bs_echt_128: ra_stb höchstens 2686 Takte nach dem Abtastwert s (Naht Y5: 1 707 + 967, dazu der Ablauf von ng_slotctl) OK    höchstens 1325 Takte nach s, Reserve bis zum vollständigen Referenzfenster 7251 von 8576 Takten
+  K6   bs_echt_128: ra_stb 6 Takte nach sy_acq, hinter einer anderen Sache höchstens 12 OK    6 … 6 Takte
+  K6   ue_stoer_128: st_req 4 Takte nach tb_stb, hinter einer anderen Sache höchstens 9 OK    4 … 4 Takte, 5897 Symbolereignisse
+  K6   bs_stoer_128: st_req 4 Takte nach tb_stb, hinter einer anderen Sache höchstens 9 OK    4 … 4 Takte, 4156 Symbolereignisse
+  K6   bs_stoer_128: ra_stb höchstens 2686 Takte nach dem Abtastwert s (Naht Y5: 1 707 + 967, dazu der Ablauf von ng_slotctl) OK    höchstens 2132 Takte nach s, Reserve bis zum vollständigen Referenzfenster 6444 von 8576 Takten
+  K6   bs_stoer_128: ra_stb 6 Takte nach sy_acq, hinter einer anderen Sache höchstens 12 OK    6 … 6 Takte
+  K6   ue_echt_390: st_req 4 Takte nach tb_stb, hinter einer anderen Sache höchstens 9 OK    4 … 4 Takte, 2534 Symbolereignisse
+  K6   bs_echt_390: st_req 4 Takte nach tb_stb, hinter einer anderen Sache höchstens 9 OK    4 … 4 Takte, 1596 Symbolereignisse
+  K6   bs_echt_390: ra_stb höchstens 2686 Takte nach dem Abtastwert s (Naht Y5: 1 707 + 967, dazu der Ablauf von ng_slotctl) OK    höchstens 1325 Takte nach s, Reserve bis zum vollständigen Referenzfenster 24805 von 26130 Takten
+  K6   bs_echt_390: ra_stb 6 Takte nach sy_acq, hinter einer anderen Sache höchstens 12 OK    6 … 6 Takte
+  K5   Vektorfälle im Raster 390/391: Summenzeile PASS in jedem Fall (Protokoll, Zeitgrenze) OK    4 Fälle, 84 s
+  K5   Vektorfälle im Raster 390/391: Stimulus am Prüfling wie vorgegeben (Zeiten, Felder, wirk) OK    4 Fälle, 2 zusätzliche ende nach sy_stop
+  K5   Vektorfälle im Raster 390/391: Ereignisse der Solldatei = Soll aus der Mitschrift OK    4 Fälle
+  K5   Vektorfälle im Raster 390/391: Symbolereignisse (t, cur_base, Rahmen, sf, sym) OK    3692 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: sy_start (sy_start_n, sy_lim_en, sy_lim_n, sy_cfo_filt_en, sy_cfo_prev) OK    16 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: sy_stop                                         OK    6 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: Epochenbefehl (epoch_t, 48 bit)                 OK    12 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: ra_stb (ra_n0, ra_frame, ra_timing, ra_cfo)     OK    5 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: ev_acq                                          OK    13 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: ev_gain                                         OK    7 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: ev_loss                                         OK    4 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: Zählerpulse cnt_sy[0 … 4]                       OK    6 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: Zeitmarken der Ereignisse (außer sym) auf ± 1 Abtastwert OK    37 Prüfungen, 0 Fehler
+  K5   Vektorfälle im Raster 390/391: Register je Stimulus (SYNC_ST, sync_t, sync_e, sync_cfo, sync_cfo_roh, Zähler) OK    688 Prüfungen, 0 Fehler
+  K5   ue_e10 im Raster 390/391: die Epoche wirkt erst ab t + 2 (E10 gefahren)        OK    wirk = t + 2 beobachtet
+  K7   Mutanten-Anker: jeder genau einmal in ng_slotctl.v (62 Mutanten)               OK    
+  K7   Mutante basis_ohne_smp erkannt                                                 OK    2 von 25 Läufen: ue_epoche_sf62 PASS Vergleichsfehler 1; ue_spruenge PASS Vergleichsfehler 6 (Bau 7 s)
+  K7   Mutante sperre_aus erkannt                                                     OK    1 von 25 Läufen: ue_sperre FAIL Vergleichsfehler 4 (Bau 7 s)
+  K7   Mutante sperre_ohne_rahmen erkannt                                             OK    1 von 25 Läufen: ue_ueberlauf FAIL Vergleichsfehler 49 (Bau 7 s)
+  K7   Mutante sperre_bleibt erkannt                                                  OK    3 von 25 Läufen: ue_halt0 PASS Vergleichsfehler 512; ue_sperre PASS Vergleichsfehler 3; ue_gleich_sym PASS Vergleichsfehler 512 (Bau 7 s)
+  K7   Mutante symbol_ohne_synced erkannt                                             OK    20 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 1031; ue_naht15_verworfen PASS Vergleichsfehler 1030; ue_fenster PASS Vergleichsfehler 4088 (Bau 7 s)
+  K7   Mutante symbol_ohne_rx_en erkannt                                              OK    2 von 25 Läufen: ue_rx_en PASS Vergleichsfehler 530; bs_rx_en PASS Vergleichsfehler 612 (Bau 7 s)
+  K7   Mutante e10_fehlt erkannt                                                      OK    1 von 25 Läufen: ue_e10 PASS Vergleichsfehler 514 (Bau 7 s)
+  K7   Mutante e10_bleibt erkannt                                                     OK    20 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 35; ue_naht15_verworfen PASS Vergleichsfehler 40; ue_fenster PASS Vergleichsfehler 172 (Bau 7 s)
+  K7   Mutante abbruch_ohne_vorrang erkannt                                           OK    2 von 25 Läufen: ue_abbruch PASS Vergleichsfehler 543; bs_rx_en PASS Vergleichsfehler 93 (Bau 7 s)
+  K7   Mutante ereignis_48 erkannt                                                    OK    22 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 55; ue_naht15_verworfen PASS Vergleichsfehler 29; ue_fenster PASS Vergleichsfehler 195 (Bau 7 s)
+  K7   Mutante tick_vorrang erkannt                                                   OK    1 von 25 Läufen: ue_gleich (echtes hnap_timebase) PASS Vergleichsfehler 2 (Bau 7 s)
+  K7   Mutante start_ue erkannt                                                       OK    17 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 2; ue_naht15_verworfen PASS Vergleichsfehler 2; ue_fenster PASS Vergleichsfehler 8 (Bau 7 s)
+  K7   Mutante start_bs erkannt                                                       OK    5 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 8; bs_bereich PASS Vergleichsfehler 6; bs_rx_en PASS Vergleichsfehler 3 (Bau 7 s)
+  K7   Mutante grenze erkannt                                                         OK    22 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 2; ue_naht15_verworfen PASS Vergleichsfehler 2; ue_fenster PASS Vergleichsfehler 8 (Bau 7 s)
+  K7   Mutante soll_ue erkannt                                                        OK    14 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 10; ue_naht15_verworfen PASS Vergleichsfehler 12; ue_fenster PASS Vergleichsfehler 138 (Bau 7 s)
+  K7   Mutante bezug_bs erkannt                                                       OK    5 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 15; bs_bereich PASS Vergleichsfehler 77; bs_rx_en PASS Vergleichsfehler 3 (Bau 7 s)
+  K7   Mutante start_frei erkannt                                                     OK    20 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 1; ue_naht15_verworfen PASS Vergleichsfehler 1; ue_fenster PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante filter_bs erkannt                                                      OK    5 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 8; bs_bereich PASS Vergleichsfehler 6; bs_rx_en PASS Vergleichsfehler 3 (Bau 7 s)
+  K7   Mutante vorwert_kontext erkannt                                                OK    1 von 25 Läufen: ue_ktx PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante vorwert_sync erkannt                                                   OK    17 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 2; ue_naht15_verworfen PASS Vergleichsfehler 2; ue_fenster PASS Vergleichsfehler 8 (Bau 7 s)
+  K7   Mutante rahmen_fenster erkannt                                                 OK    3 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 1; bs_bereich PASS Vergleichsfehler 1; bs_gleich PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante epoche_ohne_plus1 erkannt                                              OK    25 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 3; ue_naht15_verworfen PASS Vergleichsfehler 2; ue_fenster PASS Vergleichsfehler 4 (Bau 7 s)
+  K7   Mutante epoche_hi_ab erkannt                                                   OK    1 von 25 Läufen: ue_ueberlauf PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante epoche_hi_auf erkannt                                                  OK    1 von 25 Läufen: ue_ueberlauf PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante epoche_hi_null erkannt                                                 OK    1 von 25 Läufen: ue_ueberlauf PASS Vergleichsfehler 4 (Bau 7 s)
+  K7   Mutante fenster_oben erkannt                                                   OK    1 von 25 Läufen: ue_fenster PASS Vergleichsfehler 149 (Bau 7 s)
+  K7   Mutante fenster_unten erkannt                                                  OK    2 von 25 Läufen: ue_fenster PASS Vergleichsfehler 131; ue_epoche_sf62 PASS Vergleichsfehler 61 (Bau 7 s)
+  K7   Mutante bereich_unten erkannt                                                  OK    2 von 25 Läufen: bs_bereich PASS Vergleichsfehler 67; bs_gleich PASS Vergleichsfehler 20 (Bau 7 s)
+  K7   Mutante bereich_oben erkannt                                                   OK    1 von 25 Läufen: bs_bereich PASS Vergleichsfehler 64 (Bau 7 s)
+  K7   Mutante saettigung_fehlt erkannt                                               OK    3 von 25 Läufen: ue_fenster PASS Vergleichsfehler 8; bs_naht15 PASS Vergleichsfehler 8; bs_bereich PASS Vergleichsfehler 20 (Bau 7 s)
+  K7   Mutante saettigung_vorzeichen erkannt                                          OK    3 von 25 Läufen: ue_fenster PASS Vergleichsfehler 8; bs_naht15 PASS Vergleichsfehler 8; bs_bereich PASS Vergleichsfehler 12 (Bau 7 s)
+  K7   Mutanten-Anker: jeder genau einmal in ng_slotctl.v (62 Mutanten)               OK    
+  K7   Mutante sync_t erkannt                                                         OK    25 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 8; ue_naht15_verworfen PASS Vergleichsfehler 7; ue_fenster PASS Vergleichsfehler 23 (Bau 7 s)
+  K7   Mutante sync_e erkannt                                                         OK    25 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 8; ue_naht15_verworfen PASS Vergleichsfehler 7; ue_fenster PASS Vergleichsfehler 23 (Bau 7 s)
+  K7   Mutante sync_cfo erkannt                                                       OK    25 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 10; ue_naht15_verworfen PASS Vergleichsfehler 9; ue_fenster PASS Vergleichsfehler 31 (Bau 7 s)
+  K7   Mutante cfo_roh erkannt                                                        OK    25 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 18; ue_naht15_verworfen PASS Vergleichsfehler 16; ue_fenster PASS Vergleichsfehler 54 (Bau 7 s)
+  K7   Mutante ev_acq erkannt                                                         OK    25 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 9; ue_naht15_verworfen PASS Vergleichsfehler 8; ue_fenster PASS Vergleichsfehler 24 (Bau 7 s)
+  K7   Mutante ev_gain erkannt                                                        OK    20 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 1; ue_naht15_verworfen PASS Vergleichsfehler 1; ue_fenster PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante synced_once erkannt                                                    OK    20 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 8; ue_naht15_verworfen PASS Vergleichsfehler 7; ue_fenster PASS Vergleichsfehler 23 (Bau 7 s)
+  K7   Mutante frei_null erkannt                                                      OK    8 von 25 Läufen: ue_naht15_verworfen PASS Vergleichsfehler 4; ue_fenster PASS Vergleichsfehler 12; ue_freilauf PASS Vergleichsfehler 14 (Bau 7 s)
+  K7   Mutante dt erkannt                                                             OK    12 von 25 Läufen: ue_naht15_angenommen PASS Vergleichsfehler 6; ue_fenster PASS Vergleichsfehler 30; ue_freilauf PASS Vergleichsfehler 8 (Bau 7 s)
+  K7   Mutante dt_abgel erkannt                                                       OK    6 von 25 Läufen: ue_naht15_verworfen PASS Vergleichsfehler 10; ue_fenster PASS Vergleichsfehler 30; ue_halt0 PASS Vergleichsfehler 4 (Bau 7 s)
+  K7   Mutante letzte_keine erkannt                                                   OK    9 von 25 Läufen: ue_freilauf PASS Vergleichsfehler 22; ue_verlust PASS Vergleichsfehler 18; ue_halt0 PASS Vergleichsfehler 6 (Bau 7 s)
+  K7   Mutante zaehl_verworfen erkannt                                                OK    6 von 25 Läufen: ue_naht15_verworfen PASS Vergleichsfehler 7; ue_fenster PASS Vergleichsfehler 23; ue_halt0 PASS Vergleichsfehler 5 (Bau 7 s)
+  K7   Mutante ra_n0 erkannt                                                          OK    5 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 1; bs_bereich PASS Vergleichsfehler 2; bs_rx_en PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante ra_timing erkannt                                                      OK    2 von 25 Läufen: bs_bereich PASS Vergleichsfehler 1; bs_gleich PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante ra_cfo erkannt                                                         OK    5 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 1; bs_bereich PASS Vergleichsfehler 1; bs_rx_en PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante ra_ohne_bereich erkannt                                                OK    2 von 25 Läufen: bs_naht15 PASS Vergleichsfehler 1; bs_bereich PASS Vergleichsfehler 3 (Bau 7 s)
+  K7   Mutante halt_vergleich erkannt                                                 OK    3 von 25 Läufen: ue_freilauf PASS Vergleichsfehler 544; ue_verlust PASS Vergleichsfehler 542; ue_halt31 FAIL Vergleichsfehler 42 (Bau 7 s)
+  K7   Mutante frei_ohne_grenze erkannt                                               OK    1 von 25 Läufen: ue_halt31 PASS Vergleichsfehler 8 (Bau 7 s)
+  K7   Mutante zaehl_frei erkannt                                                     OK    9 von 25 Läufen: ue_naht15_verworfen PASS Vergleichsfehler 6; ue_fenster PASS Vergleichsfehler 22; ue_freilauf PASS Vergleichsfehler 23 (Bau 7 s)
+  K7   Mutante zaehl_verlust erkannt                                                  OK    9 von 25 Läufen: ue_verlust PASS Vergleichsfehler 8; ue_halt0 PASS Vergleichsfehler 9; ue_neu PASS Vergleichsfehler 7 (Bau 7 s)
+  K7   Mutante ev_loss erkannt                                                        OK    9 von 25 Läufen: ue_verlust PASS Vergleichsfehler 1; ue_halt0 PASS Vergleichsfehler 1; ue_neu PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante verlust_aus_suche erkannt                                              OK    1 von 25 Läufen: ue_neu PASS Vergleichsfehler 14 (Bau 7 s)
+  K7   Mutante ende_ue erkannt                                                        OK    7 von 25 Läufen: ue_freilauf PASS Vergleichsfehler 49; ue_verlust PASS Vergleichsfehler 596; ue_halt0 PASS Vergleichsfehler 193 (Bau 7 s)
+  K7   Mutante neu_an_bs erkannt                                                      OK    1 von 25 Läufen: bs_neu PASS Vergleichsfehler 24 (Bau 7 s)
+  K7   Mutante stop_immer erkannt                                                     OK    3 von 25 Läufen: ue_rx_en PASS Vergleichsfehler 2; bs_rx_en PASS Vergleichsfehler 2; ue_ueberlauf PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante rx_en_synced erkannt                                                   OK    2 von 25 Läufen: ue_rx_en PASS Vergleichsfehler 37; ue_ueberlauf PASS Vergleichsfehler 6 (Bau 7 s)
+  K7   Mutante bs_sofort erkannt                                                      OK    5 von 25 Läufen: bs_naht15 FAIL Vergleichsfehler 63; bs_bereich PASS Vergleichsfehler 228; bs_rx_en PASS Vergleichsfehler 30 (Bau 7 s)
+  K7   Mutante zaehl_s1_pegel erkannt                                                 OK    1 von 25 Läufen: ue_freilauf PASS Vergleichsfehler 30 (Bau 7 s)
+  K7   Mutante zaehl_det_art erkannt                                                  OK    1 von 25 Läufen: ue_freilauf PASS Vergleichsfehler 33 (Bau 7 s)
+  K7   Mutante frei_mit_grenze erkannt                                                OK    7 von 25 Läufen: ue_verlust PASS Vergleichsfehler 1; ue_halt0 PASS Vergleichsfehler 2; ue_neu PASS Vergleichsfehler 1 (Bau 7 s)
+  K7   Mutante stop_bs_abbruch erkannt                                                OK    1 von 25 Läufen: bs_rx_en PASS Vergleichsfehler 1 (Bau 7 s)
+
+Fälle am echten hnap_timebase, Raster 128 (Summenzeile bis vor prot=)
+  ue_naht15_angenommen   NG_TB_SIM PASS kmd=9 stim=9 sym=1026, 1218 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 10 s
+  ue_naht15_verworfen    NG_TB_SIM PASS kmd=8 stim=8 sym=1025, 1199 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 10 s
+  ue_fenster             NG_TB_SIM PASS kmd=24 stim=24 sym=4083, 4581 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 24 s
+  ue_freilauf            NG_TB_SIM PASS kmd=19 stim=19 sym=2561, 2955 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 16 s
+  ue_verlust             NG_TB_SIM PASS kmd=14 stim=14 sym=2050, 2350 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 14 s
+  ue_halt0               NG_TB_SIM PASS kmd=8 stim=8 sym=1025, 1215 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 7 s
+  ue_neu                 NG_TB_SIM PASS kmd=9 stim=9 sym=549, 757 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 5 s
+  ue_rx_en               NG_TB_SIM PASS kmd=12 stim=14 sym=529, 779 Ereignisprüfungen, 0 Fehler, 2 gestörte Zustandszeilen, 6 s
+  ue_abbruch             NG_TB_SIM PASS kmd=9 stim=9 sym=615, 813 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 6 s
+  ue_epoche_sf62         NG_TB_SIM PASS kmd=11 stim=11 sym=1539, 1773 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 10 s
+  ue_ktx                 NG_TB_SIM PASS kmd=10 stim=10 sym=1537, 1747 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 10 s
+  ue_ohne_ende           NG_TB_SIM PASS kmd=7 stim=7 sym=1537, 1691 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 9 s
+  bs_naht15              NG_TB_SIM PASS kmd=9 stim=9 sym=3982, 4178 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 20 s
+  bs_bereich             NG_TB_SIM PASS kmd=25 stim=25 sym=2646, 3154 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 13 s
+  bs_rx_en               NG_TB_SIM PASS kmd=14 stim=16 sym=611, 887 Ereignisprüfungen, 0 Fehler, 2 gestörte Zustandszeilen, 3 s
+  ue_e10                 NG_TB_SIM PASS kmd=6 stim=6 sym=513, 627 Ereignisprüfungen, 0 Fehler, 1 gestörte Zustandszeilen, 4 s
+  ue_sperre              NG_TB_SIM PASS kmd=6 stim=6 sym=4, 142 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 1 s
+  bs_neu                 NG_TB_SIM PASS kmd=6 stim=6 sym=22, 146 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_spruenge            NG_TB_SIM PASS kmd=82 stim=82 sym=7732, 9292 Ereignisprüfungen, 0 Fehler, 9 gestörte Zustandszeilen, 41 s
+  ue_gleich              NG_TB_SIM PASS kmd=15 stim=18 sym=32, 332 Ereignisprüfungen, 0 Fehler, 5 gestörte Zustandszeilen, 1 s
+  ue_gleich_sym          NG_TB_SIM PASS kmd=15 stim=15 sym=2049, 2341 Ereignisprüfungen, 0 Fehler, 2 gestörte Zustandszeilen, 11 s
+  bs_gleich              NG_TB_SIM PASS kmd=9 stim=9 sym=1123, 1291 Ereignisprüfungen, 0 Fehler, 1 gestörte Zustandszeilen, 6 s
+
+Fälle im Zeitraffer
+  ue_naht15_angenommen   NG_TB_SIM PASS kmd=2018 stim=9 sym=1026, 1218 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_naht15_verworfen    NG_TB_SIM PASS kmd=2016 stim=8 sym=1025, 1199 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_fenster             NG_TB_SIM PASS kmd=4724 stim=24 sym=4083, 4581 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_freilauf            NG_TB_SIM PASS kmd=3336 stim=19 sym=2561, 2955 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_verlust             NG_TB_SIM PASS kmd=2816 stim=14 sym=2050, 2350 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_halt0               NG_TB_SIM PASS kmd=1474 stim=8 sym=1025, 1215 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_neu                 NG_TB_SIM PASS kmd=1021 stim=9 sym=549, 757 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_rx_en               NG_TB_SIM PASS kmd=1297 stim=14 sym=529, 779 Ereignisprüfungen, 0 Fehler, 2 gestörte Zustandszeilen, 0 s
+  ue_abbruch             NG_TB_SIM PASS kmd=1149 stim=9 sym=615, 813 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_epoche_sf62         NG_TB_SIM PASS kmd=1930 stim=11 sym=1539, 1773 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_ktx                 NG_TB_SIM PASS kmd=1852 stim=10 sym=1537, 1747 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_ohne_ende           NG_TB_SIM PASS kmd=1876 stim=7 sym=1537, 1691 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  bs_naht15              NG_TB_SIM PASS kmd=4003 stim=9 sym=3982, 4178 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  bs_bereich             NG_TB_SIM PASS kmd=2699 stim=25 sym=2646, 3154 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  bs_rx_en               NG_TB_SIM PASS kmd=712 stim=16 sym=611, 887 Ereignisprüfungen, 0 Fehler, 2 gestörte Zustandszeilen, 0 s
+  ue_e10                 NG_TB_SIM PASS kmd=827 stim=6 sym=513, 645 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_sperre              NG_TB_SIM PASS kmd=313 stim=6 sym=4, 142 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  bs_neu                 NG_TB_SIM PASS kmd=35 stim=6 sym=22, 146 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_ueberlauf           NG_TB_SIM PASS kmd=62 stim=17 sym=5, 363 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_halt31              NG_TB_SIM PASS kmd=17994 stim=71 sym=17409, 18843 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_spruenge            NG_TB_SIM PASS kmd=8491 stim=82 sym=7732, 9454 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  ue_gleich              NG_TB_SIM PASS kmd=235 stim=18 sym=32, 368 Ereignisprüfungen, 0 Fehler, 3 gestörte Zustandszeilen, 0 s
+  ue_gleich_sym          NG_TB_SIM PASS kmd=2260 stim=15 sym=2049, 2377 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+  bs_gleich              NG_TB_SIM PASS kmd=1142 stim=9 sym=1123, 1309 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 0 s
+
+Vektorfälle im Raster 390/391
+  ue_naht15_verworfen    NG_TB_SIM PASS kmd=8 stim=8 sym=1025, 1199 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 31 s
+  ue_epoche_sf62         NG_TB_SIM PASS kmd=11 stim=11 sym=1539, 1773 Ereignisprüfungen, 0 Fehler, 0 gestörte Zustandszeilen, 30 s
+  bs_rx_en               NG_TB_SIM PASS kmd=14 stim=16 sym=611, 887 Ereignisprüfungen, 0 Fehler, 2 gestörte Zustandszeilen, 11 s
+  ue_e10                 NG_TB_SIM PASS kmd=6 stim=6 sym=513, 627 Ereignisprüfungen, 0 Fehler, 1 gestörte Zustandszeilen, 13 s
+
+Echtläufe: Summenzeilen und Abdeckung
+  ue_echt_128 (NG_TB_SIM PASS kmd=19 stim=42 sym=5897 prot=0 wd=0 sjobs=0 sj_aus=0 sj_wmax=0 cjobs=0 cant=0 ldw_max=2 winerr=0 rest=1 takte=58643004):
+    Soll: 9 Epochenbefehle (dt +2 ± 1 und −3 ± 1 dabei), 3 Gewinne, 2 Verluste (Freilauf über halt, Abbruch), 1 verworfen (dt_abgel 9 ± 1), 4 Rahmen im Freilauf, Neusuche mit Vorwert 0x00040000
+    Ist:  9 Epochenbefehle, 3 Gewinne, 2 Verluste, cnt_sy [4, 1, 2, 10, 0], dt [-3, 0, 2], dt_abgel [0, 9]; 10 Akquisitionen, 3 Suchen ohne
+  bs_echt_128 (NG_TB_SIM PASS kmd=10 stim=25 sym=4156 prot=0 wd=0 sjobs=0 sj_aus=0 sj_wmax=0 cjobs=0 cant=0 ldw_max=2 winerr=0 rest=0 takte=36173695):
+    Soll: ra_timing [14, 0, 35, -10, 60] (± 1), 2 außerhalb, 1 Fenster ohne Burst
+    Ist:  ra_timing [14, 0, 35, -10, 60], verworfen 2, dt_abgel [-40, 0, 100]; 7 Akquisitionen, 1 Suchen ohne
+  ue_stoer_128 (NG_TB_SIM PASS kmd=19 stim=42 sym=5897 prot=0 wd=0 sjobs=26940 sj_aus=0 sj_wmax=938 cjobs=136202 cant=136202 ldw_max=934 winerr=0 rest=1 takte=58643004):
+    Soll: 9 Epochenbefehle (dt +2 ± 1 und −3 ± 1 dabei), 3 Gewinne, 2 Verluste (Freilauf über halt, Abbruch), 1 verworfen (dt_abgel 9 ± 1), 4 Rahmen im Freilauf, Neusuche mit Vorwert 0x00040000
+    Ist:  9 Epochenbefehle, 3 Gewinne, 2 Verluste, cnt_sy [4, 1, 2, 10, 0], dt [-3, 0, 2], dt_abgel [0, 9]; 10 Akquisitionen, 3 Suchen ohne
+  bs_stoer_128 (NG_TB_SIM PASS kmd=10 stim=25 sym=4156 prot=0 wd=0 sjobs=16620 sj_aus=0 sj_wmax=938 cjobs=84023 cant=84023 ldw_max=814 winerr=0 rest=0 takte=36173695):
+    Soll: ra_timing [14, 0, 35, -10, 60] (± 1), 2 außerhalb, 1 Fenster ohne Burst
+    Ist:  ra_timing [14, 0, 35, -10, 60], verworfen 2, dt_abgel [-40, 0, 100]; 7 Akquisitionen, 1 Suchen ohne
+  ue_echt_390 (NG_TB_SIM PASS kmd=7 stim=16 sym=2534 prot=0 wd=0 sjobs=2640 sj_aus=0 sj_wmax=938 cjobs=162946 cant=162946 ldw_max=551 winerr=0 rest=0 takte=70126373):
+    Soll: 3 Epochenbefehle, 1 Gewinn, 1 verworfen (dt_abgel 8 ± 1), 2 Rahmen im Freilauf, kein Verlust
+    Ist:  3 Epochenbefehle, 1 Gewinne, 0 Verluste, cnt_sy [2, 1, 0, 4, 0], dt [-1, 0, 1], dt_abgel [0, 8]; 4 Akquisitionen, 1 Suchen ohne
+  bs_echt_390 (NG_TB_SIM PASS kmd=5 stim=10 sym=1596 prot=0 wd=0 sjobs=1595 sj_aus=0 sj_wmax=938 cjobs=98207 cant=98206 ldw_max=2 winerr=0 rest=0 takte=42379005):
+    Soll: ra_timing [14] (± 1), 1 außerhalb, 1 Fenster ohne Burst
+    Ist:  ra_timing [14], verworfen 1, dt_abgel [0, 100]; 2 Akquisitionen, 1 Suchen ohne
+
+Zeiten (Takte bei 100 MHz; Raster 128 = 8 576 Takte bis zum vollständigen Referenzfenster s + 67)
+  Lauf ue_echt_128 (Raster 128, Lader und CORDIC frei):
+    tb_stb → st_req                                                4 …     4 Takte (5897)
+    letzter tb_stb → sy_start                                      5 …    11 Takte (13)
+    Abtastwert s → sy_acq (Meldung von hnap_sync)               1314 …  1324 Takte (10)
+    Laderauftrag von hnap_sync: längste Wartezeit                  2 Takte
+  Lauf bs_echt_128 (Raster 128, Lader und CORDIC frei):
+    tb_stb → st_req                                                4 …     4 Takte (4156)
+    letzter tb_stb → sy_start                                      7 …     7 Takte (8)
+    Abtastwert s → sy_acq (Meldung von hnap_sync)               1314 …  1319 Takte (7)
+    Laderauftrag von hnap_sync: längste Wartezeit                  2 Takte
+    Abtastwert s → ra_stb (Naht Y5)                             1320 …  1325 Takte (5)
+    sy_acq → ra_stb (Ablauf von ng_slotctl)                        6 …     6 Takte
+    Reserve bis zum vollständigen Referenzfenster s + 67        7251 Takte (Fenster vollständig nach 8576)
+  Lauf ue_stoer_128 (Raster 128, Nachbar-Aufträge alle 17 Abtastwerte):
+    tb_stb → st_req                                                4 …     4 Takte (5897)
+    letzter tb_stb → sy_start                                      5 …    11 Takte (13)
+    Abtastwert s → sy_acq (Meldung von hnap_sync)               1314 …  1875 Takte (10)
+    Laderauftrag von hnap_sync: längste Wartezeit                934 Takte
+  Lauf bs_stoer_128 (Raster 128, Nachbar-Aufträge alle 17 Abtastwerte):
+    tb_stb → st_req                                                4 …     4 Takte (4156)
+    letzter tb_stb → sy_start                                      7 …     7 Takte (8)
+    Abtastwert s → sy_acq (Meldung von hnap_sync)               1314 …  2126 Takte (7)
+    Laderauftrag von hnap_sync: längste Wartezeit                814 Takte
+    Abtastwert s → ra_stb (Naht Y5)                             1320 …  2132 Takte (5)
+    sy_acq → ra_stb (Ablauf von ng_slotctl)                        6 …     6 Takte
+    Reserve bis zum vollständigen Referenzfenster s + 67        6444 Takte (Fenster vollständig nach 8576)
+  Lauf ue_echt_390 (Raster 390/391, Nachbar-Aufträge alle 68 Abtastwerte):
+    tb_stb → st_req                                                4 …     4 Takte (2534)
+    letzter tb_stb → sy_start                                      5 …     7 Takte (5)
+    Abtastwert s → sy_acq (Meldung von hnap_sync)               1314 …  1324 Takte (4)
+    Laderauftrag von hnap_sync: längste Wartezeit                551 Takte
+  Lauf bs_echt_390 (Raster 390/391, Nachbar-Aufträge alle 68 Abtastwerte):
+    tb_stb → st_req                                                4 …     4 Takte (1596)
+    letzter tb_stb → sy_start                                      7 …     7 Takte (3)
+    Abtastwert s → sy_acq (Meldung von hnap_sync)               1319 …  1319 Takte (2)
+    Laderauftrag von hnap_sync: längste Wartezeit                  2 Takte
+    Abtastwert s → ra_stb (Naht Y5)                             1325 …  1325 Takte (1)
+    sy_acq → ra_stb (Ablauf von ng_slotctl)                        6 …     6 Takte
+    Reserve bis zum vollständigen Referenzfenster s + 67       24805 Takte (Fenster vollständig nach 26130)
+  Vektor- und Zusatzfälle am echten hnap_timebase, Raster 128, Ersatz für hnap_sync (Teil all), ohne Zusammentreffen im Takt:
+    ng_sync_neu → cnt_sy[2]                          4 …   4 Takte (15)
+    ng_sync_neu → ev_loss                            4 …   4 Takte (15)
+    ng_sync_neu → sy_start                           5 …   5 Takte (16)
+    rx_en → sy_start                                 4 …   4 Takte (3)
+    rx_en → sy_stop                                  3 …   3 Takte (3)
+    sy_acq → cnt_sy[0]                               7 …   7 Takte (7)
+    sy_acq → cnt_sy[1]                               6 …   6 Takte (12)
+    sy_acq → cnt_sy[2]                               9 …   9 Takte (1)
+    sy_acq → epoch_stb                               6 …   6 Takte (62)
+    sy_acq → ev_acq                                  6 …   6 Takte (72)
+    sy_acq → ev_gain                                 6 …   6 Takte (33)
+    sy_acq → ev_loss                                 9 …   9 Takte (1)
+    sy_acq → ra_stb                                  6 …   6 Takte (5)
+    sy_acq → sy_start                               10 …  10 Takte (1)
+    sy_active fällt → cnt_sy[0]                      4 …   4 Takte (11)
+    sy_active fällt → cnt_sy[2]                      6 …   6 Takte (2)
+    sy_active fällt → ev_loss                        6 …   6 Takte (2)
+    sy_active fällt → sy_start                       7 …   7 Takte (2)
+    tb_stb → st_req                                  4 …   4 Takte (33586)
+    tb_stb → sy_start (Suchfenster bei sym 48)       7 …   7 Takte (69)
+    tb_stb → sy_start (freie Suche: Ruhe, ng_abbruch)   5 …   6 Takte (15)
+  Fälle mit Zusammentreffen im Takt (ue_gleich, ue_gleich_sym, bs_gleich: Puls einen Takt vor, im Takt von oder einen Takt nach tb_stb):
+    ng_sync_neu → cnt_sy[2]                          4 …   7 Takte (3)
+    ng_sync_neu → ev_loss                            4 …   7 Takte (3)
+    ng_sync_neu → sy_start                           5 …   8 Takte (3)
+    rx_en → sy_start                                 4 …   7 Takte (3)
+    rx_en → sy_stop                                  3 …   3 Takte (3)
+    sy_acq → cnt_sy[0]                               7 …  10 Takte (2)
+    sy_acq → cnt_sy[1]                               6 …   9 Takte (2)
+    sy_acq → cnt_sy[2]                              12 …  12 Takte (1)
+    sy_acq → epoch_stb                               6 …   6 Takte (7)
+    sy_acq → ev_acq                                  6 …   9 Takte (9)
+    sy_acq → ev_gain                                 6 …   6 Takte (6)
+    sy_acq → ev_loss                                12 …  12 Takte (1)
+    sy_acq → ra_stb                                  6 …   9 Takte (2)
+    sy_acq → sy_start                               13 …  13 Takte (1)
+    sy_active fällt → cnt_sy[0]                      7 …   7 Takte (1)
+    sy_active fällt → cnt_sy[2]                      9 …   9 Takte (1)
+    sy_active fällt → ev_loss                        9 …   9 Takte (1)
+    sy_active fällt → sy_start                      10 …  10 Takte (1)
+    tb_stb → st_req                                  4 …   9 Takte (3204)
+    tb_stb → sy_start (Suchfenster bei sym 48)       7 …   7 Takte (7)
+    tb_stb → sy_start (freie Suche: Ruhe, ng_abbruch)   5 …   5 Takte (2)
+
+NG_TB_RESULT slotctl PASS checks=167 failed=0

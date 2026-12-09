@@ -1,0 +1,36 @@
+// schlitz_map.hex - erzeugt von ng/rtl/gen/schlitz_rom.py aus ng/sim/schlitz_fest.py; nicht von Hand aendern
+// Mapper: Zellwert s20.8 je Achsenmuster, Adresse 2^(Qm/2) - 2 + Muster; 30 = EINHEIT, 31 = 0
+// Aussteuerung 8196 (Effektivwert in I16-Einheiten)
+// WIDTH=20 DEPTH=32
+369B2
+C964E
+186BB
+49430
+E7945
+B6BD0
+23BF8
+0BEA8
+3B948
+53698
+DC408
+F4158
+C46B8
+AC968
+1D9D4
+2975C
+11C4C
+05EC4
+4126C
+354E4
+4CFF4
+58D7C
+E262C
+D68A4
+EE3B4
+FA13C
+BED94
+CAB1C
+B300C
+A7284
+4D398
+00000

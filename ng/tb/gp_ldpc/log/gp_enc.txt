@@ -1,0 +1,36 @@
+Stufe  0: BG 2 Zc  26 iLS 6 K  260 Ncb  1300 k0 [0, 338, 650, 1118]  gleich ldpc_fest: True
+Stufe  1: BG 2 Zc  44 iLS 5 K  440 Ncb  2200 k0 [0, 572, 1100, 1892]  gleich ldpc_fest: True
+Stufe  2: BG 2 Zc  72 iLS 4 K  720 Ncb  3600 k0 [0, 936, 1800, 3096]  gleich ldpc_fest: True
+Stufe  3: BG 2 Zc  72 iLS 4 K  720 Ncb  3600 k0 [0, 936, 1800, 3096]  gleich ldpc_fest: True
+Stufe  4: BG 1 Zc  36 iLS 4 K  792 Ncb  2376 k0 [0, 612, 1188, 2016]  gleich ldpc_fest: True
+Stufe  5: BG 2 Zc 104 iLS 6 K 1040 Ncb  5200 k0 [0, 1352, 2600, 4472]  gleich ldpc_fest: True
+Stufe  6: BG 2 Zc 144 iLS 4 K 1440 Ncb  7200 k0 [0, 1872, 3600, 6192]  gleich ldpc_fest: True
+Stufe  7: BG 1 Zc  72 iLS 4 K 1584 Ncb  4752 k0 [0, 1224, 2376, 4032]  gleich ldpc_fest: True
+Stufe  8: BG 1 Zc  80 iLS 2 K 1760 Ncb  5280 k0 [0, 1360, 2640, 4480]  gleich ldpc_fest: True
+Stufe  9: BG 2 Zc 208 iLS 6 K 2080 Ncb  8192 k0 [0, 2080, 3952, 6864]  gleich ldpc_fest: True
+Stufe 10: BG 1 Zc 112 iLS 3 K 2464 Ncb  7392 k0 [0, 1904, 3696, 6272]  gleich ldpc_fest: True
+Stufe 11: BG 1 Zc 120 iLS 7 K 2640 Ncb  7920 k0 [0, 2040, 3960, 6720]  gleich ldpc_fest: True
+Stufe 12: BG 2 Zc 288 iLS 4 K 2880 Ncb  8192 k0 [0, 2016, 4032, 6912]  gleich ldpc_fest: True
+Stufe 13: BG 1 Zc 144 iLS 4 K 3168 Ncb  8192 k0 [0, 2016, 4032, 6912]  gleich ldpc_fest: True
+Stufe 14: BG 1 Zc 160 iLS 2 K 3520 Ncb  8192 k0 [0, 2080, 4000, 6880]  gleich ldpc_fest: True
+Sollwerte: 420 Aufträge mit Bits, eigener Kodierer (Syndrom aller Zeilen erfüllt) + wörtliche Ratenanpassung; Abweichungen gegen ldpc_fest.Kode.sende_f: 0, rv0 gegen nrldpc.NRLDPC: 0 von 105
+Verilator-Bau rc=0 (2 s)
+Lauf voll       OK: 420/420 Aufträge bitgleich, ERR 11/11, abgebrochen 17/17, Fehler 0, GP_ENC auftraege=448/448 fertig=420 err=11 rst=17 bits=990080 protokoll=0 takte=3060075 busy=0 (1 s)
+Lauf luecken    OK: 420/420 Aufträge bitgleich, ERR 11/11, abgebrochen 17/17, Fehler 0, GP_ENC auftraege=448/448 fertig=420 err=11 rst=17 bits=990080 protokoll=0 takte=3539040 busy=0 (1 s)
+Lauf gegendruck OK: 420/420 Aufträge bitgleich, ERR 11/11, abgebrochen 17/17, Fehler 0, GP_ENC auftraege=448/448 fertig=420 err=11 rst=17 bits=990080 protokoll=0 takte=6286976 busy=0 (2 s)
+Takte Stufe  0 (voll, alle rv und Nutzlasten): [4628] = 8.7 % von 53125
+Takte Stufe  1 (voll, alle rv und Nutzlasten): [4174] = 7.9 % von 53125
+Takte Stufe  2 (voll, alle rv und Nutzlasten): [3720] = 7.0 % von 53125
+Takte Stufe  3 (voll, alle rv und Nutzlasten): [3720] = 7.0 % von 53125
+Takte Stufe  4 (voll, alle rv und Nutzlasten): [5508] = 10.4 % von 53125
+Takte Stufe  5 (voll, alle rv und Nutzlasten): [5668] = 10.7 % von 53125
+Takte Stufe  6 (voll, alle rv und Nutzlasten): [6803] = 12.8 % von 53125
+Takte Stufe  7 (voll, alle rv und Nutzlasten): [6548] = 12.3 % von 53125
+Takte Stufe  8 (voll, alle rv und Nutzlasten): [6937] = 13.1 % von 53125
+Takte Stufe  9 (voll, alle rv und Nutzlasten): [8537] = 16.1 % von 53125
+Takte Stufe 10 (voll, alle rv und Nutzlasten): [9533] = 17.9 % von 53125
+Takte Stufe 11 (voll, alle rv und Nutzlasten): [9922] = 18.7 % von 53125
+Takte Stufe 12 (voll, alle rv und Nutzlasten): [9866] = 18.6 % von 53125
+Takte Stufe 13 (voll, alle rv und Nutzlasten): [11282] = 21.2 % von 53125
+Takte Stufe 14 (voll, alle rv und Nutzlasten): [11413] = 21.5 % von 53125
+Befunde: 0

@@ -1,0 +1,16 @@
+name = SB_saettigung
+art = SB
+fall = SB
+K = 64
+L = 192
+E = 720
+T = 256
+t0 = 96
+ek = None
+gesendet = 15298276886780397983
+best = 31
+pm_best = 0
+block = 15298276886780397983
+pruef = 1
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

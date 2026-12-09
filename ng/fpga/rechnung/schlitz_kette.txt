@@ -1,0 +1,77 @@
+A  Max-Log-Softwerte ohne Division (je Achse, Gray-PAM nach qam.py)
+  Qm 2: L =  2 Pegel je Achse, A = 0.70711, Tabelle  2 x 1 Eintraege, max|alpha| =   4 (4 bit), max|beta| =   0 (1 bit), rel. Abweichung zu qam.py 4.2e-08
+  Qm 4: L =  4 Pegel je Achse, A = 0.31623, Tabelle  4 x 2 Eintraege, max|alpha| =   8 (5 bit), max|beta| =   8 (5 bit), rel. Abweichung zu qam.py 4.0e-08
+  Qm 6: L =  8 Pegel je Achse, A = 0.15430, Tabelle  8 x 3 Eintraege, max|alpha| =  16 (6 bit), max|beta| =  48 (7 bit), rel. Abweichung zu qam.py 2.9e-08
+  Qm 8: L = 16 Pegel je Achse, A = 0.07670, Tabelle 16 x 4 Eintraege, max|alpha| =  32 (7 bit), max|beta| = 224 (9 bit), rel. Abweichung zu qam.py 5.2e-08
+  Schwellen des harten Index: x > (2t) * G, t = -(L/2-1) ... L/2-1 (ganzzahlige Vielfache von 2G, nur Schieben/Addieren)
+  Schreibadresse nach dem Bitverschachteler (nrldpc.py:113-116): Bit i der Zelle j -> e = i * 520 + j
+    Stufe  0: Qm 2, E = 1040 = 2 x 520, k = 208
+    Stufe  4: Qm 2, E = 1040 = 2 x 520, k = 776
+    Stufe  8: Qm 4, E = 2080 = 4 x 520, k = 1728
+    Stufe 14: Qm 8, E = 4160 = 8 x 520, k = 3464
+
+B  Sender, Zellwerte s20.8 in I16-Einheiten (Vorbild fpga ARCHITEKTUR.md:754 mit g_data = 1/sqrt(40))
+  40 Traeger: g_data = 1/sqrt(40) -> Einheitszelle 331751 (s20.8), Pilot/Referenzachse +-331751
+  44 Traeger: g_data = 1/sqrt(44) -> Einheitszelle 316312 (s20.8), Pilot/Referenzachse +-316312
+  256QAM groesste Achse 1.1504 -> 363900 < 2^19 = 524288
+  Referenzsymbol: 22 gerade Traeger, je Komponente +-1 (|REF|^2 = 2), Zeitbereich-Leistung wie ein Datensymbol (22*2 = 44)
+
+C  Sendetiefpass G33 fuer N = 22 (spektrum_form.kaiser_tp, Regel 'rand', Randtraeger 88 kHz)
+  s18 (F = 17): |H| bei 0 / 88 / 100 / 120 kHz = -0.000 / 0.04 / -7.7 / -82.4 dB (ungerundet 100 kHz -7.7, 120 kHz -84.1 dB)
+  s16 (F = 15): |H| bei 0 / 88 / 100 / 120 kHz = 0.001 / 0.04 / -7.7 / -114.2 dB (ungerundet 100 kHz -7.7, 120 kHz -84.1 dB)
+  s12 (F = 11): |H| bei 0 / 88 / 100 / 120 kHz = -0.008 / 0.04 / -7.7 / -93.2 dB (ungerundet 100 kHz -7.7, 120 kHz -84.1 dB)
+  fp = 90.0 kHz, fc = 98.9 kHz, Uebergang 17.9 kHz; max|h| = 0.7716, Summe |h| = 2.0216 (Ueberhoehung im ungluecklichsten Fall 6.11 dB)
+  symmetrisch: 17 verschiedene Koeffizienten; Gruppenlaufzeit 16 Abtastwerte = 62,5 us
+  Produkte: ungefaltet 33 je Komponente und Abtastwert = 8.45 M/s je Komponente, 16.90 M/s zusammen; gefaltet (Voraddierer) 17 = 8.70 M/s zusammen
+  ein DSP48 bei 100 MHz: 66 Produkte je Abtastwert (ungefaltet, I und Q nacheinander) gegen 390 Takte je Abtastwert bzw. 128 (CPS_MIN)
+  Fenster W = 1 (spektrum_form.fenster(1) = 0.500): Abtastwert 0 des Symbols m = 0.5 x_m[60] + 0.5 x_{m-1}[0]
+
+D  Skalierungen ohne Teiler (CORDIC-Phase s18, 2^18 = 2 pi; NCO-Frequenzwort u32, 2^32 = 2 pi je Abtastwert)
+  Ablage: eps = arg(c)/(2 pi 32) Zyklen je Abtastwert -> dtheta = p18 * 2^32 / (2^18 * 32) = p18 << 9; eindeutig bis +-4000 Hz
+  Zeitlage: tau = -(arg/2) * 64/(2 pi) - 2 = -p18 / 2^13 - 2 Abtastwerte = -(p18 >> 10) - 16 in 1/8; Bereich -18 ... 14
+  Feinablage aus der Steigung a der Phasengerade (rad je Symbol, 68 Abtastwerte): df = a/(2 pi) * 3764.71 Hz; eindeutig bis +-1882 Hz; dtheta = a18 * 2^14 / 68 (Konstante 2^14/68 = 240.941)
+  Matrixwahl ohne Logarithmus: (P - n0/2) gegen n0 * 10^(4/10, 12/10, 20/10) = n0 * 2.512 / 15.849 / 100.0
+  Restablage 300 Hz dreht je Symbol um 0.501 rad; ICI-Leistung (pi d)^2/3 bei d = 300/4000: -17.3 dB
+  ICI-Naeherungsverlust QPSK 1/5   Es/N0  -0.31 dB, Ablagestreuung 424.3 Hz (interpoliert): 0.15 dB
+  ICI-Naeherungsverlust QPSK 1/2   Es/N0   2.78 dB, Ablagestreuung 257.3 Hz (interpoliert): 0.11 dB
+  ICI-Naeherungsverlust 64QAM 3/4  Es/N0  16.48 dB, Ablagestreuung  43.9 Hz (interpoliert): 0.08 dB
+  ICI-Naeherungsverlust 256QAM 3/4 Es/N0  21.50 dB, Ablagestreuung  24.6 Hz (interpoliert): 0.08 dB
+
+E  Speicher
+  Zellpuffer: 13 x 40 = 520 Zellen z = Y conj(H), 2 x s18 = 36 bit -> 1K x 36 = 1 RAMB36 (Platz fuer SE0-SE3: 4 x 40 = 160)
+  Softpuffer 6 bit, 2 Baenke: linear 2 x 4160 = 49920 bit (1.35 RAMB36, Tiefe 8320 > 8192); Adresse {i, j} 2 x 8192 = 98304 bit (2.67 RAMB36)
+  Softpuffer 5 bit, 2 Baenke: linear 2 x 4160 = 41600 bit (1.13 RAMB36, Tiefe 8320 > 8192); Adresse {i, j} 2 x 8192 = 81920 bit (2.22 RAMB36)
+  Softpuffer 8 bit, 2 Baenke: linear 2 x 4160 = 66560 bit (1.81 RAMB36, Tiefe 8320 > 8192); Adresse {i, j} 2 x 8192 = 131072 bit (3.56 RAMB36)
+  heute: 2 x 4096 x 8 = 65536 bit = 2 RAMB36 (fpga/rtl/hnap_softbuf.v:4,23)
+  Kanal je Kontext: 44 x 36 bit (H) + 22 x 36 bit (gemitteltes Hg) = 66 Worte; Kontext-RAM heute 16 x 64 x 36 bit
+
+E  Taktbudget (100 MHz, 26 562 Takte je Symbol; CPS_MIN 8 704); Latenzen ARCHITEKTUR.md:688,806,808-809,1198
+  Referenzsymbol: 2759 Takte = 10.4 % eines Symbols (32 % bei CPS_MIN)
+      Rohfenster laden (job_fft = 0)                            454
+      Haelftenkorrelation 32 kompl. Produkte (im Strom)          10
+      CORDIC Vektor -> dtheta                                    25
+      Fenster mischen + FFT                                     937
+      Hg, n0, P im FFT-Ausgabestrom (64 Werte)                   64
+      Steigungskorrelation 20 kompl. Produkte (1 DSP, 4 Takte)    80
+      CORDIC Vektor -> Zeitlage                                  25
+      Matrixwahl                                                 10
+      Hg drehen 22 x 4 Produkte (2 DSP)                          44
+      V x Hg: 44 x 22 x 2 Produkte (2 DSP)                      978
+      H drehen 44 x 4 (2 DSP)                                    88
+      |H|^2 je Traeger                                           44
+  Datensymbol: 1033 Takte = 3.9 % eines Symbols (12 % bei CPS_MIN)
+      Fenster mischen + FFT                                     937
+      z = Y conj(H), 44 x 4 Produkte (2 DSP)                     88
+      Pilotsummen z[m]                                            8
+  Schlitzende Phasengerade: 1552 Takte = 5.8 % eines Symbols (18 % bei CPS_MIN)
+      a: CORDIC Vektor                                           25
+      b: 13 Drehungen + Vektor                                  376
+      Rest: 13 Drehungen + 13 Vektor                            676
+      gewichtete Summen                                          40
+      2 Divisionen (hnap_divu FRAC 17)                           84
+      13 Dreher c_m (CORDIC)                                    351
+  Demapper-Durchlauf Qm 2: 520 x (Qm + 3) = 2600 Takte (Drehen 2, Skalieren 1, je Softwert 1)
+  Demapper-Durchlauf Qm 4: 520 x (Qm + 3) = 3640 Takte (Drehen 2, Skalieren 1, je Softwert 1)
+  Demapper-Durchlauf Qm 6: 520 x (Qm + 3) = 4680 Takte (Drehen 2, Skalieren 1, je Softwert 1)
+  Demapper-Durchlauf Qm 8: 520 x (Qm + 3) = 5720 Takte (Drehen 2, Skalieren 1, je Softwert 1)
+  Softpuffer voll nach Ende Symbol 13: FFT 937 + Rest Datensymbol 96 + Phasengerade 1552 + Demapper 5720 = 8305 Takte = 0.31 Symbole

@@ -1,0 +1,16 @@
+name = AL1_rauschfrei
+art = SW
+fall = AL1
+K = 36
+L = 108
+E = 80
+T = 144
+t0 = 54
+ek = 43930
+gesendet = 55160719763
+best = 19
+pm_best = 0
+block = 55160719763
+pruef = 43930
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

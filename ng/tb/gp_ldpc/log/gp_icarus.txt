@@ -1,0 +1,4 @@
+Icarus-Bau Decoder rc=0 (0 s)
+Icarus Decoder: 39/39 Aufträge gleich (Sendungen 35, leer 2, Reset 2), GP_DEC auftraege=39/39 fertig=35 err=2 rst=2 bytes=1063 protokoll=0 anforderungen=0 takte=1271535 busy=0 (148 s)
+Icarus-Bau Kodierer rc=0 (0 s)
+Icarus Kodierer: 40/40 Aufträge gleich (eigener Kodierer), GP_ENC auftraege=40/40 fertig=35 err=4 rst=1 bits=84240 protokoll=0 takte=311136 busy=0 (4 s)

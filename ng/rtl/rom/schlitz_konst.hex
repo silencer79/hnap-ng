@@ -1,0 +1,33 @@
+// schlitz_konst.hex - erzeugt von ng/rtl/gen/schlitz_rom.py aus ng/sim/schlitz_fest.py; nicht von Hand aendern
+// Einzelkonstanten (32 bit) zum Abgleich der localparam im RTL
+// WIDTH=32 DEPTH=30
+00580000 // KC Qm 2 = 5767168
+006F4FEB // KC Qm 4 = 7294955
+004CD00D // KC Qm 6 = 5033997
+004C5C0A // KC Qm 8 = 5004298
+0000000E // KE Qm 2 = 14
+00000010 // KE Qm 4 = 16
+00000011 // KE Qm 6 = 17
+00000012 // KE Qm 8 = 18
+0000B505 // AQ Qm 2 = 46341
+000050F4 // AQ Qm 4 = 20724
+00002780 // AQ Qm 6 = 10112
+000013A2 // AQ Qm 8 = 5026
+00000303 // CW 0 = 771
+00001059 // CW 1 = 4185
+00006480 // CW 2 = 25728
+0000F0F1 // GROB_SCHWELLE = 61681
+0003C3C4 // KF68 = 246724
+000013B1 // C13 = 5041
+00001681 // C182 = 5761
+004EC4EC // N13 = 5162220
+005A05A0 // N182 = 5899680
+0004D398 // EINHEIT = 316312
+FFFFFEA4 // SHTAB (16 x 2 bit, n = 0 in den Bits 1:0) = 4294966948
+00000002 // SH_Y = 2
+0000000E // N_Z = 14
+00000002 // F_G = 2
+0000000C // CAP = 12
+00002004 // AUSSTEUERUNG = 8196
+0000000C // W_V = 12
+0000000B // F_V = 11

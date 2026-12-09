@@ -1,0 +1,195 @@
+# ng/tb/ldpc_dec – Prüfstand vollständiger LDPC-Decoder ng/rtl/ng_ldpc_dec.v (ng_ldpc_dec_in.v, ng_ldpc_dec_harq.v,
+# Kern ng_ldpc_dec_core.v mit spur/vz/ram, ng_ldpc_rom.v) gegen das Festkommamodell ng/sim/ldpc_fest.py
+Lauf:       2026-11-27 03:01
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec all
+Werkzeuge:  Verilator 5.020 2024-01-01 rev (Debian 5.020-1), Python 3.12.3, numpy 1.26.4
+Ergebnis:   NG_TB_RESULT ldpc_dec PASS checks=1671 failed=0
+Parameter:  H = 8 Pufferplätze, SB_OFFEN = 8; Satz Param(wk=6, wl=9, wr=6, norm='3/4ab', max_it=20, ncb_max=8192, skala6={2: 5.656854249492381, 4: 4.0, 6: 4.0, 8: 4.0}, skala_faktor=1.0)
+
+Takte je Stufe (Lauf „voll“, Fall zeit: Zufallswerte, kein Abbruch, 20 Durchläufe; Annahme des Auftrags bis
+Übernahme des letzten Bytes, beide mitgezählt; Softwert-Latenz 1 Takt, Ausgabe ohne Lücken; Budget 398438 Takte
+= 15 Symbole). Erste Sendung rv0, vierte Sendung rv1 nach rv 0, 2, 3 (alle Zeilen der Folge). Zerlegung:
+Vorlauf = 30 + c0 + 1 + E (Tabelle, Spalte von g0, Anfordern und Addieren), Kern = Takte ng_ldpc_dec_core
+(93 + N + Durchläufe + Ausgabe). Rechts die Sendungen aus ldpc_vektoren mit Merker 1: Anzahl, mittlere Takte.
+Nr Stufe       BG  Zc P    E |  erste: Zeilen    N Vorlauf    Takte Anteil |  vierte: Zeilen    N Vorlauf    Takte Anteil | dekodiert: n  Takte Mittel
+ 0 QPSK 1/5     2  26 2 1040 |         34  1144   1073    58088  14.6 % |         42  1352   1086    69069  17.3 % |           9    20169
+ 1 QPSK 1/3     2  44 4 1040 |         18  1232   1073    32699   8.2 % |         42  2288   1086    62088  15.6 % |           9    20920
+ 2 QPSK 1/2     2  72 4 1040 |         10  1440   1073    31241   7.8 % |         39  3744   1086    85938  21.6 % |           9    20272
+ 3 QPSK 2/3     2  72 4 1040 |          7  1224   1073    24692   6.2 % |         39  3744   1086    86085  21.6 % |           9    17650
+ 4 QPSK 3/4     1  36 4 1040 |         10  1152   1073    30117   7.6 % |         46  2448   1090    79590  20.0 % |           9    16122
+ 5 16QAM 1/2    2 104 4 2080 |         12  2288   2113    50224  12.6 % |         42  5408   2126   125957  31.6 % |           8    32636
+ 6 16QAM 2/3    2 144 4 2080 |          7  2448   2113    46285  11.6 % |         39  7488   2126   158078  39.7 % |           8    34151
+ 7 16QAM 3/4    1  72 4 2080 |         10  2304   2113    54955  13.8 % |         46  4896   2130   140644  35.3 % |           9    33960
+ 8 16QAM 5/6    1  80 4 2080 |          7  2320   2113    48298  12.1 % |         46  5440   2130   153975  38.6 % |           8    32508
+ 9 64QAM 2/3    2 208 4 3120 |          7  3536   3153    65662  16.5 % |         32  8736   3163   189732  47.6 % |           8    45928
+10 64QAM 3/4    1 112 4 3120 |          9  3472   3153    76762  19.3 % |         46  7616   3170   208283  52.3 % |           8    48648
+11 64QAM 5/6    1 120 4 3120 |          7  3480   3153    70461  17.7 % |         46  8160   3170   221698  55.6 % |           8    47519
+12 256QAM 2/3   2 288 4 4160 |          7  4896   4193    89464  22.5 % |         21  8928   4200   192043  48.2 % |           8    57853
+13 256QAM 3/4   1 144 4 4160 |         10  4608   4193   104624  26.3 % |         37  8496   4207   228766  57.4 % |           8    60490
+14 256QAM 5/6   1 160 4 4160 |          7  4640   4193    92617  23.2 % |         32  8640   4206   229410  57.6 % |           8    57484
+Größter Wert: Stufe 14, 229410 Takte = 57.6 % des Budgets.
+
+Läufe (Takte = Takte des ganzen Simulationslaufs):
+  voll      Liste A, Latenz 1, out_ready 1, Pausen nein:
+            NG_TB_SIM PASS auftraege=465/465 bytes=96423 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=7153 speicherworte=30527788 speicherfehler=0 pufferworte=1678568 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=3/3 resets=0/0 takte=33901518  [28 s]
+  luecken1  Liste A, Latenz 1 … 12, out_ready zufällig, Pausen nein:
+            NG_TB_SIM PASS auftraege=465/465 bytes=96423 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=7153 speicherworte=30527788 speicherfehler=0 pufferworte=1678568 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=3/3 resets=0/0 takte=34397801  [29 s]
+  luecken2  Liste B, Latenz 1 … 5, out_ready zufällig, Pausen ja, zufällige Anfangswerte:
+            NG_TB_SIM PASS auftraege=604/604 bytes=120287 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=9774 speicherworte=38317800 speicherfehler=0 pufferworte=2027844 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=3/3 resets=24/24 takte=43491142  [35 s]
+  umlauf    Liste U, Latenz 1 … 3, out_ready zufällig, Pausen nein, Umlauf-Tabelle:
+            NG_TB_SIM PASS auftraege=37/37 bytes=1885 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=435 speicherworte=659632 speicherfehler=0 pufferworte=48684 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=0/0 resets=0/0 takte=1359861  [35 s]
+
+Prüfpunkte (Einzelaufträge K6j – je Lauf und Auftrag: Anforderungen, Kernauftrag mit Zeilenmaske, Laden,
+Startinhalt und Softwertspeicher nach jedem Durchlauf, Nutzbytes, out_last, Durchläufe, Merker, Pufferinhalt
+aller abgedeckten Positionen, Zustand des Platzes – zusammengefasst):
+  K1   lint_ng_ldpc_dec (verilator -Wall)                       OK   rc=0, Meldungen=0 Zeilen
+  K1   lint_ng_ldpc_dec_in (verilator -Wall)                    OK   rc=0, Meldungen=0 Zeilen
+  K1   lint_ng_ldpc_dec_harq (verilator -Wall)                  OK   rc=0, Meldungen=0 Zeilen
+  K2   ROM-Dateien in ng/rtl/rom aktuell                        OK   ldpc_rom.erzeuge()
+  K2   Umlauf-Tabelle (Platz 15: k 208, E 4160, QPSK)           OK   BG2 Zc 26, R 1248, E/R 3.33
+  K3   Fälle Stufe  0                                           OK   12 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh satt), 39 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  1                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  2                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  3                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  4                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  5                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  6                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  7                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  8                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe  9                                           OK   12 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh satt), 39 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe 10                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe 11                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe 12                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe 13                                           OK   11 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh), 29 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Stufe 14                                           OK   12 Fälle (schnell spaet nicht ir2 ir3 ir4 ir_nie zwei neu zeit wdh satt), 39 Sendungen; erst richtig nach Sendung ir2:2 ir3:3 ir4:4; zeit 20/20/20/20
+  K3   Fälle Umlauf (Platz 15, E > R)                           OK   u_ir(20/0,5/1,4/1,3/1) u_rv0(5/1) u_ir2(20/0,8/1) u_zeit(20/0,20/0,20/0,20/0)
+  K3   Fälle erzeugt                                            OK   64 s
+  K4   Auftragsliste A                                          OK   468 Aufträge: 465 Sendungen, 3 leer (job_err), 0 mit Reset; 174 auf Plätzen mit vorher anderer Stufe, davon 86 mit neu = 0
+  K4   Auftragsliste B                                          OK   631 Aufträge: 604 Sendungen, 3 leer (job_err), 24 mit Reset; 121 auf Plätzen mit vorher anderer Stufe, davon 60 mit neu = 0
+  K4   Auftragsliste U                                          OK   37 Aufträge: 37 Sendungen, 0 leer (job_err), 0 mit Reset; 6 auf Plätzen mit vorher anderer Stufe, davon 1 mit neu = 0
+  K5   Verilator-Bau tb_ldpc_dec                                OK   rc=0, 3 s
+  K6   Lauf voll (Liste A): Summenzeile                         OK   NG_TB_SIM PASS auftraege=465/465 bytes=96423 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=7153 speicherworte=30527788 speicherfehler=0 pufferworte=1678568 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=3/3 resets=0/0 takte=33901518 (rc=0, 28 s)
+  K6   Lauf luecken1 (Liste A): Summenzeile                     OK   NG_TB_SIM PASS auftraege=465/465 bytes=96423 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=7153 speicherworte=30527788 speicherfehler=0 pufferworte=1678568 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=3/3 resets=0/0 takte=34397801 (rc=0, 29 s)
+  K6   Lauf luecken2 (Liste B): Summenzeile                     OK   NG_TB_SIM PASS auftraege=604/604 bytes=120287 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=9774 speicherworte=38317800 speicherfehler=0 pufferworte=2027844 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=3/3 resets=24/24 takte=43491142 (rc=0, 35 s)
+  K6   Lauf umlauf (Liste U): Summenzeile                       OK   NG_TB_SIM PASS auftraege=37/37 bytes=1885 bytefehler=0 lastfehler=0 durchlauffehler=0 merkerfehler=0 abzuege=435 speicherworte=659632 speicherfehler=0 pufferworte=48684 pufferfehler=0 zustandsfehler=0 ladefehler=0 anforderungsfehler=0 maskenfehler=0 protokoll=0 err=0/0 resets=0/0 takte=1359861 (rc=0, 35 s)
+  K7   Takte jedes Auftrags = 30 + c0 + 1 + E + T_Kern          OK   465 von 465 Aufträgen taktgenau, Vorlauf gleich bei 465
+  K7   Takte Stufe  0 erste Sendung (rv0) ≤ 398438              OK   58088 Takte = 14.6 % (20 Durchläufe)
+  K7   Takte Stufe  0 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   69069 Takte = 17.3 % (20 Durchläufe)
+  K7   Takte Stufe  1 erste Sendung (rv0) ≤ 398438              OK   32699 Takte = 8.2 % (20 Durchläufe)
+  K7   Takte Stufe  1 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   62088 Takte = 15.6 % (20 Durchläufe)
+  K7   Takte Stufe  2 erste Sendung (rv0) ≤ 398438              OK   31241 Takte = 7.8 % (20 Durchläufe)
+  K7   Takte Stufe  2 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   85938 Takte = 21.6 % (20 Durchläufe)
+  K7   Takte Stufe  3 erste Sendung (rv0) ≤ 398438              OK   24692 Takte = 6.2 % (20 Durchläufe)
+  K7   Takte Stufe  3 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   86085 Takte = 21.6 % (20 Durchläufe)
+  K7   Takte Stufe  4 erste Sendung (rv0) ≤ 398438              OK   30117 Takte = 7.6 % (20 Durchläufe)
+  K7   Takte Stufe  4 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   79590 Takte = 20.0 % (20 Durchläufe)
+  K7   Takte Stufe  5 erste Sendung (rv0) ≤ 398438              OK   50224 Takte = 12.6 % (20 Durchläufe)
+  K7   Takte Stufe  5 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   125957 Takte = 31.6 % (20 Durchläufe)
+  K7   Takte Stufe  6 erste Sendung (rv0) ≤ 398438              OK   46285 Takte = 11.6 % (20 Durchläufe)
+  K7   Takte Stufe  6 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   158078 Takte = 39.7 % (20 Durchläufe)
+  K7   Takte Stufe  7 erste Sendung (rv0) ≤ 398438              OK   54955 Takte = 13.8 % (20 Durchläufe)
+  K7   Takte Stufe  7 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   140644 Takte = 35.3 % (20 Durchläufe)
+  K7   Takte Stufe  8 erste Sendung (rv0) ≤ 398438              OK   48298 Takte = 12.1 % (20 Durchläufe)
+  K7   Takte Stufe  8 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   153975 Takte = 38.6 % (20 Durchläufe)
+  K7   Takte Stufe  9 erste Sendung (rv0) ≤ 398438              OK   65662 Takte = 16.5 % (20 Durchläufe)
+  K7   Takte Stufe  9 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   189732 Takte = 47.6 % (20 Durchläufe)
+  K7   Takte Stufe 10 erste Sendung (rv0) ≤ 398438              OK   76762 Takte = 19.3 % (20 Durchläufe)
+  K7   Takte Stufe 10 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   208283 Takte = 52.3 % (20 Durchläufe)
+  K7   Takte Stufe 11 erste Sendung (rv0) ≤ 398438              OK   70461 Takte = 17.7 % (20 Durchläufe)
+  K7   Takte Stufe 11 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   221698 Takte = 55.6 % (20 Durchläufe)
+  K7   Takte Stufe 12 erste Sendung (rv0) ≤ 398438              OK   89464 Takte = 22.5 % (20 Durchläufe)
+  K7   Takte Stufe 12 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   192043 Takte = 48.2 % (20 Durchläufe)
+  K7   Takte Stufe 13 erste Sendung (rv0) ≤ 398438              OK   104624 Takte = 26.3 % (20 Durchläufe)
+  K7   Takte Stufe 13 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   228766 Takte = 57.4 % (20 Durchläufe)
+  K7   Takte Stufe 14 erste Sendung (rv0) ≤ 398438              OK   92617 Takte = 23.2 % (20 Durchläufe)
+  K7   Takte Stufe 14 vierte Sendung (rv 0,2,3,1) ≤ 398438      OK   229410 Takte = 57.6 % (20 Durchläufe)
+  K8   Pufferplatz: andere Stufe, neu = 1                       OK   242 von 242 Sendungen bestanden (alle Läufe)
+  K8   Pufferplatz: andere Stufe, neu = 0                       OK   233 von 233 Sendungen bestanden (alle Läufe)
+  K8   Pufferplatz: leerer Platz (Start/Reset), neu = 0         OK   81 von 81 Sendungen bestanden (alle Läufe)
+  K8   Pufferplatz: neue Daten, gleiche Stufe, gleicher Platz   OK   47 von 47 Sendungen bestanden (alle Läufe)
+  K8   Pufferplatz: Redundanzversion doppelt                    OK   150 von 150 Sendungen bestanden (alle Läufe)
+  K8   Pufferplatz: Umlauf E > R                                OK   11 von 11 Sendungen bestanden (alle Läufe)
+  K6j  Einzelaufträge: 1604 von 1604 bestanden
+  fehlgeschlagene Einzelaufträge: keine
+
+--- Mutanten (make mutanten, 2026-11-27 02:59, 276 s): 11 von 11 erkannt
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec mutanten
+Jede Zeile ändert eine Stelle von ng_ldpc_dec_in.v und läuft gegen Liste A (Latenz 1 … 12, zufälliges out_ready)
+und Liste U (Umlauf-Tabelle); jeder Mutant muss in mindestens einem der beiden Läufe als FAIL auffallen.
+  neue_daten_wirkungslos           erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 17 von 468; umlauf: FAIL, Aufträge mit Abweichung 2 von 37
+  stufenwechsel_nicht_erkannt      erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 205 von 468; umlauf: FAIL, Aufträge mit Abweichung 3 von 37
+  abdeckung_ignoriert              erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 365 von 468; umlauf: FAIL, Aufträge mit Abweichung 9 von 37
+  umlauf_ohne_wiederholung         erkannt (FAIL)  luecken1: PASS, Aufträge mit Abweichung 0 von 468; umlauf: FAIL, Aufträge mit Abweichung 11 von 37
+  fuellbits_null                   erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 397 von 468; umlauf: FAIL, Aufträge mit Abweichung 37 von 37
+  ohne_saettigung                  erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 6 von 468; umlauf: PASS, Aufträge mit Abweichung 0 von 37
+  maske_ohne_sendung               erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 465 von 468; umlauf: FAIL, Aufträge mit Abweichung 37 von 37
+  umlauf_falsche_position          erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 113 von 468; umlauf: FAIL, Aufträge mit Abweichung 19 von 37
+  ncb_grenze_eins_weiter           erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 42 von 468; umlauf: PASS, Aufträge mit Abweichung 0 von 37
+  anforderungen_unbegrenzt         erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 465 von 468; umlauf: PASS, Aufträge mit Abweichung 0 von 37
+  menge_ohne_neue_rv               erkannt (FAIL)  luecken1: FAIL, Aufträge mit Abweichung 396 von 468; umlauf: FAIL, Aufträge mit Abweichung 26 von 37
+--- Ende Mutanten
+
+--- Synthese (make synth, 2026-11-27 02:54, 81 s, rc=0)
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_dec synth
+Teil xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzögerung 2 ns
+WNS nach Synthese: 2.692 ns
+WNS nach Verdrahtung: 1.788 ns (7 Logikstufen, u_dec/u_harq/g_bank[7].g_da.mem_reg/CLKBWRCLK -> u_dec/u_in/a3_s_reg[2]/S)
+WNS Register -> Register: 1.788 ns (7 Logikstufen, u_dec/u_harq/g_bank[7].g_da.mem_reg/CLKBWRCLK -> u_dec/u_in/a3_s_reg[2]/S)
+WNS durch Eingangsstufe/Puffer: 1.788 ns (7 Logikstufen, u_dec/u_harq/g_bank[7].g_da.mem_reg/CLKBWRCLK -> u_dec/u_in/a3_s_reg[2]/S)
+WHS nach Verdrahtung: 0.041 ns
+Belegung nach Verdrahtung (report_utilization -hierarchical, Tiefe 3; Total LUTs = Slice LUTs):
+  |       Instance       |              Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_ldpc_dec_synth    |                           (top) |       2060 |       1858 |      84 |  118 | 1850 |     30 |      1 |          0 |
+  |   u_dec              |                     ng_ldpc_dec |       2056 |       1854 |      84 |  118 | 1848 |     28 |      0 |          0 |
+  |     (u_dec)          |                     ng_ldpc_dec |         12 |         12 |       0 |    0 |    0 |      0 |      0 |          0 |
+  |     u_core           |                ng_ldpc_dec_core |       1117 |        975 |      32 |  110 | 1200 |     12 |      0 |          0 |
+  |       (u_core)       |                ng_ldpc_dec_core |        446 |        388 |      32 |   26 |  657 |      0 |      0 |          0 |
+  |       g_sp[0].u_app  |                 ng_ldpc_dec_ram |         31 |         31 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[0].u_spur |                ng_ldpc_dec_spur |        172 |        162 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |       g_sp[1].u_app  |               ng_ldpc_dec_ram_0 |         13 |         13 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[1].u_spur |              ng_ldpc_dec_spur_1 |         99 |         89 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |       g_sp[2].u_app  |               ng_ldpc_dec_ram_2 |         31 |         31 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[2].u_spur |              ng_ldpc_dec_spur_3 |        101 |         91 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |       g_sp[3].u_app  |               ng_ldpc_dec_ram_4 |         14 |         14 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[3].u_spur |              ng_ldpc_dec_spur_5 |        131 |        113 |       0 |   18 |  144 |      0 |      0 |          0 |
+  |       u_rram         | ng_ldpc_dec_ram__parameterized0 |         47 |         47 |       0 |    0 |    0 |      8 |      0 |          0 |
+  |       u_vz           |  ng_ldpc_dec_vz__parameterized0 |         47 |         11 |       0 |   36 |    6 |      0 |      0 |          0 |
+  |     u_harq           |                ng_ldpc_dec_harq |         79 |         79 |       0 |    0 |    8 |     16 |      0 |          0 |
+  |     u_in             |                  ng_ldpc_dec_in |        852 |        792 |      52 |    8 |  640 |      0 |      0 |          0 |
+  |   u_rom              |                     ng_ldpc_rom |          4 |          4 |       0 |    0 |    2 |      2 |      1 |          0 |
+DSP-Zellen: 0, Latches (LDCE/LDPE): 0, SRLC32E: 76, SRL16E: 60
+Blockspeicher (Zelle: Typ, Ausgangsregister DOA_REG/DOB_REG):
+  u_dec/u_core/g_sp[0].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/g_sp[1].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/g_sp[2].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/g_sp[3].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_0: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_1: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_2: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_3: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_4: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_5: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_6: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_core/u_rram/mem_reg_7: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[0].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[10].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[11].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[12].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[13].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[14].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[15].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[1].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[2].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[3].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[4].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[5].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[6].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[7].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[8].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_dec/u_harq/g_bank[9].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+  u_rom/a_k1_reg_0: RAMB36E1, DOA_REG 1, DOB_REG 1
+  u_rom/a_k1_reg_1: RAMB36E1, DOA_REG 1, DOB_REG 1
+  u_rom/a_t1_reg: RAMB18E1, DOA_REG 1, DOB_REG 1
+--- Ende Synthese
+
+NG_TB_RESULT ldpc_dec PASS checks=1671 failed=0

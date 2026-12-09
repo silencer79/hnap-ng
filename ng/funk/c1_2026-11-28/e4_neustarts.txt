@@ -1,0 +1,84 @@
+20 packets transmitted, 20 received, 0% packet loss, time 3817ms
+[NG UE] LO steht schon +728 Hz neben dem Nennwert (RX 439700728, TX 434900728): als Anfangswert der Nachstimmung übernommen
+[NG UE] bereit zur Anmeldung nach 0.4 s: NG_KTX n 15, Ablage +3 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] angemeldet: EK 0x0002, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+[UE] NG 1 s: angemeldet EK 0002 TA 15; Typ 10 +55 (verloren +0, fehlend +0); Worte DL +4 (AL1/2/3 +4/+0/+0), UL +37 (AL1/2/3 +37/+0/+0), rund +0, Anme
+[UE] NG 2 s: angemeldet EK 0002 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[NG UE] LO-Nachstimmung Runde 1: Rest 2 Hz (aus NG_KTX), gesamt 730 Hz beauftragt, RX-Gain 40, CNT_LATE 0
+[UE] NG 3 s: angemeldet EK 0002 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +2 (AL1/2/3 +2/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 4 s: angemeldet EK 0002 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 5 s: angemeldet EK 0002 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 6 s: angemeldet EK 0002 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +53 (AL1/2/3 +53/+0/+0), rund +0, Anme
+[UE] NG 7 s: angemeldet EK 0002 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +53 (AL1/2/3 +53/+0/+0), rund +0, Anme
+[UE] NG 8 s: angemeldet EK 0002 TA 15; Typ 10 +60 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +55 (AL1/2/3 +55/+0/+0), rund +0, Anme
+---
+20 packets transmitted, 20 received, 0% packet loss, time 3818ms
+[NG UE] LO steht schon +728 Hz neben dem Nennwert (RX 439700728, TX 434900730): als Anfangswert der Nachstimmung übernommen
+[NG UE] bereit zur Anmeldung nach 0.4 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] angemeldet: EK 0x0003, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+[UE] NG 1 s: angemeldet EK 0003 TA 15; Typ 10 +52 (verloren +0, fehlend +0); Worte DL +4 (AL1/2/3 +4/+0/+0), UL +34 (AL1/2/3 +34/+0/+0), rund +0, Anme
+[UE] NG 2 s: angemeldet EK 0003 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[NG UE] LO-Nachstimmung Runde 1: Rest 1 Hz (aus NG_KTX), gesamt 729 Hz beauftragt, RX-Gain 40, CNT_LATE 0
+[UE] NG 3 s: angemeldet EK 0003 TA 14; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +1 (AL1/2/3 +1/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 4 s: angemeldet EK 0003 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +1 (AL1/2/3 +1/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 5 s: angemeldet EK 0003 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 6 s: angemeldet EK 0003 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +8 (AL1/2/3 +8/+0/+0), UL +53 (AL1/2/3 +53/+0/+0), rund +0, Anme
+[UE] NG 7 s: angemeldet EK 0003 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+[UE] NG 8 s: angemeldet EK 0003 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +53 (AL1/2/3 +53/+0/+0), rund +0, Anme
+---
+20 packets transmitted, 20 received, 0% packet loss, time 3814ms
+[NG UE] LO steht schon +728 Hz neben dem Nennwert (RX 439700728, TX 434900728): als Anfangswert der Nachstimmung übernommen
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] angemeldet: EK 0x0004, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+[UE] NG 1 s: angemeldet EK 0004 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +4 (AL1/2/3 +4/+0/+0), UL +40 (AL1/2/3 +40/+0/+0), rund +0, Anme
+[UE] NG 2 s: angemeldet EK 0004 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[NG UE] LO-Nachstimmung Runde 1: Rest 1 Hz (aus NG_KTX), gesamt 729 Hz beauftragt, RX-Gain 40, CNT_LATE 0
+[UE] NG 3 s: angemeldet EK 0004 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 4 s: angemeldet EK 0004 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 5 s: angemeldet EK 0004 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 6 s: angemeldet EK 0004 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +52 (AL1/2/3 +52/+0/+0), rund +0, Anme
+[UE] NG 7 s: angemeldet EK 0004 TA 15; Typ 10 +60 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +55 (AL1/2/3 +55/+0/+0), rund +0, Anme
+[UE] NG 8 s: angemeldet EK 0004 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+---
+20 packets transmitted, 20 received, 0% packet loss, time 3819ms
+[NG UE] LO steht schon +728 Hz neben dem Nennwert (RX 439700728, TX 434900728): als Anfangswert der Nachstimmung übernommen
+[NG UE] bereit zur Anmeldung nach 0.4 s: NG_KTX n 15, Ablage +3 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] angemeldet: EK 0x0005, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+[UE] NG 1 s: angemeldet EK 0005 TA 15; Typ 10 +53 (verloren +0, fehlend +0); Worte DL +3 (AL1/2/3 +3/+0/+0), UL +35 (AL1/2/3 +35/+0/+0), rund +0, Anme
+[UE] NG 2 s: angemeldet EK 0005 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[NG UE] LO-Nachstimmung Runde 1: Rest 1 Hz (aus NG_KTX), gesamt 729 Hz beauftragt, RX-Gain 40, CNT_LATE 0
+[UE] NG 3 s: angemeldet EK 0005 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 4 s: angemeldet EK 0005 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 5 s: angemeldet EK 0005 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +58 (AL1/2/3 +58/+0/+0), rund +0, Anme
+[UE] NG 6 s: angemeldet EK 0005 TA 15; Typ 10 +60 (verloren +0, fehlend +0); Worte DL +7 (AL1/2/3 +7/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+[UE] NG 7 s: angemeldet EK 0005 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+[UE] NG 8 s: angemeldet EK 0005 TA 14; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+---
+20 packets transmitted, 20 received, 0% packet loss, time 3814ms
+[NG UE] LO steht schon +728 Hz neben dem Nennwert (RX 439700728, TX 434900728): als Anfangswert der Nachstimmung übernommen
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] angemeldet: EK 0x0006, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+[UE] NG 1 s: angemeldet EK 0006 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +4 (AL1/2/3 +4/+0/+0), UL +40 (AL1/2/3 +40/+0/+0), rund +0, Anme
+[UE] NG 2 s: angemeldet EK 0006 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[NG UE] LO-Nachstimmung Runde 1: Rest 2 Hz (aus NG_KTX), gesamt 730 Hz beauftragt, RX-Gain 40, CNT_LATE 0
+[UE] NG 3 s: angemeldet EK 0006 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 4 s: angemeldet EK 0006 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 5 s: angemeldet EK 0006 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 6 s: angemeldet EK 0006 TA 15; Typ 10 +58 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +52 (AL1/2/3 +52/+0/+0), rund +0, Anme
+[UE] NG 7 s: angemeldet EK 0006 TA 15; Typ 10 +60 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +55 (AL1/2/3 +55/+0/+0), rund +0, Anme
+[UE] NG 8 s: angemeldet EK 0006 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+---
+20 packets transmitted, 20 received, 0% packet loss, time 3818ms
+[NG UE] LO steht schon +728 Hz neben dem Nennwert (RX 439700728, TX 434900730): als Anfangswert der Nachstimmung übernommen
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] angemeldet: EK 0x0007, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+[UE] NG 1 s: angemeldet EK 0007 TA 15; Typ 10 +56 (verloren +0, fehlend +0); Worte DL +3 (AL1/2/3 +3/+0/+0), UL +38 (AL1/2/3 +38/+0/+0), rund +0, Anme
+[UE] NG 2 s: angemeldet EK 0007 TA 15; Typ 10 +60 (verloren +0, fehlend +0); Worte DL +2 (AL1/2/3 +2/+0/+0), UL +60 (AL1/2/3 +60/+0/+0), rund +0, Anme
+[NG UE] LO-Nachstimmung Runde 1: Rest 0 Hz (aus NG_KTX), gesamt 728 Hz beauftragt, RX-Gain 40, CNT_LATE 0
+[UE] NG 3 s: angemeldet EK 0007 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 4 s: angemeldet EK 0007 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 5 s: angemeldet EK 0007 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +59 (AL1/2/3 +59/+0/+0), rund +0, Anme
+[UE] NG 6 s: angemeldet EK 0007 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +6 (AL1/2/3 +6/+0/+0), UL +53 (AL1/2/3 +53/+0/+0), rund +0, Anme
+[UE] NG 7 s: angemeldet EK 0007 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+[UE] NG 8 s: angemeldet EK 0007 TA 15; Typ 10 +59 (verloren +0, fehlend +0); Worte DL +5 (AL1/2/3 +5/+0/+0), UL +54 (AL1/2/3 +54/+0/+0), rund +0, Anme
+---

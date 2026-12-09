@@ -1,0 +1,170 @@
+HNAP-NG C3.3: Formen 2 und 3 (Systemblock, Anfrage), Blockarten 1 und 2 und Steuerworte mit T3 in Festkomma –
+gemessen mit ng/sim/steuer_messung.py (Teile c3blk, c3sw, c3rausch, c3auswertung), Rohdaten steuer_c3.tsv.
+Festkomma-Weg = schlitz_fest (Form 1: F0–F4; Formen 2/3: G0–G4) → Softwerte s6 → steuer_fest (Ringsumme, Softbit
+{z, m} nach TV E3) → tbv_fest (ng_tbv: 9 bit Pfadmetrik, U = 4) → Prüfsumme; Blockfehler = dekodierte Blockbit ≠
+gesendete. Gleitkomma-Weg = steuer.empfang_geschaetzt (Pilotkorrektur „wiener“ mit, „dreh“ ohne Vorwissen) →
+steuer.viterbi_gleit T3 – so ist steuer.txt:16, 18 gemessen; beide Wege sehen dieselben Abtastströme (gepaart).
+„gleit N“ = Gleitkomma mit der Steigung der Naht (Paar mit der Referenz als Stützstelle, schlitz_fest G2-3).
+1-%-Schwelle der Blockfehlerrate, Es/N0 je Datenzelle in dB, log-linear zwischen den einschließenden Punkten
+(±1σ aus den Fehlerzahlen); Δ = gepaarte Differenz an der Gleitkomma-Schwelle (σ nach McNemar). Bedingungen wie
+steuer.txt: (ii) Kanal und Rauschen aus EINER Referenz, Ablage bekannt; (iii) Ablage 0/±200/±400 Hz und Versatz
+−2 … +1 unbekannt; (iv) wie (ii) mit dem Schwund der Strecke 30/90 Hz; (ii-n) Ablage je Verbindung ±400 Hz,
+Kontext nachgeführt (Systemblock: 8 Steuerbereiche je Rahmen und die Systemblöcke selbst; Steuerworte: 14
+Unterrahmen, gezählt ab dem 9., nur der Steuerbereich führt nach).
+
+1 SYSTEMBLOCK (Form 2, Blockart 1, 9 Symbole, 720 Sendebit) UND ANFRAGE (Form 3, Blockart 2, 4 Symbole, 320 Sendebit)
+Art Bed.  | gleit (±1σ)    | gleit N (±1σ)  | fest (±1σ)     | Δ fest − gleit     | Δ fest − gleit N   | steuer.txt gleit/fest alt | Blöcke je Punkt
+SB  ii    | -3.38 (±0.01)  |     –          | -3.33 (±0.01)  | +0.040 (±0.005)    |       –            | -3.43 / -3.28             | -4.0:120000 -3.5:120000 -3.0:120000 -2.5:120000
+SB  iin   | -2.42 (±0.01)  |     –          | -2.40 (±0.01)  | +0.016 (±0.004)    |       –            | –                         | -3.0:102000 -2.5:102000 -2.0:102000 -1.5:102000
+SB  iii   | -0.34 (±0.01)  | -0.61 (±0.01)  | -0.56 (±0.02)  | -0.226 (±0.011)    | +0.046 (±0.021)    | -0.38 / -0.33             | -1.5:120000 -1.0:120000 -0.5:120000 +0.0:120000
+SB  iv30  | +4.26 (±0.01)  |     –          | +4.30 (±0.01)  | +0.035 (±0.005)    |       –            | +4.32 / +4.39             | +3.5:160000 +4.0:160000 +4.5:160000 +5.0:160000
+SB  iv90  | +2.89 (±0.02)  |     –          | +2.93 (±0.02)  | +0.038 (±0.006)    |       –            | +2.95 / +2.99             | +2.0:160000 +2.5:160000 +3.0:160000 +3.5:160000
+SB  v30   | -3.30 (±0.01)  |     –          | -3.25 (±0.01)  | +0.047 (±0.006)    |       –            | –                         | -4.0:80000 -3.5:80000 -3.0:80000 -2.5:80000
+SB  v100  | -2.48 (±0.01)  |     –          | -2.44 (±0.01)  | +0.037 (±0.007)    |       –            | –                         | -3.0:80000 -2.5:80000 -2.0:80000 -1.5:80000
+RA  ii    | -3.04 (±0.01)  |     –          | -3.01 (±0.01)  | +0.038 (±0.005)    |       –            | -3.10 / -3.01             | -4.0:200000 -3.5:200000 -3.0:200000 -2.5:200000
+RA  iii   | +0.30 (±0.01)  | -0.21 (±0.01)  | -0.13 (±0.01)  | -0.446 (±0.014)    | +0.075 (±0.014)    | +0.21 / +0.31             | -1.0:200000 -0.5:200000 +0.0:200000 +0.5:200000
+RA  iv30  | +4.73 (±0.01)  |     –          | +4.76 (±0.02)  | +0.034 (±0.006)    |       –            | +4.81 / +4.84             | +4.0:120000 +4.5:120000 +5.0:120000 +5.5:120000
+RA  iv90  | +5.17 (±0.02)  |     –          | +5.21 (±0.02)  | +0.040 (±0.006)    |       –            | +5.10 / +5.16             | +4.5:120000 +5.0:120000 +5.5:120000 +6.0:120000
+RA  v30   | -2.98 (±0.01)  |     –          | -2.94 (±0.01)  | +0.042 (±0.005)    |       –            | –                         | -3.5:200000 -3.0:200000 -2.5:200000 -2.0:200000
+RA  v100  | -2.33 (±0.01)  |     –          | -2.28 (±0.01)  | +0.051 (±0.004)    |       –            | –                         | -3.0:200000 -2.5:200000 -2.0:200000 -1.5:200000
+RA  o30   | +0.14 (±0.01)  | -0.44 (±0.01)  | -0.38 (±0.01)  | -0.626 (±0.016)    | +0.051 (±0.014)    | –                         | -1.0:200000 -0.5:200000 +0.0:200000 +0.5:200000
+RA  o100  | +0.13 (±0.01)  | -0.42 (±0.01)  | -0.37 (±0.01)  | -0.553 (±0.015)    | +0.054 (±0.015)    | –                         | -1.0:200000 -0.5:200000 +0.0:200000 +0.5:200000
+
+1 Größte gepaarte Abweichung Festkomma − Gleitkomma der 1-%-Schwelle über alle Zeilen: +0.051 dB (±0.004, RA v100) gegen den Gleitkomma-Weg von steuer.txt und +0.075 dB (±0.014, RA iii) gegen Gleitkomma mit derselben Steigung (gleit N, Zweige ohne Vorwissen); Vorgabe C3.3 höchstens +0,2 dB: erfüllt (größter Wert + 2σ = +0.103 dB).
+2 Schwellen „T3 fest“ (ng_tbv, ganze Kette in Festkomma) gegen die Gleitkomma-Zahlen von steuer.txt:16, 18 (andere Blöcke): SB ii -3.33 (steuer.txt gleit -3.43: +0.10); SB iii -0.56 (steuer.txt gleit -0.38: -0.18); SB iv30 +4.30 (steuer.txt gleit +4.32: -0.02); SB iv90 +2.93 (steuer.txt gleit +2.95: -0.02); RA ii -3.01 (steuer.txt gleit -3.10: +0.09); RA iii -0.13 (steuer.txt gleit +0.21: -0.34); RA iv30 +4.76 (steuer.txt gleit +4.81: -0.05); RA iv90 +5.21 (steuer.txt gleit +5.10: +0.11).
+3 Steigung mit der Referenz als Stützstelle (Naht §4.3) gegen steuer._korrektur „dreh“ (nur innere Paare), beide in Gleitkomma, Schwelle N − Schwelle alt: SB iii -0.27 dB; RA iii -0.51 dB; RA o30 -0.57 dB; RA o100 -0.55 dB.
+4 Systemblock mit nachgeführter Ablage (ii-n): fest -2.40 (±0.01) dB, das sind +0.93 dB gegen (ii); Restablage des Kontexts vor dem Systemblock (eff.): -3.0 dB 90 Hz, -2.5 dB 80 Hz, -2.0 dB 70 Hz, -1.5 dB 62 Hz.
+5 Anfrage, Schwelle fest in dB – mit der Annahme „Ablage 0“ (NG_SYNC.ra_vorw = 1) bei wahrer Ablage: Ablage 0 -3.01, ±30 Hz -2.94, ±100 Hz -2.28; ohne Vorwissen (ra_vorw = 0): ±30 Hz -0.38, ±100 Hz -0.37, 0/±200/±400 Hz mit Versatz -0.13.
+6 Zerlegung des Abstands Festkomma − Gleitkomma an den zwei Punkten um die Schwelle (Spalte f_fq = Gleitkomma-Dekoder auf den Festkomma-Softwerten s6; ohne Vorwissen gegen „gleit N“), in dB: Softwerte (schlitz_fest E1, s6) / Softbit {z, m} und Dekoder ng_tbv: SB ii -0.003/+0.045; SB iin +0.001/+0.018; SB iii -0.008/+0.043; SB iv30 +0.007/+0.022; SB iv90 +0.006/+0.030; SB v30 +0.009/+0.041; SB v100 -0.010/+0.053; RA ii +0.005/+0.034; RA iii -0.001/+0.077; RA iv30 +0.010/+0.025; RA iv90 +0.009/+0.035; RA v30 -0.003/+0.050; RA v100 -0.005/+0.066; RA o30 +0.005/+0.054; RA o100 +0.006/+0.055.
+7 Unsicherheit: ±1σ wie angegeben aus den Fehlerzahlen, die Blöcke als unabhängig gerechnet. In (ii-n) teilen sich mehrere gezählte Blöcke eine Verbindung (Systemblock 3, Steuerworte 6 je Verbindung mit derselben Ablage): dort ist die wahre Unsicherheit größer, höchstens das √3- bzw. √6-Fache (Schätzung: vollständig abhängige Blöcke).
+8 Sättigung von X0 (schlitz_fest G2-6): 0 von 14686000 Aufträgen der Formen 2/3. Falsch angenommen (gültig gemeldet, aber anderer Block) mit Sendesignal: 272 von 138187 Blockfehlern (SB und RA zusammen; je Zeile unten).
+
+2 FORMEN 2 UND 3 OHNE SENDESIGNAL (Festkomma): Anteil der Aufträge mit stimmender Prüfsumme, mit block = 0 und gültig
+gemeldet (gültig = Prüfsumme stimmt ∧ block ≠ 0, Naht §0 Nr. 20). rausch = weißes Rauschen (Pegel wie Es/N0 0 dB),
+eins = Abtastwerte −1/0/+1, stille = Nullstrom; Zweig wiener = mit Vorwissen (UE-Kontext n = 1 bzw. „Ablage 0“), dreh = ohne.
+Art Fall    Zweig  | Aufträge | Prüfsumme stimmt     | block = 0        | gültig gemeldet (95 %)          | Erwartung
+SB  rausch  wiener |  1344000 |      21 = 1.56e-05 |       3 = 2.2e-06 |    18 = 1.34e-05 (7.9e-06 … 2.1e-05) | 2^-16 = 1.53e-05
+SB  rausch  dreh   |  1296000 |    6693 = 5.16e-03 |    6678 = 5.2e-03 |    15 = 1.16e-05 (6.5e-06 … 1.9e-05) | 2^-16 = 1.53e-05
+SB  eins    wiener |   320000 |       6 = 1.87e-05 |       0 = 0.0e+00 |     6 = 1.87e-05 (6.8e-06 … 4.1e-05) | 2^-16 = 1.53e-05
+SB  eins    dreh   |   320000 |    1674 = 5.23e-03 |    1667 = 5.2e-03 |     7 = 2.19e-05 (8.8e-06 … 4.5e-05) | 2^-16 = 1.53e-05
+SB  stille  wiener |     4000 |    4000 = 1.00e+00 |    4000 = 1.0e+00 |     0 = 0.00e+00 (0.0e+00 … 9.2e-04) | keiner
+SB  stille  dreh   |     4000 |    4000 = 1.00e+00 |    4000 = 1.0e+00 |     0 = 0.00e+00 (0.0e+00 … 9.2e-04) | keiner
+RA  rausch  wiener |   758000 |    3033 = 4.00e-03 |       0 = 0.0e+00 |  3033 = 4.00e-03 (3.9e-03 … 4.1e-03) | 2^-8 = 3.91e-03
+RA  rausch  dreh   |   784000 |    4137 = 5.28e-03 |    1154 = 1.5e-03 |  2983 = 3.80e-03 (3.7e-03 … 3.9e-03) | 2^-8 = 3.91e-03
+RA  eins    wiener |   400000 |    1542 = 3.85e-03 |       0 = 0.0e+00 |  1542 = 3.85e-03 (3.7e-03 … 4.1e-03) | 2^-8 = 3.91e-03
+RA  eins    dreh   |   400000 |    2142 = 5.36e-03 |     599 = 1.5e-03 |  1543 = 3.86e-03 (3.7e-03 … 4.1e-03) | 2^-8 = 3.91e-03
+RA  stille  wiener |     4000 |    4000 = 1.00e+00 |    4000 = 1.0e+00 |     0 = 0.00e+00 (0.0e+00 … 9.2e-04) | keiner
+RA  stille  dreh   |     4000 |    4000 = 1.00e+00 |    4000 = 1.0e+00 |     0 = 0.00e+00 (0.0e+00 … 9.2e-04) | keiner
+Ohne die Regel block ≠ 0 meldete der Zweig ohne Vorwissen auf Rauschen den Block aus lauter Nullen als gültig: Systemblock 8345 von 1616000 = 0.52 %, Anfrage 1753 von 1184000 = 0.15 % (kleine Softwerte fallen in die Totzone des Softbits, |S| ≤ 1; im Zweig „dreh“ schrumpft der Faktor u = G0 mit dem Mittel der Pilotsummen). Mit der Regel bleibt der Anteil gültig gemeldeter Blöcke bei 2^-16 bzw. 2^-8; auf Stille ist es keiner.
+
+3 STEUERWORTE MIT T3 GANZ IN FESTKOMMA (Form 1 → ng_tbv), je Zeile wie steuer_c.txt:15-23
+Format   Klasse | (ii) fest (±1σ) | (ii-n) fest (±1σ) | T2 fest (ii-n) steuer_c.txt | Gewinn T3 | Restablage (ii-n) am 1-%-Punkt | Punkte (ii-n) Es/N0:Fehler/Blöcke
+AL1 SE0  K0     | +2.94 (±0.01)   | +2.96 (±0.01)     | +3.37                       | +0.41     | 30 … 31 Hz                     | +2.5:2856/120000  +3.0:1115/120000  +3.5:428/120000
+AL1 SE0  KU     | +2.83 (±0.01)   | +2.89 (±0.01)     | +3.25                       | +0.36     | 33 … 36 Hz                     | +2.5:2622/120000  +3.0:965/120000  +3.5:322/120000
+AL1 SE1  K0     | +2.74 (±0.01)   | +2.75 (±0.01)     | +3.11                       | +0.36     | 30 … 31 Hz                     | +2.5:2099/120000  +3.0:676/120000  +3.5:194/120000
+AL1 SE1  KU     | +2.83 (±0.01)   | +2.83 (±0.01)     | +3.17                       | +0.34     | 33 … 36 Hz                     | +2.5:2362/120000  +3.0:837/120000  +3.5:271/120000
+AL1 SE2  K0     | +3.07 (±0.01)   | +3.11 (±0.01)     | +3.41                       | +0.30     | 27 … 30 Hz                     | +2.5:3466/120000  +3.0:1457/120000  +3.5:593/120000
+AL1 SE2  KT     | +2.93 (±0.01)   | +3.04 (±0.01)     | +3.36                       | +0.32     | 59 … 63 Hz                     | +2.5:3054/120000  +3.0:1292/120000  +3.5:494/120000
+AL3      K0     | -1.72 (±0.01)   | -1.59 (±0.01)     | -0.86                       | +0.73     | 63 … 71 Hz                     | -2.0:2781/120000  -1.5:998/120000  -0.5:90/120000  +0.0:21/120000  +0.5:4/120000
+AL2      K0     | -0.17 (±0.01)   | -0.07 (±0.01)     | +0.67                       | +0.74     | 46 … 51 Hz                     | -2.0:28769/120000  -1.5:15554/120000  -0.5:2877/120000  +0.0:1039/120000  +0.5:346/120000
+AL2      KU     | -0.19 (±0.01)   | +0.08 (±0.01)     | +0.75                       | +0.67     | 56 … 66 Hz                     | -2.0:32769/120000  -1.5:18381/120000  -0.5:3642/120000  +0.0:1427/120000  +0.5:513/120000
+
+Schwellen der Kandidatenwahl (Naht C3 §13 N14): je Klasse und Bündelung das schlechteste gelesene SE in (ii-n), auf
+0,1 dB aufgerundet; in Klammern der Wert von C3.1 (tbv_c3.txt N14, aus T2 (ii-n) und dem Gewinn in (ii) abgeleitet):
+  K0: AL1 +3.2 dB (gemessen +3.11 ±0.01 an AL1 SE2; C3.1 +3.1); AL2 +0.0 dB (gemessen -0.07 ±0.01 an AL2; C3.1 +0.0); AL3 -1.5 dB (gemessen -1.59 ±0.01 an AL3; C3.1 -1.6)
+  KT: AL1 +3.1 dB (gemessen +3.04 ±0.01 an AL1 SE2; C3.1 +3.1)
+  KU: AL1 +2.9 dB (gemessen +2.89 ±0.01 an AL1 SE0; C3.1 +3.0); AL2 +0.1 dB (gemessen +0.08 ±0.01 an AL2; C3.1 +0.1)
+C-Initialisierer für ng/mac/src/ngm_dci.c (ersetzt AL_SCHWELLE):
+/* 1-%-Schwellen T3 fest (ii-n) der neuen Lage in dB, [Klasse K0, KT, KU][AL] (ng/sim/ergebnis/steuer_c3.txt Teil 3) */
+static const double AL_SCHWELLE[3][4] = {
+    { 0.0, 3.2, 0.0, -1.5 },  /* K0 */
+    { 0.0, 3.1, NGM_NICHT_LESBAR, NGM_NICHT_LESBAR },  /* KT: nur SE2 */
+    { 0.0, 2.9, 0.1, NGM_NICHT_LESBAR },  /* KU: SE0, SE1, SE0+1 */
+};
+Größte Abweichung der aufgerundeten Werte von der Ableitung in C3.1: 0.1 dB.
+Gegenprobe (ii) gegen C3.1 Teil F (tbv_c3.txt, andere Blöcke): AL1 SE0 K0 +2.94 ±0.01 (C3.1 +2.83 ±0.03); AL2 K0 -0.17 ±0.01 (C3.1 -0.17 ±0.03); AL3 K0 -1.72 ±0.01 (C3.1 -1.70 ±0.02). Für AL1 SE0 K0 stützt steuer_c.txt:36 den neuen Wert: T3 gleit +2,86 dB plus Festkomma-Abstand +0,05 dB (tbv_c3.txt Teil F) = +2,91 dB.
+Reichweite im Vergleich, alles (ii-n) in Festkomma: Systemblock -2.40 dB, Steuerwort AL3 (Anmeldeantwort, K0) -1.59 dB – der Systemblock trägt 0.81 dB weiter als das Wort, mit dem die BS die Anmeldung beantwortet.
+
+==================================================================================================================================
+Rohdaten (über die Läufe addiert). blk: Es/N0: Blöcke, Fehler gleit / gleit N / fest / beide (gleit und fest), dann
+Prüfsumme stimmt / gültig / falsch angenommen, X0-Sättigungen, verloren (Grobaufsicht):
+  blk SB ii    -4.00 dB:  120000   4841 /     – /  5171 /  4369    114829 /  114829 /   0   x0 0  verloren 5217  (108 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 2377 / gleit N – / f_fq 2395 / fest 2541
+  blk SB ii    -3.50 dB:  120000   1642 /     – /  1793 /  1449    118207 /  118207 /   0   x0 0  verloren 3426  (109 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 792 / gleit N – / f_fq 799 / fest 872
+  blk SB ii    -3.00 dB:  120000    467 /     – /   536 /   415    119464 /  119464 /   0   x0 0  verloren 2055  (108 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 246 / gleit N – / f_fq 241 / fest 274
+  blk SB ii    -2.50 dB:  120000    111 /     – /   133 /    93    119867 /  119867 /   0   x0 0  verloren 1235  (108 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 60 / gleit N – / f_fq 58 / fest 67
+  blk SB iin   -3.00 dB:  102000   3356 /     – /  3548 /  3194     98452 /   98452 /   0   x0 0  verloren 1  (332 s, 2 Läufe)  | mit f_fq: 42000 Blöcke, gleit 1428 / gleit N – / f_fq 1432 / fest 1507
+  blk SB iin   -2.50 dB:  102000   1233 /     – /  1281 /  1154    100719 /  100719 /   0   x0 0  verloren 0  (328 s, 2 Läufe)  | mit f_fq: 42000 Blöcke, gleit 533 / gleit N – / f_fq 526 / fest 562
+  blk SB iin   -2.00 dB:  102000    380 /     – /   394 /   355    101606 /  101606 /   0   x0 0  verloren 0  (330 s, 2 Läufe)  | mit f_fq: 42000 Blöcke, gleit 157 / gleit N – / f_fq 160 / fest 163
+  blk SB iin   -1.50 dB:  102000    127 /     – /   138 /   123    101862 /  101862 /   0   x0 0  verloren 0  (331 s, 2 Läufe)  | mit f_fq: 42000 Blöcke, gleit 43 / gleit N – / f_fq 43 / fest 50
+  blk SB iii   -1.50 dB:  120000   7514 /  5270 /  5496 /  4631    114509 /  114504 /   0   x0 0  verloren 0  (147 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 3734 / gleit N 2602 / f_fq 2597 / fest 2711
+  blk SB iii   -1.00 dB:  120000   3503 /  2296 /  2421 /  2001    117582 /  117579 /   0   x0 0  verloren 0  (145 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 1734 / gleit N 1194 / f_fq 1172 / fest 1249
+  blk SB iii   -0.50 dB:  120000   1602 /   995 /  1082 /   842    118919 /  118918 /   0   x0 0  verloren 0  (146 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 842 / gleit N 520 / f_fq 515 / fest 557
+  blk SB iii   +0.00 dB:  120000    632 /   344 /   391 /   286    119610 /  119609 /   0   x0 0  verloren 0  (145 s, 2 Läufe)  | mit f_fq: 60000 Blöcke, gleit 326 / gleit N 181 / f_fq 179 / fest 207
+  blk SB iv30  +3.50 dB:  160000   4124 /     – /  4274 /  3920    155726 /  155726 /   0   x0 0  verloren 1672  (164 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 2033 / gleit N – / f_fq 2053 / fest 2129
+  blk SB iv30  +4.00 dB:  160000   2298 /     – /  2382 /  2163    157618 /  157618 /   0   x0 0  verloren 1307  (164 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 1202 / gleit N – / f_fq 1205 / fest 1241
+  blk SB iv30  +4.50 dB:  160000   1142 /     – /  1214 /  1079    158786 /  158786 /   0   x0 0  verloren 907  (164 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 590 / gleit N – / f_fq 601 / fest 621
+  blk SB iv30  +5.00 dB:  160000    464 /     – /   503 /   422    159497 /  159497 /   0   x0 0  verloren 535  (163 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 218 / gleit N – / f_fq 214 / fest 236
+  blk SB iv90  +2.00 dB:  160000   5226 /     – /  5440 /  5002    154560 /  154560 /   0   x0 0  verloren 3511  (168 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 2595 / gleit N – / f_fq 2596 / fest 2680
+  blk SB iv90  +2.50 dB:  160000   2809 /     – /  2956 /  2678    157044 /  157044 /   0   x0 0  verloren 2728  (167 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 1403 / gleit N – / f_fq 1426 / fest 1490
+  blk SB iv90  +3.00 dB:  160000   1374 /     – /  1452 /  1294    158548 /  158548 /   0   x0 0  verloren 2164  (165 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 710 / gleit N – / f_fq 711 / fest 739
+  blk SB iv90  +3.50 dB:  160000    570 /     – /   616 /   525    159384 /  159384 /   0   x0 0  verloren 1734  (167 s, 2 Läufe)  | mit f_fq: 80000 Blöcke, gleit 281 / gleit N – / f_fq 272 / fest 307
+  blk SB v30   -4.00 dB:   80000   4023 /     – /  4290 /  3717     75710 /   75710 /   0   x0 0  verloren 3419  (87 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 4023 / gleit N – / f_fq 4033 / fest 4290
+  blk SB v30   -3.50 dB:   80000   1341 /     – /  1479 /  1185     78521 /   78521 /   0   x0 0  verloren 2277  (86 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 1341 / gleit N – / f_fq 1361 / fest 1479
+  blk SB v30   -3.00 dB:   80000    378 /     – /   440 /   333     79560 /   79560 /   0   x0 0  verloren 1400  (86 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 378 / gleit N – / f_fq 390 / fest 440
+  blk SB v30   -2.50 dB:   80000     92 /     – /   114 /    80     79886 /   79886 /   0   x0 0  verloren 804  (85 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 92 / gleit N – / f_fq 85 / fest 114
+  blk SB v100  -3.00 dB:   80000   2300 /     – /  2489 /  2123     77511 /   77511 /   0   x0 0  verloren 1450  (87 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 2300 / gleit N – / f_fq 2302 / fest 2489
+  blk SB v100  -2.50 dB:   80000    836 /     – /   917 /   762     79083 /   79083 /   0   x0 0  verloren 848  (86 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 836 / gleit N – / f_fq 829 / fest 917
+  blk SB v100  -2.00 dB:   80000    236 /     – /   269 /   215     79731 /   79731 /   0   x0 0  verloren 411  (86 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 236 / gleit N – / f_fq 226 / fest 269
+  blk SB v100  -1.50 dB:   80000     75 /     – /    94 /    65     79906 /   79906 /   0   x0 0  verloren 196  (85 s, 1 Läufe)  | mit f_fq: 80000 Blöcke, gleit 75 / gleit N – / f_fq 77 / fest 94
+  blk RA ii    -4.00 dB:  200000  13149 /     – / 13911 / 12157    186137 /  186137 /  48   x0 0  verloren 8518  (89 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 6560 / gleit N – / f_fq 6621 / fest 6949
+  blk RA ii    -3.50 dB:  200000   5304 /     – /  5683 /  4829    194335 /  194335 /  18   x0 0  verloren 5696  (90 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 2710 / gleit N – / f_fq 2723 / fest 2895
+  blk RA ii    -3.00 dB:  200000   1817 /     – /  1975 /  1608    198028 /  198028 /   3   x0 0  verloren 3561  (89 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 889 / gleit N – / f_fq 903 / fest 989
+  blk RA ii    -2.50 dB:  200000    542 /     – /   651 /   491    199350 /  199350 /   1   x0 0  verloren 2038  (89 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 294 / gleit N – / f_fq 289 / fest 337
+  blk RA iii   -1.00 dB:  200000  11533 /  6769 /  7243 /  5890    192782 /  192779 /  22   x0 0  verloren 0  (115 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 5788 / gleit N 3400 / f_fq 3384 / fest 3616
+  blk RA iii   -0.50 dB:  200000   6256 /  3230 /  3544 /  2733    196468 /  196466 /  10   x0 0  verloren 0  (115 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 3124 / gleit N 1600 / f_fq 1598 / fest 1761
+  blk RA iii   +0.00 dB:  200000   3089 /  1407 /  1633 /  1182    198370 /  198370 /   3   x0 0  verloren 0  (115 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 1554 / gleit N 695 / f_fq 693 / fest 813
+  blk RA iii   +0.50 dB:  200000   1484 /   665 /   763 /   533    199240 /  199240 /   3   x0 0  verloren 0  (115 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 751 / gleit N 346 / f_fq 332 / fest 387
+  blk RA iv30  +4.00 dB:  120000   2775 /     – /  2881 /  2644    117125 /  117125 /   6   x0 0  verloren 905  (76 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 2775 / gleit N – / f_fq 2780 / fest 2881
+  blk RA iv30  +4.50 dB:  120000   1646 /     – /  1700 /  1545    118303 /  118303 /   3   x0 0  verloren 661  (75 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 1646 / gleit N – / f_fq 1664 / fest 1700
+  blk RA iv30  +5.00 dB:  120000    816 /     – /   872 /   771    119130 /  119130 /   2   x0 0  verloren 443  (75 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 816 / gleit N – / f_fq 830 / fest 872
+  blk RA iv30  +5.50 dB:  120000    353 /     – /   403 /   335    119598 /  119598 /   1   x0 0  verloren 314  (76 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 353 / gleit N – / f_fq 369 / fest 403
+  blk RA iv90  +4.50 dB:  120000   2531 /     – /  2623 /  2432    117384 /  117384 /   7   x0 0  verloren 678  (75 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 2531 / gleit N – / f_fq 2529 / fest 2623
+  blk RA iv90  +5.00 dB:  120000   1506 /     – /  1574 /  1432    118432 /  118432 /   6   x0 0  verloren 482  (75 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 1506 / gleit N – / f_fq 1512 / fest 1574
+  blk RA iv90  +5.50 dB:  120000    773 /     – /   831 /   737    119171 /  119171 /   2   x0 0  verloren 296  (75 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 773 / gleit N – / f_fq 789 / fest 831
+  blk RA iv90  +6.00 dB:  120000    422 /     – /   443 /   397    119559 /  119559 /   2   x0 0  verloren 186  (75 s, 1 Läufe)  | mit f_fq: 120000 Blöcke, gleit 422 / gleit N – / f_fq 427 / fest 443
+  blk RA v30   -3.50 dB:  200000   5852 /     – /  6250 /  5362    193765 /  193765 /  15   x0 0  verloren 5743  (96 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 2917 / gleit N – / f_fq 2919 / fest 3104
+  blk RA v30   -3.00 dB:  200000   2070 /     – /  2278 /  1864    197732 /  197732 /  10   x0 0  verloren 3534  (97 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 1036 / gleit N – / f_fq 1050 / fest 1126
+  blk RA v30   -2.50 dB:  200000    663 /     – /   738 /   571    199264 /  199264 /   2   x0 0  verloren 1969  (96 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 326 / gleit N – / f_fq 317 / fest 376
+  blk RA v30   -2.00 dB:  200000    190 /     – /   248 /   173    199753 /  199753 /   1   x0 0  verloren 1066  (97 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 95 / gleit N – / f_fq 96 / fest 113
+  blk RA v100  -3.00 dB:  200000   6852 /     – /  7324 /  6329    192698 /  192698 /  22   x0 0  verloren 3580  (97 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 3470 / gleit N – / f_fq 3504 / fest 3693
+  blk RA v100  -2.50 dB:  200000   2831 /     – /  3055 /  2598    196959 /  196959 /  14   x0 0  verloren 2013  (96 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 1414 / gleit N – / f_fq 1393 / fest 1531
+  blk RA v100  -2.00 dB:  200000   1007 /     – /  1184 /   931    198818 /  198818 /   2   x0 0  verloren 1076  (97 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 522 / gleit N – / f_fq 520 / fest 613
+  blk RA v100  -1.50 dB:  200000    365 /     – /   434 /   337    199567 /  199567 /   1   x0 0  verloren 465  (97 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 191 / gleit N – / f_fq 199 / fest 219
+  blk RA o30   -1.00 dB:  200000   9403 /  4972 /  5309 /  4191    194719 /  194712 /  21   x0 0  verloren 0  (118 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 4757 / gleit N 2507 / f_fq 2502 / fest 2700
+  blk RA o30   -0.50 dB:  200000   4943 /  2247 /  2460 /  1861    197551 /  197551 /  11   x0 0  verloren 0  (116 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 2497 / gleit N 1122 / f_fq 1120 / fest 1237
+  blk RA o30   +0.00 dB:  200000   2452 /   899 /  1010 /   760    198998 /  198997 /   7   x0 0  verloren 0  (117 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 1195 / gleit N 438 / f_fq 447 / fest 493
+  blk RA o30   +0.50 dB:  200000   1175 /   375 /   429 /   284    199571 /  199571 /   0   x0 0  verloren 0  (116 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 593 / gleit N 199 / f_fq 201 / fest 226
+  blk RA o100  -1.00 dB:  200000   9680 /  5137 /  5433 /  4331    194579 /  194578 /  11   x0 0  verloren 0  (120 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 4757 / gleit N 2535 / f_fq 2529 / fest 2682
+  blk RA o100  -0.50 dB:  200000   5005 /  2283 /  2501 /  1867    197508 /  197506 /   7   x0 0  verloren 0  (118 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 2493 / gleit N 1150 / f_fq 1147 / fest 1276
+  blk RA o100  +0.00 dB:  200000   2456 /   952 /  1062 /   784    198946 /  198946 /   8   x0 0  verloren 0  (118 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 1189 / gleit N 456 / f_fq 468 / fest 513
+  blk RA o100  +0.50 dB:  200000   1119 /   372 /   429 /   287    199574 /  199574 /   3   x0 0  verloren 0  (118 s, 2 Läufe)  | mit f_fq: 100000 Blöcke, gleit 550 / gleit N 192 / f_fq 196 / fest 213
+sw (Steuerworte T3 fest): Es/N0: Fehler/Blöcke, verloren:
+  sw ii  AL1 SE0  K0: +2.50:2778/120000,0  +3.00:1063/120000,0  +3.50:379/120000,0
+  sw ii  AL1 SE0  KU: +2.50:2392/120000,0  +3.00:843/120000,0  +3.50:279/120000,0
+  sw ii  AL1 SE1  K0: +2.50:1954/120000,0  +3.00:708/120000,0  +3.50:213/120000,0
+  sw ii  AL1 SE1  KU: +2.50:2248/120000,0  +3.00:870/120000,0  +3.50:310/120000,0
+  sw ii  AL1 SE2  K0: +2.50:3101/120000,0  +3.00:1339/120000,0  +3.50:579/120000,0
+  sw ii  AL1 SE2  KT: +2.50:2593/120000,0  +3.00:1065/120000,0  +3.50:417/120000,0
+  sw ii  AL3      K0: -2.00:1618/90000,464  -1.50:571/90000,221  -0.50:71/90000,46  +0.00:21/90000,10
+  sw ii  AL2      K0: -2.00:19348/90000,464  -1.50:10113/90000,221  -0.50:1762/90000,46  +0.00:629/90000,10
+  sw ii  AL2      KU: -2.00:19003/90000,464  -1.50:9881/90000,221  -0.50:1740/90000,46  +0.00:608/90000,10
+  sw iin AL1 SE0  K0: +2.50:2856/120000,0  +3.00:1115/120000,0  +3.50:428/120000,0
+  sw iin AL1 SE0  KU: +2.50:2622/120000,0  +3.00:965/120000,0  +3.50:322/120000,0
+  sw iin AL1 SE1  K0: +2.50:2099/120000,0  +3.00:676/120000,0  +3.50:194/120000,0
+  sw iin AL1 SE1  KU: +2.50:2362/120000,0  +3.00:837/120000,0  +3.50:271/120000,0
+  sw iin AL1 SE2  K0: +2.50:3466/120000,0  +3.00:1457/120000,0  +3.50:593/120000,0
+  sw iin AL1 SE2  KT: +2.50:3054/120000,0  +3.00:1292/120000,0  +3.50:494/120000,0
+  sw iin AL3      K0: -2.00:2781/120000,0  -1.50:998/120000,0  -0.50:90/120000,0  +0.00:21/120000,0  +0.50:4/120000,0
+  sw iin AL2      K0: -2.00:28769/120000,0  -1.50:15554/120000,0  -0.50:2877/120000,0  +0.00:1039/120000,0  +0.50:346/120000,0
+  sw iin AL2      KU: -2.00:32769/120000,2  -1.50:18381/120000,0  -0.50:3642/120000,0  +0.00:1427/120000,0  +0.50:513/120000,0
+Rechenzeit aller Punkte zusammen 17611 CPU-s (159 Zeilen).

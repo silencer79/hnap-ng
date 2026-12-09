@@ -1,0 +1,21 @@
+# name=dlctrl_golden len=5
+22
+02
+8a
+d6
+c9
+# name=syncinfo_golden len=2
+80
+80
+# name=rach_golden len=2
+07
+00
+# name=zeros5 len=5
+00
+00
+00
+00
+00
+# name=zeros2 len=2
+00
+00

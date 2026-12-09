@@ -1,0 +1,10 @@
+# ue_ohne_ende – Neusuche ohne akq und ohne ende: das nächste (sf 0, sym 48) startet neu, kein Zähler (E3)
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=16 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 22005 22000 0x123456 0x12345678 22006
+lauf 55869
+lauf 90685
+lauf 125501
+akq 126453 126448 0x123456 0x12345678 126454
+lauf 126521

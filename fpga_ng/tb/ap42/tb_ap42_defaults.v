@@ -1,0 +1,142 @@
+// tb_ap42_defaults.v - hnap_board_top mit den Vorgaben der Parameter (keine Ueberschreibung), AP-42 S2
+//
+// Prueft die Vorgabe "PTT standardmaessig abgeschaltet" (KORREKTURPLAN AP-42 Aufgaben 2/3, docs/11:161):
+//   - gpio_ctl[0] verhaelt sich wie EMIO 40 als Tristate, nach derselben Regel wie EMIO 41..46
+//     (tb/ap41/tb_ap41_board.v:130-138): gpio_t = 0 -> Stift = gpio_o, gpio_i liest ihn; gpio_t = 1 -> Stift
+//     hochohmig, die Gegenseite treibt, gpio_i liest die Gegenseite. Die Gegenseite treibt gpio_ctl[0] hier immer
+//     nach gpio_t[40] (keine Kenntnis eines PTT-Parameters).
+//   - ptt_ext ist 0, ob ptt_o 0 oder 1 ist (beide Faelle werden gezaehlt und muessen vorkommen)
+//   - dac_sync/dac_sclk/dac_din = gpio_o[51]/[52]/[53] (TV2/rtl/tetra_board_top.v:168-170), gpio_i[63:51] = gpio_o[63:51]
+// Die Instanz hat bewusst kein #(...): geprueft wird die Vorgabe im Quelltext von hnap_board_top.
+// Zufallsfolge (xorshift32, fester Startwert 4242), N Durchlaeufe; Ergebnis "AP42_DEFAULTS_RESULT PASS|FAIL",
+// bei FAIL $fatal(1).
+`timescale 1ns/1ps
+`default_nettype none
+
+module tb_ap42_defaults;
+    parameter N = 4000;
+
+    wire [3:0] gpio_ctl;
+    wire       gpio_resetb, gpio_sync, gpio_en_agc;
+    reg  [7:0] gpio_status;
+    reg        spi_miso;
+    wire       dac_sync, dac_sclk, dac_din, ptt_ext;
+    reg        rx_clk_p, rx_clk_n, rx_frame_p, rx_frame_n;
+    reg  [5:0] rx_data_p, rx_data_n;
+
+    reg  [6:0] ext_en, ext_val;
+    assign gpio_ctl[0] = ext_en[0] ? ext_val[0] : 1'bz;
+    assign gpio_ctl[1] = ext_en[1] ? ext_val[1] : 1'bz;
+    assign gpio_ctl[2] = ext_en[2] ? ext_val[2] : 1'bz;
+    assign gpio_ctl[3] = ext_en[3] ? ext_val[3] : 1'bz;
+    assign gpio_en_agc = ext_en[4] ? ext_val[4] : 1'bz;
+    assign gpio_sync   = ext_en[5] ? ext_val[5] : 1'bz;
+    assign gpio_resetb = ext_en[6] ? ext_val[6] : 1'bz;
+    wire [6:0] pin = {gpio_resetb, gpio_sync, gpio_en_agc, gpio_ctl};
+
+    hnap_board_top dut (
+        .ddr_addr(), .ddr_ba(), .ddr_cas_n(), .ddr_ck_n(), .ddr_ck_p(), .ddr_cke(), .ddr_cs_n(), .ddr_dm(),
+        .ddr_dq(), .ddr_dqs_n(), .ddr_dqs_p(), .ddr_odt(), .ddr_ras_n(), .ddr_reset_n(), .ddr_we_n(),
+        .fixed_io_ddr_vrn(), .fixed_io_ddr_vrp(), .fixed_io_mio(), .fixed_io_ps_clk(), .fixed_io_ps_porb(),
+        .fixed_io_ps_srstb(),
+        .rx_clk_in_p(rx_clk_p), .rx_clk_in_n(rx_clk_n), .rx_frame_in_p(rx_frame_p), .rx_frame_in_n(rx_frame_n),
+        .rx_data_in_p(rx_data_p), .rx_data_in_n(rx_data_n),
+        .tx_clk_out_p(), .tx_clk_out_n(), .tx_frame_out_p(), .tx_frame_out_n(), .tx_data_out_p(), .tx_data_out_n(),
+        .enable(), .txnrx(), .gpio_resetb(gpio_resetb), .gpio_sync(gpio_sync),
+        .gpio_en_agc(gpio_en_agc), .gpio_ctl(gpio_ctl), .gpio_status(gpio_status),
+        .spi_csn(), .spi_clk(), .spi_mosi(), .spi_miso(spi_miso), .pl_led0(), .pl_led1(),
+        .dac_sync(dac_sync), .dac_sclk(dac_sclk), .dac_din(dac_din), .ptt_ext(ptt_ext)
+    );
+
+    integer    it, k, errors, n_ptt0, n_ptt1, n_t40_0, n_t40_1;
+    reg [31:0] st;
+    reg [63:0] o, t;
+    reg        ptt;
+    reg [63:0] gi;
+    reg [31:0] rv;
+
+    function [31:0] xs32;
+        input [31:0] x;
+        reg   [31:0] y;
+        begin
+            y = x ^ (x << 13);
+            y = y ^ (y >> 17);
+            xs32 = y ^ (y << 5);
+        end
+    endfunction
+
+    task nxt;
+        begin
+            st = xs32(st);
+            rv = st;
+        end
+    endtask
+
+    task check;
+        input        cond;
+        input [8*40-1:0] what;
+        begin
+            if (!cond) begin
+                errors = errors + 1;
+                if (errors <= 20)
+                    $display("FEHLER it=%0d %0s", it, what);
+            end
+        end
+    endtask
+
+    initial begin
+        errors  = 0;
+        n_ptt0  = 0;
+        n_ptt1  = 0;
+        n_t40_0 = 0;
+        n_t40_1 = 0;
+        st      = 32'd4242;
+        for (it = 0; it < N; it = it + 1) begin
+            nxt; o[31:0] = rv; nxt; o[63:32] = rv;
+            nxt; t[31:0] = rv; nxt; t[63:32] = rv;
+            nxt;
+            ptt         = rv[0];
+            ext_val     = rv[7:1];
+            spi_miso    = rv[8];
+            {rx_clk_p, rx_clk_n, rx_frame_p, rx_frame_n} = rv[12:9];
+            rx_data_p   = rv[18:13];
+            rx_data_n   = rv[24:19];
+            gpio_status = {rv[31:25], rv[0]};
+            for (k = 0; k < 7; k = k + 1)
+                ext_en[k] = t[40 + k];
+            dut.i_system_wrapper.gpio_o_r = o;
+            dut.i_system_wrapper.gpio_t_r = t;
+            dut.i_system_wrapper.ptt_r    = ptt;
+            #1;
+            gi = dut.i_system_wrapper.gpio_i;
+            if (ptt) n_ptt1 = n_ptt1 + 1; else n_ptt0 = n_ptt0 + 1;
+            if (t[40]) n_t40_1 = n_t40_1 + 1; else n_t40_0 = n_t40_0 + 1;
+            // EMIO 40..46 alle nach derselben Tristate-Regel (gpio_ctl[0] eingeschlossen)
+            for (k = 0; k < 7; k = k + 1) begin
+                if (t[40 + k] == 1'b0) begin
+                    check(pin[k] === o[40 + k], "Stift treibt gpio_o");
+                    check(gi[40 + k] === o[40 + k], "gpio_i liest getriebenen Stift");
+                end else begin
+                    check(pin[k] === ext_val[k], "Stift hochohmig, Gegenseite treibt");
+                    check(gi[40 + k] === ext_val[k], "gpio_i liest Gegenseite");
+                end
+            end
+            check(ptt_ext === 1'b0, "ptt_ext = 0 (Vorgabe PTT_EXT_G15 = 0)");
+            check(dac_sync === o[51], "dac_sync = gpio_o[51]");
+            check(dac_sclk === o[52], "dac_sclk = gpio_o[52]");
+            check(dac_din  === o[53], "dac_din = gpio_o[53]");
+            check(gi[63:51] === o[63:51], "gpio_i[63:51] = gpio_o[63:51]");
+            #1;
+        end
+        // beide ptt_o-Werte und beide Richtungen von gpio_ctl[0] muessen vorgekommen sein
+        check(n_ptt0 > 0 && n_ptt1 > 0, "ptt_o 0 und 1 vorgekommen");
+        check(n_t40_0 > 0 && n_t40_1 > 0, "gpio_t[40] 0 und 1 vorgekommen");
+        $display("AP42_DEFAULTS_RESULT %0s it=%0d errors=%0d ptt0=%0d ptt1=%0d t40_0=%0d t40_1=%0d",
+                 (errors == 0) ? "PASS" : "FAIL", N, errors, n_ptt0, n_ptt1, n_t40_0, n_t40_1);
+        if (errors != 0)
+            $fatal(1, "tb_ap42_defaults: %0d Fehler", errors);
+        $finish;
+    end
+endmodule
+
+`default_nettype wire

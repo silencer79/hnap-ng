@@ -1,0 +1,16 @@
+name = SB_null
+art = SB
+fall = SB
+K = 64
+L = 192
+E = 720
+T = 256
+t0 = 96
+ek = None
+gesendet = 6905690686499577589
+best = 0
+pm_best = 0
+block = 0
+pruef = 1
+richtig = False
+par = VM 12, Skala 3/2^3, W 9, U 4

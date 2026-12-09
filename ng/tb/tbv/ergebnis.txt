@@ -1,0 +1,171 @@
+ng/tb/tbv – Prüfstand ng_tbv (T3-Dekoder, C3.6) mit dem Auftraggeber-Nachbild tb_tbv.v (an Stelle von ng_sw_rx)
+Aufruf: fpga_ng/tb/run_all.sh -d ng/tb tbv (= make all, K1–K6); in der Slice nacheinander: make -C ng/tb/tbv mutanten1, mutanten2
+Teile: all (K1–K6) 2026-11-29 07:19, mutanten1 (K7) 2026-11-29 07:22, mutanten2 (K7) 2026-11-29 07:20
+Sollwerte: ng/sim/tbv_fest.py (E4 … E9) über den Vektorsatz (tbv_fest.py --vektoren, 36 Fälle) und Zusatzfälle; Schnittstelle und Zeitvorgabe nach ng/fpga/c3_naht.md §5.1, §5.2.
+
+Prüfpunkte
+  K1   lint ng_tbv (verilator -Wall wie im Zusammenbau)                       OK    rc=0, 0 Zeilen Ausgabe
+  K1   iverilog -g2001 -Wall ng_tbv (Stufe 1 von fpga_ng/tools/lint.sh)       OK    rc=0, 0 Zeilen Ausgabe
+  K2   Portliste ng_tbv = C3-Naht §5.1 (Namen, Richtungen, Breiten, Reihenfolge) OK    15 Ports
+  K2   Polynome, Zweigmarken, RUHE in ng_tbv.v = tbv_fest                     OK    3 Angaben
+  K3   Vektorsatz tb/tbv/vek: Dateien = Modell (soft, BM, PM, D, Endzustand, Blockbits) OK    36 Fälle, 0 abweichend
+  K3   Fälle gebaut (≤ 128)                                                   OK    59 Fälle: 36 Vektorsatz, 18 Zusatz, 5 Abbrüche, 6 Folgeaufträge
+  K3   Abdeckung: Überlauf modulo 512, Gleichstand in E8, s*[0] ≠ s*[1], Vorlaufwort sichtbar (je ≥ 3) OK    Pfadmetrik ≥ 512 in unbegrenzter Rechnung (Überlauf modulo 512 geprüft): 5 Fälle; mehrere Zustände mit der kleinsten Endmetrik (Gleichstand in E8): 16 Fälle; bester Endzustand mit s*[0] ≠ s*[1] (Vorlauf der Rückverfolgung): 27 Fälle; davon falsches Vorlaufwort für Schritt T − 2 in der Zustandsfolge sichtbar: 4 Fälle
+  K4   Verilator-Bau tb_tbv                                                   OK    rc=0, 3 s
+  K5   Lauf lat1: Summenzeile PASS (Protokoll, Wachhund)                      OK    NG_TB_SIM PASS faelle=59 jobs=64 abb=5 prot=0 wd=0 takte=93144, 0 s
+  K5   lat1: Blockbits: K Pulse, idx-Folge, last am K-ten, Block = Soll (E9)  OK    59 Prüfungen, 0 Fehler
+  K5   lat1: Entscheidungsworte D[t] aller T Schritte, je Adresse einmal geschrieben (E6, E1) OK    59 Prüfungen, 0 Fehler
+  K5   lat1: Pfadmetriken an den Schnappschüssen (E6, modulo 512)             OK    59 Prüfungen, 0 Fehler
+  K5   lat1: Zweigmetriken BM(λ_s), BM(7 − λ_s) je Schmetterling, Schritte t < K (E4, E5) OK    59 Prüfungen, 0 Fehler
+  K5   lat1: bester Endzustand und seine Pfadmetrik (E8)                      OK    59 Prüfungen, 0 Fehler
+  K5   lat1: Zustandsfolge der Rückverfolgung s_t, t = T − 1 … t0 (E9, Vorauslesen E1) OK    59 Prüfungen, 0 Fehler
+  K5   lat1: Dauer Annahme → tv_out_last ≤ 36·K + 104 je Fall (C3-Naht §5.2)  OK    59 Prüfungen, 0 Fehler
+  K5   lat1: rst im Auftrag: Ausgabe davor = Anfang der Sollfolge, kein Ende, Annahme ≥ RUHE + 1 Takte danach OK    5 Prüfungen, 0 Fehler
+  K5   lat1: Folgeauftrag (Rückstau): angenommen im Takt nach tv_out_last des vorigen OK    6 Prüfungen, 0 Fehler
+  K5   lat1: jeder Fall beendet, kein Wachhund                                OK    59 Prüfungen, 0 Fehler
+  K5   Lauf lat3: Summenzeile PASS (Protokoll, Wachhund)                      OK    NG_TB_SIM PASS faelle=59 jobs=64 abb=5 prot=0 wd=0 takte=93266, 0 s
+  K5   lat3: Blockbits: K Pulse, idx-Folge, last am K-ten, Block = Soll (E9)  OK    59 Prüfungen, 0 Fehler
+  K5   lat3: Entscheidungsworte D[t] aller T Schritte, je Adresse einmal geschrieben (E6, E1) OK    59 Prüfungen, 0 Fehler
+  K5   lat3: Pfadmetriken an den Schnappschüssen (E6, modulo 512)             OK    59 Prüfungen, 0 Fehler
+  K5   lat3: Zweigmetriken BM(λ_s), BM(7 − λ_s) je Schmetterling, Schritte t < K (E4, E5) OK    59 Prüfungen, 0 Fehler
+  K5   lat3: bester Endzustand und seine Pfadmetrik (E8)                      OK    59 Prüfungen, 0 Fehler
+  K5   lat3: Zustandsfolge der Rückverfolgung s_t, t = T − 1 … t0 (E9, Vorauslesen E1) OK    59 Prüfungen, 0 Fehler
+  K5   lat3: Dauer Annahme → tv_out_last ≤ 36·K + 104 je Fall (C3-Naht §5.2)  OK    59 Prüfungen, 0 Fehler
+  K5   lat3: rst im Auftrag: Ausgabe davor = Anfang der Sollfolge, kein Ende, Annahme ≥ RUHE + 1 Takte danach OK    5 Prüfungen, 0 Fehler
+  K5   lat3: Folgeauftrag (Rückstau): angenommen im Takt nach tv_out_last des vorigen OK    6 Prüfungen, 0 Fehler
+  K5   lat3: jeder Fall beendet, kein Wachhund                                OK    59 Prüfungen, 0 Fehler
+  K5   Lauf zufall: Summenzeile PASS (Protokoll, Wachhund)                    OK    NG_TB_SIM PASS faelle=59 jobs=64 abb=5 prot=0 wd=0 takte=93248, 0 s
+  K5   zufall: Blockbits: K Pulse, idx-Folge, last am K-ten, Block = Soll (E9) OK    59 Prüfungen, 0 Fehler
+  K5   zufall: Entscheidungsworte D[t] aller T Schritte, je Adresse einmal geschrieben (E6, E1) OK    59 Prüfungen, 0 Fehler
+  K5   zufall: Pfadmetriken an den Schnappschüssen (E6, modulo 512)           OK    59 Prüfungen, 0 Fehler
+  K5   zufall: Zweigmetriken BM(λ_s), BM(7 − λ_s) je Schmetterling, Schritte t < K (E4, E5) OK    59 Prüfungen, 0 Fehler
+  K5   zufall: bester Endzustand und seine Pfadmetrik (E8)                    OK    59 Prüfungen, 0 Fehler
+  K5   zufall: Zustandsfolge der Rückverfolgung s_t, t = T − 1 … t0 (E9, Vorauslesen E1) OK    59 Prüfungen, 0 Fehler
+  K5   zufall: Dauer Annahme → tv_out_last ≤ 36·K + 104 je Fall (C3-Naht §5.2) OK    59 Prüfungen, 0 Fehler
+  K5   zufall: rst im Auftrag: Ausgabe davor = Anfang der Sollfolge, kein Ende, Annahme ≥ RUHE + 1 Takte danach OK    5 Prüfungen, 0 Fehler
+  K5   zufall: Folgeauftrag (Rückstau): angenommen im Takt nach tv_out_last des vorigen OK    6 Prüfungen, 0 Fehler
+  K5   zufall: jeder Fall beendet, kein Wachhund                              OK    59 Prüfungen, 0 Fehler
+  K6   lat3: Dauer SW (K = 36) ≤ 1400 Takte (36·K + 104), Antwort nach 3 Takten OK    höchstens 1318 Takte, 33 Fälle
+  K6   lat3: Dauer SB (K = 64) ≤ 2408 Takte (36·K + 104), Antwort nach 3 Takten OK    höchstens 2284 Takte, 13 Fälle
+  K6   lat3: Dauer RA (K = 34) ≤ 1328 Takte (36·K + 104), Antwort nach 3 Takten OK    höchstens 1249 Takte, 13 Fälle
+  K7   Mutanten-Anker: jeder genau einmal in ng_tbv.v (36 Mutanten)           OK    
+  K7   Mutante polynom2 erkannt                                               OK    lat3: PASS, Vergleichsfehler 272 (bits 30, entscheidung 53, pm 51, bm 53, best 51, rueck 34) (Bau 5 s)
+  K7   Mutante bm_strom erkannt                                               OK    lat3: PASS, Vergleichsfehler 279 (bits 39, entscheidung 49, pm 48, bm 49, best 48, rueck 45, abbruch 1) (Bau 5 s)
+  K7   Mutante bm_loeschung erkannt                                           OK    lat3: PASS, Vergleichsfehler 257 (bits 12, entscheidung 59, pm 54, bm 59, best 54, rueck 19) (Bau 5 s)
+  K7   Mutante bm_gegenzweig erkannt                                          OK    lat3: PASS, Vergleichsfehler 319 (bits 51, entscheidung 54, pm 53, bm 54, best 52, rueck 54, abbruch 1) (Bau 5 s)
+  K7   Mutante antwort_folge erkannt                                          OK    lat3: PASS, Vergleichsfehler 231 (bits 23, entscheidung 53, pm 51, bm 53, best 27, rueck 24) (Bau 5 s)
+  K7   Mutante k_umlauf erkannt                                               OK    lat3: FAIL, Vergleichsfehler 250 (bits 51, entscheidung 51, pm 48, best 48, rueck 51, abbruch 1) (Bau 5 s)
+  K7   Mutante uebergabe_frueh erkannt                                        OK    lat3: PASS, Vergleichsfehler 327 (bits 54, entscheidung 59, pm 59, bm 59, best 40, rueck 54, abbruch 2) (Bau 5 s)
+  K7   Mutante acs_gleichstand erkannt                                        OK    lat3: PASS, Vergleichsfehler 77 (bits 9, entscheidung 59, rueck 9) (Bau 5 s)
+  K7   Mutante acs_8bit erkannt                                               OK    lat3: PASS, Vergleichsfehler 101 (bits 20, entscheidung 20, pm 20, best 20, rueck 20, abbruch 1) (Bau 5 s)
+  K7   Mutante acs_wahl erkannt                                               OK    lat3: PASS, Vergleichsfehler 271 (bits 54, entscheidung 54, pm 54, best 54, rueck 54, abbruch 1) (Bau 5 s)
+  K7   Mutante acs_marke erkannt                                              OK    lat3: PASS, Vergleichsfehler 262 (bits 51, entscheidung 54, pm 53, best 51, rueck 52, abbruch 1) (Bau 5 s)
+  K7   Mutante anfang_null erkannt                                            OK    lat3: PASS, Vergleichsfehler 138 (bits 3, entscheidung 53, pm 48, best 31, rueck 3) (Bau 5 s)
+  K7   Mutante haelfte_lesen erkannt                                          OK    lat3: PASS, Vergleichsfehler 263 (bits 48, entscheidung 59, pm 59, best 48, rueck 48, abbruch 1) (Bau 5 s)
+  K7   Mutante kreuz_lesen erkannt                                            OK    lat3: PASS, Vergleichsfehler 239 (bits 42, entscheidung 51, pm 51, best 48, rueck 46, abbruch 1) (Bau 5 s)
+  K7   Mutante kreuz_schreiben erkannt                                        OK    lat3: PASS, Vergleichsfehler 242 (bits 43, entscheidung 51, pm 51, best 48, rueck 48, abbruch 1) (Bau 5 s)
+  K7   Mutante bankadresse erkannt                                            OK    lat3: PASS, Vergleichsfehler 249 (bits 48, entscheidung 51, pm 51, best 49, rueck 49, abbruch 1) (Bau 5 s)
+  K7   Mutante wort_letzte_gruppe erkannt                                     OK    lat3: PASS, Vergleichsfehler 168 (bits 54, entscheidung 59, rueck 54, abbruch 1) (Bau 5 s)
+  K7   Mutante wort_adresse erkannt                                           OK    lat3: PASS, Vergleichsfehler 108 (bits 27, entscheidung 54, rueck 27) (Bau 5 s)
+  K7   Mutanten-Anker: jeder genau einmal in ng_tbv.v (36 Mutanten)           OK    
+  K7   Mutante wort_bitfolge erkannt                                          OK    lat3: PASS, Vergleichsfehler 114 (bits 30, entscheidung 54, rueck 30) (Bau 5 s)
+  K7   Mutante wort1_halten erkannt                                           OK    lat3: PASS, Vergleichsfehler 98 (bits 22, entscheidung 54, rueck 22) (Bau 5 s)
+  K7   Mutante such_gleichstand erkannt                                       OK    lat3: PASS, Vergleichsfehler 32 (best 16, rueck 16) (Bau 5 s)
+  K7   Mutante such_haelfte erkannt                                           OK    lat3: PASS, Vergleichsfehler 84 (bits 2, best 41, rueck 41) (Bau 5 s)
+  K7   Mutante such_paritaet erkannt                                          OK    lat3: PASS, Vergleichsfehler 96 (bits 1, best 48, rueck 47) (Bau 5 s)
+  K7   Mutante rueck_vorlauf erkannt                                          OK    lat3: PASS, Vergleichsfehler 6 (bits 2, rueck 4) (Bau 5 s)
+  K7   Mutante rueck_voraus erkannt                                           OK    lat3: PASS, Vergleichsfehler 48 (bits 24, rueck 24) (Bau 5 s)
+  K7   Mutante rueck_bit erkannt                                              OK    lat3: PASS, Vergleichsfehler 99 (bits 49, rueck 49, abbruch 1) (Bau 5 s)
+  K7   Mutante rueck_zustand erkannt                                          OK    lat3: PASS, Vergleichsfehler 103 (bits 51, rueck 51, abbruch 1) (Bau 6 s)
+  K7   Mutante rueck_ende erkannt                                             OK    lat3: FAIL, Vergleichsfehler 59 (vollst 59) (Bau 6 s)
+  K7   Mutante ausgabe_bereich erkannt                                        OK    lat3: FAIL, Vergleichsfehler 60 (bits 59, abbruch 1) (Bau 6 s)
+  K7   Mutante ausgabe_index erkannt                                          OK    lat3: FAIL, Vergleichsfehler 60 (bits 59, abbruch 1) (Bau 6 s)
+  K7   Mutante ausgabe_letzt erkannt                                          OK    lat3: FAIL, Vergleichsfehler 67 (bits 59, rueck 1, abbruch 1, folge 6) (Bau 5 s)
+  K7   Mutante t0_rechnung erkannt                                            OK    lat3: FAIL, Vergleichsfehler 118 (bits 59, rueck 59) (Bau 6 s)
+  K7   Mutante schrittzahl erkannt                                            OK    lat3: FAIL, Vergleichsfehler 285 (bits 59, entscheidung 59, pm 59, best 48, rueck 59, abbruch 1) (Bau 6 s)
+  K7   Mutante ruhe erkannt                                                   OK    lat3: PASS, Vergleichsfehler 23 (bits 3, entscheidung 3, pm 3, bm 3, best 3, rueck 3, abbruch 5) (Bau 6 s)
+  K7   Mutante ready_im_auftrag erkannt                                       OK    lat3: FAIL, Vergleichsfehler 34 (bits 4, entscheidung 4, pm 4, bm 4, best 4, rueck 4, folge 4, vollst 6) (Bau 5 s)
+  K7   Mutante busy_ende erkannt                                              OK    lat3: FAIL, Vergleichsfehler 0 (Bau 5 s)
+
+Läufe (Summenzeilen des Prüfstands)
+  lat1: NG_TB_SIM PASS faelle=59 jobs=64 abb=5 prot=0 wd=0 takte=93144
+  lat3: NG_TB_SIM PASS faelle=59 jobs=64 abb=5 prot=0 wd=0 takte=93266
+  zufall: NG_TB_SIM PASS faelle=59 jobs=64 abb=5 prot=0 wd=0 takte=93248
+
+Fälle (Reihenfolge im Lauf)
+    0 00_AL1_rauschfrei          SW K 36 Pause 12
+    1 01_AL1_schwach             SW K 36 Folgeauftrag
+    2 02_AL1_1pc                 SW K 36 Folgeauftrag
+    3 03_AL1_tief                SW K 36 Folgeauftrag
+    4 04_AL1_saettigung          SW K 36 Pause 7
+    5 05_AL1_null                SW K 36 Pause 10
+    6 06_AL1_kennung_ffff        SW K 36 Pause 10
+    7 07_AL1_kennung_fffe        SW K 36 Pause 2
+    8 08_AL2_rauschfrei          SW K 36 Pause 0
+    9 09_AL2_schwach             SW K 36 Folgeauftrag
+   10 10_AL2_1pc                 SW K 36 Pause 3
+   11 11_AL2_tief                SW K 36 Pause 11
+   12 12_AL2_saettigung          SW K 36 Pause 11
+   13 13_AL2_null                SW K 36 Pause 0
+   14 14_AL2_kennung_ffff        SW K 36 Pause 6
+   15 15_AL2_kennung_fffe        SW K 36 Pause 10
+   16 16_AL3_rauschfrei          SW K 36 Pause 1
+   17 17_AL3_schwach             SW K 36 Pause 10
+   18 18_AL3_1pc                 SW K 36 Pause 1
+   19 19_AL3_tief                SW K 36 Pause 6
+   20 20_AL3_saettigung          SW K 36 Pause 10
+   21 21_AL3_null                SW K 36 Pause 3
+   22 22_AL3_kennung_ffff        SW K 36 Pause 4
+   23 23_AL3_kennung_fffe        SW K 36 Pause 3
+   24 24_SB_rauschfrei           SB K 64 Pause 9
+   25 25_SB_schwach              SB K 64 Folgeauftrag
+   26 26_SB_1pc                  SB K 64 Pause 12
+   27 27_SB_tief                 SB K 64 Pause 5
+   28 28_SB_saettigung           SB K 64 Pause 6
+   29 29_SB_null                 SB K 64 Pause 6
+   30 30_RA_rauschfrei           RA K 34 Pause 7
+   31 31_RA_schwach              RA K 34 Folgeauftrag
+   32 32_RA_1pc                  RA K 34 Pause 6
+   33 33_RA_tief                 RA K 34 Pause 12
+   34 34_RA_saettigung           RA K 34 Pause 10
+   35 35_RA_null                 RA K 34 Pause 10
+   36 zus_SW_zufall              SW K 36 Pause 2
+   37 zus_SW_loesch              SW K 36 Pause 2
+   38 zus_SW_stark               SW K 36 Pause 1
+   39 zus_SW_gleich              SW K 36 Pause 3
+   40 zus_SW_eins                SW K 36 Pause 1
+   41 zus_SW_vorlauf             SW K 36 Pause 0
+   42 zus_SB_zufall              SB K 64 Pause 3
+   43 zus_SB_loesch              SB K 64 Pause 0
+   44 zus_SB_stark               SB K 64 Pause 3
+   45 zus_SB_gleich              SB K 64 Pause 2
+   46 zus_SB_eins                SB K 64 Pause 0
+   47 zus_SB_vorlauf             SB K 64 Pause 0
+   48 zus_RA_zufall              RA K 34 Pause 1
+   49 zus_RA_loesch              RA K 34 Pause 0
+   50 zus_RA_stark               RA K 34 Pause 0
+   51 zus_RA_gleich              RA K 34 Pause 2
+   52 zus_RA_eins                RA K 34 Pause 3
+   53 zus_RA_vorlauf             RA K 34 Pause 1
+   54 abb_start                  SW K 36 Abbruch (Takt 1, Anforderung)
+   55 abb_acs_sb                 SB K 64 Abbruch (Takt 700, Anforderung)
+   56 abb_acs_ra                 RA K 34 Abbruch (Takt 333, Anforderung)
+   57 abb_such                   SW K 36 Abbruch (Takt 1172)
+   58 abb_rueck                  SW K 36 Abbruch (Takt 1290)
+
+Abdeckung des Fallsatzes (aus den Sollwerten von tbv_fest)
+  Fälle je Blockart (ohne Abbrüche): RA 12, SB 12, SW 30
+  Pfadmetrik ≥ 512 in unbegrenzter Rechnung (Überlauf modulo 512 geprüft): 5 Fälle
+  mehrere Zustände mit der kleinsten Endmetrik (Gleichstand in E8): 16 Fälle
+  bester Endzustand mit s*[0] ≠ s*[1] (Vorlauf der Rückverfolgung): 27 Fälle
+  davon falsches Vorlaufwort für Schritt T − 2 in der Zustandsfolge sichtbar: 4 Fälle
+
+Zeiten (Takte bei 100 MHz, vom Takt der Annahme bis zum Takt mit tv_out_last)
+  Lauf lat1: SW 1316 … 1316 Takte (33 Fälle, Vorgabe 1400); SB 2282 … 2282 Takte (13 Fälle, Vorgabe 2408); RA 1247 … 1247 Takte (13 Fälle, Vorgabe 1328)
+    Annahme nach dem Rücksetztakt (Takte): abb_start 4, abb_acs_sb 4, abb_acs_ra 4, abb_such 4, abb_rueck 4
+  Lauf lat3: SW 1318 … 1318 Takte (33 Fälle, Vorgabe 1400); SB 2284 … 2284 Takte (13 Fälle, Vorgabe 2408); RA 1249 … 1249 Takte (13 Fälle, Vorgabe 1328)
+    Annahme nach dem Rücksetztakt (Takte): abb_start 4, abb_acs_sb 4, abb_acs_ra 4, abb_such 4, abb_rueck 4
+  Lauf zufall: SW 1316 … 1318 Takte (33 Fälle, Vorgabe 1400); SB 2283 … 2284 Takte (13 Fälle, Vorgabe 2408); RA 1248 … 1249 Takte (13 Fälle, Vorgabe 1328)
+    Annahme nach dem Rücksetztakt (Takte): abb_start 4, abb_acs_sb 4, abb_acs_ra 4, abb_such 4, abb_rueck 4
+
+NG_TB_RESULT tbv PASS checks=82 failed=0

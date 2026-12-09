@@ -1,0 +1,463 @@
+Festkommamodell des HNAP-NG-Schlitzes (ng/sim/schlitz_fest.py) – Messung ng/sim/schlitz_fest_messung.py,
+Rohdaten ergebnis/schlitz_fest.tsv (alle Messpunkte), Protokolle ergebnis/schlitz_fest_*.log.
+
+FESTGELEGT (schlitz_fest.py, Satz FEST und Konstanten; Rechenvorschrift im Kopf von schlitz_fest.py)
+  Eingangsteil (Bestand, unverändert): Abtastwerte s16; hnap_rx_load mit job_norm = 1, job_mix_en = 1, job_theta = 0,
+      job_nref = Schlitzbeginn n0, Fensterende n0 + 68·s + 65 (Fenster um 2 vorgezogen); Blockexponent e 0 … 14 je Fenster;
+      FFT s24 (hnap_fft64, TWF 16); CORDIC s24 → Phase s18; Teiler hnap_divu mit FRAC = 17
+  Y, Hg, gemittelter Kanal, H:  s18;  Y = sat(rshr(X, SH_Y + e_s − e_ref)) mit SH_Y = 2, ein Exponent je Schlitz (e_ref
+      des Referenzsymbols), Datensymbole werden um e_s − e_ref nachgeschoben
+  Summen der Betragsquadrate PG, PU, PH, Rauschsumme nn: u40 (exakt)
+  Kanalfilter: V reell s12 mit 11 Bruchbits, 4 Matrizen × 22 × 22 (Punktsymmetrie), Rampen aus den 64. Einheitswurzeln
+      s18 mit 16 Bruchbits (Tabelle wie twiddle64); Matrixwahl ohne Teiler: (mh << 7) ≥ CW_i·((VT·mn) >> 9),
+      CW = (771, 4185, 25728), VT = round(256·v) je Schlitzzähler
+  Zellpuffer z = Y·conj(H): 2 × s18, SZ = 2·nh − 14 (nh = Bitlänge des größten |Re H|, |Im H| im Schlitz)
+  |H|² in Zelleinheiten gs: u17 mit 2 Bruchbits; G = gs·Γ_m: u17 (gesättigt)
+  Pilotsummen zp: 2 × s18 (Summe der 4 Piloten, rshr 2); Phasen s18; Dreher c_m, d_m, g0, g1, u_m: 2 × s18 mit 16 Bruchbits
+  Phasengerade: UNGEWICHTET (Δa = rshr(5761·Σ(m−6)·r_m, 20), Δb = rshr(5041·Σ r_m, 16) − 6·Δa); keine Division
+  Ausgleich im Schlitz: komplexe Gerade (Schalter komplex = 1, Vorgabe), 2 Divisionen (R13, R182); komplex = 0: nur die
+      Phase der komplexen Geraden zusätzlich zur Phasengeraden (Betrag bleibt 1)
+  Softwert: q = sat(rshr(T·s_m, SHL)), −31 … +31, positiv = Bit 0; T = TA·(x << 2) + 2·TB·G (s25), s_m u17 aus einer
+      Division je Schlitz: s_m = divu(KC, Mantisse(max(nn, PH >> 12))), SHL = 17 + KE + (nb − 24) + 2 − SZ
+      Qm 2: S = 5.6569 (ldpc_fest.SKALA6 × SKALA_FAKTOR), A = 0.70711, AQ = 46341, KC = 5767168, KE = 14
+      Qm 4: S = 4.0000 (ldpc_fest.SKALA6 × SKALA_FAKTOR), A = 0.31623, AQ = 20724, KC = 7294955, KE = 16
+      Qm 6: S = 2.8284 (ldpc_fest.SKALA6 × SKALA_FAKTOR), A = 0.15430, AQ = 10112, KC = 5033997, KE = 17
+      Qm 8: S = 2.8284 (ldpc_fest.SKALA6 × SKALA_FAKTOR), A = 0.07670, AQ = 5026, KC = 5004298, KE = 18
+  Pufferadresse des Softwerts von Bit i der Zelle j: {i[2:0], j[9:0]} = i·1024 + j; Strombit des Decoders sb_idx = i·520 + j;
+      Leseseite mit mitlaufenden Zählern i, j. Lineare Adresse i·520 + j bräuchte ebenfalls 13 Adressbits (4160 > 4096):
+      beide Formen 8192 × 6 bit = 1,5 RAMB36 je Bank; {i, j} braucht auf der Schreibseite kein Rechenwerk
+  Zellreihenfolge: je Datensymbol Träger aufsteigend −22 … +22 ohne Piloten (−17, −6, 6, 17), Symbol für Symbol
+  Kontext (Vorwissen): n u4 (sättigt bei 15), dtheta s32, e u4, hg 22 × 2 × s18, nn u40, cf 2 × s24 = 920 bit
+  Gewichte der Nachführung: 2^−min(SHTAB[n], sh_max), SHTAB = (0, 1, 2, 2, 2, 3, 3, 3), also 1, 1/2, 1/4, 1/4, 1/4, dann 1/8 nur bei
+      sh_max = 3; Vorgabe sh_max = 2 (kleinstes Gewicht 1/4). Frequenz: dtheta += rshr(a·246724, 10 + sh)
+  Grobaufsicht: |Phase der gemittelten Hälftenkorrelation| > 61681 (1882 Hz) → Neuanfang (n = 0, dtheta = 0)
+  Schalter des Empfängers: mitteln (Kanal und Rauschen mitteln, Vorgabe 1), sh_max 0 … 3 (Vorgabe 2), gerade (1 = Phasen-
+      gerade, 0 = nur Achsenabschnitt; Vorgabe 1), komplex (Vorgabe 1)
+  Sender: Zelle s20.8, EINHEIT = 316312 (Aussteuerung 8196 = Effektivwert in I16-Einheiten), IFFT s27 mit TWF 18,
+      Fenster W1: Abtastwert 0 = trunc0(x_p[60] + x_{p−1}[0], 9), sonst trunc0(x, 8), sat16; Tiefpass G33: 33 Abgriffe s18
+      mit 17 Bruchbits (17 verschiedene), y = sat16(rshr(Σ, 17)), Laufzeit 16 Abtastwerte
+
+KURZFASSUNG (Zahlen aus den Teilen unten)
+  A  Verlust Festkomma gegen Gleitkomma an den Stufen 0, 2, 7, 10, 14: ohne Vorwissen +0.02 / +0.00 / +0.02 / +0.00 / +0.00 dB, mit Vorwissen +0.00 / +0.00 / -0.01 / +0.01 / -0.00 dB
+     (Ziel höchstens 0,1 dB). Gewinn durch Vorwissen im Festkommamodell: 1.55 / 0.80 / 0.57 / 0.58 / 0.69 dB.
+  B  (Stufen 0 / 10 / 14, Differenz zum Bezug in dB) Y-Skalierung >> 1: -0.01 / +0.01 / +0.00, >> 3: +0.00 / +0.01 / +0.00 (festgelegt >> 2, ein Schutzbit
+     mehr als der Papierentwurf); V mit 12 bit: +0.01 / -0.00 / +0.01 (festgelegt s12; spart gegen s18 keinen Block, beide
+     1 RAMB36); z mit 14 bit: -0.02 / +0.01 / +0.01, mit 12 bit: +0.02 / +0.03 / +0.13 (festgelegt s18: der Zellpuffer braucht auch mit
+     2 × 14 bit einen RAMB36); Phasengerade gewichtet statt ungewichtet: -0.01 / +0.00 / +0.01 (festgelegt ungewichtet);
+     komplex = 0 (Phasengerade + Phase der komplexen Geraden): -0.02 / -0.01 / -0.03; nur die ungewichtete Phasengerade: +0.10 / -0.02 / -0.02.
+  S  Skala der Softwerte × 0,71 an den Stufen 2 / 7 / 10 / 14: -0.03 / -0.02 / -0.06 / -0.08 dB ohne Vorwissen, an 10 / 14 mit Vorwissen: +0.01 / +0.00 dB
+     → festgelegt: 64QAM und 256QAM Faktor 2^−0,5 auf ldpc_fest.SKALA6 (S = 2,83), QPSK und 16QAM unverändert.
+     V mit 9 bit (passt in einen RAMB18 statt RAMB36): -0.01 / +0.01 / +0.01 / +0.03 dB – nicht genommen (Stufe 14 nahe an der
+     0,05-dB-Grenze bei rund ±0,03 dB Messunsicherheit); bleibt als Möglichkeit, einen halben Blockspeicher zu sparen.
+  C  Pegel −24 … +3 dB, Zeitlage ±2, Ablage ±400 Hz, zwei Wege: Verlust gegen Gleitkomma höchstens 0.07 dB. Bei +6 dB
+     (Eingang übersteuert): -0.01 / +0.09 / +0.36 dB an den Stufen 0 / 10 / 14 – der vorhandene NCO begrenzt seinen Ausgang auf s16.
+  D  Festkomma-Sender gegen Gleitkomma mit gleicher Formung: Zeitsignal -79.4 dB; Fehlervektor der Formung W1 + G33 nach
+     idealem Empfänger -37.3 dB (Gleitkomma -37.3 dB); Reserve zur Maske 14.6 dB (64QAM-Schlitzfolge, Gleitkomma 14.6 dB);
+     bei Aussteuerung 8196 in 4 × 3000 Schlitzen größte Spitze 31408 von 32767, gesättigte Werte: Anteil höchstens 0.0e+00
+     → Aussteuerung 8196 festgelegt (Effektivwert wie der Bestand).
+  E  Festkomma-Sender gegen Gleitkomma-Sender mit gleicher Formung (Stufen 0 / 10 / 14): -0.02 / -0.00 / +0.00 dB; Formung W1 + G33
+     gegen den idealen Sender: -0.01 / +0.03 / +0.25 dB (Fehlervektor der Formung, kein Festkomma-Verlust).
+  F  echte Aufnahmen: 6859 Schlitze, Blockfehler Gleitkomma 3228 (mit der Skala des Modells 3236), Festkomma 3241.
+  G  Einschwingen: Gewichte als Schiebungen gegen 1/(n+1) ohne erkennbaren Unterschied (Tabelle unten).
+
+Schwelle = Es/N0 bei 1 % Blockfehlern, linear in log10 zwischen den einschließenden Punkten im Abstand 0,25 dB;
+± = Zählstatistik (Fehlerzahl beider Punkte um ±Wurzel(f) verschoben). Decoder immer ldpc_fest.FEST (6/9/6 bit,
+⌊3x/4⌋, 20 Durchläufe), eine Sendung. G = Gleitkomma, F = Festkomma, gleiche Blöcke (gepaart); Verlust = F − G.
+– = nicht gemessen oder nicht eingeschlossen.
+
+======================================================================================================================
+TEIL A – Festkomma gegen Gleitkomma, ein Weg, reines Rauschen, Nennpegel
+  ohne Vorwissen (jeder Schlitz für sich; Gleitkomma = schlitz.py):
+  Stufe          | komplexe Gerade: G      ±     F      ±   Verlust | Phasengerade: Gp     Fp   Verlust
+   0 QPSK 1/5    |                -0.37   0.05  -0.35   0.07   +0.02 |              -0.37  -0.40   -0.04
+   2 QPSK 1/2    |                 2.84   0.03   2.85   0.03   +0.00 |               2.84   2.84   -0.00
+   7 16QAM 3/4   |                11.37   0.03  11.38   0.03   +0.02 |              11.36  11.36   +0.00
+  10 64QAM 3/4   |                16.50   0.02  16.50   0.03   +0.00 |              16.51  16.50   -0.01
+  14 256QAM 5/6  |                23.53   0.02  23.53   0.02   +0.00 |              23.50  23.51   +0.01
+  (Phasengerade: Gp = gewichtete Phasengerade von schlitz.py; Fp = Schalter komplex = 0 des Modells, also ungewichtete
+  Phasengerade plus Phase der komplexen Geraden. Alle Empfänger mit derselben Softwert-Skala.)
+  mit Vorwissen, eingeschwungen (Schlitze 9 … 14 von 14; Ablage je Verbindung ±400 Hz; Kanal gemittelt, Gewicht 1/4;
+  Gn = nachfuehrung.py, Gnk = dasselbe mit komplexer Gerade, Fn/Fnk = Festkomma):
+  Stufe          | komplexe Gerade: Gnk    ±    Fnk     ±   Verlust | Phasengerade: Gn     Fn   Verlust | Gewinn Fnk gegen F
+   0 QPSK 1/5    |                -1.91   0.04  -1.91   0.05   +0.00 |              -1.90  -1.96   -0.06 |     1.55
+   2 QPSK 1/2    |                 2.05   0.02   2.05   0.02   +0.00 |               2.05   2.04   -0.01 |     0.80
+   7 16QAM 3/4   |                10.82   0.02  10.81   0.02   -0.01 |              10.78  10.77   -0.00 |     0.57
+  10 64QAM 3/4   |                15.91   0.02  15.92   0.02   +0.01 |              15.84  15.84   +0.00 |     0.58
+  14 256QAM 5/6  |                22.84   0.02  22.84   0.02   -0.00 |              22.77  22.77   +0.01 |     0.69
+
+======================================================================================================================
+TEIL B – einzelne Stellen, gemessen VOR der Festlegung von V und Skala: Bezug ist der Satz mit Y >> 2, V s18 (17 Bruchbits),
+  z s18, ungewichteter Phasengerade, komplexer Gerade und Skala-Faktor 1. Schwelle der Variante minus Schwelle des Bezugs
+  an denselben Blöcken (dB); positiv = Variante braucht mehr. Nennpegel, ohne Vorwissen. ± = Zählstatistik der einzelnen
+  Schwelle; die Differenzen sind gepaart und deutlich genauer (Fehlerzahlen unter MESSPUNKTE).
+  Variante                                                             | Stufe  0       | Stufe 10       | Stufe 14       |
+  Bezug (absolute Schwelle)                                            |  -0.37 ± 0.07 |  16.56 ± 0.03 |  23.60 ± 0.03 |
+  Y = rshr(X, 1) (Papierentwurf)                                       |  -0.01 ± 0.07 |  +0.01 ± 0.03 |  +0.00 ± 0.03 |
+  Y = rshr(X, 3)                                                       |  +0.00 ± 0.07 |  +0.01 ± 0.03 |  +0.00 ± 0.03 |
+  V mit 12 bit (11 Bruchbits)                                          |  +0.01 ± 0.07 |  -0.00 ± 0.03 |  +0.01 ± 0.03 |
+  z mit 14 bit                                                         |  -0.02 ± 0.06 |  +0.01 ± 0.03 |  +0.01 ± 0.02 |
+  z mit 12 bit                                                         |  +0.02 ± 0.07 |  +0.03 ± 0.03 |  +0.13 ± 0.03 |
+  Phasengerade gewichtet (ideal, wie schlitz.py)                       |  -0.01 ± 0.06 |  +0.00 ± 0.03 |  +0.01 ± 0.03 |
+  Softwert-Skala × 0,71                                                |  -0.00 ± 0.05 |  -0.06 ± 0.02 |  -0.08 ± 0.02 |
+  Softwert-Skala × 1,41                                                |  +0.03 ± 0.07 |  +0.23 ± 0.02 |  +0.40 ± 0.02 |
+  komplex = 0: Phasengerade + Phase der komplexen Geraden              |  -0.02 ± 0.06 |  -0.01 ± 0.03 |  -0.03 ± 0.03 |
+  komplex = 0, nur die ungewichtete Phasengerade (p_roh)               |  +0.10 ± 0.07 |  -0.02 ± 0.03 |  -0.02 ± 0.03 |
+  komplex = 0, nur die gewichtete Phasengerade (ideal, wie schlitz.py) |  -0.02 ± 0.06 |  +0.00 ± 0.03 |  -0.03 ± 0.03 |
+  Pegel +6 dB gegen Nennpegel (Eingang nahe der Sättigung): absolute Schwellen
+  Y >> 2                                                               |  -0.29 ± 0.05 |  16.77 ± 0.02 |    –   ±   –   |
+  Y >> 1                                                               |  -0.29 ± 0.05 |  16.77 ± 0.02 |    –   ±   –   |
+  Y >> 3                                                               |  -0.30 ± 0.05 |  16.77 ± 0.02 |    –   ±   –   |
+  mit Vorwissen (eingeschwungen): Schwelle minus Schwelle des Bezugs (mitteln, sh_max 2, Gerade, komplex)
+  Bezug mit Vorwissen (absolute Schwelle)                              |  -1.90 ± 0.04 |  15.89 ± 0.02 |  22.84 ± 0.02 |
+  kleinstes Gewicht 1/8 (sh_max = 3)                                   |  -0.06 ± 0.06 |  -0.01 ± 0.02 |  -0.03 ± 0.02 |
+  nur Achsenabschnitt (gerade = 0)                                     |  -0.06 ± 0.03 |  -0.01 ± 0.02 |  +0.01 ± 0.02 |
+  Kanal nicht mitteln (mitteln = 0)                                    |  +0.80 ± 0.03 |  +0.54 ± 0.03 |  +0.68 ± 0.02 |
+  Gleitkomma, nur Achsenabschnitt                                      |  -0.13 ± 0.03 |  -0.01 ± 0.02 |  +0.01 ± 0.02 |
+
+======================================================================================================================
+TEIL S – Skala der Softwerte und V mit 9 bit (Bezug wie Teil B: V s18, Faktor 1 auf ldpc_fest.SKALA6). Schwelle der
+  Variante minus Schwelle des Bezugs (dB), gleiche Blöcke.
+  Stufe          | Bezug  ±    | Faktor 1,41   0,84   0,71   0,59   0,50 | V s9 (8 Bruchbits)
+   2 QPSK 1/2    |   2.85  0.03 |         +0.03  -0.02  -0.03  -0.01  +0.00 |    -0.01
+   7 16QAM 3/4   |  11.38  0.03 |         +0.15  -0.02  -0.02  -0.03  -0.01 |    +0.01
+  10 64QAM 3/4   |  16.56  0.03 |         +0.23  -0.05  -0.06  -0.07  -0.05 |    +0.01
+  14 256QAM 5/6  |  23.60  0.03 |         +0.40  -0.05  -0.08  -0.07  -0.06 |    +0.03
+  mit Vorwissen (eingeschwungen):          Faktor 0,71   0,50
+  10 64QAM 3/4   |  15.89  0.02 |                +0.01  +0.04
+  14 256QAM 5/6  |  22.84  0.02 |                +0.00  +0.05
+  Festgelegt: Faktor 1.0000, 1.0000, 0.7071, 0.7071 (Qm 2, 4, 6, 8); V s12 mit 11 Bruchbits.
+
+======================================================================================================================
+TEIL C – Robustheit ohne Vorwissen: Schwelle G / F / Verlust F − G je Fall (dB); Bezug „nenn" aus Teil A
+  Fall        | Stufe  0                | Stufe 10                | Stufe 14
+  nenn        |  -0.37  -0.35   +0.02   |  16.50  16.50   +0.00   |  23.53  23.53   +0.00   |
+  pegel-12    |  -0.39  -0.39   +0.01   |  16.49  16.48   -0.01   |  23.54  23.55   +0.01   |
+  pegel-24    |  -0.41  -0.42   -0.01   |  16.52  16.51   -0.00   |  23.53  23.55   +0.02   |
+  pegel+3     |  -0.37  -0.35   +0.02   |  16.52  16.54   +0.01   |  23.53  23.52   -0.01   |
+  pegel+6     |  -0.33  -0.34   -0.01   |  16.63  16.72   +0.09   |  24.46  24.83   +0.36   |
+  zeit-2      |   0.22   0.25   +0.03   |  17.12  17.11   -0.01   |  24.13  24.14   +0.01   |
+  zeit-1      |  -0.44  -0.44   -0.01   |  16.69  16.67   -0.02   |  23.74  23.74   -0.00   |
+  zeit1       |  -0.38  -0.41   -0.03   |  16.50  16.48   -0.02   |  23.54  23.55   +0.01   |
+  zeit2       |  -0.38  -0.37   +0.02   |  16.48  16.47   -0.01   |  23.58  23.59   +0.01   |
+  abl-400     |  -0.57  -0.56   +0.02   |  16.51  16.52   +0.01   |  23.51  23.52   +0.01   |
+  abl400      |  -0.44  -0.44   -0.00   |  16.47  16.47   +0.00   |  23.52  23.54   +0.02   |
+  zweiweg     |   0.96   0.94   -0.02   |  22.74  22.75   +0.01   |  31.51  31.58   +0.07   |
+  pegel<dB>: Eingangspegel gegen den Nennpegel; zeit<n>: Schlitz n Abtastwerte später; abl<Hz>: Frequenzablage;
+  zweiweg: 0 und 2 Abtastwerte, gleiche Leistung, Zufallsphasen (Schwund über die Träger: flache Kurve).
+
+======================================================================================================================
+TEIL D – Sender (Festkomma: Zellen s20.8, IFFT s27.8, W1, G33 s18, s16)
+  Fehlervektor bei Aussteuerung 8196, 300 Schlitze je Modulation:
+  Qm | Zeitsignal Festkomma gegen Gleitkomma (gleiche Formung) | nach idealem Empfänger: Festkomma  Gleitkomma | Zellen s20.8 | Randträger
+  2  |          -79.4 dB                                       |                  -37.33 dB   -37.33 dB   |  -115.9 dB   | -0.07 dB
+  4  |          -79.6 dB                                       |                  -37.26 dB   -37.26 dB   |  -118.6 dB   | -0.07 dB
+  6  |          -79.6 dB                                       |                  -37.30 dB   -37.31 dB   |  -151.9 dB   | -0.07 dB
+  8  |          -79.5 dB                                       |                  -37.36 dB   -37.36 dB   |  -120.5 dB   | -0.08 dB
+  („nach idealem Empfänger": FFT-Fenster um 2 vorgezogen, je Träger die beste komplexe Verstärkung; der Wert ist der
+  Formungsfehler von W1 + G33, in Gleitkomma genauso groß – die Festkomma-Rechnung trägt nichts Messbares bei.)
+  Sendemaske (spektrum_form.dichte / spektrum_werte am Signal bei 2,048 MS/s, 430 Schlitze lückenlos):
+  Qm | Dichte 100 / 120 / 150 / 240 kHz (dB zum Band)   | Reserve Stufenmaske / Geraden | außerhalb ±100 kHz | Festkomma gegen Gleitkomma
+  6 fest  |   -24.9 /   -87.4 /   -70.1 /   -90.2        |      14.6 /   14.4 dB         |    -42.4 dB        | Zeitsignal -79.6 dB
+  6 gleit |   -24.9 /   -90.3 /   -70.1 /   -90.2        |      14.6 /   14.4 dB         |    -42.4 dB        | 
+  8 fest  |   -25.2 /   -87.5 /   -70.2 /   -90.2        |      14.8 /   14.7 dB         |    -42.6 dB        | Zeitsignal -79.6 dB
+  8 gleit |   -25.2 /   -90.6 /   -70.2 /   -90.2        |      14.8 /   14.7 dB         |    -42.6 dB        | 
+  Spitzen und Sättigung (3000 Schlitze je Fall; Anteil der I/Q-Werte außerhalb s16; Ratenwandler ×8 mit fir129, 400 Schlitze):
+  Ausst.  Qm | Effektivwert | Spitze vor / nach G33 / nach Ratenw. | gesättigt vor G33 / nach G33 / nach Ratenw. | Schlitze mit Sättigung | 0,1-%-Spitze
+   8196   2  |      8138    |    30149 /  30161 /  29483            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.26 dB
+   8196   4  |      8139    |    29602 /  29549 /  30192            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.29 dB
+   8196   6  |      8139    |    31099 /  30878 /  28091            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.29 dB
+   8196   8  |      8139    |    31408 /  31378 /  30371            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.31 dB
+   7305   2  |      7251    |    27077 /  27055 /  27602            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.25 dB
+   7305   4  |      7255    |    26007 /  26050 /  26050            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.29 dB
+   7305   6  |      7254    |    27289 /  27250 /  27128            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.28 dB
+   7305   8  |      7255    |    25714 /  25695 /  24904            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.30 dB
+   6510   2  |      6462    |    22671 /  22637 /  22649            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.23 dB
+   6510   4  |      6462    |    24557 /  24525 /  22130            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.27 dB
+   6510   6  |      6464    |    23901 /  24122 /  22380            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.29 dB
+   6510   8  |      6464    |    23674 /  23758 /  22298            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.28 dB
+   5802   2  |      5760    |    21595 /  21567 /  19644            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.25 dB
+   5802   4  |      5761    |    20051 /  20045 /  20490            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.27 dB
+   5802   6  |      5760    |    20801 /  20787 /  20070            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.28 dB
+   5802   8  |      5761    |    21075 /  21344 /  19457            |   0.00e+00 / 0.00e+00 / 0.00e+00          |        0.00 %          |  8.30 dB
+
+======================================================================================================================
+TEIL E – Sender mit Formung → Kanal → Empfänger, ohne Vorwissen: Schwellen (dB)
+  sgw = Gleitkomma-Sender mit W1 + G33, sfest = Festkomma-Sender; Bezug: idealer Sender ohne Formung (Teil A)
+  Stufe          | A: G      F   | sgw: G      F   | sfest: G      F   | F: sfest − sgw | F: sfest − A (Formung + Festkomma)
+   0 QPSK 1/5    |  -0.37  -0.35 |  -0.37  -0.35   |  -0.36  -0.36     |      -0.02     |    -0.01 ±0.05
+  10 64QAM 3/4   |  16.50  16.50 |  16.52  16.53   |  16.53  16.53     |      -0.00     |    +0.03 ±0.02
+  14 256QAM 5/6  |  23.53  23.53 |  23.77  23.78   |  23.78  23.78     |      +0.00     |    +0.25 ±0.02
+
+======================================================================================================================
+TEIL F – echte Aufnahmen (ng/funk/aufnahmen, Funkversuch 2026-11-27): Schlitze gesammelt wie funkversuch.werte
+  (Zykluslage, Marke, Solldaten), Gleichanteil je Aufnahme abgezogen und auf ganze Zahlen gerundet, dann je Schlitz
+  G = funkversuch.empfange (schlitz.py, komplexe Gerade, Skala ldpc_fest.SKALA6), Gs = derselbe Gleitkomma-Empfänger mit
+  der Softwert-Skala des Modells (64QAM/256QAM × 0,71), F = schlitz_fest.empfange ohne Vorwissen; alle mit ldpc_fest.
+  Fehlervektor = Median über die Schlitze, die G und F fehlerfrei dekodieren; je Schlitz: ergebnis/schlitz_fest_F.log
+  Nennpegel (flach_nennpegel):
+  Stufe          | Schlitze | Blockfehler G    Gs     F | F und Gs  nur Gs  nur F | Fehlervektor G     F  (in G und F fehlerfreie Schlitze)
+   0 QPSK 1/5    |     10   |            0     0     0 |       0       0      0  |           -25.6  -25.5 dB
+   1 QPSK 1/3    |      8   |            0     0     0 |       0       0      0  |           -25.9  -25.9 dB
+   2 QPSK 1/2    |      9   |            0     0     0 |       0       0      0  |           -25.9  -25.9 dB
+   3 QPSK 2/3    |      8   |            0     0     0 |       0       0      0  |           -25.3  -25.3 dB
+   4 QPSK 3/4    |      8   |            0     0     0 |       0       0      0  |           -25.6  -25.6 dB
+   5 16QAM 1/2   |      9   |            0     0     0 |       0       0      0  |           -24.4  -24.4 dB
+   6 16QAM 2/3   |      8   |            0     0     0 |       0       0      0  |           -24.9  -24.9 dB
+   7 16QAM 3/4   |     10   |            0     0     0 |       0       0      0  |           -26.2  -26.1 dB
+   8 16QAM 5/6   |      9   |            0     0     0 |       0       0      0  |           -25.5  -25.5 dB
+   9 64QAM 2/3   |     22   |            0     0     0 |       0       0      0  |           -24.5  -24.5 dB
+  10 64QAM 3/4   |     20   |            0     0     0 |       0       0      0  |           -25.6  -25.6 dB
+  11 64QAM 5/6   |     21   |            0     0     0 |       0       0      0  |           -25.8  -25.8 dB
+  12 256QAM 2/3  |     23   |            0     0     0 |       0       0      0  |           -25.2  -25.2 dB
+  13 256QAM 3/4  |     20   |            1     1     1 |       1       0      0  |           -25.4  -25.4 dB
+  14 256QAM 5/6  |     19   |            3     3     3 |       3       0      0  |           -26.6  -26.6 dB
+  Summe          |    204   |            4     4     4 |       4       0      0  |
+  Stufenleiter (leiter_1 … leiter_13, alle Pegel zusammen):
+  Stufe          | Schlitze | Blockfehler G    Gs     F | F und Gs  nur Gs  nur F | Fehlervektor G     F  (in G und F fehlerfreie Schlitze)
+   0 QPSK 1/5    |    315   |          117   117   120 |     117       0      3  |             0.9    0.9 dB
+   1 QPSK 1/3    |    316   |          132   132   130 |     129       3      1  |            -1.9   -1.9 dB
+   2 QPSK 1/2    |    317   |          148   148   148 |     148       0      0  |            -3.9   -3.9 dB
+   3 QPSK 2/3    |    323   |          138   138   138 |     138       0      0  |            -5.9   -5.9 dB
+   4 QPSK 3/4    |    308   |          134   134   134 |     134       0      0  |            -6.7   -6.7 dB
+   5 16QAM 1/2   |    314   |          142   142   140 |     140       2      0  |            -8.9   -8.9 dB
+   6 16QAM 2/3   |    323   |          142   142   142 |     142       0      0  |           -11.3  -11.3 dB
+   7 16QAM 3/4   |    315   |          146   146   147 |     146       0      1  |           -12.4  -12.4 dB
+   8 16QAM 5/6   |    322   |          151   151   152 |     151       0      1  |           -14.2  -14.2 dB
+   9 64QAM 2/3   |    647   |          304   306   306 |     306       0      0  |           -16.3  -16.3 dB
+  10 64QAM 3/4   |    629   |          294   291   293 |     291       0      2  |           -17.8  -17.8 dB
+  11 64QAM 5/6   |    607   |          299   298   297 |     297       1      0  |           -18.9  -18.9 dB
+  12 256QAM 2/3  |    633   |          325   331   329 |     329       2      0  |           -19.9  -19.9 dB
+  13 256QAM 3/4  |    650   |          345   348   352 |     347       1      5  |           -21.8  -21.8 dB
+  14 256QAM 5/6  |    636   |          407   408   409 |     406       2      3  |           -23.1  -23.1 dB
+  Summe          |   6655   |         3224  3232  3237 |    3221      11     16  |
+  Marken (Stufe 0, voller Pegel): ganz in der Aufnahme 1127, gelesen von G 1127, von F 1127
+
+======================================================================================================================
+TEIL G – Einschwingen mit Vorwissen: Blockfehler je Schlitz t nach dem Anfang (t = 0: ohne Vorwissen), gleiche Blöcke.
+  Gnk = Gleitkomma mit Gewichten max(1/(n+1), 1/4) (nachfuehrung.py), Fnk = Festkomma mit 1, 1/2, 1/4, 1/4, …;
+  :sh_max=3 bzw. g_min=0.125 = kleinstes Gewicht 1/8.
+  Stufe  0 QPSK 1/5    bei -1.75 dB, 4000 Verbindungen: Blockfehler in Schlitz t = 0 … 9
+    Gnk                  806    88    47    29    23    25    22    21    24    28
+    Fnk                  835    84    42    40    25    29    27    20    24    25
+    Gnk:g_min=0.125      806    88    47    29    24    26    22    24    23    24
+    Fnk:sh_max=3         835    84    42    40    25    30    27    22    21    22
+  Stufe 10 64QAM 3/4   bei 16.25 dB, 4000 Verbindungen: Blockfehler in Schlitz t = 0 … 9
+    Gnk                  212    12     4     1     2     1     4     1     1     1
+    Fnk                  208    12     4     3     3     1     5     1     1     2
+    Gnk:g_min=0.125      212    12     4     1     2     1     3     1     0     2
+    Fnk:sh_max=3         208    12     4     3     3     1     4     1     0     2
+
+======================================================================================================================
+MESSPUNKTE (Es/N0:Fehler/Blöcke) der Teile A, B, C, E, S
+  A St  0 nenn      F                                            -0.50:57/4000 -0.25:31/4000
+  A St  0 nenn      Fn                                           -2.00:51/4500 -1.75:23/4500
+  A St  0 nenn      Fnk                                          -2.00:59/4500 -1.75:28/4500
+  A St  0 nenn      Fp                                           -0.50:50/4000 -0.25:28/4000
+  A St  0 nenn      G                                            -0.50:59/4000 -0.25:28/4000
+  A St  0 nenn      Gn                                           -2.00:58/4500 -1.75:31/4500
+  A St  0 nenn      Gnk                                          -2.00:64/4500 -1.75:24/4500
+  A St  0 nenn      Gp                                           -0.50:55/4000 -0.25:30/4000
+  A St  2 nenn      F                                            2.75:75/4000 3.00:15/4000
+  A St  2 nenn      Fn                                           2.00:65/4500 2.25:7/4500
+  A St  2 nenn      Fnk                                          2.00:69/4500 2.25:8/4500
+  A St  2 nenn      Fp                                           2.75:72/4000 3.00:14/4000
+  A St  2 nenn      G                                            2.75:70/4000 3.00:16/4000
+  A St  2 nenn      Gn                                           2.00:66/4500 2.25:9/4500
+  A St  2 nenn      Gnk                                          2.00:66/4500 2.25:9/4500
+  A St  2 nenn      Gp                                           2.75:74/4000 3.00:14/4000
+  A St  7 nenn      F                                            11.25:84/4000 11.50:21/4000
+  A St  7 nenn      Fn                                           10.50:107/1500 10.75:56/4500 11.00:6/4500
+  A St  7 nenn      Fnk                                          10.50:147/1500 10.75:76/4500 11.00:10/4500
+  A St  7 nenn      Fp                                           11.25:86/4000 11.50:16/4000
+  A St  7 nenn      G                                            11.25:85/4000 11.50:17/4000
+  A St  7 nenn      Gn                                           10.50:116/1500 10.75:57/4500 11.00:7/4500
+  A St  7 nenn      Gnk                                          10.50:152/1500 10.75:79/4500 11.00:11/4500
+  A St  7 nenn      Gp                                           11.25:83/4000 11.50:16/4000
+  A St 10 nenn      F                                            16.25:111/2000 16.50:40/4000 16.75:10/4000
+  A St 10 nenn      Fn                                           15.75:103/4500 16.00:11/4500
+  A St 10 nenn      Fnk                                          15.75:187/4500 16.00:22/4500
+  A St 10 nenn      Fp                                           16.25:109/2000 16.50:40/4000 16.75:9/4000
+  A St 10 nenn      G                                            16.25:112/2000 16.50:39/4000 16.75:8/4000
+  A St 10 nenn      Gn                                           15.75:98/4500 16.00:11/4500
+  A St 10 nenn      Gnk                                          15.75:180/4500 16.00:20/4500
+  A St 10 nenn      Gp                                           16.25:108/2000 16.50:43/4000 16.75:8/4000
+  A St 14 nenn      F                                            23.50:54/4000 23.75:5/4000
+  A St 14 nenn      Fn                                           22.75:58/4500 23.00:4/4500
+  A St 14 nenn      Fnk                                          22.75:118/4500 23.00:9/4500
+  A St 14 nenn      Fp                                           23.50:42/4000 23.75:7/4000
+  A St 14 nenn      G                                            23.50:51/4000 23.75:6/4000
+  A St 14 nenn      Gn                                           22.75:56/4500 23.00:3/4500
+  A St 14 nenn      Gnk                                          22.75:119/4500 23.00:9/4500
+  A St 14 nenn      Gp                                           23.50:40/4000 23.75:5/4000
+  B St  0 nenn      F:f_v=11,w_v=12,skala=1                      -0.50:57/4000 -0.25:31/4000
+  B St  0 nenn      F:f_v=17,w_v=18,skala=1                      -0.50:55/4000 -0.25:30/4000
+  B St  0 nenn      F:gewichtet=1,f_v=17,w_v=18,skala=1          -0.50:55/4000 -0.25:28/4000
+  B St  0 nenn      F:sh_y=1,f_v=17,w_v=18,skala=1               -0.50:53/4000 -0.25:30/4000
+  B St  0 nenn      F:sh_y=3,f_v=17,w_v=18,skala=1               -0.50:55/4000 -0.25:30/4000
+  B St  0 nenn      F:skala=0.7071,f_v=17,w_v=18                 -0.50:60/4000 -0.25:27/4000
+  B St  0 nenn      F:skala=1.4142,f_v=17,w_v=18                 -0.50:57/4000 -0.25:33/4000
+  B St  0 nenn      F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1         -0.50:57/4000 -0.25:32/4000
+  B St  0 nenn      F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1        -0.50:53/4000 -0.25:28/4000
+  B St  0 nenn      Fnk:f_v=17,w_v=18,skala=1                    -2.25:117/3000 -2.00:63/4500 -1.75:27/4500 -1.50:8/4500 -1.25:3/4500 -1.00:3/4500
+  B St  0 nenn      Fnk:gerade=0,f_v=17,w_v=18,skala=1           -2.25:102/3000 -2.00:55/4500 -1.75:17/4500 -1.50:6/4500 -1.25:0/4500 -1.00:0/4500
+  B St  0 nenn      Fnk:mitteln=0,f_v=17,w_v=18,skala=1          -2.25:748/3000 -2.00:660/4500 -1.75:332/4500 -1.50:170/4500 -1.25:94/4500 -1.00:28/4500
+  B St  0 nenn      Fnk:sh_max=3,f_v=17,w_v=18,skala=1           -2.25:106/3000 -2.00:50/4500 -1.75:26/4500 -1.50:5/4500 -1.25:2/4500 -1.00:4/4500
+  B St  0 nenn      Fp:f_v=17,w_v=18,skala=1                     -0.50:53/4000 -0.25:28/4000
+  B St  0 nenn      Fp:p_roh=1,f_v=17,w_v=18,skala=1             -0.50:70/4000 -0.25:38/4000
+  B St  0 nenn      Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1 -0.50:53/4000 -0.25:28/4000
+  B St  0 nenn      Gnk:gerade=0,skala=1                         -2.25:104/3000 -2.00:39/4500 -1.75:14/4500 -1.50:1/4500 -1.25:0/4500 -1.00:0/4500
+  B St  0 pegel+6   F:f_v=17,w_v=18,skala=1                      -0.50:76/4000 -0.25:35/4000
+  B St  0 pegel+6   F:sh_y=1,f_v=17,w_v=18,skala=1               -0.50:75/4000 -0.25:36/4000
+  B St  0 pegel+6   F:sh_y=3,f_v=17,w_v=18,skala=1               -0.50:76/4000 -0.25:34/4000
+  B St 10 nenn      F:f_v=11,w_v=12,skala=1                      16.50:54/4000 16.75:16/4000 17.00:5/4000
+  B St 10 nenn      F:f_v=17,w_v=18,skala=1                      16.50:55/4000 16.75:16/4000 17.00:4/4000
+  B St 10 nenn      F:gewichtet=1,f_v=17,w_v=18,skala=1          16.50:57/4000 16.75:15/4000 17.00:3/4000
+  B St 10 nenn      F:sh_y=1,f_v=17,w_v=18,skala=1               16.50:58/4000 16.75:17/4000 17.00:3/4000
+  B St 10 nenn      F:sh_y=3,f_v=17,w_v=18,skala=1               16.50:58/4000 16.75:16/4000 17.00:4/4000
+  B St 10 nenn      F:skala=0.7071,f_v=17,w_v=18                 16.50:41/4000 16.75:7/4000 17.00:1/4000
+  B St 10 nenn      F:skala=1.4142,f_v=17,w_v=18                 16.50:165/4000 16.75:55/4000 17.00:10/4000
+  B St 10 nenn      F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1         16.50:67/4000 16.75:16/4000 17.00:4/4000
+  B St 10 nenn      F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1        16.50:59/4000 16.75:16/4000 17.00:6/4000
+  B St 10 nenn      Fnk:f_v=17,w_v=18,skala=1                    15.75:165/4500 16.00:17/4500 16.25:0/4500 16.50:0/4500
+  B St 10 nenn      Fnk:gerade=0,f_v=17,w_v=18,skala=1           15.75:161/4500 16.00:15/4500 16.25:0/4500 16.50:0/4500
+  B St 10 nenn      Fnk:mitteln=0,f_v=17,w_v=18,skala=1          15.75:1675/4500 16.00:591/4500 16.25:128/4500 16.50:30/4500
+  B St 10 nenn      Fnk:sh_max=3,f_v=17,w_v=18,skala=1           15.75:133/4500 16.00:16/4500 16.25:0/4500 16.50:0/4500
+  B St 10 nenn      Fp:f_v=17,w_v=18,skala=1                     16.50:54/4000 16.75:13/4000 17.00:4/4000
+  B St 10 nenn      Fp:p_roh=1,f_v=17,w_v=18,skala=1             16.50:51/4000 16.75:14/4000 17.00:4/4000
+  B St 10 nenn      Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1 16.50:56/4000 16.75:16/4000 17.00:5/4000
+  B St 10 nenn      Gnk:gerade=0,skala=1                         15.75:157/4500 16.00:16/4500 16.25:0/4500 16.50:0/4500
+  B St 10 pegel+6   F:f_v=17,w_v=18,skala=1                      16.50:105/3000 16.75:47/4000 17.00:5/4000
+  B St 10 pegel+6   F:sh_y=1,f_v=17,w_v=18,skala=1               16.50:107/3000 16.75:47/4000 17.00:7/4000
+  B St 10 pegel+6   F:sh_y=3,f_v=17,w_v=18,skala=1               16.50:101/3000 16.75:46/4000 17.00:6/4000
+  B St 14 nenn      F:f_v=11,w_v=12,skala=1                      23.50:83/4000 23.75:15/4000 24.00:5/4000 24.25:0/4000
+  B St 14 nenn      F:f_v=17,w_v=18,skala=1                      23.50:78/4000 23.75:15/4000 24.00:5/4000 24.25:0/4000
+  B St 14 nenn      F:gewichtet=1,f_v=17,w_v=18,skala=1          23.50:81/4000 23.75:16/4000 24.00:5/4000 24.25:0/4000
+  B St 14 nenn      F:sh_y=1,f_v=17,w_v=18,skala=1               23.50:82/4000 23.75:15/4000 24.00:5/4000 24.25:0/4000
+  B St 14 nenn      F:sh_y=3,f_v=17,w_v=18,skala=1               23.50:80/4000 23.75:15/4000 24.00:6/4000 24.25:0/4000
+  B St 14 nenn      F:skala=0.7071,f_v=17,w_v=18                 23.50:51/4000 23.75:5/4000 24.00:1/4000 24.25:0/4000
+  B St 14 nenn      F:skala=1.4142,f_v=17,w_v=18                 23.50:290/4000 23.75:104/4000 24.00:40/4000 24.25:6/4000
+  B St 14 nenn      F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1         23.50:158/4000 23.75:36/4000 24.00:14/4000 24.25:0/4000
+  B St 14 nenn      F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1        23.50:91/4000 23.75:14/4000 24.00:6/4000 24.25:0/4000
+  B St 14 nenn      Fnk:f_v=17,w_v=18,skala=1                    22.75:104/4500 23.00:11/4500 23.25:0/4500 23.50:0/4500 23.75:0/4500
+  B St 14 nenn      Fnk:gerade=0,f_v=17,w_v=18,skala=1           22.75:114/4500 23.00:12/4500 23.25:0/4500 23.50:0/4500 23.75:0/4500
+  B St 14 nenn      Fnk:mitteln=0,f_v=17,w_v=18,skala=1          22.75:1885/4500 23.00:748/4500 23.25:231/4500 23.50:52/4500 23.75:10/4500
+  B St 14 nenn      Fnk:sh_max=3,f_v=17,w_v=18,skala=1           22.75:81/4500 23.00:9/4500 23.25:0/4500 23.50:0/4500 23.75:0/4500
+  B St 14 nenn      Fp:f_v=17,w_v=18,skala=1                     23.50:59/4000 23.75:15/4000 24.00:4/4000 24.25:0/4000
+  B St 14 nenn      Fp:p_roh=1,f_v=17,w_v=18,skala=1             23.50:62/4000 23.75:17/4000 24.00:4/4000 24.25:0/4000
+  B St 14 nenn      Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1 23.50:59/4000 23.75:15/4000 24.00:4/4000 24.25:0/4000
+  B St 14 nenn      Gnk:gerade=0,skala=1                         22.75:110/4500 23.00:12/4500 23.25:0/4500 23.50:0/4500 23.75:0/4500
+  B St 14 pegel+6   F:f_v=17,w_v=18,skala=1                      23.50:136/500 24.00:128/1250 24.25:117/1750 24.50:104/3250
+  B St 14 pegel+6   F:sh_y=1,f_v=17,w_v=18,skala=1               23.50:136/500 24.00:130/1250 24.25:112/1750 24.50:105/3250
+  B St 14 pegel+6   F:sh_y=3,f_v=17,w_v=18,skala=1               23.50:136/500 24.00:129/1250 24.25:115/1750 24.50:103/3250
+  C St  0 abl-400   F                                            -0.75:102/4000 -0.50:30/4000 -0.25:18/4000
+  C St  0 abl-400   G                                            -0.75:92/4000 -0.50:28/4000 -0.25:21/4000
+  C St  0 abl400    F                                            -0.50:50/4000 -0.25:19/4000
+  C St  0 abl400    G                                            -0.50:51/4000 -0.25:18/4000
+  C St  0 pegel+3   F                                            -0.50:49/4000 -0.25:35/4000
+  C St  0 pegel+3   G                                            -0.50:55/4000 -0.25:30/4000
+  C St  0 pegel+6   F                                            -0.50:75/4000 -0.25:28/4000
+  C St  0 pegel+6   G                                            -0.50:69/4000 -0.25:31/4000
+  C St  0 pegel-12  F                                            -0.50:54/4000 -0.25:28/4000
+  C St  0 pegel-12  G                                            -0.50:54/4000 -0.25:27/4000
+  C St  0 pegel-24  F                                            -0.50:46/4000 -0.25:30/4000
+  C St  0 pegel-24  G                                            -0.50:44/4000 -0.25:34/4000
+  C St  0 zeit-1    F                                            -0.50:49/4000 -0.25:21/4000
+  C St  0 zeit-1    G                                            -0.50:51/4000 -0.25:20/4000
+  C St  0 zeit-2    F                                            -0.25:109/2500 0.00:97/4000 0.25:40/4000 0.50:23/4000
+  C St  0 zeit-2    G                                            -0.25:106/2500 0.00:98/4000 0.25:35/4000 0.50:24/4000
+  C St  0 zeit1     F                                            -0.50:55/4000 -0.25:23/4000
+  C St  0 zeit1     G                                            -0.50:58/4000 -0.25:27/4000
+  C St  0 zeit2     F                                            -0.50:63/4000 -0.25:27/4000
+  C St  0 zeit2     G                                            -0.50:60/4000 -0.25:25/4000
+  C St  0 zweiweg   F                                            0.75:87/4000 1.00:31/4000 1.25:16/4000 1.75:3/4000 2.25:1/4000 2.75:0/4000 3.25:0/4000 3.75:0/4000 4.25:0/4000 4.75:0/4000 5.25:0/4000 5.75:0/4000
+  C St  0 zweiweg   G                                            0.75:86/4000 1.00:35/4000 1.25:15/4000 1.75:2/4000 2.25:2/4000 2.75:0/4000 3.25:0/4000 3.75:0/4000 4.25:0/4000 4.75:0/4000 5.25:0/4000 5.75:0/4000
+  C St 10 abl-400   F                                            16.50:48/4000 16.75:4/4000
+  C St 10 abl-400   G                                            16.50:43/4000 16.75:3/4000
+  C St 10 abl400    F                                            16.25:109/2000 16.50:33/4000
+  C St 10 abl400    G                                            16.25:108/2000 16.50:33/4000
+  C St 10 pegel+3   F                                            16.50:54/4000 16.75:7/4000
+  C St 10 pegel+3   G                                            16.50:49/4000 16.75:6/4000
+  C St 10 pegel+6   F                                            16.50:109/4000 16.75:34/4000
+  C St 10 pegel+6   G                                            16.50:75/4000 16.75:22/4000
+  C St 10 pegel-12  F                                            16.25:110/2250 16.50:36/4000
+  C St 10 pegel-12  G                                            16.25:116/2250 16.50:38/4000
+  C St 10 pegel-24  F                                            16.50:45/4000 16.75:6/4000
+  C St 10 pegel-24  G                                            16.50:47/4000 16.75:5/4000
+  C St 10 zeit-1    F                                            16.50:100/4000 16.75:26/4000
+  C St 10 zeit-1    G                                            16.50:103/4000 16.75:29/4000
+  C St 10 zeit-2    F                                            16.50:132/750 17.00:71/4000 17.25:20/4000
+  C St 10 zeit-2    G                                            16.50:132/750 17.00:69/4000 17.25:22/4000
+  C St 10 zeit1     F                                            16.25:107/2250 16.50:35/4000 16.75:5/4000
+  C St 10 zeit1     G                                            16.25:104/2250 16.50:41/4000 16.75:7/4000
+  C St 10 zeit2     F                                            16.25:107/2250 16.50:33/4000
+  C St 10 zeit2     G                                            16.25:116/2250 16.50:35/4000
+  C St 10 zweiweg   F                                            22.50:104/3500 22.75:41/4000 23.00:7/4000
+  C St 10 zweiweg   G                                            22.50:104/3500 22.75:39/4000 23.00:8/4000
+  C St 14 abl-400   F                                            23.50:49/4000 23.75:3/4000
+  C St 14 abl-400   G                                            23.50:46/4000 23.75:3/4000
+  C St 14 abl400    F                                            23.50:54/4000 23.75:9/4000
+  C St 14 abl400    G                                            23.50:49/4000 23.75:6/4000
+  C St 14 pegel+3   F                                            23.50:46/4000 23.75:9/4000
+  C St 14 pegel+3   G                                            23.50:48/4000 23.75:10/4000
+  C St 14 pegel+6   F                                            23.50:194/750 24.00:176/2250 24.25:152/4000 24.50:82/4000 24.75:53/4000 25.00:21/4000
+  C St 14 pegel+6   G                                            23.50:143/750 24.00:106/2250 24.25:84/4000 24.50:35/4000 24.75:23/4000 25.00:6/4000
+  C St 14 pegel-12  F                                            23.50:54/4000 23.75:13/4000
+  C St 14 pegel-12  G                                            23.50:51/4000 23.75:13/4000
+  C St 14 pegel-24  F                                            23.50:58/4000 23.75:9/4000
+  C St 14 pegel-24  G                                            23.50:52/4000 23.75:7/4000
+  C St 14 zeit-1    F                                            23.50:102/3250 23.75:39/4000
+  C St 14 zeit-1    G                                            23.50:105/3250 23.75:39/4000
+  C St 14 zeit-2    F                                            23.50:102/750 24.00:87/4000 24.25:22/4000
+  C St 14 zeit-2    G                                            23.50:101/750 24.00:80/4000 24.25:22/4000
+  C St 14 zeit1     F                                            23.50:61/4000 23.75:8/4000
+  C St 14 zeit1     G                                            23.50:54/4000 23.75:10/4000
+  C St 14 zeit2     F                                            23.50:74/4000 23.75:13/4000
+  C St 14 zeit2     G                                            23.50:75/4000 23.75:11/4000
+  C St 14 zweiweg   F                                            29.50:133/500 30.00:117/500 30.50:107/750 31.00:104/2000 31.25:108/3750 31.50:49/4000 31.75:26/4000
+  C St 14 zweiweg   G                                            29.50:133/500 30.00:115/500 30.50:103/750 31.00:104/2000 31.25:107/3750 31.50:41/4000 31.75:24/4000
+  E St  0 sfest     F                                            -0.50:65/4000 -0.25:27/4000
+  E St  0 sfest     G                                            -0.50:63/4000 -0.25:28/4000
+  E St  0 sgw       F                                            -0.50:67/4000 -0.25:29/4000
+  E St  0 sgw       G                                            -0.50:66/4000 -0.25:26/4000
+  E St 10 sfest     F                                            16.50:50/4000 16.75:6/4000
+  E St 10 sfest     G                                            16.50:51/4000 16.75:6/4000
+  E St 10 sgw       F                                            16.50:52/4000 16.75:5/4000
+  E St 10 sgw       G                                            16.50:47/4000 16.75:6/4000
+  E St 14 sfest     F                                            23.50:102/2250 23.75:55/4000 24.00:4/4000
+  E St 14 sfest     G                                            23.50:101/2250 23.75:54/4000 24.00:5/4000
+  E St 14 sgw       F                                            23.50:115/2500 23.75:57/4000 24.00:3/4000
+  E St 14 sgw       G                                            23.50:113/2500 23.75:53/4000 24.00:3/4000
+  S St  2 nenn      F:f_v=8,w_v=9,skala=1                        2.75:70/4000 3.00:15/4000
+  S St  2 nenn      F:skala=0.5,f_v=17,w_v=18                    2.75:76/4000 3.00:16/4000
+  S St  2 nenn      F:skala=0.5946,f_v=17,w_v=18                 2.75:72/4000 3.00:15/4000
+  S St  2 nenn      F:skala=0.7071,f_v=17,w_v=18                 2.75:67/4000 3.00:12/4000
+  S St  2 nenn      F:skala=0.8409,f_v=17,w_v=18                 2.75:68/4000 3.00:14/4000
+  S St  2 nenn      F:skala=1,f_v=17,w_v=18                      2.75:71/4000 3.00:17/4000
+  S St  2 nenn      F:skala=1.4142,f_v=17,w_v=18                 2.75:101/4000 3.00:18/4000
+  S St  7 nenn      F:f_v=8,w_v=9,skala=1                        11.25:90/4000 11.50:22/4000 11.75:3/4000
+  S St  7 nenn      F:skala=0.5,f_v=17,w_v=18                    11.25:83/4000 11.50:19/4000 11.75:3/4000
+  S St  7 nenn      F:skala=0.5946,f_v=17,w_v=18                 11.25:80/4000 11.50:16/4000 11.75:3/4000
+  S St  7 nenn      F:skala=0.7071,f_v=17,w_v=18                 11.25:84/4000 11.50:17/4000 11.75:3/4000
+  S St  7 nenn      F:skala=0.8409,f_v=17,w_v=18                 11.25:82/4000 11.50:18/4000 11.75:3/4000
+  S St  7 nenn      F:skala=1,f_v=17,w_v=18                      11.25:89/4000 11.50:20/4000 11.75:3/4000
+  S St  7 nenn      F:skala=1.4142,f_v=17,w_v=18                 11.25:182/4000 11.50:47/4000 11.75:12/4000
+  S St 10 nenn      F:f_v=8,w_v=9,skala=1                        16.25:117/1750 16.50:57/4000 16.75:17/4000 17.00:4/4000
+  S St 10 nenn      F:skala=0.5,f_v=17,w_v=18                    16.25:131/1750 16.50:44/4000 16.75:12/4000 17.00:1/4000
+  S St 10 nenn      F:skala=0.5946,f_v=17,w_v=18                 16.25:112/1750 16.50:39/4000 16.75:9/4000 17.00:1/4000
+  S St 10 nenn      F:skala=0.7071,f_v=17,w_v=18                 16.25:100/1750 16.50:41/4000 16.75:7/4000 17.00:1/4000
+  S St 10 nenn      F:skala=0.8409,f_v=17,w_v=18                 16.25:101/1750 16.50:43/4000 16.75:9/4000 17.00:2/4000
+  S St 10 nenn      F:skala=1,f_v=17,w_v=18                      16.25:125/1750 16.50:55/4000 16.75:16/4000 17.00:4/4000
+  S St 10 nenn      F:skala=1.4142,f_v=17,w_v=18                 16.25:206/1750 16.50:165/4000 16.75:55/4000 17.00:10/4000
+  S St 10 nenn      Fnk:skala=0.5,f_v=17,w_v=18                  15.75:183/3000 16.00:24/4500
+  S St 10 nenn      Fnk:skala=0.7071,f_v=17,w_v=18               15.75:117/3000 16.00:19/4500
+  S St 10 nenn      Fnk:skala=1,f_v=17,w_v=18                    15.75:113/3000 16.00:17/4500
+  S St 14 nenn      F:f_v=8,w_v=9,skala=1                        23.50:91/4000 23.75:18/4000 24.00:6/4000 24.25:0/4000
+  S St 14 nenn      F:skala=0.5,f_v=17,w_v=18                    23.50:63/4000 23.75:5/4000 24.00:2/4000 24.25:0/4000
+  S St 14 nenn      F:skala=0.5946,f_v=17,w_v=18                 23.50:55/4000 23.75:6/4000 24.00:2/4000 24.25:0/4000
+  S St 14 nenn      F:skala=0.7071,f_v=17,w_v=18                 23.50:51/4000 23.75:5/4000 24.00:1/4000 24.25:0/4000
+  S St 14 nenn      F:skala=0.8409,f_v=17,w_v=18                 23.50:58/4000 23.75:9/4000 24.00:4/4000 24.25:0/4000
+  S St 14 nenn      F:skala=1,f_v=17,w_v=18                      23.50:78/4000 23.75:15/4000 24.00:5/4000 24.25:0/4000
+  S St 14 nenn      F:skala=1.4142,f_v=17,w_v=18                 23.50:290/4000 23.75:104/4000 24.00:40/4000 24.25:6/4000
+  S St 14 nenn      Fnk:skala=0.5,f_v=17,w_v=18                  22.75:193/4500 23.00:16/4500
+  S St 14 nenn      Fnk:skala=0.7071,f_v=17,w_v=18               22.75:120/4500 23.00:9/4500
+  S St 14 nenn      Fnk:skala=1,f_v=17,w_v=18                    22.75:104/4500 23.00:11/4500

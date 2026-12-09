@@ -1,0 +1,20 @@
+// schlitz_g33.hex - erzeugt von ng/rtl/gen/schlitz_rom.py aus ng/sim/schlitz_fest.py; nicht von Hand aendern
+// Sendetiefpass G33: Koeffizienten k = 0..16, s18 mit 17 Bruchbits; G33[k] = G33[32-k]
+// WIDTH=18 DEPTH=17
+00160
+3FDE1
+001A7
+0009E
+3FBDB
+00704
+3F94E
+0018B
+0079D
+3EF2A
+01411
+3F453
+3F574
+02B6F
+3B141
+069E8
+18B15

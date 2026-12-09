@@ -1,0 +1,5 @@
+// schlitz_ab2.hex - erzeugt von ng/rtl/gen/schlitz_rom.py aus ng/sim/schlitz_fest.py; nicht von Hand aendern
+// Softwert-Tafel Qm 2: Wort = {TA s5, TB s6}, Adresse = {harter Index h, Bit kappa (0 bit)}
+// WIDTH=11 DEPTH=2
+040
+040

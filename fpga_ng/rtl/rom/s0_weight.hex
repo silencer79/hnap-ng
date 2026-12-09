@@ -1,0 +1,35 @@
+// s0_weight.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// CFO-Gewichte S0b: Adresse i = 0..31, Wert = |s0[i]|^2 u18 mit 14 Nachkommabits
+// WIDTH=18 DEPTH=32
+14000
+02f47
+01698
+04a8b
+021be
+03d31
+03e3e
+00247
+00ccd
+00f20
+003f4
+05705
+0c4a9
+01240
+07403
+067ea
+00ccd
+067ea
+07403
+01240
+0c4a9
+05705
+003f4
+00f20
+00ccd
+00247
+03e3e
+03d31
+021be
+04a8b
+01698
+02f47

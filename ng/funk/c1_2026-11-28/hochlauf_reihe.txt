@@ -1,0 +1,6 @@
+rc=0 STAT_STROBE adc 4 dac 4 phase 3 Typ 10 +59|DL Stufe:richtig/falsch/verloren 2:229/0/0|Ablage -12 Hz|SREF SNR 22.7 dB|Ablage -12 Hz|
+rc=0 STAT_STROBE adc 4 dac 4 phase 2 Typ 10 +58|DL Stufe:richtig/falsch/verloren 2:69/151/0|Ablage -95 Hz|SREF SNR 17.0 dB|Ablage -85 Hz|
+rc=0 STAT_STROBE adc 4 dac 4 phase 1 Typ 10 +59|DL Stufe:richtig/falsch/verloren 2:229/0/0|Ablage -4 Hz|SREF SNR 22.7 dB|Ablage -4 Hz|
+rc=0 STAT_STROBE adc 4 dac 4 phase 3 Typ 10 +59|DL Stufe:richtig/falsch/verloren 2:229/0/0|Ablage -4 Hz|SREF SNR 22.7 dB|Ablage -4 Hz|
+rc=0 STAT_STROBE adc 4 dac 4 phase 3 Typ 10 +59|DL Stufe:richtig/falsch/verloren 2:229/0/0|Ablage +4 Hz|SREF SNR 22.2 dB|Ablage +4 Hz|
+rc=0 STAT_STROBE adc 4 dac 4 phase 3 Typ 10 +59|DL Stufe:richtig/falsch/verloren 2:228/0/0|Ablage -2 Hz|SREF SNR 22.8 dB|Ablage -2 Hz|

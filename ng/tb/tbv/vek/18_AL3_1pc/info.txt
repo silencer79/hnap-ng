@@ -1,0 +1,16 @@
+name = AL3_1pc
+art = SW
+fall = AL3
+K = 36
+L = 108
+E = 240
+T = 144
+t0 = 54
+ek = 43798
+gesendet = 27819330415
+best = 47
+pm_best = 235
+block = 27819330415
+pruef = 43798
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

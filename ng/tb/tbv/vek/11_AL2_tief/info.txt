@@ -1,0 +1,16 @@
+name = AL2_tief
+art = SW
+fall = AL2
+K = 36
+L = 108
+E = 160
+T = 144
+t0 = 54
+ek = 48692
+gesendet = 30115880860
+best = 0
+pm_best = 104
+block = 30115880860
+pruef = 48692
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

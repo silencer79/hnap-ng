@@ -1,0 +1,11 @@
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4938ms rtt min/avg/max/mdev = 21.765/35.584/54.886/10.087 ms 
+UL: [  5]   0.00-296.78 sec  25.7 MBytes   726 Kbits/sec  2.743 ms  1185/23625 (5%)  receiver
+DL: [  5]   0.00-290.47 sec  22.8 MBytes   659 Kbits/sec  4.744 ms  4220/24167 (17%)  receiver
+UL gut/falsch/verl: 14:66316/20/0 | UL-SNR 26.0 (21.5 … 31.4) n=592 | tau/8 -4.9 (-5.0 … -3.0) n=592 | TA-Befehle 0
+DL gut/falsch/verl: 14:58074/0/0 | SREF 36.9 (27.4 … 45.2) n=592 | tau/8 0.0 (0.0 … 1.0) n=592
+BS TA/8: 123 | verloren/spät BS 0 UE 0
+[UE] C4 678 s: NG_TA soll 120 ist 120 (1/8), NG_PEGEL soll 20 ist 20 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +0 wirksam +0 (NG_STELL_AB 0x40009b63); NG_KTX_ST.m 1; CNT_KTX_NEU +0; NG_KTX_CFG 0x020 (mitteln 0, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 12 dB (geregelt, Schritte 3); ta_dl 1 Ausgleich -3/8 (Sprünge +0, A
+[BS] C4 690 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +0, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +0 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +0; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab 
+tau-Sekundenmittel BS: im Soll -4 ± 2: 592 von 592; Bereich -5.0 … -4.3 | UL-SNR-Sekundenmittel 24.3 … 27.7
+UE ta_dl 1 Ausgleich -3/8 (Sprünge +0, Ausreißer +0; vom PL +0, in der SREF nicht +0, davor + | Summe Sprünge 0, Ausreißer 0

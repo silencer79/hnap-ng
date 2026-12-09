@@ -1,0 +1,629 @@
+ng/tb/sw_rx – Prüfstand ng_sw_rx (Steuerwort-Empfang, Systemblock, Anfrage mit T3; C1.8/C1.9, C3.9) am echten ng_tbv, mit ng_rxq_pack; Teile ctl/ctl3: ng_rx_ctl mit ng_rxq_pack, ng_sw_rx und ng_tbv am kleinen Treiber (HARQ, Klassen KT/KTU, k_slot; C3: Formen 2/3, Pakete Typ 11/12, Raster 128 und 390/391); Teil dec: derselbe Treiber mit dem echten ng_ldpc_dec (H = 8)
+Aufruf: fpga_ng/tb/run_all.sh -d ng/tb sw_rx (= make all, K1–K6); in der Slice nacheinander: make -C ng/tb/sw_rx mutanten1, mutanten2, ctl, ctl3, dec
+Teile: all (K1–K6) 2026-11-30 00:22, mutanten1 (K7) nicht gelaufen, mutanten2 (K7) nicht gelaufen, ctl (C1–C7) 2026-11-30 00:26, ctl3 (C9–C11) 2026-11-30 00:26, dec (C8) 2026-11-29 14:09, ctl4 (C12) 2026-11-30 00:26
+Sollwerte: ng/sim/steuer_fest.py (S1, S5–S7, T1–T5) und ng/sim/tbv_fest.py über den Vektorsatz ng/tb/sw_rx/vek_c3 (schlitz_vektoren.py --steuer --t3, --block) und Zusatzfälle; Sätze nach ng/sim/rahmen_fest_rx.steuer_saetze; Pakete nach ng/fpga/c1_naht.md §5.3, §7.5, §7.6 und ng/fpga/c3_naht.md §10 Nr. 2, 3. Entfallen mit Stufe 1 (c3_naht.md §8.1): hnap_rx_backend, hnap_viterbi27, x-Weiche, FEC-Jobs, Lauf ref.
+
+Prüfpunkte
+  K1   lint ng_sw_rx (verilator -Wall)                                        OK    rc=0, 0 Zeilen Ausgabe
+  K1   lint ng_rxq_pack (verilator -Wall)                                     OK    rc=0, 0 Zeilen Ausgabe
+  K1   lint ng_rx_ctl (verilator -Wall)                                       OK    rc=0, 0 Zeilen Ausgabe
+  K1   lint ng_tbv (verilator -Wall)                                          OK    rc=0, 0 Zeilen Ausgabe
+  K2   sw_perm3.hex = steuer_fest.SW_PERM3 = Naht §10 Nr. 5, übrige Worte 0, Prüfsummen §15 Nr. 4 OK    256 Worte, Prüfsummen [15759, 6621, 16758]
+  K2   sw_perm.hex (T2) bytegleich zum Stand C2 (ng/stand/c2_rtl/rom)         OK    
+  K2   Kandidatentafel in ng_sw_rx.v (80·s0, 80·(s0 + n)) = steuer_fest.KAND  OK    ((0, 1), (1, 1), (2, 1), (0, 2), (0, 3))
+  K2   Konstanten je Blockart in ng_sw_rx.v (K, K − 1, L, L − 1, Nutzbit, E, Polynome) = Modell OK    K (36, 64, 34), L (108, 192, 102), Nutzbit (20, 48, 26)
+  K2   Softbit {z, m}: z = (S < 0), m = min((3·|S| + 4) >> 3, 12) in ng_sw_rx.v = steuer_fest.zm_wort (Naht §15 Nr. 8) OK    
+  K2   Naht §15 Nr. 1–3, 9 im Modell: Blöcke, Ringe, Nutzbytes Typ 11/12; Nullblock besteht die Prüfsumme und ist ungültig OK    
+  K2   C4 Naht §12 Nr. 1: Format G – Block und Ring (108 bit) der drei Vektoren; Treffer Kennungsart 3 nur mit g_gilt OK    FFF0 4210897EF, FFF3 B23647095, FFFD B2364709B
+  K2   C4 Naht §12 Nr. 5: Paket Typ 9 W0 0xA7900000, W5 Nutzer 5 gültig 0x0005_0000, Fenster verloren 0x0005_0010 (Formel des Prüfstands) OK    
+  K2   Mutanten-Anker K7 je genau einmal in ihrer Datei (57 Mutanten)         OK    
+  K2   ng/rtl/gen/steuer_rom.py --pruefe                                      OK    rc=0
+  K3   schlitz_vektoren.py --pruefe vek_c3 (alle Fälle aus ihren Dateien neu gerechnet) OK    rc=0, 2 s
+  K3   Fälle gebaut (≤ 256)                                                   OK    187 Fälle: 16 swr, 51 sb/sbfolge, 20 swb, 53 bl/blfolge, 47 Zusatz
+  K3   Sollwerte der Vektorfälle = ihre Dateien (sw3_ring, sw3_soft, sw3_aus, sw_treffer, swb_*) OK    140 Fälle, 0 abweichend
+  K3   C4 Zusatzfälle: Kennungsart 3 trifft nur mit passender Gruppe ∧ g_gilt ∧ associated (Gruppe 14 nie); Typ 9 mit W5 der Naht §12 Nr. 5 OK    Treffer Art 3 je Fall: Gruppe 0, Wort ohne=1, Gruppe 13 (Wort 0xF=1, Gruppe 14 gilt (ung=0, Gruppe 3 gilt, asso=0, Gruppe 3 gilt: Wort=1, Gruppe 3 gilt: dass=1, Gruppe 3, g_gilt 0:=0, Gruppe 4 gilt: Wort=0; 4 Pakete Typ 9
+  K3   Abdeckung: Block aus lauter Nullen (crc_ok 0), Prüfsumme falsch, gültig je Blockart; 5 angenommene Treffer; Sätze vor Form 2/3 OK    Blöcke 43 gültig, 11 Nullblock, 20 sonst ungültig
+  K4   Verilator-Bau tb_sw_rx (ng_sw_rx, ng_tbv, ng_rxq_pack)                 OK    rc=0, 3 s
+  K5   Lauf real: Summenzeile PASS (Protokoll, Wachhund)                      OK    NG_TB_SIM PASS faelle=187 pakete=189 prot=0 wd=0 takte=883396, 1 s
+  K5   real: Aufträge an ng_tbv je Fall = lesbare Kandidaten bzw. einer je Block, tv_job_k = 36/64/34 OK    184 Prüfungen, 0 Fehler
+  K5   real: Ringsumme S[r] aller L Ringplätze je Auftrag = sw3_ring/swb_ring (T2) OK    421 Prüfungen, 0 Fehler
+  K5   real: Softbit-Wort {z, m} aller L Ringplätze je Auftrag = sw3_soft/swb_soft (T3, TV E3) OK    421 Prüfungen, 0 Fehler
+  K5   real: Anforderungen von ng_tbv: je Schritt Strom 0, 1, 2 mit k = t mod K, 12·K je Auftrag OK    421 Prüfungen, 0 Fehler
+  K5   real: Softbit-Antworten je Auftrag = {z, m}[sw_perm3[{Blockart, k}] + K·Strom] (T4) OK    421 Prüfungen, 0 Fehler
+  K5   real: Ausgabepulse von ng_tbv je Auftrag = sw3_aus/swb_aus             OK    421 Prüfungen, 0 Fehler
+  K5   real: sw_fertig genau einmal je Steuerbereich, vor dem Paket, mit sw_sf und Schlitzsätzen; nie bei Form 2/3 OK    184 Prüfungen, 0 Fehler
+  K5   real: Paket Typ 10/11/12 Wort für Wort (Kopf W0–W5, Treffer bzw. Nutzbytes, crc_ok, verloren, rach_timing) OK    185 Prüfungen, 0 Fehler
+  K5   real: ue_dlctrl genau einmal je Steuerbereich, nach dem Paket, Wert alte Form; nie bei Form 2/3 OK    184 Prüfungen, 0 Fehler
+  K5   real: Zählerpulse Treffer, leer, cnt_sb_ok/_bad, cnt_ra_ok/_bad; ev_ra je Paket Typ 12 nach dem Paket OK    184 Prüfungen, 0 Fehler
+  K5   real: sw_sf und sw_satz am Ende des Falls: Form 2/3 lassen die Sätze des Steuerbereichs stehen OK    184 Prüfungen, 0 Fehler
+  K5   real: sw_en = 0: keine Ausgabe, kein Auftrag, nicht beschäftigt        OK    3 Prüfungen, 0 Fehler
+  K5   real: Pakete des ersten Eingangs (0xA6, 0xA7 mit W5, len 0 verloren)   OK    6 Prüfungen, 0 Fehler
+  K5   real: C4: ev_sond genau einmal je Paket Typ 9 (nach dem Paket), sonst nie OK    184 Prüfungen, 0 Fehler
+  K5   Lauf stoer: Summenzeile PASS (Protokoll, Wachhund)                     OK    NG_TB_SIM PASS faelle=187 pakete=189 prot=0 wd=0 takte=1003957, 1 s
+  K5   stoer: Aufträge an ng_tbv je Fall = lesbare Kandidaten bzw. einer je Block, tv_job_k = 36/64/34 OK    184 Prüfungen, 0 Fehler
+  K5   stoer: Ringsumme S[r] aller L Ringplätze je Auftrag = sw3_ring/swb_ring (T2) OK    421 Prüfungen, 0 Fehler
+  K5   stoer: Softbit-Wort {z, m} aller L Ringplätze je Auftrag = sw3_soft/swb_soft (T3, TV E3) OK    421 Prüfungen, 0 Fehler
+  K5   stoer: Anforderungen von ng_tbv: je Schritt Strom 0, 1, 2 mit k = t mod K, 12·K je Auftrag OK    421 Prüfungen, 0 Fehler
+  K5   stoer: Softbit-Antworten je Auftrag = {z, m}[sw_perm3[{Blockart, k}] + K·Strom] (T4) OK    421 Prüfungen, 0 Fehler
+  K5   stoer: Ausgabepulse von ng_tbv je Auftrag = sw3_aus/swb_aus            OK    421 Prüfungen, 0 Fehler
+  K5   stoer: sw_fertig genau einmal je Steuerbereich, vor dem Paket, mit sw_sf und Schlitzsätzen; nie bei Form 2/3 OK    184 Prüfungen, 0 Fehler
+  K5   stoer: Paket Typ 10/11/12 Wort für Wort (Kopf W0–W5, Treffer bzw. Nutzbytes, crc_ok, verloren, rach_timing) OK    185 Prüfungen, 0 Fehler
+  K5   stoer: ue_dlctrl genau einmal je Steuerbereich, nach dem Paket, Wert alte Form; nie bei Form 2/3 OK    184 Prüfungen, 0 Fehler
+  K5   stoer: Zählerpulse Treffer, leer, cnt_sb_ok/_bad, cnt_ra_ok/_bad; ev_ra je Paket Typ 12 nach dem Paket OK    184 Prüfungen, 0 Fehler
+  K5   stoer: sw_sf und sw_satz am Ende des Falls: Form 2/3 lassen die Sätze des Steuerbereichs stehen OK    184 Prüfungen, 0 Fehler
+  K5   stoer: sw_en = 0: keine Ausgabe, kein Auftrag, nicht beschäftigt       OK    3 Prüfungen, 0 Fehler
+  K5   stoer: Pakete des ersten Eingangs (0xA6, 0xA7 mit W5, len 0 verloren)  OK    6 Prüfungen, 0 Fehler
+  K5   stoer: C4: ev_sond genau einmal je Paket Typ 9 (nach dem Paket), sonst nie OK    184 Prüfungen, 0 Fehler
+  K5   stoer: Rückstau am Auftrag gefahren (tv_job_valid steht bis zur Annahme) OK    Wartezeit 0 … 256 Takte, 421 von 421 Aufträgen warteten
+  K6   Dekoder K = 36: Annahme → tv_out_last ≤ 1400 Takte (Naht §5.2)         OK    1317 … 1317 Takte, gezählt 1317
+  K6   Dekoder K = 64: Annahme → tv_out_last ≤ 2408 Takte (Naht §5.2)         OK    2283 … 2283 Takte, gezählt 2283
+  K6   Dekoder K = 34: Annahme → tv_out_last ≤ 1328 Takte (Naht §5.2)         OK    1248 … 1248 Takte, gezählt 1248
+  K6   K0: sw_ende → sw_fertig ≤ 8200 Takte (Plan §1.3 Nr. 1 + 5 × 262, Naht §6.2) OK    höchstens 7471 Takte, gezählt 7457 ohne Treffer
+  K6   Systemblock: sw_ende → letztes Paketwort ≤ 3230 Takte (Naht §6.2, §11) OK    höchstens 3118 Takte (k_req nach 3060)
+  K6   Anfrage: sw_ende → letztes Paketwort ≤ 1730 Takte (Naht §6.2, §11)     OK    höchstens 1655 Takte (k_req nach 1603)
+  K6   Wachhund Form 1: 2^15 Takte nach sr_mess (± 8)                         OK    32769 Takte
+  K6   Wachhund Form 2: 2^15 Takte nach sr_mess (± 8)                         OK    32769 Takte
+  K6   Wachhund Form 3: 2^15 Takte nach sr_mess (± 8)                         OK    32769 Takte
+  C1   Bau tb_rx_ctl mit ng_rx_ctl/ng_rxq_pack/ng_sw_rx/ng_tbv (Quellen C3)   OK    rc=0, 3 s
+  C1   Bau tb_rx_ctl mit ng_rx_ctl/ng_rxq_pack Stand M2 (Archiv m2_c0)        OK    rc=0, 3 s
+  C2   ue: Lauf endet regulär (ENDE, keine Zeitgrenze)                        OK    ENDE 43233
+  C2   ue: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    8 Aufträge, Soll 8
+  C2   ue: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)               OK    2, Soll 2
+  C2   ue: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    4 Pakete, Soll 4
+  C2   ue: Pakete Typ 10 (ng_sw_rx über ng_rxq_pack.k_*) Wort für Wort        OK    6, Soll 6
+  C2   ue: sw_fertig mit sw_sf und Schlitzsätzen                              OK    6, Soll 6
+  C2   ue: ue_dlctrl je Steuerbereich (alte Form)                             OK    6, Soll 6
+  C2   ue: Begleitung sr_mess (fehl, frame, sf, maske)                        OK    [(0, 291, 3, 7), (0, 291, 4, 3), (3, 291, 5, 7), (2, 291, 6, 7), (1, 291, 0, 7), (3, 291, 1, 7)], Soll [(0, 291, 3, 7), (0, 291, 4, 3), (3, 291, 5, 7), (2, 291, 6, 7), (1, 291, 0, 7), (3, 291, 1, 7)]
+  C2   ue: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [2, 1, 3, 1], Soll [2, 1, 3, 1]
+  C2   ue: D0 erst nach sw_fertig vergeben (Halten)                           OK    SJ Takt 8165, sw_fertig Takt 8163
+  C2   bs: Lauf endet regulär (ENDE, keine Zeitgrenze)                        OK    ENDE 34143
+  C2   bs: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    6 Aufträge, Soll 6
+  C2   bs: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)               OK    3, Soll 3
+  C2   bs: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    6 Pakete, Soll 6
+  C2   bs: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 1, 1, 0], Soll [1, 1, 1, 0]
+  C3   sw_en = 0: Art-1-Eintrag (SREF) an UE und BS wie LEER – kein Auftrag, kein Paket OK    0 Aufträge, 0 Pakete
+  C3   sw_en = 0: Mitschrift C1 = Stand M2 (Aufträge, Dekodieraufträge, Pakete 0xA6, err_slot, r_frei, je mit Takt) OK    22 Zeilen, 22 gleich
+  C3   sw_en = 0: Aufträge von Hand (UE DLCTRL-Schatten, Warten auf das DLCTRL, BS Zuweisung/USERTAB/ctx) OK    6, Soll 6
+  C3   sw_en = 0: Pakete 0xA6 von Hand (5 Kopfworte, Nutzbytes)               OK    5, Soll 5
+  C3   sw_en = 0: Zählerpuls cnt_verl[0] beim Fensterfehler, kein Verlustpaket OK    cnt_verl [1, 0, 0, 0], err_slot 1
+  C1   Bau tb_rx_ctl mit ng_rx_ctl/ng_rxq_pack/ng_sw_rx des Stands C1a (ng/stand/c1a_rtl, `define C1A) OK    rc=0, 4 s
+  C5   ue_harq: Lauf endet regulär (ENDE, keine Zeitgrenze)                   OK    ENDE 132031
+  C5   ue_harq: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    21 Aufträge, Soll 21
+  C5   ue_harq: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)          OK    13, Soll 13
+  C5   ue_harq: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    14 Pakete, Soll 14
+  C5   ue_harq: Pakete Typ 10 (ng_sw_rx über ng_rxq_pack.k_*) Wort für Wort   OK    7, Soll 7
+  C5   ue_harq: sw_fertig mit sw_sf und Schlitzsätzen                         OK    7, Soll 7
+  C5   ue_harq: ue_dlctrl je Steuerbereich (alte Form)                        OK    7, Soll 7
+  C5   ue_harq: Begleitung sr_mess (fehl, frame, sf, maske)                   OK    [(0, 1110, 3, 7), (0, 1110, 5, 7), (0, 1110, 6, 7), (0, 1110, 7, 7), (0, 1110, 0, 7), (0, 1110, 1, 7), (0, 1110, 2, 7)], Soll [(0, 1110, 3, 7), (0, 1110, 5, 7), (0, 1110, 6, 7), (0, 1110, 7, 7), (0, 1110, 0, 7), (0, 1110, 1, 7), (0, 1110, 2, 7)]
+  C5   ue_harq: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 0, 0, 1], Soll [1, 0, 0, 1]
+  C5   ue_harq: ng_harq_st (gilt, bekannt, ndi) je Änderung = Merker-Modell   OK    19 Änderungen, Soll 19
+  C5   ue_harq: Pulse cnt_komb (CNT_HARQ_KOMB) = Dekodieraufträge mit neu 0   OK    3, Soll 3
+  C5   ue_harq: Naht §11 Nr. 2, V1: W5 von D1 = 0x1234_7180 (Prozess 3, neu 1, sendungen 0, Platz 3) OK    W5 12347180, Soll 12347180
+  C5   ue_harq: Naht §11 Nr. 2, V2: W5 von D1 = 0x1234_6580 (Wiederholung, sendungen 1) OK    W5 12346580, Soll 12346580
+  C5   ue_harq: Naht §11 Nr. 2, V2: Dekodierauftrag D1 (Stufe 9, rv 0, neu 0, Platz 3) OK    DJ (9, 0, 0, 3, 20), Soll (9, 0, 0, 3, 20)
+  C5   ue_harq: Naht §11 Nr. 2: NG_HARQ nach V2 = gilt 0x1C, bekannt 0x1C, ndi 0x08 OK    1C1C08, Soll 1C1C08
+  C5   ue_harq: V3 (eigenes Wort, RV-Index 1): Dekodierauftrag rv 2, neu 0, Platz 3 OK    DJ (9, 2, 0, 3, 20), Soll (9, 2, 0, 3, 20)
+  C5   ue_harq: V3: W5 = 0x1234_6980 (sendungen 2)                            OK    W5 12346980, Soll 12346980
+  C5   ue_harq: Rundsendung (art 2) auf Prozess 7: W5 = 0xFFFF_F380 (Platz 7, neu 1), Paket Typ 1 OK    W5 FFFFF380, Soll FFFFF380
+  C5   ue_harq: Fensterfehler einer Wiederholung: Verlustpaket W5 = 0x1234_6D90 (neu 0, sendungen 3, verloren 1) OK    W5 12346D90, Soll 12346D90
+  C5   ue_harq: nach der Rundsendung auf Platz 7: Wiederholung von Prozess 7 als neu (H7) OK    DJ (4, 2, 1, 7, 20), Soll (4, 2, 1, 7, 20)
+  C5   ue_harq: dj_err: Verlustpaket W5 = 0x1234_6DC0 (neu 0, sendungen 3, verloren 4) OK    W5 12346DC0, Soll 12346DC0
+  C5   ue_harq: nach dj_err beginnt der Platz neu (E3): Prozess 3 mit neu 1   OK    DJ (9, 0, 1, 3, 20), Soll (9, 0, 1, 3, 20)
+  C5   ue_harq: NG_HARQ.clr: ng_harq_st = 0                                   OK    000000
+  C5   ue_harq: nach NG_HARQ.clr: Prozess 3 trotz gleichem NDI neu (Platz 3, neu 1) OK    DJ (2, 0, 1, 3, 20), Soll (2, 0, 1, 3, 20)
+  C5   ue_harq: Gegenmodell rahmen_fest_rx: Dekodieraufträge (Stufe, rv, neu, Platz) OK    13, Modell 13
+  C5   ue_harq: Gegenmodell rahmen_fest_rx: W5 je Daten-/Verlustpaket (neu, sendungen, Platz, verloren) OK    14 Pakete, Modell 14
+  C5   ue_harq: Gegenmodell rahmen_fest_rx: cnt_komb = _Harq.komb             OK    3, Modell 3
+  C5   ue_harq: Gegenmodell rahmen_fest_rx: NG_HARQ je Änderung (ndi nur bei bekannt = 1) OK    19 Änderungen, Modell 19
+  C5   ue_harq: Gegenmodell rahmen_fest_rx: Schlitzsätze bei sw_fertig = steuer_saetze OK    7, Modell 7
+  C5   bs_harq: Lauf endet regulär (ENDE, keine Zeitgrenze)                   OK    ENDE 48053
+  C5   bs_harq: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    6 Aufträge, Soll 6
+  C5   bs_harq: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)          OK    6, Soll 6
+  C5   bs_harq: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    6 Pakete, Soll 6
+  C5   bs_harq: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C5   bs_harq: ng_harq_st (gilt, bekannt, ndi) je Änderung = Merker-Modell   OK    0 Änderungen, Soll 0
+  C5   bs_harq: Pulse cnt_komb (CNT_HARQ_KOMB) = Dekodieraufträge mit neu 0   OK    4, Soll 4
+  C5   bs_harq: Naht §11 Nr. 3: RX_DESC 0x9943 → Decoder Stufe 9, rv 2, neu 0, Platz 5 OK    DJ (9, 2, 0, 5, 20), Soll (9, 2, 0, 5, 20)
+  C5   bs_harq: Naht §11 Nr. 3: W5 = 0x0003_0680 (sendungen 1)                OK    W5 00030680, Soll 00030680
+  C5   bs_harq: Naht §11 Nr. 3: W1.rv = 2                                     OK    W1 424365C7
+  C5   bs_harq: Sendungszähler: dritte Sendung sendungen 2                    OK    W5 00030A80, Soll 00030A80
+  C5   bs_harq: Sendungszähler: vierte Sendung sendungen 3                    OK    W5 00030E80, Soll 00030E80
+  C5   bs_harq: Sendungszähler sättigt: fünfte Sendung sendungen 3            OK    W5 00030E80, Soll 00030E80
+  C5   bs_harq: neu = 1 beginnt den Platz neu: sendungen 0                    OK    W5 00031280, Soll 00031280
+  C5   bs_harq: Gegenmodell rahmen_fest_rx: Dekodieraufträge (Stufe, rv, neu, Platz) OK    6, Modell 6
+  C5   bs_harq: Gegenmodell rahmen_fest_rx: W5 je Daten-/Verlustpaket (neu, sendungen, Platz, verloren) OK    6 Pakete, Modell 6
+  C5   bs_harq: Gegenmodell rahmen_fest_rx: cnt_komb = _Harq.komb             OK    4, Modell 4
+  C5   ue_klasse: Lauf endet regulär (ENDE, keine Zeitgrenze)                 OK    ENDE 49531
+  C5   ue_klasse: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    6 Aufträge, Soll 6
+  C5   ue_klasse: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)        OK    3, Soll 3
+  C5   ue_klasse: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    3 Pakete, Soll 3
+  C5   ue_klasse: Pakete Typ 10 (ng_sw_rx über ng_rxq_pack.k_*) Wort für Wort OK    4, Soll 4
+  C5   ue_klasse: sw_fertig mit sw_sf und Schlitzsätzen                       OK    4, Soll 4
+  C5   ue_klasse: ue_dlctrl je Steuerbereich (alte Form)                      OK    4, Soll 4
+  C5   ue_klasse: Begleitung sr_mess (fehl, frame, sf, maske)                 OK    [(0, 1929, 2, 4), (5, 1929, 3, 0), (0, 1929, 4, 3), (0, 1929, 5, 7)], Soll [(0, 1929, 2, 4), (5, 1929, 3, 0), (0, 1929, 4, 3), (0, 1929, 5, 7)]
+  C5   ue_klasse: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C5   ue_klasse: ng_harq_st (gilt, bekannt, ndi) je Änderung = Merker-Modell OK    0 Änderungen, Soll 0
+  C5   ue_klasse: Pulse cnt_komb (CNT_HARQ_KOMB) = Dekodieraufträge mit neu 0 OK    0, Soll 0
+  C5   ue_klasse: Naht §11 Nr. 7, KT: Form-1-Auftrag mit job_maske 100        OK    (10000, 0, 0, 19088743, 1, 4)
+  C5   ue_klasse: Naht §11 Nr. 7, KT: Paket Typ 10 mit W5.maske 100 und einem Kandidaten OK    
+  C5   ue_klasse: Naht §11 Nr. 7, KTU: Paket Typ 10 len 0, W5 = {ek, 9'd0, 3'd5, 1'b0, 3'd0} = 0x2A5C_0050 OK    W5 2A5C0050
+  C5   ue_klasse: KTU: sr_mess (sr_fehl 5) einen Takt nach dem Ereignis Steuerbereich OK    1 Takt(e)
+  C5   ue_klasse: C2-Naht §5.4: k_slot = 2 → W1.slot des Pakets Typ 10 = 2    OK    
+  C5   ue_klasse: Gegenmodell rahmen_fest_rx: Dekodieraufträge (Stufe, rv, neu, Platz) OK    3, Modell 3
+  C5   ue_klasse: Gegenmodell rahmen_fest_rx: W5 je Daten-/Verlustpaket (neu, sendungen, Platz, verloren) OK    3 Pakete, Modell 3
+  C5   ue_klasse: Gegenmodell rahmen_fest_rx: cnt_komb = _Harq.komb           OK    0, Modell 0
+  C5   ue_klasse: Gegenmodell rahmen_fest_rx: Schlitzsätze bei sw_fertig = steuer_saetze OK    4, Modell 4
+  C5   ue_klasse: Gegenmodell rahmen_fest_rx: Paket Typ 10 bei KTU = sw_paket(…, verloren 5) OK    Paket 1
+  C5   bs_stau1: Lauf endet regulär (ENDE, keine Zeitgrenze)                  OK    ENDE 12593
+  C5   bs_stau1: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    7 Aufträge, Soll 7
+  C5   bs_stau1: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)         OK    1, Soll 1
+  C5   bs_stau1: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    6 Pakete, Soll 6
+  C5   bs_stau1: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 6, 0, 0], Soll [0, 6, 0, 0]
+  C5   bs_stau1: ng_harq_st (gilt, bekannt, ndi) je Änderung = Merker-Modell  OK    0 Änderungen, Soll 0
+  C5   bs_stau1: Pulse cnt_komb (CNT_HARQ_KOMB) = Dekodieraufträge mit neu 0  OK    0, Soll 0
+  C5   bs_stau1: Rückstau: 5 Verlustpakete bei 6 Pulsen cnt_verl[1] (Überlauf, ältester verdrängt) OK    5 Verlustpakete
+  C5   bs_stau1: Gegenmodell rahmen_fest_rx: Dekodieraufträge (Stufe, rv, neu, Platz) OK    1, Modell 1
+  C5   bs_stau1: Gegenmodell rahmen_fest_rx: W5 je Daten-/Verlustpaket (neu, sendungen, Platz, verloren) OK    6 Pakete, Modell 6
+  C5   bs_stau1: Gegenmodell rahmen_fest_rx: cnt_komb = _Harq.komb            OK    0, Modell 0
+  C5   bs_stau0: Lauf endet regulär (ENDE, keine Zeitgrenze)                  OK    ENDE 12593
+  C5   bs_stau0: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    7 Aufträge, Soll 7
+  C5   bs_stau0: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)         OK    1, Soll 1
+  C5   bs_stau0: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    2 Pakete, Soll 2
+  C5   bs_stau0: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 6, 0, 0], Soll [0, 6, 0, 0]
+  C5   bs_stau0: ng_harq_st (gilt, bekannt, ndi) je Änderung = Merker-Modell  OK    0 Änderungen, Soll 0
+  C5   bs_stau0: Pulse cnt_komb (CNT_HARQ_KOMB) = Dekodieraufträge mit neu 0  OK    0, Soll 0
+  C5   bs_stau0: Rückstau: 1 Verlustpakete bei 6 Pulsen cnt_verl[1] (C1: Platz überschrieben) OK    1 Verlustpakete
+  C5   bs_stau0: Gegenmodell rahmen_fest_rx: Dekodieraufträge (Stufe, rv, neu, Platz) OK    1, Modell 1
+  C5   bs_stau0: Gegenmodell rahmen_fest_rx: W5 je Daten-/Verlustpaket (neu, sendungen, Platz, verloren) OK    2 Pakete, Modell 2
+  C5   bs_stau0: Gegenmodell rahmen_fest_rx: cnt_komb = _Harq.komb            OK    0, Modell 0
+  C7   neue Eingänge in Ruhe, harq_en = ton_en = 0, Szenario bs: Mitschrift mit Takt = Stand C1a OK    33/33 Zeilen, 33 gleich
+  C7   neue Eingänge in Ruhe, harq_en = ton_en = 0, Szenario alt: Mitschrift mit Takt = Stand C1a OK    34/34 Zeilen, 34 gleich
+  C7   neue Eingänge in Ruhe, harq_en = ton_en = 0, Szenario alt_art1: Mitschrift mit Takt = Stand C1a OK    3/3 Zeilen, 3 gleich
+  C7   neue Eingänge in Ruhe, harq_en = ton_en = 0, Szenario bs_stau0: Mitschrift mit Takt = Stand C1a OK    31/31 Zeilen, 31 gleich
+  C9   Bau tb_rx_ctl mit ng_rx_ctl/ng_rxq_pack/ng_sw_rx/ng_tbv (Quellen C3)   OK    rc=0, 3 s
+  C9   ue_sb: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 1841901
+  C9   ue_sb: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    10 Aufträge, Soll 10
+  C9   ue_sb: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw              OK    [], Soll []
+  C9   ue_sb: Begleitung sr_mess (fehl, frame, sf, maske)                     OK    [(0, 3120, 0, 7), (0, 3120, 0, 0), (0, 3120, 1, 7), (5, 3121, 0, 0), (3, 3123, 0, 0), (1, 3123, 1, 7), (2, 3124, 0, 0), (3, 3125, 0, 0), (0, 3126, 0, 0), (0, 3127, 0, 0)], Soll [(0, 3120, 0, 7), (0, 3120, 0, 0), (0, 3120, 1, 7), (5, 3121, 0, 0), (3, 3123, 0, 0), (1, 3123, 1, 7), (2, 3124, 0, 0), (3, 3125, 0, 0), (0, 3126, 0, 0), (0, 3127, 0, 0)]
+  C9   ue_sb: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3      OK    [(2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0)], Soll [(2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0)]
+  C9   ue_sb: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    10 Pakete, Soll 10
+  C9   ue_sb: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C9   ue_sb: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen     OK    3, Soll 3
+  C9   ue_sb: ue_dlctrl nur je Steuerbereich                                  OK    3, Soll 3
+  C9   ue_sb: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 1, 2, 0], Soll [1, 1, 2, 0]
+  C9   ue_sb: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad        OK    [2, 1, 0, 0], Soll [2, 1, 0, 0]
+  C9   ue_sb: ev_ra je Paket Typ 12, nach dem Paket                           OK    0 Pulse, 0 Pakete Typ 12, Soll 0
+  C9   ue_sb: Naht §15 Nr. 2: Paket Typ 11 W0 0xA7B00008, Nutzbytes b3 d9 00 20 64 29 01 5a, crc_ok 1, durchlaeufe 1, W5 = {ek, 0} OK    
+  C9   ue_sb: Systemblock nicht hörbar: Paket Typ 11 len 0, W5 = {ek, 9'd0, 3'd5, 4'd0} = 0x2A5C_0050 OK    
+  C9   ue_sb: Systemblock nicht hörbar: sr_mess (sr_fehl 5, sr_form 2) einen Takt nach dem Ereignis OK    1 Takt(e)
+  C9   ue_sb: Naht §0 Nr. 20: Stille → Paket Typ 11 mit Nutzdaten 0, len 8, crc_ok 0 OK    
+  C9   ue_sb: ein Datenschlitz wartet nicht auf den offenen Auftrag Form 2 (Auftrag ≤ 4 Takte nach seinem Ereignis) OK    3 Takte
+  C9   ue_sb: Auftrag Form 2: sj_form 2, Stufe 0, Maske 0, Startwert dth_ue   OK    (503332, 0, 2, 19088743, 2, 0)
+  C9   bs_ra: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 1940197
+  C9   bs_ra: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    5 Aufträge, Soll 5
+  C9   bs_ra: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw              OK    [0, 3, 4], Soll [0, 3, 4]
+  C9   bs_ra: Begleitung sr_mess (fehl, frame, sf, maske)                     OK    [(0, 3344, 0, 0), (0, 3345, 0, 0), (3, 3346, 0, 0), (1, 3347, 0, 0), (0, 3350, 0, 0)], Soll [(0, 3344, 0, 0), (0, 3345, 0, 0), (3, 3346, 0, 0), (1, 3347, 0, 0), (0, 3350, 0, 0)]
+  C9   bs_ra: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3      OK    [(3, 14), (3, 65520), (3, 64), (3, 0), (3, 35)], Soll [(3, 14), (3, 65520), (3, 64), (3, 0), (3, 35)]
+  C9   bs_ra: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    5 Pakete, Soll 5
+  C9   bs_ra: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C9   bs_ra: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen     OK    0, Soll 0
+  C9   bs_ra: ue_dlctrl nur je Steuerbereich                                  OK    0, Soll 0
+  C9   bs_ra: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 0, 1, 0], Soll [1, 0, 1, 0]
+  C9   bs_ra: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad        OK    [0, 0, 2, 1], Soll [0, 0, 2, 1]
+  C9   bs_ra: ev_ra je Paket Typ 12, nach dem Paket                           OK    5 Pulse, 5 Pakete Typ 12, Soll 5
+  C9   bs_ra: Naht §15 Nr. 3, 6: Paket Typ 12 W0 0xA7C00005, Nutzbytes cd bc 37 af 02, crc_ok 1, W5 = 0x000E_0000 (rach_timing 14) OK    
+  C9   bs_ra: Stille im RA-Fenster: Paket Typ 12 mit Nutzdaten 0, crc_ok 0; rach_timing −16 → W5 = 0xFFF0_0000 OK    
+  C9   bs_ra: Auftrag Form 3 verfallen: Paket Typ 12 len 0, W5 = {rach_timing 64, verloren 3} = 0x0040_0030 OK    
+  C9   bs_ra: ra_stb → Auftrag Form 3 an ng_rx_slot höchstens 4 Takte (Naht §11 Y5: „wenige Takte“) OK    3 Takte (4 Aufträge)
+  C11  ue_sb_390: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 5592186
+  C11  ue_sb_390: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    10 Aufträge, Soll 10
+  C11  ue_sb_390: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw          OK    [], Soll []
+  C11  ue_sb_390: Begleitung sr_mess (fehl, frame, sf, maske)                 OK    [(0, 3120, 0, 7), (0, 3120, 0, 0), (0, 3120, 1, 7), (5, 3121, 0, 0), (3, 3123, 0, 0), (1, 3123, 1, 7), (2, 3124, 0, 0), (3, 3125, 0, 0), (0, 3126, 0, 0), (0, 3127, 0, 0)], Soll [(0, 3120, 0, 7), (0, 3120, 0, 0), (0, 3120, 1, 7), (5, 3121, 0, 0), (3, 3123, 0, 0), (1, 3123, 1, 7), (2, 3124, 0, 0), (3, 3125, 0, 0), (0, 3126, 0, 0), (0, 3127, 0, 0)]
+  C11  ue_sb_390: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3  OK    [(2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0)], Soll [(2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0)]
+  C11  ue_sb_390: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    10 Pakete, Soll 10
+  C11  ue_sb_390: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C11  ue_sb_390: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen OK    3, Soll 3
+  C11  ue_sb_390: ue_dlctrl nur je Steuerbereich                              OK    3, Soll 3
+  C11  ue_sb_390: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 1, 2, 0], Soll [1, 1, 2, 0]
+  C11  ue_sb_390: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad    OK    [2, 1, 0, 0], Soll [2, 1, 0, 0]
+  C11  ue_sb_390: ev_ra je Paket Typ 12, nach dem Paket                       OK    0 Pulse, 0 Pakete Typ 12, Soll 0
+  C11  ue_sb_390: Naht §15 Nr. 2: Paket Typ 11 W0 0xA7B00008, Nutzbytes b3 d9 00 20 64 29 01 5a, crc_ok 1, durchlaeufe 1, W5 = {ek, 0} OK    
+  C11  ue_sb_390: Systemblock nicht hörbar: Paket Typ 11 len 0, W5 = {ek, 9'd0, 3'd5, 4'd0} = 0x2A5C_0050 OK    
+  C11  ue_sb_390: Systemblock nicht hörbar: sr_mess (sr_fehl 5, sr_form 2) einen Takt nach dem Ereignis OK    1 Takt(e)
+  C11  ue_sb_390: Naht §0 Nr. 20: Stille → Paket Typ 11 mit Nutzdaten 0, len 8, crc_ok 0 OK    
+  C11  ue_sb_390: ein Datenschlitz wartet nicht auf den offenen Auftrag Form 2 (Auftrag ≤ 4 Takte nach seinem Ereignis) OK    3 Takte
+  C11  ue_sb_390: Auftrag Form 2: sj_form 2, Stufe 0, Maske 0, Startwert dth_ue OK    (503332, 0, 2, 19088743, 2, 0)
+  C11  bs_ra_390: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 5895592
+  C11  bs_ra_390: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    5 Aufträge, Soll 5
+  C11  bs_ra_390: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw          OK    [0, 3, 4], Soll [0, 3, 4]
+  C11  bs_ra_390: Begleitung sr_mess (fehl, frame, sf, maske)                 OK    [(0, 3344, 0, 0), (0, 3345, 0, 0), (3, 3346, 0, 0), (1, 3347, 0, 0), (0, 3350, 0, 0)], Soll [(0, 3344, 0, 0), (0, 3345, 0, 0), (3, 3346, 0, 0), (1, 3347, 0, 0), (0, 3350, 0, 0)]
+  C11  bs_ra_390: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3  OK    [(3, 14), (3, 65520), (3, 64), (3, 0), (3, 35)], Soll [(3, 14), (3, 65520), (3, 64), (3, 0), (3, 35)]
+  C11  bs_ra_390: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    5 Pakete, Soll 5
+  C11  bs_ra_390: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C11  bs_ra_390: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen OK    0, Soll 0
+  C11  bs_ra_390: ue_dlctrl nur je Steuerbereich                              OK    0, Soll 0
+  C11  bs_ra_390: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 0, 1, 0], Soll [1, 0, 1, 0]
+  C11  bs_ra_390: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad    OK    [0, 0, 2, 1], Soll [0, 0, 2, 1]
+  C11  bs_ra_390: ev_ra je Paket Typ 12, nach dem Paket                       OK    5 Pulse, 5 Pakete Typ 12, Soll 5
+  C11  bs_ra_390: Naht §15 Nr. 3, 6: Paket Typ 12 W0 0xA7C00005, Nutzbytes cd bc 37 af 02, crc_ok 1, W5 = 0x000E_0000 (rach_timing 14) OK    
+  C11  bs_ra_390: Stille im RA-Fenster: Paket Typ 12 mit Nutzdaten 0, crc_ok 0; rach_timing −16 → W5 = 0xFFF0_0000 OK    
+  C11  bs_ra_390: Auftrag Form 3 verfallen: Paket Typ 12 len 0, W5 = {rach_timing 64, verloren 3} = 0x0040_0030 OK    
+  C11  bs_ra_390: ra_stb → Auftrag Form 3 an ng_rx_slot höchstens 4 Takte (Naht §11 Y5: „wenige Takte“) OK    3 Takte (4 Aufträge)
+  C8   Blöcke aus ldpc_fest gesucht (richtig erst nach 1/2/3 Sendungen rv 0, 2, 3) OK    s2n1: Es/N0 0.28 dB (7 Versuche), s2n2: Es/N0 -1.22 dB (1 Versuche), s2n3: Es/N0 -2.22 dB (5 Versuche), s9n2: Es/N0 10.88 dB (1 Versuche), s9n3: Es/N0 7.63 dB (14 Versuche); 9 s
+  C8   Bau tb_rx_ctl mit dem echten ng_ldpc_dec (H = 8) und ng_ldpc_rom (`define ECHT_DEC) OK    rc=0, 5 s
+  C8   dec_bs: Lauf endet regulär (ENDE, keine Zeitgrenze)                    OK    ENDE 972610
+  C8   dec_bs: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    11 Aufträge, Soll 11
+  C8   dec_bs: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)           OK    11, Soll 11
+  C8   dec_bs: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    11 Pakete, Soll 11
+  C8   dec_bs: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C8   dec_bs: Pulse cnt_komb = Dekodieraufträge mit neu 0 (Modell)           OK    7, Modell 7
+  C8   dec_bs: Block X (Stufe 2, Platz 6/6, rv 0,2): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (1, 7, 1)], Modell [(0, 20, 0), (1, 7, 1)]; Nutzbytes richtig nach Sendung 2
+  C8   dec_bs: Block Y (Stufe 2, Platz 1/1/1, rv 0,2,3): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (0, 20, 0), (1, 5, 1)], Modell [(0, 20, 0), (0, 20, 0), (1, 5, 1)]; Nutzbytes richtig nach Sendung 3
+  C8   dec_bs: Block P (Stufe 9, Platz 3/3, rv 0,2): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (1, 4, 1)], Modell [(0, 20, 0), (1, 4, 1)]; Nutzbytes richtig nach Sendung 2
+  C8   dec_bs: Block Q (Stufe 2, Platz 6, rv 0): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(1, 13, 1)], Modell [(1, 13, 1)]; Nutzbytes richtig nach Sendung 1
+  C8   dec_bs: Block Z (Stufe 9, Platz 4/4, rv 2,3): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (0, 20, 0)], Modell [(0, 20, 0), (0, 20, 0)]; Nutzbytes richtig nach Sendung nie
+  C8   dec_bs: Block W (Stufe 2, Platz 3, rv 2): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0)], Modell [(0, 20, 0)]; Nutzbytes richtig nach Sendung nie
+  C8   dec_ue: Lauf endet regulär (ENDE, keine Zeitgrenze)                    OK    ENDE 845903
+  C8   dec_ue: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    12 Aufträge, Soll 12
+  C8   dec_ue: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)           OK    8, Soll 8
+  C8   dec_ue: Daten- und Verlustpakete 0xA7 Wort für Wort (W0–W5, Nutzbytes, len 0) OK    8 Pakete, Soll 8
+  C8   dec_ue: Pakete Typ 10 (ng_sw_rx über ng_rxq_pack.k_*) Wort für Wort    OK    4, Soll 4
+  C8   dec_ue: sw_fertig mit sw_sf und Schlitzsätzen                          OK    4, Soll 4
+  C8   dec_ue: ue_dlctrl je Steuerbereich (alte Form)                         OK    4, Soll 4
+  C8   dec_ue: Begleitung sr_mess (fehl, frame, sf, maske)                    OK    [(0, 1110, 3, 7), (0, 1110, 5, 7), (0, 1110, 7, 7), (0, 1110, 0, 7)], Soll [(0, 1110, 3, 7), (0, 1110, 5, 7), (0, 1110, 7, 7), (0, 1110, 0, 7)]
+  C8   dec_ue: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C8   dec_ue: NG_HARQ (gilt, bekannt, ndi) je Änderung = rahmen_fest_rx._Harq OK    8 Änderungen, Modell 8
+  C8   dec_ue: Pulse cnt_komb = Dekodieraufträge mit neu 0 (Modell)           OK    4, Modell 4
+  C8   dec_ue: Block A (Stufe 9, Platz 2/2, rv 0,2): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (1, 4, 1)], Modell [(0, 20, 0), (1, 4, 1)]; Nutzbytes richtig nach Sendung 2
+  C8   dec_ue: Block B (Stufe 9, Platz 3/3/3, rv 0,2,3): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (0, 20, 0), (1, 6, 1)], Modell [(0, 20, 0), (0, 20, 0), (1, 6, 1)]; Nutzbytes richtig nach Sendung 3
+  C8   dec_ue: Block C (Stufe 2, Platz 2/2, rv 0,2): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(0, 20, 0), (1, 7, 1)], Modell [(0, 20, 0), (1, 7, 1)]; Nutzbytes richtig nach Sendung 2
+  C8   dec_ue: Block Q (Stufe 2, Platz 6, rv 0): Prüfsumme, Durchläufe, Merker je Sendung = ldpc_fest OK    RTL [(1, 13, 1)], Modell [(1, 13, 1)]; Nutzbytes richtig nach Sendung 1
+  C8   Mutante bs_rv_null (ng_rx_ctl.v) am echten Decoder erkannt             OK    5 Prüfpunkte scheitern, z. B. dec_bs: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)
+  C8   Mutante bs_neu_fest (ng_rx_ctl.v) am echten Decoder erkannt            OK    6 Prüfpunkte scheitern, z. B. dec_bs: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)
+  C8   Mutante bs_platz_null (ng_rx_ctl.v) am echten Decoder erkannt          OK    5 Prüfpunkte scheitern, z. B. dec_bs: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)
+  C8   Mutante neu_ohne_gilt (ng_rx_ctl.v) am echten Decoder erkannt          OK    6 Prüfpunkte scheitern, z. B. dec_ue: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)
+  C8   Mutante satz_platz_null (ng_sw_rx.v) am echten Decoder erkannt         OK    8 Prüfpunkte scheitern, z. B. dec_ue: Dekodieraufträge (Stufe, rv, neu, Platz, Durchläufe)
+  C12  Bau tb_rx_ctl mit ng_rx_ctl/ng_rxq_pack/ng_sw_rx/ng_tbv (Quellen C4)   OK    rc=0, 3 s
+  C12  bs_sond: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 32296
+  C12  bs_sond: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    4 Aufträge, Soll 4
+  C12  bs_sond: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw            OK    [], Soll []
+  C12  bs_sond: Begleitung sr_mess (fehl, frame, sf, maske)                   OK    [(0, 3648, 0, 0), (1, 3649, 1, 0), (3, 3651, 4, 0), (0, 3653, 1, 0)], Soll [(0, 3648, 0, 0), (1, 3649, 1, 0), (3, 3651, 4, 0), (0, 3653, 1, 0)]
+  C12  bs_sond: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3    OK    [], Soll []
+  C12  bs_sond: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    4 Pakete, Soll 4
+  C12  bs_sond: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C12  bs_sond: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen   OK    0, Soll 0
+  C12  bs_sond: ue_dlctrl nur je Steuerbereich                                OK    0, Soll 0
+  C12  bs_sond: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 0, 1, 0], Soll [1, 0, 1, 0]
+  C12  bs_sond: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad      OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C12  bs_sond: ev_ra je Paket Typ 12, nach dem Paket                         OK    0 Pulse, 0 Pakete Typ 12, Soll 0
+  C12  bs_sond: Naht §12 Nr. 5: Paket Typ 9 W0 0xA7900000, W5 = 0x0005_0000 (Nutzer 5, gültig), crc_ok 1, durchlaeufe 0 OK    W5 00050000
+  C12  bs_sond: Paket Typ 9 Fenster verloren: W5 = 0x0025_0010, W2–W4 = 0, crc_ok 0 OK    W5 00250010
+  C12  bs_sond: Auftrag „nur Referenz“ verfallen: Paket Typ 9 len 0, W5 = 0x0005_0030 OK    W5 00050030
+  C12  bs_sond: sj_nref genau an den Aufträgen der Sondierung, sj_idx = Nutzer (6 bit) OK    [(0, 5), (1, 37), (3, 37)], Soll [(0, 5), (1, 37), (3, 37)]
+  C12  bs_sond: Begleitung sr_nref mit sr_nutzer, sr_fehl, Rahmen, sf         OK    [(0, 5, 3648, 0), (1, 37, 3649, 1), (3, 5, 3651, 4), (0, 37, 3653, 1)], Soll [(0, 5, 3648, 0), (1, 37, 3649, 1), (3, 5, 3651, 4), (0, 37, 3653, 1)]
+  C12  bs_sond: ev_sond je Paket Typ 9, einen Takt nach dem letzten Wort      OK    4 Pulse, 4 Pakete Typ 9, Soll 4
+  C12  bs_sond: Typ 14 → Auftrag „nur Referenz“ an ng_rx_slot höchstens 4 Takte OK    [3, 3, 3] Takte
+  C12  bs_sond_390: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 43375
+  C12  bs_sond_390: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    4 Aufträge, Soll 4
+  C12  bs_sond_390: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw        OK    [], Soll []
+  C12  bs_sond_390: Begleitung sr_mess (fehl, frame, sf, maske)               OK    [(0, 3648, 0, 0), (1, 3649, 1, 0), (3, 3651, 4, 0), (0, 3653, 1, 0)], Soll [(0, 3648, 0, 0), (1, 3649, 1, 0), (3, 3651, 4, 0), (0, 3653, 1, 0)]
+  C12  bs_sond_390: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3 OK    [], Soll []
+  C12  bs_sond_390: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    4 Pakete, Soll 4
+  C12  bs_sond_390: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C12  bs_sond_390: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen OK    0, Soll 0
+  C12  bs_sond_390: ue_dlctrl nur je Steuerbereich                            OK    0, Soll 0
+  C12  bs_sond_390: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [1, 0, 1, 0], Soll [1, 0, 1, 0]
+  C12  bs_sond_390: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad  OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C12  bs_sond_390: ev_ra je Paket Typ 12, nach dem Paket                     OK    0 Pulse, 0 Pakete Typ 12, Soll 0
+  C12  bs_sond_390: Naht §12 Nr. 5: Paket Typ 9 W0 0xA7900000, W5 = 0x0005_0000 (Nutzer 5, gültig), crc_ok 1, durchlaeufe 0 OK    W5 00050000
+  C12  bs_sond_390: Paket Typ 9 Fenster verloren: W5 = 0x0025_0010, W2–W4 = 0, crc_ok 0 OK    W5 00250010
+  C12  bs_sond_390: Auftrag „nur Referenz“ verfallen: Paket Typ 9 len 0, W5 = 0x0005_0030 OK    W5 00050030
+  C12  bs_sond_390: sj_nref genau an den Aufträgen der Sondierung, sj_idx = Nutzer (6 bit) OK    [(0, 5), (1, 37), (3, 37)], Soll [(0, 5), (1, 37), (3, 37)]
+  C12  bs_sond_390: Begleitung sr_nref mit sr_nutzer, sr_fehl, Rahmen, sf     OK    [(0, 5, 3648, 0), (1, 37, 3649, 1), (3, 5, 3651, 4), (0, 37, 3653, 1)], Soll [(0, 5, 3648, 0), (1, 37, 3649, 1), (3, 5, 3651, 4), (0, 37, 3653, 1)]
+  C12  bs_sond_390: ev_sond je Paket Typ 9, einen Takt nach dem letzten Wort  OK    4 Pulse, 4 Pakete Typ 9, Soll 4
+  C12  bs_sond_390: Typ 14 → Auftrag „nur Referenz“ an ng_rx_slot höchstens 4 Takte OK    [3, 3, 3] Takte
+  C12  ue_ks: Lauf endet regulär (ENDE, keine Zeitgrenze), keine Protokollmeldung OK    ENDE 18679
+  C12  ue_ks: Aufträge an ng_rx_slot (n0, Stufe, Kennung, Startwert, Form, Maske) OK    1 Aufträge, Soll 1
+  C12  ue_ks: sj_vorw0 genau an den Aufträgen Form 3 mit ra_vorw              OK    [], Soll []
+  C12  ue_ks: Begleitung sr_mess (fehl, frame, sf, maske)                     OK    [(5, 2577, 3, 0), (5, 2578, 5, 0)], Soll [(5, 2577, 3, 0), (5, 2578, 5, 0)]
+  C12  ue_ks: Begleitung sr_form und sr_timing je sr_mess der Formen 2/3      OK    [], Soll []
+  C12  ue_ks: Pakete Typ 10/11/12 Wort für Wort (W0–W5, Nutzbytes, crc_ok, verloren, rach_timing) OK    2 Pakete, Soll 2
+  C12  ue_ks: kein Daten- oder Verlustpaket von ng_rx_ctl (Formen 2/3 geben keines) OK    0 Pakete, Soll 0
+  C12  ue_ks: sw_fertig nur je Steuerbereich, mit sw_sf und Schlitzsätzen     OK    2, Soll 2
+  C12  ue_ks: ue_dlctrl nur je Steuerbereich                                  OK    2, Soll 2
+  C12  ue_ks: Zählerpulse cnt_verl je Ursache (Fenster, Rückstau, Auftrag, Dekoder) OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C12  ue_ks: Zählerpulse cnt_sb_ok, cnt_sb_bad, cnt_ra_ok, cnt_ra_bad        OK    [0, 0, 0, 0], Soll [0, 0, 0, 0]
+  C12  ue_ks: ev_ra je Paket Typ 12, nach dem Paket                           OK    0 Pulse, 0 Pakete Typ 12, Soll 0
+  C12  ue_ks: Klasse KS: Paket Typ 10 len 0, W5 = {ek, 9'd0, 3'd5, 1'b0, 3'd0} = 0x2A5C_0050 OK    W5 2A5C0050
+  C12  ue_ks: Klasse KS: sr_mess (sr_fehl 5) einen Takt nach dem Ereignis Steuerbereich OK    [1, 1] Takt(e)
+  C12  ue_ks: sj_nref genau an den Aufträgen der Sondierung, sj_idx = Nutzer (6 bit) OK    [], Soll []
+  C12  ue_ks: Begleitung sr_nref mit sr_nutzer, sr_fehl, Rahmen, sf           OK    [], Soll []
+  C12  ue_ks: ev_sond je Paket Typ 9, einen Takt nach dem letzten Wort        OK    0 Pulse, 0 Pakete Typ 9, Soll 0
+
+Läufe (Summenzeilen des Prüfstands)
+  real: NG_TB_SIM PASS faelle=187 pakete=189 prot=0 wd=0 takte=883396
+  stoer: NG_TB_SIM PASS faelle=187 pakete=189 prot=0 wd=0 takte=1003957
+  ctl_ue: ENDE 43233, 8 Aufträge, 10 Pakete, 0.0 s
+  ctl_bs: ENDE 34143, 6 Aufträge, 6 Pakete, 0.0 s
+  ctl_alt: C1: ENDE 37653, M2: ENDE 37653, 22/22 Zeilen
+  ctl_ue_harq: ENDE 132031, 21 Aufträge, 21 Pakete, 19 HQ, 0.1 s
+  ctl_bs_harq: ENDE 48053, 6 Aufträge, 6 Pakete, 0 HQ, 0.0 s
+  ctl_ue_klasse: ENDE 49531, 6 Aufträge, 7 Pakete, 0 HQ, 0.0 s
+  ctl_bs_stau1: ENDE 12593, 7 Aufträge, 6 Pakete, 0 HQ, 0.0 s
+  ctl_bs_stau0: ENDE 12593, 7 Aufträge, 2 Pakete, 0 HQ, 0.0 s
+  ctl_ue_sb: ENDE 1841901, 10 Aufträge, 10 Pakete, 1.1 s
+  ctl_bs_ra: ENDE 1940197, 5 Aufträge, 5 Pakete, 1.2 s
+  ctl_ue_sb_390: ENDE 5592186, 10 Aufträge, 10 Pakete, 3.4 s
+  ctl_bs_ra_390: ENDE 5895592, 5 Aufträge, 5 Pakete, 3.7 s
+  ctl_dec_bs: ENDE 972610, 11 Aufträge, 11 Dekodieraufträge, 11 Pakete, 0.9 s
+  ctl_dec_ue: ENDE 845903, 12 Aufträge, 8 Dekodieraufträge, 12 Pakete, 0.8 s
+  ctl_bs_sond: ENDE 32296, 4 Aufträge, 4 Pakete, 0.0 s
+  ctl_bs_sond_390: ENDE 43375, 4 Aufträge, 4 Pakete, 0.0 s
+  ctl_ue_ks: ENDE 18679, 1 Aufträge, 2 Pakete, 0.0 s
+
+Teil dec (C8): Dekodieraufträge am echten ng_ldpc_dec (H = 8), Sollwerte rahmen_fest_rx/ldpc_fest
+  dec_bs X  Stufe  2 Platz 6 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 31244 Takte (Annahme → letztes Byte)
+  dec_bs Y  Stufe  2 Platz 1 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 31244 Takte (Annahme → letztes Byte)
+  dec_bs P  Stufe  9 Platz 3 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 65665 Takte (Annahme → letztes Byte)
+  dec_bs X  Stufe  2 Platz 6 rv 2 neu 0 sendungen 1 frisch 0 | Modell: crc 1 its  7 merker 1 richtig 1 | Decoder: 23615 Takte (Annahme → letztes Byte)
+  dec_bs Y  Stufe  2 Platz 1 rv 2 neu 0 sendungen 1 frisch 0 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 58793 Takte (Annahme → letztes Byte)
+  dec_bs P  Stufe  9 Platz 3 rv 2 neu 0 sendungen 1 frisch 0 | Modell: crc 1 its  4 merker 1 richtig 1 | Decoder: 38124 Takte (Annahme → letztes Byte)
+  dec_bs Y  Stufe  2 Platz 1 rv 3 neu 0 sendungen 2 frisch 0 | Modell: crc 1 its  5 merker 1 richtig 1 | Decoder: 21961 Takte (Annahme → letztes Byte)
+  dec_bs Q  Stufe  2 Platz 6 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 1 its 13 merker 1 richtig 1 | Decoder: 21381 Takte (Annahme → letztes Byte)
+  dec_bs Z  Stufe  9 Platz 4 rv 2 neu 0 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 122576 Takte (Annahme → letztes Byte)
+  dec_bs Z  Stufe  9 Platz 4 rv 3 neu 0 sendungen 1 frisch 0 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 149778 Takte (Annahme → letztes Byte)
+  dec_bs W  Stufe  2 Platz 3 rv 2 neu 0 sendungen 2 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 45453 Takte (Annahme → letztes Byte)
+  dec_ue A  Stufe  9 Platz 2 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 65665 Takte (Annahme → letztes Byte)
+  dec_ue B  Stufe  9 Platz 3 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 65665 Takte (Annahme → letztes Byte)
+  dec_ue A  Stufe  9 Platz 2 rv 2 neu 0 sendungen 1 frisch 0 | Modell: crc 1 its  4 merker 1 richtig 1 | Decoder: 38124 Takte (Annahme → letztes Byte)
+  dec_ue B  Stufe  9 Platz 3 rv 2 neu 0 sendungen 1 frisch 0 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 140316 Takte (Annahme → letztes Byte)
+  dec_ue C  Stufe  2 Platz 2 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 0 its 20 merker 0 richtig 0 | Decoder: 31244 Takte (Annahme → letztes Byte)
+  dec_ue B  Stufe  9 Platz 3 rv 3 neu 0 sendungen 2 frisch 0 | Modell: crc 1 its  6 merker 1 richtig 1 | Decoder: 59942 Takte (Annahme → letztes Byte)
+  dec_ue C  Stufe  2 Platz 2 rv 2 neu 0 sendungen 1 frisch 0 | Modell: crc 1 its  7 merker 1 richtig 1 | Decoder: 23615 Takte (Annahme → letztes Byte)
+  dec_ue Q  Stufe  2 Platz 6 rv 0 neu 1 sendungen 0 frisch 1 | Modell: crc 1 its 13 merker 1 richtig 1 | Decoder: 21381 Takte (Annahme → letztes Byte)
+
+Fälle (Reihenfolge im Lauf)
+    0 bl_000                             Art 0 Form 2 Maske 0 ek 734D assoc 1 bc 0
+    1 bl_001                             Art 0 Form 2 Maske 6 ek 699D assoc 1 bc 0
+    2 bl_002                             Art 0 Form 2 Maske 0 ek 0B46 assoc 1 bc 0
+    3 bl_003                             Art 0 Form 2 Maske 3 ek 3DDE assoc 1 bc 0
+    4 bl_004                             Art 0 Form 2 Maske 7 ek AF92 assoc 1 bc 0
+    5 bl_005                             Art 0 Form 2 Maske 6 ek 11EB assoc 1 bc 0
+    6 bl_006                             Art 0 Form 2 Maske 7 ek D4D0 assoc 1 bc 0
+    7 bl_007                             Art 0 Form 2 Maske 2 ek D1B8 assoc 1 bc 0
+    8 bl_008                             Art 0 Form 2 Maske 2 ek 8EA2 assoc 1 bc 0
+    9 bl_009                             Art 0 Form 2 Maske 3 ek 14DD assoc 1 bc 0
+   10 bl_010                             Art 0 Form 2 Maske 5 ek F555 assoc 1 bc 0
+   11 bl_011                             Art 0 Form 3 Maske 5 ek 8A68 assoc 1 bc 0
+   12 bl_012                             Art 0 Form 3 Maske 1 ek 6239 assoc 1 bc 0
+   13 bl_013                             Art 0 Form 3 Maske 1 ek C6C5 assoc 1 bc 0
+   14 bl_014                             Art 0 Form 3 Maske 7 ek C7CF assoc 1 bc 0
+   15 bl_015                             Art 0 Form 3 Maske 0 ek 6C3C assoc 1 bc 0
+   16 bl_016                             Art 0 Form 3 Maske 1 ek 794B assoc 1 bc 0
+   17 bl_017                             Art 0 Form 3 Maske 0 ek E303 assoc 1 bc 0
+   18 bl_018                             Art 0 Form 3 Maske 2 ek D81B assoc 1 bc 0
+   19 bl_019                             Art 0 Form 3 Maske 2 ek 03F5 assoc 1 bc 0
+   20 bl_020                             Art 0 Form 3 Maske 7 ek 6613 assoc 1 bc 0
+   21 bl_021                             Art 0 Form 3 Maske 7 ek 2421 assoc 1 bc 0
+   22 bl_022                             Art 0 Form 3 Maske 0 ek EEC5 assoc 1 bc 0
+   23 bl_023                             Art 0 Form 3 Maske 6 ek 0FC3 assoc 1 bc 0
+   24 bl_024                             Art 0 Form 2 Maske 3 ek B69A assoc 1 bc 0
+   25 bl_025                             Art 0 Form 2 Maske 3 ek 68BD assoc 1 bc 0
+   26 bl_026                             Art 0 Form 3 Maske 2 ek BD62 assoc 1 bc 0
+   27 bl_027                             Art 0 Form 2 Maske 2 ek 8BE1 assoc 1 bc 0
+   28 bl_028                             Art 0 Form 3 Maske 6 ek 29BE assoc 1 bc 0
+   29 bl_029                             Art 0 Form 2 Maske 3 ek 5761 assoc 1 bc 0
+   30 bl_030                             Art 0 Form 2 Maske 2 ek A041 assoc 1 bc 0
+   31 bl_031                             Art 0 Form 3 Maske 7 ek A579 assoc 1 bc 0
+   32 bl_032                             Art 0 Form 3 Maske 1 ek 24FD assoc 1 bc 0
+   33 bl_033                             Art 0 Form 3 Maske 2 ek AD34 assoc 1 bc 0
+   34 sb_000                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   35 sb_001                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   36 sb_002                             Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+   37 sb_003                             Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+   38 sb_004                             Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+   39 sb_005                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   40 sb_006                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   41 sb_007                             Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+   42 sb_008                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   43 sb_009                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   44 sb_010                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   45 sb_011                             Art 0 Form 1 Maske 7 ek 2A5C assoc 0 bc 0
+   46 sb_012                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   47 sb_013                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   48 sb_014                             Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+   49 sb_015                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   50 sb_016                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   51 sb_017                             Art 0 Form 1 Maske 1 ek 2A5C assoc 1 bc 0
+   52 sb_018                             Art 0 Form 1 Maske 2 ek 2A5C assoc 1 bc 0
+   53 sb_019                             Art 0 Form 1 Maske 5 ek 2A5C assoc 1 bc 0
+   54 sb_020                             Art 0 Form 1 Maske 6 ek 2A5C assoc 1 bc 1
+   55 sb_021                             Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+   56 sb_022                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   57 sb_023                             Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 1
+   58 sb_024                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   59 sb_025                             Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   60 sb_026                             Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 1
+   61 swb_000                            Art 0 Form 2 Maske 5 ek FE78 assoc 1 bc 0
+   62 swb_001                            Art 0 Form 2 Maske 3 ek 29F9 assoc 1 bc 0
+   63 swb_002                            Art 0 Form 2 Maske 6 ek 32EF assoc 1 bc 0
+   64 swb_003                            Art 0 Form 2 Maske 7 ek 9119 assoc 1 bc 0
+   65 swb_004                            Art 0 Form 2 Maske 0 ek BB99 assoc 1 bc 0
+   66 swb_005                            Art 0 Form 2 Maske 5 ek E2ED assoc 1 bc 0
+   67 swb_006                            Art 0 Form 2 Maske 2 ek 47CA assoc 1 bc 0
+   68 swb_007                            Art 0 Form 2 Maske 5 ek 2001 assoc 1 bc 0
+   69 swb_008                            Art 0 Form 2 Maske 5 ek 0BEB assoc 1 bc 0
+   70 swb_009                            Art 0 Form 2 Maske 2 ek 3BE2 assoc 1 bc 0
+   71 swb_010                            Art 0 Form 3 Maske 6 ek 5C7A assoc 1 bc 0
+   72 swb_011                            Art 0 Form 3 Maske 4 ek B268 assoc 1 bc 0
+   73 swb_012                            Art 0 Form 3 Maske 0 ek 17F2 assoc 1 bc 0
+   74 swb_013                            Art 0 Form 3 Maske 2 ek 267C assoc 1 bc 0
+   75 swb_014                            Art 0 Form 3 Maske 4 ek 0F70 assoc 1 bc 0
+   76 swb_015                            Art 0 Form 3 Maske 5 ek F0CA assoc 1 bc 0
+   77 swb_016                            Art 0 Form 3 Maske 6 ek DC45 assoc 1 bc 0
+   78 swb_017                            Art 0 Form 3 Maske 1 ek 82D3 assoc 1 bc 0
+   79 swb_018                            Art 0 Form 3 Maske 0 ek 562A assoc 1 bc 0
+   80 swb_019                            Art 0 Form 3 Maske 1 ek DB32 assoc 1 bc 0
+   81 swr_000                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   82 swr_001                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   83 swr_002                            Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+   84 swr_003                            Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+   85 swr_004                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   86 swr_005                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   87 swr_006                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   88 swr_007                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   89 swr_008                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   90 swr_009                            Art 0 Form 1 Maske 7 ek 2A5C assoc 0 bc 0
+   91 swr_010                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+   92 swr_011                            Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   93 swr_012                            Art 0 Form 1 Maske 1 ek 2A5C assoc 1 bc 0
+   94 swr_013                            Art 0 Form 1 Maske 2 ek 2A5C assoc 1 bc 0
+   95 swr_014                            Art 0 Form 1 Maske 5 ek 2A5C assoc 1 bc 0
+   96 swr_015                            Art 0 Form 1 Maske 6 ek 2A5C assoc 1 bc 0
+   97 blfolge_000/s00                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   98 blfolge_000/s01                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+   99 blfolge_000/s02                    Art 0 Form 2 Maske 3 ek 2FA4 assoc 1 bc 0
+  100 blfolge_000/s03                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  101 blfolge_000/s04                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  102 blfolge_000/s05                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  103 blfolge_000/s06                    Art 0 Form 2 Maske 3 ek C526 assoc 1 bc 0
+  104 blfolge_000/s07                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  105 blfolge_000/s08                    Art 0 Form 2 Maske 1 ek DCC2 assoc 1 bc 0
+  106 blfolge_001/s00                    Art 0 Form 2 Maske 4 ek EB6D assoc 1 bc 0
+  107 blfolge_001/s01                    Art 0 Form 2 Maske 3 ek 549C assoc 1 bc 0
+  108 blfolge_001/s02                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  109 blfolge_001/s03                    Art 0 Form 2 Maske 4 ek FB94 assoc 1 bc 0
+  110 blfolge_001/s04                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  111 blfolge_001/s05                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  112 blfolge_001/s06                    Art 0 Form 2 Maske 2 ek 6739 assoc 1 bc 0
+  113 blfolge_002/s00                    Art 0 Form 2 Maske 7 ek FFB7 assoc 1 bc 0
+  114 blfolge_002/s01                    Art 0 Form 2 Maske 2 ek 2F83 assoc 1 bc 0
+  115 blfolge_002/s02                    Art 0 Form 2 Maske 3 ek 298D assoc 1 bc 0
+  116 sbfolge_000/s00                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  117 sbfolge_000/s01                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  118 sbfolge_000/s02                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  119 sbfolge_000/s03                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  120 sbfolge_000/s04                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  121 sbfolge_000/s05                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  122 sbfolge_000/s06                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  123 sbfolge_000/s07                    Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  124 sbfolge_001/s00                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  125 sbfolge_001/s01                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  126 sbfolge_001/s02                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  127 sbfolge_001/s03                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  128 sbfolge_001/s04                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  129 sbfolge_001/s05                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  130 sbfolge_001/s06                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  131 sbfolge_001/s07                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  132 sbfolge_001/s08                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  133 sbfolge_001/s09                    Art 0 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  134 sbfolge_002/s00                    Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+  135 sbfolge_002/s01                    Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+  136 sbfolge_002/s02                    Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+  137 sbfolge_002/s03                    Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+  138 sbfolge_002/s04                    Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+  139 sbfolge_002/s05                    Art 0 Form 1 Maske 4 ek 2A5C assoc 1 bc 0
+  140 verloren 1 (Maske 7)               Art 1 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  141 verloren 2 (Maske 3)               Art 1 Form 1 Maske 3 ek 2A5C assoc 1 bc 0
+  142 verloren 3 (Maske 7)               Art 1 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  143 verloren 5 (KTU, Maske 0)          Art 1 Form 1 Maske 0 ek 2A5C assoc 1 bc 0
+  144 Wachhund (keine Softwerte)         Art 2 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+  145 sw_en = 0 (eigenes AL3-Wort): still Art 3 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  146 Maske 0 (kein SE gehört)           Art 0 Form 1 Maske 0 ek 2A5C assoc 1 bc 0
+  147 sr_form = 0 gilt wie 1 (eigenes AL3-Wort) Art 0 Form 0 Maske 7 ek 2A5C assoc 1 bc 0
+  148 Sätze: UL-Maske, Stufe 15 teilt nicht zu und sperrt nicht, R Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 1
+  149 Systemblock Naht §15 Nr. 2 rauschfrei (block 0x5A0129642000D Art 0 Form 2 Maske 5 ek 2A5C assoc 1 bc 0
+  150 Sätze: erstes Wort gilt, Prozesse 6, –, 7, 0; fremde Kennung Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  151 Anfrage Naht §15 Nr. 3 schwach (q = ±2, block 0x2AF37BCCD),  Art 0 Form 3 Maske 7 ek 2A5C assoc 1 bc 0
+  152 Anmeldeantwort 0xFFFE AL2, KU, associated 0 Art 0 Form 1 Maske 3 ek 2A5C assoc 0 bc 0
+  153 5 Treffer (2 Doppeltreffer), AL1 schwach in SE1/SE2 Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  154 5 angenommene Treffer (len 40), Rundsendung + ek Art 0 Form 1 Maske 7 ek 286A assoc 1 bc 1
+  155 Form 2 verloren 1 (leeres Paket Typ 11) Art 1 Form 2 Maske 7 ek 2A5C assoc 1 bc 0
+  156 Form 2 verloren 2 (leeres Paket Typ 11) Art 1 Form 2 Maske 7 ek 2A5C assoc 1 bc 0
+  157 Form 2 verloren 3 (leeres Paket Typ 11) Art 1 Form 2 Maske 7 ek 2A5C assoc 1 bc 0
+  158 Form 2 verloren 5 (leeres Paket Typ 11) Art 1 Form 2 Maske 7 ek 2A5C assoc 1 bc 0
+  159 Form 3 verloren 1 (leeres Paket Typ 12) Art 1 Form 3 Maske 7 ek 2A5C assoc 1 bc 0
+  160 Form 3 verloren 2 (leeres Paket Typ 12) Art 1 Form 3 Maske 7 ek 2A5C assoc 1 bc 0
+  161 Form 3 verloren 3 (leeres Paket Typ 12) Art 1 Form 3 Maske 7 ek 2A5C assoc 1 bc 0
+  162 Form 2 Wachhund (keine Softwerte)  Art 2 Form 2 Maske 0 ek 2A5C assoc 1 bc 0
+  163 Form 3 Wachhund (keine Softwerte)  Art 2 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  164 sw_en = 0, Form 3 (Anfrage Naht): still Art 3 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  165 Systemblock Stille (alle Softwerte 0): Nullblock, Prüfsumme  Art 0 Form 2 Maske 0 ek 2A5C assoc 1 bc 0
+  166 Anfrage Stille (alle Softwerte 0): Nullblock, crc_ok 0, rach Art 0 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  167 Systemblock zweiter Vektor der Naht (block 0xFFA5FC0FC000B79 Art 0 Form 2 Maske 0 ek FFFF assoc 0 bc 0
+  168 Anfrage zweiter Vektor der Naht (block 0x00000055A), rach_ti Art 0 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  169 Systemblock mit falscher Prüfsumme (ein Nutzbit gekippt): cr Art 0 Form 2 Maske 0 ek 2A5C assoc 1 bc 0
+  170 Anfrage mit falscher Prüfsumme (ein Nutzbit gekippt): crc_ok Art 0 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  171 Systemblock Rauschen               Art 0 Form 2 Maske 0 ek 2A5C assoc 1 bc 0
+  172 Anfrage Rauschen                   Art 0 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  173 C4 Gruppe 3 gilt: Wort G in SE0 trifft (Art 3), EK-Wort SE1  Art 0 Form 1 Maske 7 ek 1234 assoc 1 bc 0
+  174 C4 Gruppe 3, g_gilt 0: Wort G trifft nicht Art 0 Form 1 Maske 7 ek 1234 assoc 1 bc 0
+  175 C4 Gruppe 4 gilt: Wort G 0xFFF3 trifft nicht Art 0 Form 1 Maske 7 ek 1234 assoc 1 bc 0
+  176 C4 Gruppe 3 gilt, associated 0: Wort G trifft nicht Art 0 Form 1 Maske 7 ek 1234 assoc 0 bc 0
+  177 C4 Gruppe 13 (Wort 0xFFFD als AL3, Naht §12 Nr. 1) Art 0 Form 1 Maske 7 ek 1234 assoc 1 bc 1
+  178 C4 Gruppe 0, Wort ohne Befehl 0x42108 als AL1 in SE2 (KT-fre Art 0 Form 1 Maske 4 ek 1234 assoc 1 bc 0
+  179 C4 Gruppe 14 gilt (ungültig): Anmeldeantwort 0xFFFE bei asso Art 0 Form 1 Maske 7 ek 1234 assoc 1 bc 0
+  180 C4 Gruppe 3 gilt: dasselbe Wort G in SE0 und SE1 (Doppeltref Art 0 Form 1 Maske 3 ek 1234 assoc 1 bc 0
+  181 C4 Steuerbereich mit Sätzen vor den Paketen Typ 9 Art 0 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  182 C4 Typ 9 Nutzer 5 gültig (W5 0x0005_0000), sr_form 1 daneben Art 1 Form 1 Maske 7 ek 2A5C assoc 1 bc 0
+  183 C4 Typ 9 Nutzer 5 Fenster verloren (W5 0x0005_0010) Art 1 Form 0 Maske 0 ek 2A5C assoc 1 bc 0
+  184 C4 Typ 9 Nutzer 63 Auftrag verfallen, sr_form 2 daneben Art 1 Form 2 Maske 0 ek 2A5C assoc 1 bc 0
+  185 C4 Typ 9 Nutzer 0 gültig, sr_form 3 und rach_timing daneben Art 1 Form 3 Maske 0 ek 2A5C assoc 1 bc 0
+  186 C4 Typ 9 bei sw_en = 0: still      Art 3 Form 1 Maske 0 ek 2A5C assoc 1 bc 0
+
+Zeiten (Takte bei 100 MHz)
+  Lauf real (Tor offen, Softwerte ohne Lücke):
+    K0       sw_ende → sw_fertig  7456 …  7471 Takte, erster Softwert → sw_fertig höchstens  7711 (54 Fälle)
+    KT       sw_ende → sw_fertig  1460 …  1461 Takte, erster Softwert → sw_fertig höchstens  1701 (11 Fälle)
+    KU       sw_ende → sw_fertig  4418 …  4419 Takte, erster Softwert → sw_fertig höchstens  4659 (18 Fälle)
+    Maske 0  sw_ende → sw_fertig     7 …     7 Takte, erster Softwert → sw_fertig höchstens   247 (1 Fälle)
+    Maske 1  sw_ende → sw_fertig  1461 …  1461 Takte, erster Softwert → sw_fertig höchstens  1701 (2 Fälle)
+    Maske 2  sw_ende → sw_fertig  1461 …  1461 Takte, erster Softwert → sw_fertig höchstens  1701 (2 Fälle)
+    Maske 5  sw_ende → sw_fertig  2914 …  2916 Takte, erster Softwert → sw_fertig höchstens  3156 (2 Fälle)
+    Maske 6  sw_ende → sw_fertig  2914 …  2916 Takte, erster Softwert → sw_fertig höchstens  3156 (2 Fälle)
+    je Kandidat: sw_ende → Auftrag an ng_tbv, erster Kandidat (Wahl, Summen, Nachlauf)                  114 …   116 Takte (91)
+    je Kandidat: tv_out_last → nächster Auftrag (CRC 20, Vergleich, Ablage, Wahl, Summen, Nachlauf)     137 …   273 Takte (256)
+    je Kandidat: tv_job_valid → Annahme (Tor des Prüfstands)                                              0 …     0 Takte (347)
+    je Kandidat: Annahme → tv_out_last (K = 36)                                                        1317 …  1317 Takte (347)
+    je Kandidat: letztes tv_out_last → sw_fertig (CRC, Vergleich, Ablage)                                25 …    30 Takte (91)
+    Dekoder ng_tbv K = 36: Annahme → tv_out_last 1317 … 1317 Takte (347 Aufträge), Zeitvorgabe 1400, gezählt 1317
+    Dekoder ng_tbv K = 64: Annahme → tv_out_last 2283 … 2283 Takte (41 Aufträge), Zeitvorgabe 2408, gezählt 2283
+    Dekoder ng_tbv K = 34: Annahme → tv_out_last 1248 … 1248 Takte (33 Aufträge), Zeitvorgabe 1328, gezählt 1248
+    Systemblock: sw_ende → k_req höchstens 3060 Takte (gezählt 3061), sw_ende → letztes Paketwort höchstens 3118 (41 Fälle)
+    Anfrage: sw_ende → k_req höchstens 1603 Takte (gezählt 1604), sw_ende → letztes Paketwort höchstens 1655 (33 Fälle)
+  Lauf stoer (Rückstau am Auftrag 0 … 255 Takte, RXQ zufällig, Softwerte mit Lücken; nur gemessen):
+    K0       sw_ende → sw_fertig  7835 …  8436 Takte, erster Softwert → sw_fertig höchstens  8773 (54 Fälle)
+    KT       sw_ende → sw_fertig  1472 …  1699 Takte, erster Softwert → sw_fertig höchstens  2037 (11 Fälle)
+    KU       sw_ende → sw_fertig  4678 …  5069 Takte, erster Softwert → sw_fertig höchstens  5406 (18 Fälle)
+    Maske 0  sw_ende → sw_fertig     7 …     7 Takte, erster Softwert → sw_fertig höchstens   346 (1 Fälle)
+    Maske 1  sw_ende → sw_fertig  1579 …  1606 Takte, erster Softwert → sw_fertig höchstens  1942 (2 Fälle)
+    Maske 2  sw_ende → sw_fertig  1550 …  1645 Takte, erster Softwert → sw_fertig höchstens  1984 (2 Fälle)
+    Maske 5  sw_ende → sw_fertig  3089 …  3163 Takte, erster Softwert → sw_fertig höchstens  3502 (2 Fälle)
+    Maske 6  sw_ende → sw_fertig  3070 …  3101 Takte, erster Softwert → sw_fertig höchstens  3436 (2 Fälle)
+    je Kandidat: sw_ende → Auftrag an ng_tbv, erster Kandidat (Wahl, Summen, Nachlauf)                  114 …   116 Takte (91)
+    je Kandidat: tv_out_last → nächster Auftrag (CRC 20, Vergleich, Ablage, Wahl, Summen, Nachlauf)     137 …   273 Takte (256)
+    je Kandidat: tv_job_valid → Annahme (Tor des Prüfstands)                                              1 …   256 Takte (347)
+    je Kandidat: Annahme → tv_out_last (K = 36)                                                        1317 …  1317 Takte (347)
+    je Kandidat: letztes tv_out_last → sw_fertig (CRC, Vergleich, Ablage)                                25 …    30 Takte (91)
+    Dekoder ng_tbv K = 36: Annahme → tv_out_last 1317 … 1317 Takte (347 Aufträge), Zeitvorgabe 1400, gezählt 1317
+    Dekoder ng_tbv K = 64: Annahme → tv_out_last 2283 … 2283 Takte (41 Aufträge), Zeitvorgabe 2408, gezählt 2283
+    Dekoder ng_tbv K = 34: Annahme → tv_out_last 1248 … 1248 Takte (33 Aufträge), Zeitvorgabe 1328, gezählt 1248
+    Systemblock: sw_ende → k_req höchstens 3316 Takte (gezählt 3061), sw_ende → letztes Paketwort höchstens 3371 (41 Fälle)
+    Anfrage: sw_ende → k_req höchstens 1847 Takte (gezählt 1604), sw_ende → letztes Paketwort höchstens 1900 (33 Fälle)
+
+Zeiten Teil ctl
+  UE: sw_fertig → Auftrag D0 an ng_rx_slot 2 Takte (D0 hielt in J_ENT)
+
+Zeiten Teil ctl3 (Formen 2/3)
+  ue_sb Systemblock: sr_mess → letztes Wort des Pakets Typ 11 4456 … 4459 Takte (3 Pakete; darin 620 Takte bis zum ersten Softwert und 720 Softwerte)
+  bs_ra Anfrage: sr_mess → letztes Wort des Pakets Typ 12 2324 … 2326 Takte (3 Pakete; darin 350 Takte bis zum ersten Softwert und 320 Softwerte)
+  ue_sb_390 Systemblock: sr_mess → letztes Wort des Pakets Typ 11 4456 … 4459 Takte (3 Pakete; darin 620 Takte bis zum ersten Softwert und 720 Softwerte)
+  bs_ra_390 Anfrage: sr_mess → letztes Wort des Pakets Typ 12 2324 … 2326 Takte (3 Pakete; darin 350 Takte bis zum ersten Softwert und 320 Softwerte)
+
+Zeiten Teil ctl4 (C4: Sondierung, Klasse KS)
+  bs_sond: sr_mess (nref) → letztes Wort des Pakets Typ 9 15 … 39 Takte (4 Pakete)
+  bs_sond_390: sr_mess (nref) → letztes Wort des Pakets Typ 9 15 … 39 Takte (4 Pakete)
+
+Noch nicht gelaufene Teile: mutanten1 (K7), mutanten2 (K7)
+
+NG_TB_RESULT sw_rx PASS checks=335 failed=0

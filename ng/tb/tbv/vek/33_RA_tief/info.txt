@@ -1,0 +1,16 @@
+name = RA_tief
+art = RA
+fall = RA
+K = 34
+L = 102
+E = 320
+T = 136
+t0 = 51
+ek = None
+gesendet = 16269148182
+best = 52
+pm_best = 142
+block = 16269148182
+pruef = 1
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

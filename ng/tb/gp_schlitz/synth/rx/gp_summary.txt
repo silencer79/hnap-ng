@@ -1,0 +1,40 @@
+Latches: 0
+Blockspeicher: 8
+  RAM u_eq/zbuf_reg RAMB36E1 DOA_REG 0 DOB_REG 1
+  RAM u_fft/mem_reg RAMB36E1 DOA_REG 0 DOB_REG 0
+  RAM u_ld/u_nco/rom_c_r_reg RAMB18E1 DOA_REG 0 DOB_REG 0
+  RAM u_rb/mem_reg RAMB18E1 DOA_REG 0 DOB_REG 0
+  RAM u_sb/mem_reg_0 RAMB36E1 DOA_REG 0 DOB_REG 1
+  RAM u_sb/mem_reg_1 RAMB36E1 DOA_REG 0 DOB_REG 1
+  RAM u_sb/mem_reg_2 RAMB36E1 DOA_REG 0 DOB_REG 1
+  RAM u_wien/v_q1_reg RAMB36E1 DOA_REG 1 DOB_REG 0
+LUT-RAM-Zellen: 208
+DSP: 17
+  DSP u_cor/acc_r_reg A 0 B 0 M 0 P 1 USE_MULT MULTIPLY
+  DSP u_dm/pg_reg A 2 B 2 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_dm/pq_reg A 1 B 2 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_dm/pt1_reg A 2 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_dm/pt2_reg A 2 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_dm/px_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_dm/py_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_eq/p0_reg A 1 B 2 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_eq/p1_reg A 1 B 2 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_fft/m1_reg A 0 B 2 M 0 P 1 USE_MULT MULTIPLY
+  DSP u_fft/psum A 0 B 2 M 1 P 0 USE_MULT MULTIPLY
+  DSP u_ld/pe_r_reg A 0 B 0 M 0 P 1 USE_MULT MULTIPLY
+  DSP u_ld/u_nco/acc_r_reg A 0 B 0 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_ref/p0_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_ref/p1_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_wien/p0_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+  DSP u_wien/p1_reg A 1 B 1 M 1 P 1 USE_MULT MULTIPLY
+FF ohne Reset-/Setzeingang (FDRE mit R = GND) je Instanz der obersten Ebene:
+  u_cor: 236 FF, davon ohne Rücksetzeingang 94
+  u_div: 111 FF, davon ohne Rücksetzeingang 60
+  u_dm: 515 FF, davon ohne Rücksetzeingang 360
+  u_eq: 2234 FF, davon ohne Rücksetzeingang 1802
+  u_fft: 288 FF, davon ohne Rücksetzeingang 260
+  u_ld: 510 FF, davon ohne Rücksetzeingang 2
+  u_rb: 32 FF, davon ohne Rücksetzeingang 0
+  u_ref: 2082 FF, davon ohne Rücksetzeingang 1909
+  u_sb: 73 FF, davon ohne Rücksetzeingang 24
+  u_wien: 330 FF, davon ohne Rücksetzeingang 284

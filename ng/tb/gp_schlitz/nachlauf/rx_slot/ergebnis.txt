@@ -1,0 +1,411 @@
+ng/tb/rx_slot – Prüfstand ng_rx_slot (ganzer Empfänger des HNAP-NG-Datenschlitzes, Abtaststrom → Softwerte)
+Stand 2026-11-27 09:42; Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/rx_slot all
+Sollwerte: ng/sim/schlitz_fest.py (Satz FEST), Standardsatz über ng/sim/schlitz_vektoren.py; Bestand aus fpga/rtl unverändert (hnap_rx_ringbuf, hnap_rx_load, hnap_nco, hnap_fft64, hnap_cordic, hnap_divu).
+T0 = Takt, in dem das Fenster des Referenzsymbols vollständig im Ringpuffer steht (smp_stb des Werts n0 + 65); TS = dasselbe für ein Datensymbol (n0 + 68·s + 65), TS13 für das letzte.
+
+Prüfpunkte
+  K1   lint ng_rx_slot mit allen Teilmodulen, BEOB = 1 (verilator -Wall)        OK    rc=0, Meldungen=0 Zeilen
+  K1   lint BEOB = 0: keine Meldung aus ng_rx_slot.v                            OK    0 Zeilen aus ng_rx_slot.v; 17 Warnungen der Teilmodule (unbenutzte Beobachtungsregister)
+  K2   schlitz_rom.py --pruefe (Tafeln = Modell)                                OK    rc=0
+  K2   ROM-Dateien vorhanden                                                    OK    11 Dateien
+  K2   Rückstaugrenze STAU liegt unter der Reserve des Ringpuffers              OK    STAU = 128 Abtastwerte, Reserve 192 (fpga/docs/ARCHITEKTUR.md:674-675)
+  K2   CORDIC-/Teiler-Kennungen 3 (ng_ref_est) und 4 (ng_eq) wie ng/fpga/einbau_plan.md §1.4 OK    
+  K3   Standardsatz (Startwert 1) = ergebnis/schlitz_fest_vektoren.log          OK    50 Zeilen (45 Empfängerfälle, 5 Folgen), 3.3 s
+  K3   Modell aus Strom, Kontext und Schaltern = Vektordateien je Schlitz (30 verglichen, 4 Eingang) OK    83 Schlitze; Abweichungen: keine
+  K3   Folgen: Kontext ein = Kontext aus des Vorgängers (außer der Verstellung) OK    33 Übergänge, 1 verstellt (folge_004/s04, +3765 Hz)
+  K3   Zusatzfälle: Eckwert Hg = +2^17 und Grobaufsicht „verloren“ kommen vor   OK    6 Fälle, Hg = +2^17 an 1 Stellen, verloren 1
+  K3   Schlitze im kleinsten Abstand (952 Abtastwerte, unmittelbar aufeinander) OK    12 Schlitze in 3 Strömen: nachbar/kette Stufen 14,0,10,5,13,14; nachbar/phase Stufen 12,14,8; nachbar/einzeln Stufen 10,2,14
+  K3   Fehlerfälle (Rückstau, verspäteter Auftrag)                              OK    8 Schlitze, davon 2 mit erwartetem Fehler
+  K3   Reset mitten im Schlitz, Auftrag mit Stufe 15                            OK    4 Aufträge: Schlitz, Schlitz mit Reset beim Abtastwert n0 + 476, Stufe 15, Schlitz
+  K4   Verilator-Bau tb_rx_slot                                                 OK    rc=0, 6 s
+  K5   Lauf haupt_128: Summenzeile PASS                                         OK    11 s, 101 Schlitze, 100892 Abtastwerte, cps 128, 1703315 Werte verglichen, 0 Fehler, 12872076 Takte
+  K5   haupt_128: Rohfenster am Ladeausgang (Ringpuffer → Lader, gemischt mit ktx_dtheta) OK    12928 Prüfungen, 0 Fehler
+  K5   haupt_128: FFT-Ausgang aller 14 Symbole (gemischt mit dem Frequenzwort des Schlitzes) OK    96960 Prüfungen, 0 Fehler
+  K5   haupt_128: Lader: res_ok, Blockexponent e_s je Fenster, kein FFT-Überlauf OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_ref_est: Y0 je Träger                                      OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_ref_est: Hg (s19)                                          OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_ref_est: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    2727 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_ref_est: Frequenzwort dtheta                               OK    101 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_ref_est: Ausgänge bei hg_valid (wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref) OK    909 Prüfungen, 0 Fehler
+  K5   haupt_128: Kontext aus hg' (Schreibport und Kontextspeicher danach)      OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_128: Kontext aus n', dtheta', e', nn', cf'                         OK    606 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_wiener: Hg', H', H, gk/gs, nh/SZ                           OK    31512 Prüfungen, 0 Fehler
+  K5   haupt_128: Messwerte je Schlitz (tau8, dtheta, a, PG, PU, PH, nn, Mantissen, wahl, sh, verloren, e_ref, Kennung) OK    1515 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: Y je Datensymbol und Träger                            OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: z aller 44 Träger                                      OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: Zellpuffer                                             OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: Pilotsummen zp_m (s19)                                 OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: θ_m                                                    OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: Rest, φ, c, zr, u, p_u, d, γ, Γ je Symbol              OK    10504 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2121 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_eq: Steigung a (a_valid) und done (s_m, SHL, Stufe, Kennung) OK    404 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_demap_ml: gedrehte Zellen x, y                             OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_demap_ml: G                                                OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_128: ng_demap_ml: harter Index je Bit                              OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_128: Schreibstrom des Demappers {Pufferadresse, q}                 OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_128: Leseseite des Softwertpuffers: q je sb_idx (Reihenfolge des Decoders) OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_128: Ablauf: Ereigniszahlen je Schlitz, Latenz 3, Stufe/Kennung, Fehlermerker, fremde Ströme, Wachhund OK    497872 Prüfungen, 0 Fehler
+  K5   haupt_128: Kontext aus dem Prüfling (geschlossene Schleife)              OK    39 von 39 Folgeschlitzen
+  K5   Lauf haupt_390: Summenzeile PASS                                         OK    33 s, 101 Schlitze, 100892 Abtastwerte, cps 390/391, 1703315 Werte verglichen, 0 Fehler, 39248338 Takte
+  K5   haupt_390: Rohfenster am Ladeausgang (Ringpuffer → Lader, gemischt mit ktx_dtheta) OK    12928 Prüfungen, 0 Fehler
+  K5   haupt_390: FFT-Ausgang aller 14 Symbole (gemischt mit dem Frequenzwort des Schlitzes) OK    96960 Prüfungen, 0 Fehler
+  K5   haupt_390: Lader: res_ok, Blockexponent e_s je Fenster, kein FFT-Überlauf OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_ref_est: Y0 je Träger                                      OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_ref_est: Hg (s19)                                          OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_ref_est: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    2727 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_ref_est: Frequenzwort dtheta                               OK    101 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_ref_est: Ausgänge bei hg_valid (wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref) OK    909 Prüfungen, 0 Fehler
+  K5   haupt_390: Kontext aus hg' (Schreibport und Kontextspeicher danach)      OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_390: Kontext aus n', dtheta', e', nn', cf'                         OK    606 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_wiener: Hg', H', H, gk/gs, nh/SZ                           OK    31512 Prüfungen, 0 Fehler
+  K5   haupt_390: Messwerte je Schlitz (tau8, dtheta, a, PG, PU, PH, nn, Mantissen, wahl, sh, verloren, e_ref, Kennung) OK    1515 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: Y je Datensymbol und Träger                            OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: z aller 44 Träger                                      OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: Zellpuffer                                             OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: Pilotsummen zp_m (s19)                                 OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: θ_m                                                    OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: Rest, φ, c, zr, u, p_u, d, γ, Γ je Symbol              OK    10504 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2121 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_eq: Steigung a (a_valid) und done (s_m, SHL, Stufe, Kennung) OK    404 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_demap_ml: gedrehte Zellen x, y                             OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_demap_ml: G                                                OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_390: ng_demap_ml: harter Index je Bit                              OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_390: Schreibstrom des Demappers {Pufferadresse, q}                 OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_390: Leseseite des Softwertpuffers: q je sb_idx (Reihenfolge des Decoders) OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_390: Ablauf: Ereigniszahlen je Schlitz, Latenz 3, Stufe/Kennung, Fehlermerker, fremde Ströme, Wachhund OK    497872 Prüfungen, 0 Fehler
+  K5   haupt_390: Kontext aus dem Prüfling (geschlossene Schleife)              OK    39 von 39 Folgeschlitzen
+  K5   Lauf haupt_128_stoer: Summenzeile PASS                                   OK    12 s, 101 Schlitze, 100892 Abtastwerte, cps 128, Störung, 2054097 Werte verglichen, 0 Fehler, 12872601 Takte
+  K5   haupt_128_stoer: Rohfenster am Ladeausgang (Ringpuffer → Lader, gemischt mit ktx_dtheta) OK    12928 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: FFT-Ausgang aller 14 Symbole (gemischt mit dem Frequenzwort des Schlitzes) OK    96960 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Lader: res_ok, Blockexponent e_s je Fenster, kein FFT-Überlauf OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_ref_est: Y0 je Träger                                OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_ref_est: Hg (s19)                                    OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_ref_est: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    2727 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_ref_est: Frequenzwort dtheta                         OK    101 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_ref_est: Ausgänge bei hg_valid (wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref) OK    909 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Kontext aus hg' (Schreibport und Kontextspeicher danach) OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Kontext aus n', dtheta', e', nn', cf'                   OK    606 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_wiener: Hg', H', H, gk/gs, nh/SZ                     OK    31512 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Messwerte je Schlitz (tau8, dtheta, a, PG, PU, PH, nn, Mantissen, wahl, sh, verloren, e_ref, Kennung) OK    1515 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: Y je Datensymbol und Träger                      OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: z aller 44 Träger                                OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: Zellpuffer                                       OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: Pilotsummen zp_m (s19)                           OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: θ_m                                              OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: Rest, φ, c, zr, u, p_u, d, γ, Γ je Symbol        OK    10504 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2121 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_eq: Steigung a (a_valid) und done (s_m, SHL, Stufe, Kennung) OK    404 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_demap_ml: gedrehte Zellen x, y                       OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_demap_ml: G                                          OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: ng_demap_ml: harter Index je Bit                        OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Schreibstrom des Demappers {Pufferadresse, q}           OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Leseseite des Softwertpuffers: q je sb_idx (Reihenfolge des Decoders) OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Ablauf: Ereigniszahlen je Schlitz, Latenz 3, Stufe/Kennung, Fehlermerker, fremde Ströme, Wachhund OK    848654 Prüfungen, 0 Fehler
+  K5   haupt_128_stoer: Kontext aus dem Prüfling (geschlossene Schleife)        OK    39 von 39 Folgeschlitzen
+  K5   haupt_128_stoer: fremde Auftraggeber wirksam (CORDIC, Teiler, Lader mit und ohne FFT) OK    CORDIC 182698, Teiler 168085, Lader 3028 (davon 1577 mit FFT, 22-mal stand zugleich ein eigener Ladeauftrag an); 64048 Takte Warten der eigenen CORDIC-Aufträge
+  K5   Lauf haupt_390_stoer: Summenzeile PASS                                   OK    34 s, 101 Schlitze, 100892 Abtastwerte, cps 390/391, Störung, 2774667 Werte verglichen, 0 Fehler, 39248756 Takte
+  K5   haupt_390_stoer: Rohfenster am Ladeausgang (Ringpuffer → Lader, gemischt mit ktx_dtheta) OK    12928 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: FFT-Ausgang aller 14 Symbole (gemischt mit dem Frequenzwort des Schlitzes) OK    96960 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Lader: res_ok, Blockexponent e_s je Fenster, kein FFT-Überlauf OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_ref_est: Y0 je Träger                                OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_ref_est: Hg (s19)                                    OK    4444 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_ref_est: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    2727 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_ref_est: Frequenzwort dtheta                         OK    101 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_ref_est: Ausgänge bei hg_valid (wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref) OK    909 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Kontext aus hg' (Schreibport und Kontextspeicher danach) OK    8888 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Kontext aus n', dtheta', e', nn', cf'                   OK    606 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_wiener: Hg', H', H, gk/gs, nh/SZ                     OK    31512 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Messwerte je Schlitz (tau8, dtheta, a, PG, PU, PH, nn, Mantissen, wahl, sh, verloren, e_ref, Kennung) OK    1515 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: Y je Datensymbol und Träger                      OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: z aller 44 Träger                                OK    57772 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: Zellpuffer                                       OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: Pilotsummen zp_m (s19)                           OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: θ_m                                              OK    1313 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: Rest, φ, c, zr, u, p_u, d, γ, Γ je Symbol        OK    10504 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    2121 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_eq: Steigung a (a_valid) und done (s_m, SHL, Stufe, Kennung) OK    404 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_demap_ml: gedrehte Zellen x, y                       OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_demap_ml: G                                          OK    52520 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: ng_demap_ml: harter Index je Bit                        OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Schreibstrom des Demappers {Pufferadresse, q}           OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Leseseite des Softwertpuffers: q je sb_idx (Reihenfolge des Decoders) OK    247520 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Ablauf: Ereigniszahlen je Schlitz, Latenz 3, Stufe/Kennung, Fehlermerker, fremde Ströme, Wachhund OK    1569224 Prüfungen, 0 Fehler
+  K5   haupt_390_stoer: Kontext aus dem Prüfling (geschlossene Schleife)        OK    39 von 39 Folgeschlitzen
+  K5   haupt_390_stoer: fremde Auftraggeber wirksam (CORDIC, Teiler, Lader mit und ohne FFT) OK    CORDIC 558844, Teiler 512509, Lader 9455 (davon 4658 mit FFT, 28-mal stand zugleich ein eigener Ladeauftrag an); 65998 Takte Warten der eigenen CORDIC-Aufträge
+  K5   Lauf fehler_128: Summenzeile PASS                                        OK    1 s, 8 Schlitze, 8712 Abtastwerte, cps 128, 135711 Werte verglichen, 0 Fehler, 1068876 Takte
+  K5   fehler_128: Rohfenster am Ladeausgang (Ringpuffer → Lader, gemischt mit ktx_dtheta) OK    896 Prüfungen, 0 Fehler
+  K5   fehler_128: FFT-Ausgang aller 14 Symbole (gemischt mit dem Frequenzwort des Schlitzes) OK    5888 Prüfungen, 0 Fehler
+  K5   fehler_128: Lader: res_ok, Blockexponent e_s je Fenster, kein FFT-Überlauf OK    298 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_ref_est: Y0 je Träger                                     OK    616 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_ref_est: Hg (s19)                                         OK    308 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_ref_est: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    189 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_ref_est: Frequenzwort dtheta                              OK    7 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_ref_est: Ausgänge bei hg_valid (wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref) OK    63 Prüfungen, 0 Fehler
+  K5   fehler_128: Kontext aus hg' (Schreibport und Kontextspeicher danach)     OK    616 Prüfungen, 0 Fehler
+  K5   fehler_128: Kontext aus n', dtheta', e', nn', cf'                        OK    40 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_wiener: Hg', H', H, gk/gs, nh/SZ                          OK    2184 Prüfungen, 0 Fehler
+  K5   fehler_128: Messwerte je Schlitz (tau8, dtheta, a, PG, PU, PH, nn, Mantissen, wahl, sh, verloren, e_ref, Kennung) OK    105 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: Y je Datensymbol und Träger                           OK    3432 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: z aller 44 Träger                                     OK    3432 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: Zellpuffer                                            OK    3120 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: Pilotsummen zp_m (s19)                                OK    78 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: θ_m                                                   OK    78 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: Rest, φ, c, zr, u, p_u, d, γ, Γ je Symbol             OK    624 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    126 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_eq: Steigung a (a_valid) und done (s_m, SHL, Stufe, Kennung) OK    25 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_demap_ml: gedrehte Zellen x, y                            OK    3120 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_demap_ml: G                                               OK    3120 Prüfungen, 0 Fehler
+  K5   fehler_128: ng_demap_ml: harter Index je Bit                             OK    20800 Prüfungen, 0 Fehler
+  K5   fehler_128: Schreibstrom des Demappers {Pufferadresse, q}                OK    20800 Prüfungen, 0 Fehler
+  K5   fehler_128: Leseseite des Softwertpuffers: q je sb_idx (Reihenfolge des Decoders) OK    20800 Prüfungen, 0 Fehler
+  K5   fehler_128: Ablauf: Ereigniszahlen je Schlitz, Latenz 3, Stufe/Kennung, Fehlermerker, fremde Ströme, Wachhund OK    44924 Prüfungen, 0 Fehler
+  K5   fehler_128: Fehlerfälle: mess_fehl, Kontext zurückgesetzt, keine Softwerte OK    22 Prüfungen, 0 Fehler
+  K5   fehler_128: Kontext aus dem Prüfling (geschlossene Schleife)             OK    5 von 5 Folgeschlitzen
+  K5   fehler_128: Rückstau am Softwertpuffer wirksam, erwartete Fehler eingetreten OK    Demapper wartete in 1 Schlitzen auf eine Bank; 2 Schlitze mit erwartetem Fehler
+  K5   Lauf reset_128: Summenzeile PASS                                         OK    0 s, 4 Schlitze, 3336 Abtastwerte, cps 128, 42209 Werte verglichen, 0 Fehler, 384908 Takte
+  K5   reset_128: Rohfenster am Ladeausgang (Ringpuffer → Lader, gemischt mit ktx_dtheta) OK    384 Prüfungen, 0 Fehler
+  K5   reset_128: FFT-Ausgang aller 14 Symbole (gemischt mit dem Frequenzwort des Schlitzes) OK    2368 Prüfungen, 0 Fehler
+  K5   reset_128: Lader: res_ok, Blockexponent e_s je Fenster, kein FFT-Überlauf OK    108 Prüfungen, 0 Fehler
+  K5   reset_128: ng_ref_est: Y0 je Träger                                      OK    264 Prüfungen, 0 Fehler
+  K5   reset_128: ng_ref_est: Hg (s19)                                          OK    132 Prüfungen, 0 Fehler
+  K5   reset_128: ng_ref_est: Zwischenwerte c, cm, p_c, cf', p_g, PG/PU, ct, p_t, p_d, dr, nn, PH, mh/mn, vn, wahl OK    81 Prüfungen, 0 Fehler
+  K5   reset_128: ng_ref_est: Frequenzwort dtheta                               OK    3 Prüfungen, 0 Fehler
+  K5   reset_128: ng_ref_est: Ausgänge bei hg_valid (wahl, tau8, PG, PU, PH, nn, sh, verloren, e_ref) OK    27 Prüfungen, 0 Fehler
+  K5   reset_128: Kontext aus hg' (Schreibport und Kontextspeicher danach)      OK    220 Prüfungen, 0 Fehler
+  K5   reset_128: Kontext aus n', dtheta', e', nn', cf'                         OK    12 Prüfungen, 0 Fehler
+  K5   reset_128: ng_wiener: Hg', H', H, gk/gs, nh/SZ                           OK    936 Prüfungen, 0 Fehler
+  K5   reset_128: Messwerte je Schlitz (tau8, dtheta, a, PG, PU, PH, nn, Mantissen, wahl, sh, verloren, e_ref, Kennung) OK    30 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: Y je Datensymbol und Träger                            OK    1364 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: z aller 44 Träger                                      OK    1364 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: Zellpuffer                                             OK    1240 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: Pilotsummen zp_m (s19)                                 OK    31 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: θ_m                                                    OK    31 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: Rest, φ, c, zr, u, p_u, d, γ, Γ je Symbol              OK    208 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: Einzelwerte mu, s_m, SHL, a0, b0, Δa, Δb, a, b, PD, nd, R13, R182, S0, S1, g0, g1 OK    42 Prüfungen, 0 Fehler
+  K5   reset_128: ng_eq: Steigung a (a_valid) und done (s_m, SHL, Stufe, Kennung) OK    8 Prüfungen, 0 Fehler
+  K5   reset_128: ng_demap_ml: gedrehte Zellen x, y                             OK    1040 Prüfungen, 0 Fehler
+  K5   reset_128: ng_demap_ml: G                                                OK    1040 Prüfungen, 0 Fehler
+  K5   reset_128: ng_demap_ml: harter Index je Bit                              OK    6240 Prüfungen, 0 Fehler
+  K5   reset_128: Schreibstrom des Demappers {Pufferadresse, q}                 OK    6240 Prüfungen, 0 Fehler
+  K5   reset_128: Leseseite des Softwertpuffers: q je sb_idx (Reihenfolge des Decoders) OK    6240 Prüfungen, 0 Fehler
+  K5   reset_128: Ablauf: Ereigniszahlen je Schlitz, Latenz 3, Stufe/Kennung, Fehlermerker, fremde Ströme, Wachhund OK    12549 Prüfungen, 0 Fehler
+  K5   reset_128: Fehlerfälle: mess_fehl, Kontext zurückgesetzt, keine Softwerte OK    7 Prüfungen, 0 Fehler
+  K5   reset_128: Schlitz mit Reset verloren, job_err bei Stufe 15, Schlitz danach bitgenau OK    job_err 1-mal, 2 Aufträge ohne Ergebnis, 2 von 2 übrigen Schlitzen mit Kontext aus
+  K6   haupt_128: H und Auftrag an ng_eq vor dem Fenster des ersten Datensymbols OK    höchstens 3354 Takte nach T0 (mit den 46 Takten für gs) gegen 8704: Reserve 5350 Takte = 61.5 %
+  K6   haupt_128: jedes Datensymbol verarbeitet (θ_m), bevor das nächste Fenster vollständig ist OK    höchstens 1070 Takte nach TS gegen 8704: Reserve 7634 Takte = 87.7 %
+  K6   haupt_128: E1 + E2 fertig (w_commit) vor 2 Symbolen nach dem letzten Fenster OK    höchstens 6996 Takte nach TS13 gegen 17408: Reserve 10412 Takte = 59.8 %
+  K6   haupt_128: bei Schlitzen im kleinsten Abstand w_commit vor dem ersten Datenfenster des Folgeschlitzes OK    9 Schlitzpaare, w_commit höchstens 6996 Takte nach TS13, Fenster des Folgeschlitzes nach 17408: Reserve 10412 Takte
+  K6   haupt_128: jeder Auftrag angenommen, bevor das Referenzfenster vollständig ist OK    Annahme -8320 … -7116 Takte gegen T0 (negativ = vorher)
+  K6   haupt_128: kein Fenster beim Laden älter als die Reserve des Ringpuffers OK    größtes Alter 3 Abtastwerte gegen 192
+  K6   haupt_390: H und Auftrag an ng_eq vor dem Fenster des ersten Datensymbols OK    höchstens 3354 Takte nach T0 (mit den 46 Takten für gs) gegen 26554: Reserve 23200 Takte = 87.4 %
+  K6   haupt_390: jedes Datensymbol verarbeitet (θ_m), bevor das nächste Fenster vollständig ist OK    höchstens 1070 Takte nach TS gegen 26554: Reserve 25484 Takte = 96.0 %
+  K6   haupt_390: E1 + E2 fertig (w_commit) vor 2 Symbolen nach dem letzten Fenster OK    höchstens 6996 Takte nach TS13 gegen 53108: Reserve 46112 Takte = 86.8 %
+  K6   haupt_390: bei Schlitzen im kleinsten Abstand w_commit vor dem ersten Datenfenster des Folgeschlitzes OK    9 Schlitzpaare, w_commit höchstens 6996 Takte nach TS13, Fenster des Folgeschlitzes nach 53108: Reserve 46112 Takte
+  K6   haupt_390: jeder Auftrag angenommen, bevor das Referenzfenster vollständig ist OK    Annahme -25383 … -24966 Takte gegen T0 (negativ = vorher)
+  K6   haupt_390: kein Fenster beim Laden älter als die Reserve des Ringpuffers OK    größtes Alter 1 Abtastwerte gegen 192
+  K6   haupt_128_stoer: Verträge halten auch mit fremden Auftraggebern          OK    Reserve ng_eq-Auftrag 3956 Takte, Datensymbol 5846 Takte, größtes Fensteralter 14 Abtastwerte, Ladeauftrag wartete bis 1791 Takte
+  K6   haupt_390_stoer: Verträge halten auch mit fremden Auftraggebern          OK    Reserve ng_eq-Auftrag 21542 Takte, Datensymbol 22394 Takte, größtes Fensteralter 7 Abtastwerte, Ladeauftrag wartete bis 3085 Takte
+  K7   Kontrolllauf kurz (mit fremden Auftraggebern) ohne Mutant besteht        OK    22 Schlitze, 464183 Werte, 0 Fehler, 3 s
+  K7   Mutant fenster_ein_wert_zu_frueh wird erkannt (Lauf kurz)                OK    113357 Fehler, Bau 6 s, Lauf 4 s
+  K7   Mutant symbolabstand_67 wird erkannt (Lauf kurz)                         OK    205072 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant phasenbezug_fensterende wird erkannt (Lauf kurz)                  OK    137653 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant frequenzwort_nicht_uebernommen wird erkannt (Lauf kurz)           OK    133144 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant rohwerte_ohne_besitz wird erkannt (Lauf kurz)                     OK    90312 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant cordic_kennung_vertauscht wird erkannt (Lauf kurz)                OK    178 Fehler, Bau 6 s, Lauf 4 s
+  K7   Mutant cordic_vorrang_ohne_fremd wird erkannt (Lauf kurz)                OK    178 Fehler, Bau 6 s, Lauf 4 s
+  K7   Mutant lader_ohne_vorrang_fremd wird erkannt (Lauf kurz)                 OK    120 Fehler, Bau 6 s, Lauf 4 s
+  K7   Mutant eq_auftrag_vor_wiener wird erkannt (Lauf kurz)                    OK    83286 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant exponent_an_eq_fehlt wird erkannt (Lauf kurz)                     OK    21354 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant mantisse_17_bit wird erkannt (Lauf kurz)                          OK    64 Fehler, Bau 6 s, Lauf 3 s
+  K7   Mutant kontext_nach_fehler_nicht_zurueck wird erkannt (Lauf fehler)      OK    8899 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant softwerte_trotz_fensterfehler wird erkannt (Lauf fehler)          OK    4 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant rueckstau_ohne_abbruch wird erkannt (Lauf fehler)                 OK    10726 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant rueckstau_ohne_anstehenden_auftrag wird erkannt (Lauf fehler)     OK    5 Fehler, Bau 6 s, Lauf 1 s
+  K7   Mutant lader_besitz_ohne_reset wird erkannt (Lauf reset)                 OK    10 Fehler, Bau 6 s, Lauf 2 s
+
+Läufe (Summenzeilen des Prüfstands; kN = Prüfungen/Fehler/erster Schlitz je Vergleichsart)
+  haupt_128: NG_TB_SIM PASS werte=1703315 fehler=0 slots=101/101 takte=12872076 proben=100564 kette=39 fehl_erw=0 cq_warte=4821 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=12928/0/-1 k1=96960/0/-1 k2=4444/0/-1 k3=8888/0/-1 k4=4444/0/-1 k5=2727/0/-1 k6=101/0/-1 k7=909/0/-1 k8=8888/0/-1 k9=606/0/-1 k10=31512/0/-1 k11=1515/0/-1 k12=57772/0/-1 k13=57772/0/-1 k14=52520/0/-1 k15=1313/0/-1 k16=1313/0/-1 k17=10504/0/-1 k18=2121/0/-1 k19=404/0/-1 k20=52520/0/-1 k21=52520/0/-1 k22=247520/0/-1 k23=247520/0/-1 k24=247520/0/-1 k25=497872/0/-1 k26=202/0/-1
+  haupt_390: NG_TB_SIM PASS werte=1703315 fehler=0 slots=101/101 takte=39248338 proben=100508 kette=39 fehl_erw=0 cq_warte=4821 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=12928/0/-1 k1=96960/0/-1 k2=4444/0/-1 k3=8888/0/-1 k4=4444/0/-1 k5=2727/0/-1 k6=101/0/-1 k7=909/0/-1 k8=8888/0/-1 k9=606/0/-1 k10=31512/0/-1 k11=1515/0/-1 k12=57772/0/-1 k13=57772/0/-1 k14=52520/0/-1 k15=1313/0/-1 k16=1313/0/-1 k17=10504/0/-1 k18=2121/0/-1 k19=404/0/-1 k20=52520/0/-1 k21=52520/0/-1 k22=247520/0/-1 k23=247520/0/-1 k24=247520/0/-1 k25=497872/0/-1 k26=202/0/-1
+  haupt_128_stoer: NG_TB_SIM PASS werte=2054097 fehler=0 slots=101/101 takte=12872601 proben=100568 kette=39 fehl_erw=0 cq_warte=64048 fremd_cordic=182698 fremd_div=168085 fremd_lader=3028 fremd_fft=1577 lader_gleich=22 rueckstau=0 job_err=0 k0=12928/0/-1 k1=96960/0/-1 k2=4444/0/-1 k3=8888/0/-1 k4=4444/0/-1 k5=2727/0/-1 k6=101/0/-1 k7=909/0/-1 k8=8888/0/-1 k9=606/0/-1 k10=31512/0/-1 k11=1515/0/-1 k12=57772/0/-1 k13=57772/0/-1 k14=52520/0/-1 k15=1313/0/-1 k16=1313/0/-1 k17=10504/0/-1 k18=2121/0/-1 k19=404/0/-1 k20=52520/0/-1 k21=52520/0/-1 k22=247520/0/-1 k23=247520/0/-1 k24=247520/0/-1 k25=848654/0/-1 k26=202/0/-1
+  haupt_390_stoer: NG_TB_SIM PASS werte=2774667 fehler=0 slots=101/101 takte=39248756 proben=100509 kette=39 fehl_erw=0 cq_warte=65998 fremd_cordic=558844 fremd_div=512509 fremd_lader=9455 fremd_fft=4658 lader_gleich=28 rueckstau=0 job_err=0 k0=12928/0/-1 k1=96960/0/-1 k2=4444/0/-1 k3=8888/0/-1 k4=4444/0/-1 k5=2727/0/-1 k6=101/0/-1 k7=909/0/-1 k8=8888/0/-1 k9=606/0/-1 k10=31512/0/-1 k11=1515/0/-1 k12=57772/0/-1 k13=57772/0/-1 k14=52520/0/-1 k15=1313/0/-1 k16=1313/0/-1 k17=10504/0/-1 k18=2121/0/-1 k19=404/0/-1 k20=52520/0/-1 k21=52520/0/-1 k22=247520/0/-1 k23=247520/0/-1 k24=247520/0/-1 k25=1569224/0/-1 k26=202/0/-1
+  fehler_128: NG_TB_SIM PASS werte=135711 fehler=0 slots=8/8 takte=1068876 proben=8351 kette=5 fehl_erw=2 cq_warte=319 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=1 job_err=0 k0=896/0/-1 k1=5888/0/-1 k2=298/0/-1 k3=616/0/-1 k4=308/0/-1 k5=189/0/-1 k6=7/0/-1 k7=63/0/-1 k8=616/0/-1 k9=40/0/-1 k10=2184/0/-1 k11=105/0/-1 k12=3432/0/-1 k13=3432/0/-1 k14=3120/0/-1 k15=78/0/-1 k16=78/0/-1 k17=624/0/-1 k18=126/0/-1 k19=25/0/-1 k20=3120/0/-1 k21=3120/0/-1 k22=20800/0/-1 k23=20800/0/-1 k24=20800/0/-1 k25=44924/0/-1 k26=22/0/-1
+  reset_128: NG_TB_SIM PASS werte=42209 fehler=0 slots=2/2 takte=384908 proben=3008 kette=0 fehl_erw=2 cq_warte=96 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=1 k0=384/0/-1 k1=2368/0/-1 k2=108/0/-1 k3=264/0/-1 k4=132/0/-1 k5=81/0/-1 k6=3/0/-1 k7=27/0/-1 k8=220/0/-1 k9=12/0/-1 k10=936/0/-1 k11=30/0/-1 k12=1364/0/-1 k13=1364/0/-1 k14=1240/0/-1 k15=31/0/-1 k16=31/0/-1 k17=208/0/-1 k18=42/0/-1 k19=8/0/-1 k20=1040/0/-1 k21=1040/0/-1 k22=6240/0/-1 k23=6240/0/-1 k24=6240/0/-1 k25=12549/0/-1 k26=7/0/-1
+
+Zeiten je Abschnitt (Takte bei 100 MHz; kleinster … größter Wert über die Schlitze ohne erwarteten Fehler)
+  haupt_128  R1 Auftrag Rohfenster angenommen nach T0                                     3 …       3  (101 Schlitze)
+  haupt_128  R2/R3 Frequenzwort (dtheta_valid) nach T0                                  491 …     502  (101 Schlitze)
+  haupt_128  R4 letzter FFT-Wert des Referenzsymbols nach T0                           1430 …    1441  (101 Schlitze)
+  haupt_128  R5–R7 hg_valid nach T0, ohne Mittelung                                    1738 …    1773  (61 Schlitze)
+  haupt_128  R5–R7 mit Kontextfilter: hg_valid nach T0                                 1767 …    2094  (40 Schlitze)
+  haupt_128  R8 ng_wiener done (H fertig) nach T0                                      2951 …    3307  (101 Schlitze)
+  haupt_128  Auftrag an ng_eq angenommen nach T0                                       2952 …    3308  (101 Schlitze)
+  haupt_128  D1 Ladeauftrag angenommen nach TS (größter je Schlitz)                       3 …       3  (101 Schlitze)
+  haupt_128  D1 letzter FFT-Wert nach TS (größter je Schlitz)                           940 …     940  (101 Schlitze)
+  haupt_128  D1 θ_m nach TS (größter je Schlitz)                                       1070 …    1070  (101 Schlitze)
+  haupt_128  E1 Steigung a (a_valid) nach TS13                                         1573 …    1585  (101 Schlitze)
+  haupt_128  Kontext aus und Messwerte (kout_valid) nach TS13                          1581 …    1593  (101 Schlitze)
+  haupt_128  E1 done nach TS13, komplex = 1                                            2141 …    2174  (90 Schlitze)
+  haupt_128  E1 done nach TS13, komplex = 0                                            2789 …    2815  (11 Schlitze)
+  haupt_128  E2 w_commit nach TS13, Qm 2                                               3202 …    3235  (37 Schlitze)
+  haupt_128  E2 w_commit nach TS13, Qm 4                                               4242 …    4916  (17 Schlitze)
+  haupt_128  E2 w_commit nach TS13, Qm 6                                               5282 …    5930  (21 Schlitze)
+  haupt_128  E2 w_commit nach TS13, Qm 8                                               6322 …    6996  (26 Schlitze)
+  haupt_128  w_commit nach dem letzten Abtastwert des Schlitzes                        2946 …    6740  (101 Schlitze)
+  haupt_128  Softwerte gelesen (Leser ohne Pause) nach dem Schlitzende                 3991 …   10905  (101 Schlitze)
+  haupt_128  Alter des Fensters bei der Annahme des Ladeauftrags (Abtastwerte)            3 …       3  (101 Schlitze)
+  haupt_390  R1 Auftrag Rohfenster angenommen nach T0                                     3 …       3  (101 Schlitze)
+  haupt_390  R2/R3 Frequenzwort (dtheta_valid) nach T0                                  491 …     502  (101 Schlitze)
+  haupt_390  R4 letzter FFT-Wert des Referenzsymbols nach T0                           1430 …    1441  (101 Schlitze)
+  haupt_390  R5–R7 hg_valid nach T0, ohne Mittelung                                    1738 …    1773  (61 Schlitze)
+  haupt_390  R5–R7 mit Kontextfilter: hg_valid nach T0                                 1767 …    2094  (40 Schlitze)
+  haupt_390  R8 ng_wiener done (H fertig) nach T0                                      2951 …    3307  (101 Schlitze)
+  haupt_390  Auftrag an ng_eq angenommen nach T0                                       2952 …    3308  (101 Schlitze)
+  haupt_390  D1 Ladeauftrag angenommen nach TS (größter je Schlitz)                       3 …       3  (101 Schlitze)
+  haupt_390  D1 letzter FFT-Wert nach TS (größter je Schlitz)                           940 …     940  (101 Schlitze)
+  haupt_390  D1 θ_m nach TS (größter je Schlitz)                                       1070 …    1070  (101 Schlitze)
+  haupt_390  E1 Steigung a (a_valid) nach TS13                                         1573 …    1585  (101 Schlitze)
+  haupt_390  Kontext aus und Messwerte (kout_valid) nach TS13                          1581 …    1593  (101 Schlitze)
+  haupt_390  E1 done nach TS13, komplex = 1                                            2141 …    2174  (90 Schlitze)
+  haupt_390  E1 done nach TS13, komplex = 0                                            2789 …    2815  (11 Schlitze)
+  haupt_390  E2 w_commit nach TS13, Qm 2                                               3202 …    3235  (37 Schlitze)
+  haupt_390  E2 w_commit nach TS13, Qm 4                                               4242 …    4916  (17 Schlitze)
+  haupt_390  E2 w_commit nach TS13, Qm 6                                               5282 …    5930  (21 Schlitze)
+  haupt_390  E2 w_commit nach TS13, Qm 8                                               6322 …    6996  (26 Schlitze)
+  haupt_390  w_commit nach dem letzten Abtastwert des Schlitzes                        2421 …    6215  (101 Schlitze)
+  haupt_390  Softwerte gelesen (Leser ohne Pause) nach dem Schlitzende                 3466 …   10380  (101 Schlitze)
+  haupt_390  Alter des Fensters bei der Annahme des Ladeauftrags (Abtastwerte)            1 …       1  (101 Schlitze)
+
+Zeitverträge des Papierentwurfs (ng/fpga/schlitz_architektur.md §2, Zeilen 68–70) mit Reserve
+  haupt_128 (128 Takte je Abtastwert, Symbol 8704 Takte, 101 Schlitze):
+    H fertig (ng_wiener done) 2951 … 3307 Takte nach T0; Auftrag an ng_eq samt gs höchstens 3354: Reserve 5350 Takte bis zum Fenster des ersten Datensymbols
+    Datensymbol (Lader, FFT, D1 bis θ_m) höchstens 1070 Takte nach TS: Reserve 7634 Takte bis zum nächsten Fenster
+    E1 + E2 (w_commit) höchstens 6996 Takte nach TS13: Reserve 10412 Takte bis 2 Symbole; Kontext aus höchstens 1593 Takte nach TS13
+    größtes Fensteralter beim Laden 3 Abtastwerte (Reserve des Ringpuffers 192)
+  haupt_390 (390/391 Takte je Abtastwert, Symbol 26554 Takte, 101 Schlitze):
+    H fertig (ng_wiener done) 2951 … 3307 Takte nach T0; Auftrag an ng_eq samt gs höchstens 3354: Reserve 23200 Takte bis zum Fenster des ersten Datensymbols
+    Datensymbol (Lader, FFT, D1 bis θ_m) höchstens 1070 Takte nach TS: Reserve 25484 Takte bis zum nächsten Fenster
+    E1 + E2 (w_commit) höchstens 6996 Takte nach TS13: Reserve 46112 Takte bis 2 Symbole; Kontext aus höchstens 1593 Takte nach TS13
+    größtes Fensteralter beim Laden 1 Abtastwerte (Reserve des Ringpuffers 192)
+
+Fälle des Hauptlaufs (Reihenfolge im Strom)
+    0 std/rx_000                 Stufe  2 Qm 2 ohne Vorwissen
+    1 std/rx_001                 Stufe  7 Qm 4 ohne Vorwissen
+    2 std/rx_002                 Stufe 10 Qm 6 ohne Vorwissen
+    3 std/rx_003                 Stufe 14 Qm 8 ohne Vorwissen
+    4 std/rx_004                 Stufe  0 Qm 2 ohne Vorwissen
+    5 std/rx_005                 Stufe  0 Qm 2 ohne Vorwissen
+    6 std/rx_006                 Stufe  4 Qm 2 ohne Vorwissen
+    7 std/rx_007                 Stufe  5 Qm 4 ohne Vorwissen
+    8 std/rx_008                 Stufe 10 Qm 6 ohne Vorwissen
+    9 std/rx_009                 Stufe 14 Qm 8 ohne Vorwissen
+   10 std/rx_010                 Stufe 13 Qm 8 ohne Vorwissen
+   11 std/rx_011                 Stufe 10 Qm 6 ohne Vorwissen
+   12 std/rx_012                 Stufe 14 Qm 8 ohne Vorwissen
+   13 std/rx_013                 Stufe  0 Qm 2 ohne Vorwissen
+   14 std/rx_014                 Stufe  7 Qm 4 ohne Vorwissen
+   15 std/rx_015                 Stufe  7 Qm 4 ohne Vorwissen
+   16 std/rx_016                 Stufe 12 Qm 8 ohne Vorwissen
+   17 std/rx_017                 Stufe 12 Qm 8 ohne Vorwissen
+   18 std/rx_018                 Stufe  2 Qm 2 ohne Vorwissen
+   19 std/rx_019                 Stufe  2 Qm 2 ohne Vorwissen
+   20 std/rx_020                 Stufe 10 Qm 6 ohne Vorwissen
+   21 std/rx_021                 Stufe  5 Qm 4 ohne Vorwissen
+   22 std/rx_022                 Stufe 10 Qm 6 ohne Vorwissen, Schalter {'komplex': 0}
+   23 std/rx_023                 Stufe 10 Qm 6 ohne Vorwissen, Schalter {'gerade': 0}
+   24 std/rx_024                 Stufe 14 Qm 8 ohne Vorwissen, Schalter {'gerade': 0, 'komplex': 0}
+   25 std/rx_025                 Stufe  2 Qm 2 ohne Vorwissen
+   26 std/rx_026                 Stufe 14 Qm 8 ohne Vorwissen
+   27 std/rx_027                 Stufe  7 Qm 4 ohne Vorwissen
+   28 std/rx_028                 Stufe 14 Qm 8 ohne Vorwissen
+   29 std/rx_029                 Stufe  0 Qm 2 ohne Vorwissen
+   30 std/rx_030                 Stufe 10 Qm 6 ohne Vorwissen
+   31 std/rx_031                 Stufe  1 Qm 2 ohne Vorwissen
+   32 std/rx_032                 Stufe  6 Qm 4 ohne Vorwissen
+   33 std/rx_033                 Stufe 11 Qm 6 ohne Vorwissen
+   34 std/rx_034                 Stufe 14 Qm 8 ohne Vorwissen
+   35 std/rx_035                 Stufe  0 Qm 2 ohne Vorwissen
+   36 std/rx_036                 Stufe  4 Qm 2 ohne Vorwissen
+   37 std/rx_037                 Stufe 10 Qm 6 ohne Vorwissen
+   38 std/rx_038                 Stufe 14 Qm 8 ohne Vorwissen
+   39 std/rx_039                 Stufe 13 Qm 8 ohne Vorwissen
+   40 std/rx_040                 Stufe  7 Qm 4 ohne Vorwissen
+   41 std/rx_041                 Stufe 12 Qm 8 ohne Vorwissen
+   42 std/rx_042                 Stufe  9 Qm 6 ohne Vorwissen
+   43 std/rx_043                 Stufe  0 Qm 2 ohne Vorwissen
+   44 std/rx_044                 Stufe  2 Qm 2 ohne Vorwissen
+   45 std/folge_000/s00          Stufe 10 Qm 6 ohne Vorwissen
+   46 std/folge_000/s01          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   47 std/folge_000/s02          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   48 std/folge_000/s03          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   49 std/folge_000/s04          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   50 std/folge_000/s05          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   51 std/folge_000/s06          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   52 std/folge_000/s07          Stufe 10 Qm 6 Kontext aus dem Prüfling
+   53 std/folge_001/s00          Stufe  0 Qm 2 ohne Vorwissen, Schalter {'sh_max': 3, 'gerade': 0}
+   54 std/folge_001/s01          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   55 std/folge_001/s02          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   56 std/folge_001/s03          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   57 std/folge_001/s04          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   58 std/folge_001/s05          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   59 std/folge_001/s06          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   60 std/folge_001/s07          Stufe  0 Qm 2 Kontext aus dem Prüfling, Schalter {'sh_max': 3, 'gerade': 0}
+   61 std/folge_002/s00          Stufe 14 Qm 8 ohne Vorwissen, Schalter {'komplex': 0}
+   62 std/folge_002/s01          Stufe 14 Qm 8 Kontext aus dem Prüfling, Schalter {'komplex': 0}
+   63 std/folge_002/s02          Stufe 14 Qm 8 Kontext aus dem Prüfling, Schalter {'komplex': 0}
+   64 std/folge_002/s03          Stufe 14 Qm 8 Kontext aus dem Prüfling, Schalter {'komplex': 0}
+   65 std/folge_002/s04          Stufe 14 Qm 8 Kontext aus dem Prüfling, Schalter {'komplex': 0}
+   66 std/folge_002/s05          Stufe 14 Qm 8 Kontext aus dem Prüfling, Schalter {'komplex': 0}
+   67 std/folge_003/s00          Stufe  7 Qm 4 ohne Vorwissen, Schalter {'mitteln': 0, 'sh_max': 1}
+   68 std/folge_003/s01          Stufe  7 Qm 4 Kontext aus dem Prüfling, Schalter {'mitteln': 0, 'sh_max': 1}
+   69 std/folge_003/s02          Stufe  7 Qm 4 Kontext aus dem Prüfling, Schalter {'mitteln': 0, 'sh_max': 1}
+   70 std/folge_003/s03          Stufe  7 Qm 4 Kontext aus dem Prüfling, Schalter {'mitteln': 0, 'sh_max': 1}
+   71 std/folge_003/s04          Stufe  7 Qm 4 Kontext aus dem Prüfling, Schalter {'mitteln': 0, 'sh_max': 1}
+   72 std/folge_003/s05          Stufe  7 Qm 4 Kontext aus dem Prüfling, Schalter {'mitteln': 0, 'sh_max': 1}
+   73 std/folge_004/s00          Stufe  2 Qm 2 ohne Vorwissen
+   74 std/folge_004/s01          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   75 std/folge_004/s02          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   76 std/folge_004/s03          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   77 std/folge_004/s04          Stufe  2 Qm 2 Kontext n = 4 aus der Datei
+   78 std/folge_004/s05          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   79 std/folge_004/s06          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   80 std/folge_004/s07          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   81 std/folge_004/s08          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   82 std/folge_004/s09          Stufe  2 Qm 2 Kontext aus dem Prüfling
+   83 zusatz/ton_ecke            Stufe  2 Qm 2 ohne Vorwissen
+   84 zusatz/ton_ecke_mittel     Stufe  2 Qm 2 Kontext n = 1 aus der Datei
+   85 zusatz/pegel_m30           Stufe  7 Qm 4 Kontext n = 4 aus der Datei, Schalter {'sh_max': 3}
+   86 zusatz/de_negativ          Stufe 10 Qm 6 Kontext n = 15 aus der Datei, Schalter {'sh_max': 3}
+   87 zusatz/verloren            Stufe  2 Qm 2 Kontext n = 2 aus der Datei
+   88 zusatz/sh_max_0            Stufe 12 Qm 8 Kontext n = 5 aus der Datei, Schalter {'sh_max': 0}
+   89 nachbar/kette/0            Stufe 14 Qm 8 ohne Vorwissen
+   90 nachbar/kette/1            Stufe  0 Qm 2 Kontext aus dem Prüfling
+   91 nachbar/kette/2            Stufe 10 Qm 6 Kontext aus dem Prüfling
+   92 nachbar/kette/3            Stufe  5 Qm 4 Kontext aus dem Prüfling
+   93 nachbar/kette/4            Stufe 13 Qm 8 Kontext aus dem Prüfling
+   94 nachbar/kette/5            Stufe 14 Qm 8 Kontext aus dem Prüfling
+   95 nachbar/phase/0            Stufe 12 Qm 8 ohne Vorwissen, Schalter {'gerade': 0, 'komplex': 0}
+   96 nachbar/phase/1            Stufe 14 Qm 8 Kontext aus dem Prüfling, Schalter {'gerade': 0, 'komplex': 0}
+   97 nachbar/phase/2            Stufe  8 Qm 4 Kontext aus dem Prüfling, Schalter {'gerade': 0, 'komplex': 0}
+   98 nachbar/einzeln/0          Stufe 10 Qm 6 ohne Vorwissen, Schalter {'mitteln': 0}
+   99 nachbar/einzeln/1          Stufe  2 Qm 2 ohne Vorwissen, Schalter {'mitteln': 0}
+  100 nachbar/einzeln/2          Stufe 14 Qm 8 ohne Vorwissen, Schalter {'mitteln': 0}
+
+Fehlerlauf und Reset-Lauf
+    0 stau/0                     Stufe 12 Qm 8 ohne Vorwissen
+    1 stau/1                     Stufe 12 Qm 8 Kontext aus dem Prüfling
+    2 stau/2                     Stufe 13 Qm 8 Kontext aus dem Prüfling
+    3 stau/3                     Stufe 12 Qm 8 Kontext aus dem Prüfling, erwartet: Rückstau
+    4 stau/4                     Stufe  5 Qm 4 Kontext aus dem Prüfling
+    5 stau/5                     Stufe 14 Qm 8 Kontext aus dem Prüfling
+    6 spaet/0                    Stufe 10 Qm 6 ohne Vorwissen, erwartet: Fensterfehler (Auftrag zu spät)
+    7 spaet/1                    Stufe  7 Qm 4 ohne Vorwissen
+  Reset-Lauf (Reset beim Abtastwert 1500 des Stroms):
+    0 reset/0                    Stufe  7 Qm 4 ohne Vorwissen
+    1 reset/1                    Stufe 10 Qm 6 ohne Vorwissen, erwartet: kein Ergebnis (Reset im Schlitz bzw. Stufe 15)
+    2 reset/stufe15              Stufe 15 Qm 2 ohne Vorwissen, erwartet: kein Ergebnis (Reset im Schlitz bzw. Stufe 15)
+    3 reset/3                    Stufe 14 Qm 8 ohne Vorwissen
+
+Synthese (make synth; Vivado 2022.2, out of context, BEOB = 0)
+  nicht gelaufen
+
+NG_TB_RESULT rx_slot PASS checks=218 failed=0

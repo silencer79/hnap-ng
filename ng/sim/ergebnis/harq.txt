@@ -1,0 +1,192 @@
+HARQ für den 5G-LDPC-Kode im HNAP-Schlitz (504 Datenzellen, AWGN) – erzeugt von harq_messung.py auswerten
+Rohdaten: ng/sim/ergebnis/harq.tsv; Protokolle: ng/sim/ergebnis/harq_*.log (Selbstprüfung: harq_selbsttest.log)
+Verfahren: IR  = Zusatzredundanz, Redundanzversionen 0,2,3,1 (TS 38.212 §5.4.2.1, Ncb = N ohne Begrenzung);
+           Wdh = reine Wiederholung 0,0,0,0 (Chase). Der Empfänger addiert die Softwerte im Kodebit-Puffer.
+Decoder: geschichtetes normiertes Min-Sum, 20 Iterationen, alpha 0,8 (wertgleich zu nrldpc.py). Quittung =
+Nutzdaten fehlerfrei (ideale Prüfsumme). Restfehler Rn = Anteil der Blöcke, die nach n Sendungen noch fehlen.
+Messraster 1 dB, an den 1-%-Übergängen in 0,25-dB-Schritten verfeinert; Schwellen linear in log10(Rn) zwischen
+Nachbarpunkten interpoliert. Je Punkt mindestens 1000 Blöcke oder 100 Restfehler nach jeder Sendungszahl, nahe
+1 % bis 3000 Blöcke bzw. 200 s; 108 Punkte, 250 bis 3000 Blöcke je Punkt, zusammen 155250 Blöcke.
+
+(a) Es/N0 für 1 % Restfehler nach n Sendungen
+Stufe       Nutzlast | Verf. |   n=1      n=2      n=3      n=4    | n=1 laut Stufenleiter
+QPSK 1/2     63 Byte | IR    |   1.78 dB   -1.95 dB   -3.92 dB   -4.88 dB | 1.80 dB (ergebnis/stufenleiter.txt:4), Differenz -0.02 dB
+QPSK 1/2     63 Byte | Wdh   |   1.78 dB   -1.20 dB   -2.98 dB   -4.25 dB | 1.80 dB (ergebnis/stufenleiter.txt:4), Differenz -0.02 dB
+64QAM 3/4   283 Byte | IR    |  15.67 dB    8.78 dB    6.41 dB    4.39 dB | 15.64 dB (ergebnis/stufenleiter.txt:13), Differenz +0.03 dB
+64QAM 3/4   283 Byte | Wdh   |  15.67 dB   12.78 dB   11.27 dB   10.27 dB | 15.64 dB (ergebnis/stufenleiter.txt:13), Differenz +0.03 dB
+256QAM 5/6  420 Byte | IR    |  22.46 dB   13.33 dB   10.40 dB    7.48 dB | 22.49 dB (ergebnis/stufenleiter.txt:17), Differenz -0.03 dB
+256QAM 5/6  420 Byte | Wdh   |  22.46 dB   19.57 dB   18.01 dB   16.95 dB | 22.49 dB (ergebnis/stufenleiter.txt:17), Differenz -0.03 dB
+Unsicherheit (Schätzung): die Erstsendungs-Schwellen weichen um höchstens 0.03 dB von stufenleiter.txt ab
+(dort andere Zufallszahlen und 0,5-dB-Raster); die übrigen Schwellen sind gleich gewonnen (0,25-dB-Raster,
+ähnlich steile Kurven), für sie wird dieselbe Größenordnung angenommen, etwa ±0,05 dB.
+
+(b) Gewinne in dB (positiv = weniger Es/N0 nötig)
+Stufe      | IR gegen Wdh       | IR gegen Erstsendung | Wdh gegen Erstsendung | IR gegen 10·log10(n) | Wdh-Verlust
+           | n=2   n=3   n=4    | n=2   n=3   n=4      | n=2   n=3   n=4       | n=2   n=3   n=4      | n=2  n=3  n=4
+QPSK 1/2   |  0.75  0.94  0.63  |  3.73  5.70  6.66    |  2.98  4.76  6.03     |  0.72  0.93  0.64    | 0.03 0.02 -0.01
+64QAM 3/4  |  4.00  4.87  5.88  |  6.90  9.27 11.29    |  2.90  4.40  5.41     |  3.89  4.50  5.27    | 0.11 0.37 0.61
+256QAM 5/6 |  6.23  7.61  9.48  |  9.13 12.07 14.99    |  2.90  4.46  5.51     |  6.12  7.30  8.97    | 0.11 0.32 0.51
+10·log10(n) = 3,01 / 4,77 / 6,02 dB ist der Gewinn reiner Energieaddition (Chase mit Symbolmittelung).
+Wdh-Verlust = 10·log10(n) − gemessener Wdh-Gewinn: bei QPSK null (Softwert-Addition = Symbolmittelung), bei
+64QAM/256QAM der Verlust der bitweisen Softwert-Addition gegenüber einer Mittelung der Empfangssymbole (mit exakten Softwerten gleich groß, gegenpruefung_harq.md).
+
+(c) Mittlere Zahl der Sendungen E[N] = 1 + R1 + R2 + R3 und gelieferte Nutzlast je Schlitz
+    D  = Nutzlast · (1 − R4) / E[N] (höchstens 4 Sendungen), D1 = Nutzlast · (1 − R1) = Erstsendung ohne Wiederholung.
+    Umrechnung: 1 Byte je Schlitz = 8 bit · 4 Schlitze / 17 ms = 1,882 kbit/s, wenn alle 4 Schlitze einer
+    Richtung im Unterrahmen so belegt sind.
+    Bei AWGN ist D eine Treppe: Nutzlast/n zwischen der Schwelle nach n und der nach n−1 Sendungen (Tabelle a).
+
+QPSK 1/2, Nutzlast 63 Byte:
+  Es/N0    | E[N] IR  E[N] Wdh | D IR     D Wdh    D1 ohne  (Byte) | R4 IR    R4 Wdh
+   -9.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+   -8.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+   -7.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+   -6.00   |  4.000    4.000   |    3.3      0.1      0.0          | 0.7920   0.9960
+   -5.00   |  3.828    4.000   |   16.1      8.3      0.0          | 0.0240   0.4750
+   -4.75   |  3.573    3.995   |   17.6     12.4      0.0          | 0.0037   0.2160
+   -4.50   |  3.294    3.972   |   19.1     14.8      0.0          | 0.0000   0.0651
+   -4.25   |  3.096    3.896   |   20.4     16.0      0.0          | 0.0000   0.0097
+   -4.00   |  3.017    3.744   |   20.9     16.8      0.0          | 0.0000   0.0013
+   -3.75   |  3.001    3.459   |   21.0     18.2      0.0          | 0.0000   0.0003
+   -3.50   |  2.987    3.215   |   21.1     19.6      0.0          | 0.0000   0.0000
+   -3.25   |  2.951    3.057   |   21.3     20.6      0.0          | 0.0000   0.0000
+   -3.00   |  2.794    3.007   |   22.5     20.9      0.0          | 0.0000   0.0000
+   -2.75   |  2.537    2.984   |   24.8     21.1      0.0          | 0.0000   0.0000
+   -2.50   |  2.254    2.905   |   27.9     21.7      0.0          | 0.0000   0.0000
+   -2.25   |  2.087    2.748   |   30.2     22.9      0.0          | 0.0000   0.0000
+   -2.00   |  2.015    2.471   |   31.3     25.5      0.0          | 0.0000   0.0000
+   -1.75   |  2.002    2.242   |   31.5     28.1      0.0          | 0.0000   0.0000
+   -1.50   |  2.000    2.081   |   31.5     30.3      0.0          | 0.0000   0.0000
+   -1.25   |  2.000    2.015   |   31.5     31.3      0.0          | 0.0000   0.0000
+   -1.00   |  2.000    2.002   |   31.5     31.5      0.0          | 0.0000   0.0000
+    0.00   |  1.995    1.995   |   31.6     31.6      0.3          | 0.0000   0.0000
+    1.00   |  1.508    1.508   |   41.8     41.8     31.0          | 0.0000   0.0000
+    1.25   |  1.233    1.233   |   51.1     51.1     48.3          | 0.0000   0.0000
+    1.50   |  1.079    1.079   |   58.4     58.4     58.0          | 0.0000   0.0000
+    1.75   |  1.014    1.014   |   62.2     62.2     62.1          | 0.0000   0.0000
+    2.00   |  1.001    1.001   |   62.9     62.9     62.9          | 0.0000   0.0000
+    3.00   |  1.000    1.000   |   63.0     63.0     63.0          | 0.0000   0.0000
+  Treppe IR :  63.0 Byte ab   1.78 dB |  31.5 Byte ab  -1.95 dB |  21.0 Byte ab  -3.92 dB |  15.8 Byte ab  -4.88 dB
+  Treppe Wdh:  63.0 Byte ab   1.78 dB |  31.5 Byte ab  -1.20 dB |  21.0 Byte ab  -2.98 dB |  15.8 Byte ab  -4.25 dB
+  Ohne Wiederholung liefert die Stufe unter 1.78 dB nichts; mit IR reicht sie 6.66 dB, mit Wdh 6.03 dB tiefer.
+
+64QAM 3/4, Nutzlast 283 Byte:
+  Es/N0    | E[N] IR  E[N] Wdh | D IR     D Wdh    D1 ohne  (Byte) | R4 IR    R4 Wdh
+    0.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    1.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    2.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    3.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    4.00   |  4.000    4.000   |   48.4      0.0      0.0          | 0.3160   1.0000
+    4.25   |  4.000    4.000   |   66.8      0.0      0.0          | 0.0555   1.0000
+    4.50   |  4.000    4.000   |   70.6      0.0      0.0          | 0.0023   1.0000
+    4.75   |  4.000    4.000   |   70.8      0.0      0.0          | 0.0000   1.0000
+    5.00   |  4.000    4.000   |   70.8      0.0      0.0          | 0.0000   1.0000
+    6.00   |  3.392    4.000   |   83.4      0.0      0.0          | 0.0000   1.0000
+    6.25   |  3.071    4.000   |   92.1      0.0      0.0          | 0.0000   1.0000
+    6.50   |  3.003    4.000   |   94.2      0.0      0.0          | 0.0000   1.0000
+    6.75   |  3.000    4.000   |   94.3      0.0      0.0          | 0.0000   1.0000
+    7.00   |  3.000    4.000   |   94.3      0.0      0.0          | 0.0000   1.0000
+    8.00   |  2.909    4.000   |   97.3      0.0      0.0          | 0.0000   1.0000
+    8.25   |  2.604    4.000   |  108.7      0.0      0.0          | 0.0000   1.0000
+    8.50   |  2.151    4.000   |  131.6      0.0      0.0          | 0.0000   1.0000
+    8.75   |  2.014    4.000   |  140.5      0.0      0.0          | 0.0000   1.0000
+    9.00   |  2.000    4.000   |  141.5      0.0      0.0          | 0.0000   1.0000
+   10.00   |  2.000    4.000   |  141.5     59.9      0.0          | 0.0000   0.1530
+   10.25   |  2.000    3.997   |  141.5     69.9      0.0          | 0.0000   0.0123
+   10.50   |  2.000    3.906   |  141.5     72.5      0.0          | 0.0000   0.0000
+   10.75   |  2.000    3.523   |  141.5     80.3      0.0          | 0.0000   0.0000
+   11.00   |  2.000    3.148   |  141.5     89.9      0.0          | 0.0000   0.0000
+   11.25   |  2.000    3.013   |  141.5     93.9      0.0          | 0.0000   0.0000
+   11.50   |  2.000    3.000   |  141.5     94.3      0.0          | 0.0000   0.0000
+   11.75   |  2.000    2.992   |  141.5     94.6      0.0          | 0.0000   0.0000
+   12.00   |  2.000    2.881   |  141.5     98.2      0.0          | 0.0000   0.0000
+   12.25   |  2.000    2.565   |  141.5    110.3      0.0          | 0.0000   0.0000
+   12.50   |  2.000    2.155   |  141.5    131.3      0.0          | 0.0000   0.0000
+   12.75   |  2.000    2.014   |  141.5    140.5      0.0          | 0.0000   0.0000
+   13.00   |  2.000    2.000   |  141.5    141.5      0.0          | 0.0000   0.0000
+   14.00   |  2.000    2.000   |  141.5    141.5      0.0          | 0.0000   0.0000
+   15.00   |  1.699    1.699   |  166.6    166.6     85.2          | 0.0000   0.0000
+   15.25   |  1.288    1.288   |  219.7    219.7    201.5          | 0.0000   0.0000
+   15.50   |  1.056    1.056   |  267.9    267.9    267.0          | 0.0000   0.0000
+   15.75   |  1.005    1.005   |  281.7    281.7    281.7          | 0.0000   0.0000
+   16.00   |  1.000    1.000   |  283.0    283.0    283.0          | 0.0000   0.0000
+   17.00   |  1.000    1.000   |  283.0    283.0    283.0          | 0.0000   0.0000
+  Treppe IR : 283.0 Byte ab  15.67 dB | 141.5 Byte ab   8.78 dB |  94.3 Byte ab   6.41 dB |  70.8 Byte ab   4.39 dB
+  Treppe Wdh: 283.0 Byte ab  15.67 dB | 141.5 Byte ab  12.78 dB |  94.3 Byte ab  11.27 dB |  70.8 Byte ab  10.27 dB
+  Ohne Wiederholung liefert die Stufe unter 15.67 dB nichts; mit IR reicht sie 11.29 dB, mit Wdh 5.41 dB tiefer.
+
+256QAM 5/6, Nutzlast 420 Byte:
+  Es/N0    | E[N] IR  E[N] Wdh | D IR     D Wdh    D1 ohne  (Byte) | R4 IR    R4 Wdh
+    4.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    5.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    6.00   |  4.000    4.000   |    0.0      0.0      0.0          | 1.0000   1.0000
+    7.00   |  4.000    4.000   |   52.1      0.0      0.0          | 0.5040   1.0000
+    7.25   |  4.000    4.000   |   92.8      0.0      0.0          | 0.1160   1.0000
+    7.50   |  4.000    4.000   |  104.2      0.0      0.0          | 0.0077   1.0000
+    7.75   |  4.000    4.000   |  105.0      0.0      0.0          | 0.0000   1.0000
+    8.00   |  4.000    4.000   |  105.0      0.0      0.0          | 0.0000   1.0000
+    9.00   |  4.000    4.000   |  105.0      0.0      0.0          | 0.0000   1.0000
+   10.00   |  3.319    4.000   |  126.5      0.0      0.0          | 0.0000   1.0000
+   10.25   |  3.048    4.000   |  137.8      0.0      0.0          | 0.0000   1.0000
+   10.50   |  3.003    4.000   |  139.8      0.0      0.0          | 0.0000   1.0000
+   10.75   |  3.000    4.000   |  140.0      0.0      0.0          | 0.0000   1.0000
+   11.00   |  3.000    4.000   |  140.0      0.0      0.0          | 0.0000   1.0000
+   12.00   |  3.000    4.000   |  140.0      0.0      0.0          | 0.0000   1.0000
+   13.00   |  2.228    4.000   |  188.5      0.0      0.0          | 0.0000   1.0000
+   13.25   |  2.024    4.000   |  207.5      0.0      0.0          | 0.0000   1.0000
+   13.50   |  2.002    4.000   |  209.8      0.0      0.0          | 0.0000   1.0000
+   13.75   |  2.000    4.000   |  210.0      0.0      0.0          | 0.0000   1.0000
+   14.00   |  2.000    4.000   |  210.0      0.0      0.0          | 0.0000   1.0000
+   15.00   |  2.000    4.000   |  210.0      0.0      0.0          | 0.0000   1.0000
+   16.00   |  2.000    4.000   |  210.0      0.0      0.0          | 0.0000   1.0000
+   16.25   |  2.000    4.000   |  210.0      4.9      0.0          | 0.0000   0.9530
+   16.50   |  2.000    4.000   |  210.0     39.1      0.0          | 0.0000   0.6280
+   16.75   |  2.000    4.000   |  210.0     90.5      0.0          | 0.0000   0.1380
+   17.00   |  2.000    3.999   |  210.0    104.5      0.0          | 0.0000   0.0053
+   18.00   |  2.000    3.011   |  210.0    139.5      0.0          | 0.0000   0.0000
+   18.25   |  2.000    3.000   |  210.0    140.0      0.0          | 0.0000   0.0000
+   18.50   |  2.000    2.998   |  210.0    140.1      0.0          | 0.0000   0.0000
+   18.75   |  2.000    2.943   |  210.0    142.7      0.0          | 0.0000   0.0000
+   19.00   |  2.000    2.672   |  210.0    157.2      0.0          | 0.0000   0.0000
+   19.25   |  2.000    2.195   |  210.0    191.3      0.0          | 0.0000   0.0000
+   19.50   |  2.000    2.023   |  210.0    207.6      0.0          | 0.0000   0.0000
+   19.75   |  2.000    2.001   |  210.0    209.9      0.0          | 0.0000   0.0000
+   20.00   |  2.000    2.000   |  210.0    210.0      0.0          | 0.0000   0.0000
+   21.00   |  2.000    2.000   |  210.0    210.0      0.0          | 0.0000   0.0000
+   22.00   |  1.465    1.465   |  286.7    286.7    224.7          | 0.0000   0.0000
+   22.25   |  1.110    1.110   |  378.4    378.4    373.8          | 0.0000   0.0000
+   22.50   |  1.007    1.007   |  417.2    417.2    417.2          | 0.0000   0.0000
+   22.75   |  1.000    1.000   |  420.0    420.0    420.0          | 0.0000   0.0000
+   23.00   |  1.000    1.000   |  420.0    420.0    420.0          | 0.0000   0.0000
+  Treppe IR : 420.0 Byte ab  22.46 dB | 210.0 Byte ab  13.33 dB | 140.0 Byte ab  10.40 dB | 105.0 Byte ab   7.48 dB
+  Treppe Wdh: 420.0 Byte ab  22.46 dB | 210.0 Byte ab  19.57 dB | 140.0 Byte ab  18.01 dB | 105.0 Byte ab  16.95 dB
+  Ohne Wiederholung liefert die Stufe unter 22.46 dB nichts; mit IR reicht sie 14.99 dB, mit Wdh 5.51 dB tiefer.
+
+(d) Einordnung: wirksame Bit je Zelle nach n Sendungen eta = Nutzlast·8 / (504·n), Shannon-Grenze 10·log10(2^eta − 1),
+    Abstand = Schwelle nach n Sendungen − Shannon-Grenze. Rechts: Es/N0, das eine einzelne Sendung mit genau eta
+    Bit/Zelle laut Stufenleiter bräuchte (ergebnis/stufenleiter.txt, Stand beim Auswerten; untere Hüllkurve der
+    Stufen, linear zwischen Nachbarstufen interpoliert – Schätzung), und der Mehrbedarf von HARQ gegenüber dieser
+    passend gewählten Erststufe (positiv = HARQ braucht mehr Es/N0 für dieselbe Nutzlast je Schlitz).
+    Zum Vergleich: Abstand der Erststufen der Stufenleiter zur Shannon-Grenze 1.80 … 2.75 dB (16 Stufen, Hüllkurve 0.40 … 6.67 Bit/Zelle).
+Stufe      Verf. n | eta    Schwelle Shannon Abstand | Stufenleiter bei eta  Mehrbedarf
+QPSK 1/2   –    1 | 1.000    1.78    0.00   1.78   |         1.80 dB       -0.02 dB
+QPSK 1/2   IR   2 | 0.500   -1.95   -3.83   1.88   |        -1.60 dB       -0.35 dB
+QPSK 1/2   IR   3 | 0.333   -3.92   -5.85   1.93   |    –   (außerhalb der Stufenleiter)
+QPSK 1/2   IR   4 | 0.250   -4.88   -7.23   2.35   |    –   (außerhalb der Stufenleiter)
+QPSK 1/2   Wdh  2 | 0.500   -1.20   -3.83   2.63   |        -1.60 dB       +0.40 dB
+QPSK 1/2   Wdh  3 | 0.333   -2.98   -5.85   2.88   |    –   (außerhalb der Stufenleiter)
+QPSK 1/2   Wdh  4 | 0.250   -4.25   -7.23   2.98   |    –   (außerhalb der Stufenleiter)
+64QAM 3/4  –    1 | 4.492   15.67   13.33   2.35   |        15.64 dB       +0.03 dB
+64QAM 3/4  IR   2 | 2.246    8.78    5.73   3.04   |         7.63 dB       +1.15 dB
+64QAM 3/4  IR   3 | 1.497    6.41    2.61   3.80   |         4.70 dB       +1.70 dB
+64QAM 3/4  IR   4 | 1.123    4.39    0.71   3.67   |         2.48 dB       +1.90 dB
+64QAM 3/4  Wdh  2 | 2.246   12.78    5.73   7.04   |         7.63 dB       +5.15 dB
+64QAM 3/4  Wdh  3 | 1.497   11.27    2.61   8.66   |         4.70 dB       +6.57 dB
+64QAM 3/4  Wdh  4 | 1.123   10.27    0.71   9.55   |         2.48 dB       +7.78 dB
+256QAM 5/6 –    1 | 6.667   22.46   20.03   2.44   |        22.49 dB       -0.03 dB
+256QAM 5/6 IR   2 | 3.333   13.33    9.58   3.75   |        11.85 dB       +1.48 dB
+256QAM 5/6 IR   3 | 2.222   10.40    5.64   4.75   |         7.54 dB       +2.86 dB
+256QAM 5/6 IR   4 | 1.667    7.48    3.37   4.10   |         5.37 dB       +2.10 dB
+256QAM 5/6 Wdh  2 | 3.333   19.57    9.58   9.98   |        11.85 dB       +7.72 dB
+256QAM 5/6 Wdh  3 | 2.222   18.01    5.64  12.37   |         7.54 dB      +10.47 dB
+256QAM 5/6 Wdh  4 | 1.667   16.95    3.37  13.58   |         5.37 dB      +11.58 dB

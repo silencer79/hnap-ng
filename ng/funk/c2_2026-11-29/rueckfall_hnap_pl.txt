@@ -1,0 +1,7 @@
+20 packets transmitted, 20 received, 0% packet loss, time 3829ms
+rtt min/avg/max/mdev = 78.863/150.430/208.796/41.445 ms, pipe 2
+0x00000302
+[UE] NG 116 s: nicht angemeldet (gesperrt); Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +0 (AL1/2/3 +0/+0/+0), rund +0, Anmeldeantwort +0; DL gut/falsch/verloren je Stufe 
+[UE] NG 117 s: nicht angemeldet (gesperrt); Typ 10 +59 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +0 (AL1/2/3 +0/+0/+0), rund +0, Anmeldeantwort +0; DL gut/falsch/verloren je Stufe 
+[UE] NG 119 s: nicht angemeldet (gesperrt); Typ 10 +58 (verloren +0, fehlend +0); Worte DL +0 (AL1/2/3 +0/+0/+0), UL +0 (AL1/2/3 +0/+0/+0), rund +0, Anmeldeantwort +0; DL gut/falsch/verloren je Stufe 
+[PL] HNAP-NG Stufe A: Index-Tafel 0->2 1->0 2->1 n->n, NG_CFG 0x302

@@ -1,0 +1,35 @@
+// twiddle64.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// FFT-Drehfaktoren: Adresse k = 0..31, Wort = {cos, sin}(2 pi k/64) je s18.16; vorwaerts W = cos - j sin, invers cos + j sin
+// WIDTH=36 DEPTH=32
+400000000
+3fb101918
+3ec5431f1
+3d3e84a50
+3b20c61f8
+3871878ad
+3536c8e3a
+31790a268
+2d414b505
+289a0c5e4
+238e8d4db
+1e2b4e1c6
+187e0ec83
+12940f4fa
+0c7c4fb15
+06460fec4
+000010000
+f9ba0fec4
+f383cfb15
+ed6c0f4fa
+e7820ec83
+e1d4ce1c6
+dc718d4db
+d7660c5e4
+d2becb505
+ce870a268
+cac948e3a
+c78e878ad
+c4df461f8
+c2c184a50
+c13ac31f1
+c04f01918

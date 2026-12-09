@@ -1,0 +1,17 @@
+# ue_verlust – halt 2: dritter verfehlter Rahmen → Verlust, freie Suche, Wiederfinden an anderer Lage
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=2 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 30005 30000 0x123456 0x12345678 30006
+lauf 63869
+ende 64905
+lauf 98685
+ende 99721
+lauf 133501
+ende 134537
+lauf 139537
+akq 154542 154537 0x444444 0x12345678 154543
+lauf 154814
+lauf 188406
+akq 189358 189353 0x123456 0x12345678 189359
+lauf 189426

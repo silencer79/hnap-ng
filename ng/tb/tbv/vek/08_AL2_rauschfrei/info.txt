@@ -1,0 +1,16 @@
+name = AL2_rauschfrei
+art = SW
+fall = AL2
+K = 36
+L = 108
+E = 160
+T = 144
+t0 = 54
+ek = 41168
+gesendet = 49804685885
+best = 61
+pm_best = 0
+block = 49804685885
+pruef = 41168
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

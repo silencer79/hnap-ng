@@ -1,0 +1,136 @@
+ng/tb/kette – Prüfstand der ganzen Kette: ng_ldpc_enc → ng_tx_slot → Kanal → ng_rx_slot → ng_ldpc_dec
+Stand 2026-11-29 18:15; Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/kette all
+Sollwerte: Modellkette ng/sim/ldpc_fest.py + ng/sim/schlitz_fest.py; Kanal ganzzahlig (Kopf von tb_kette.v), Drehzeiger und Rauschen je Abtastwert vorberechnet. ng_rx_slot läuft hier mit BEOB = 0 (wie in der Synthese).
+
+Prüfpunkte
+  K1   Plan: alle 15 Stufen einzeln, vom Modell richtig dekodiert               OK    15 Schlitze, Es/N0 = Schwelle (ng/sim/ergebnis/leiter.txt) + 3 dB, Durchläufe 3 3 3 3 3 4 3 4 3 4 3 3 4 4 4
+  K1   Wiederholung: rv 0 scheitert, rv 0 + rv 2 gelingt (Modell)               OK    Stufe 10 bei 12.5 dB: rv0 falsch (20 Durchläufe), rv0+rv2 richtig (4 Durchläufe); Stufe 14 bei 19.0 dB: rv0 falsch (20 Durchläufe), rv0+rv2 richtig (4 Durchläufe)
+  K1   Folge mit Vorwissen (Stufe 0, -1.2 dB, 6 Schlitze im kleinsten Abstand)  OK    richtig je Schlitz mit Kontextkette 1 1 1 1 1 1, dieselben Schlitze ohne Vorwissen 1 1 1 1 1 0; Zähler n am Ende 6, Ablage -234 Hz gegen -230 Hz im Kanal
+  K1   256QAM unmittelbar aufeinander: vom Modell richtig dekodiert             OK    Stufen 14 13 12, Durchläufe 3 3 3
+  K1   kein Schlitz verloren gemeldet, kein Eckwert ±2^17 im gemittelten Kanal hg OK    28 Schlitze, 31688 Abtastwerte, Empfängereingang 0-mal auf s16 begrenzt
+  K2   Verilator-Bau tb_kette (Kodierer, Sender, Empfänger, Decoder)            OK    rc=0, 7 s
+  K3   Lauf kette_390: Summenzeile PASS                                         OK    17 s, 28 Schlitze, cps 390/391, 174385 Werte verglichen, 0 Fehler, 11984452 Takte, 30690 Abtastwerte
+  K3   kette_390: Empfängereingang je Abtastwert (Kodierer + Sender + Kanal = Modell) OK    30690 Prüfungen, 0 Fehler
+  K3   kette_390: Softwerte an der Leseseite des Puffers, wie der Decoder sie holt OK    68640 Prüfungen, 0 Fehler
+  K3   kette_390: Decoder: Bytes, Durchläufe, Merker, Zahl der Bytes = ldpc_fest OK    5936 Prüfungen, 0 Fehler
+  K3   kette_390: Nutzbytes: dekodiert = gesendet genau in den Schlitzen, in denen auch das Modell richtig dekodiert OK    28 Prüfungen, 0 Fehler
+  K3   kette_390: Kontext aus (n, dtheta, e, nn, cf, m, tau), Zeitlage tau8, Matrixwahl, PUS, sprung je Schlitz OK    336 Prüfungen, 0 Fehler
+  K3   kette_390: Ablauf: Reihenfolge der Bänke, Freigabe, Fehlermerker von Sender, Empfänger, Kodierer, Decoder OK    68755 Prüfungen, 0 Fehler
+  K3   kette_390: richtig dekodierte Schlitze wie im Modell                     OK    26 von 28 (Modell 26); falsch: 15 (wiederholung Stufe 10 rv 0), 17 (wiederholung Stufe 14 rv 0)
+  K3   Lauf kette_128: Summenzeile PASS                                         OK    6 s, 28 Schlitze, cps 128, 174541 Werte verglichen, 0 Fehler, 3948277 Takte, 30846 Abtastwerte
+  K3   kette_128: Empfängereingang je Abtastwert (Kodierer + Sender + Kanal = Modell) OK    30846 Prüfungen, 0 Fehler
+  K3   kette_128: Softwerte an der Leseseite des Puffers, wie der Decoder sie holt OK    68640 Prüfungen, 0 Fehler
+  K3   kette_128: Decoder: Bytes, Durchläufe, Merker, Zahl der Bytes = ldpc_fest OK    5936 Prüfungen, 0 Fehler
+  K3   kette_128: Nutzbytes: dekodiert = gesendet genau in den Schlitzen, in denen auch das Modell richtig dekodiert OK    28 Prüfungen, 0 Fehler
+  K3   kette_128: Kontext aus (n, dtheta, e, nn, cf, m, tau), Zeitlage tau8, Matrixwahl, PUS, sprung je Schlitz OK    336 Prüfungen, 0 Fehler
+  K3   kette_128: Ablauf: Reihenfolge der Bänke, Freigabe, Fehlermerker von Sender, Empfänger, Kodierer, Decoder OK    68755 Prüfungen, 0 Fehler
+  K3   kette_128: richtig dekodierte Schlitze wie im Modell                     OK    26 von 28 (Modell 26); falsch: 15 (wiederholung Stufe 10 rv 0), 17 (wiederholung Stufe 14 rv 0)
+  K3   Ergebnisse mit 390/391 und mit 128 Takten je Abtastwert gleich (Kern-Vertrag) OK    28 Schlitze: Durchläufe, Merker, richtig
+  K3   Gegenprobe: ein verfälschtes Nutzbyte im Soll (Schlitz 7) wird gemeldet  OK    1 Fehler, Art Nutzbytes (28, 1, 7)
+  K4   kette_390: Schlitzende → dekodierte Bytes innerhalb von 15 Symbolen      OK    höchstens 98206 Takte gegen 398437 (15 Symbole bei 390,625 Takten je Abtastwert): Reserve 300231 Takte = 75.4 %
+  K4   kette_390: der Decoder ist frei, wenn die Softwerte eines Schlitzes im Puffer stehen OK    Dekodierauftrag höchstens 2 Takte nach w_commit (kein Rückstau; der Prüfstand verlangt mess_fehl = 0)
+  K4   kette_128: Schlitzende → dekodierte Bytes innerhalb von 15 Symbolen      OK    höchstens 98731 Takte gegen 130560 (15 Symbole bei 128 Takten je Abtastwert): Reserve 31829 Takte = 24.4 %
+  K4   kette_128: der Decoder ist frei, wenn die Softwerte eines Schlitzes im Puffer stehen OK    Dekodierauftrag höchstens 2 Takte nach w_commit (kein Rückstau; der Prüfstand verlangt mess_fehl = 0)
+  B1   Blocklauf: sechs Aufträge, je zwei aufeinanderfolgende mit verschiedener Form (2, 0, 3, 2, 0, 3); QPSK-Schlitze OK    Stufen 0 2 1 4 10 3, 7616 Abtastwerte, Empfängereingang 0-mal auf s16 begrenzt
+  B1   Modell: Vorzeichen der Softwerte der Formen 2/3 = gesendete Bits der ersten 9 bzw. 4 Datensymbole OK    Anteil gleich je Auftrag: 1.000 0.991 0.996 0.991; Zweige (1 = wiener) 0 1 1 0
+  B1   Modell: Datenschlitze zwischen den Blöcken mit dem Kontext der Kette richtig dekodiert; beide Zweige der Formen 2/3 OK    Durchläufe 2 3
+  B3   Lauf block_390: Summenzeile PASS                                         OK    3 s, 6 Aufträge, cps 390/391, 16802 Werte verglichen, 0 Fehler, 2318194 Takte, 5937 Abtastwerte
+  B3   block_390: Empfängereingang je Abtastwert (Kodierer + Sender + Kanal = Modell) OK    5937 Prüfungen, 0 Fehler
+  B3   block_390: Softwerte an der Leseseite des Puffers, wie der Decoder sie holt OK    4160 Prüfungen, 0 Fehler
+  B3   block_390: Decoder: Bytes, Durchläufe, Merker, Zahl der Bytes = ldpc_fest OK    363 Prüfungen, 0 Fehler
+  B3   block_390: Nutzbytes: dekodiert = gesendet genau in den Schlitzen, in denen auch das Modell richtig dekodiert OK    2 Prüfungen, 0 Fehler
+  B3   block_390: Kontext aus (n, dtheta, e, nn, cf, m, tau), Zeitlage tau8, Matrixwahl, PUS, sprung je Schlitz OK    72 Prüfungen, 0 Fehler
+  B3   block_390: Ablauf: Reihenfolge der Bänke, Freigabe, Fehlermerker von Sender, Empfänger, Kodierer, Decoder OK    4179 Prüfungen, 0 Fehler
+  B3   block_390: Formen 2/3: Softwertstrom sw_w_addr/sw_w_data (80·N Werte), sw_start, sw_ende = schlitz_fest.empfange_block OK    2089 Prüfungen, 0 Fehler
+  B3   block_390: Datenschlitze zwischen den Blöcken richtig dekodiert wie im Modell OK    2 von 2 Datenschlitzen, 4 Aufträge der Formen 2/3
+  B4   block_390: Takte je Auftrag – sw_ende nach TSL höchstens wie im Kopf von ng_rx_slot.v gerechnet (+ 5 %); sw_ende 21 + 80·N nach sw_start OK    Form 2: 2166 … 2509 (Kopf 2520); Form 3: 1626 … 1778 (Kopf 1790)
+  B3   Lauf block_128: Summenzeile PASS                                         OK    1 s, 6 Aufträge, cps 128, 16815 Werte verglichen, 0 Fehler, 761569 Takte, 5950 Abtastwerte
+  B3   block_128: Empfängereingang je Abtastwert (Kodierer + Sender + Kanal = Modell) OK    5950 Prüfungen, 0 Fehler
+  B3   block_128: Softwerte an der Leseseite des Puffers, wie der Decoder sie holt OK    4160 Prüfungen, 0 Fehler
+  B3   block_128: Decoder: Bytes, Durchläufe, Merker, Zahl der Bytes = ldpc_fest OK    363 Prüfungen, 0 Fehler
+  B3   block_128: Nutzbytes: dekodiert = gesendet genau in den Schlitzen, in denen auch das Modell richtig dekodiert OK    2 Prüfungen, 0 Fehler
+  B3   block_128: Kontext aus (n, dtheta, e, nn, cf, m, tau), Zeitlage tau8, Matrixwahl, PUS, sprung je Schlitz OK    72 Prüfungen, 0 Fehler
+  B3   block_128: Ablauf: Reihenfolge der Bänke, Freigabe, Fehlermerker von Sender, Empfänger, Kodierer, Decoder OK    4179 Prüfungen, 0 Fehler
+  B3   block_128: Formen 2/3: Softwertstrom sw_w_addr/sw_w_data (80·N Werte), sw_start, sw_ende = schlitz_fest.empfange_block OK    2089 Prüfungen, 0 Fehler
+  B3   block_128: Datenschlitze zwischen den Blöcken richtig dekodiert wie im Modell OK    2 von 2 Datenschlitzen, 4 Aufträge der Formen 2/3
+  B4   block_128: Takte je Auftrag – sw_ende nach TSL höchstens wie im Kopf von ng_rx_slot.v gerechnet (+ 5 %); sw_ende 21 + 80·N nach sw_start OK    Form 2: 2166 … 2509 (Kopf 2520); Form 3: 1626 … 1778 (Kopf 1790)
+
+Läufe (Summenzeilen des Prüfstands; k0 … k5 = Prüfungen/Fehler/erste Stelle je Vergleichsart)
+  kette_390: NG_TB_SIM PASS werte=174385 fehler=0 slots=28/28 richtig=26 takte=11984452 proben=30690 rx_sat=0 k0=30690/0/-1 k1=68640/0/-1 k2=5936/0/-1 k3=28/0/-1 k4=336/0/-1 k5=68755/0/-1
+  kette_128: NG_TB_SIM PASS werte=174541 fehler=0 slots=28/28 richtig=26 takte=3948277 proben=30846 rx_sat=0 k0=30846/0/-1 k1=68640/0/-1 k2=5936/0/-1 k3=28/0/-1 k4=336/0/-1 k5=68755/0/-1
+
+Zeiten (Takte bei 100 MHz; kleinster … größter Wert, in Klammern der Schlitz mit dem größten Wert)
+  kette_390  Kontext aus nach dem Schlitzende                                       826 …     828  (28 Schlitze; Stufe 4 rv 0, 3 Durchläufe)
+  kette_390  Softwerte im Puffer (w_commit) nach dem Schlitzende                   2465 …    5586  (28 Schlitze; Stufe 12 rv 0, 4 Durchläufe)
+  kette_390  Dekodierauftrag angenommen nach w_commit (Warten auf den Decoder)        2 …       2  (28 Schlitze; Stufe 0 rv 0, 3 Durchläufe)
+  kette_390  Decoder: Auftrag → erstes Byte, erste Sendung                         5653 …   89594  (26 Schlitze; Stufe 14 rv 0, 20 Durchläufe)
+  kette_390  Decoder: Auftrag → letztes Byte, erste Sendung                        6248 …   92618  (26 Schlitze; Stufe 14 rv 0, 20 Durchläufe)
+  kette_390  Decoder: Auftrag → letztes Byte, zweite Sendung (rv 0 + rv 2)        44720 …   57639  (2 Schlitze; Stufe 14 rv 2, 4 Durchläufe)
+  kette_390  Schlitzende → letztes dekodiertes Byte, erste Sendung                 8716 …   98206  (26 Schlitze; Stufe 14 rv 0, 20 Durchläufe)
+  kette_390  Schlitzende → letztes dekodiertes Byte, zweite Sendung               49268 …   63227  (2 Schlitze; Stufe 14 rv 2, 4 Durchläufe)
+  kette_128  Kontext aus nach dem Schlitzende                                      1351 …    1353  (28 Schlitze; Stufe 4 rv 0, 3 Durchläufe)
+  kette_128  Softwerte im Puffer (w_commit) nach dem Schlitzende                   2990 …    6111  (28 Schlitze; Stufe 12 rv 0, 4 Durchläufe)
+  kette_128  Dekodierauftrag angenommen nach w_commit (Warten auf den Decoder)        2 …       2  (28 Schlitze; Stufe 0 rv 0, 3 Durchläufe)
+  kette_128  Decoder: Auftrag → erstes Byte, erste Sendung                         5653 …   89594  (26 Schlitze; Stufe 14 rv 0, 20 Durchläufe)
+  kette_128  Decoder: Auftrag → letztes Byte, erste Sendung                        6248 …   92618  (26 Schlitze; Stufe 14 rv 0, 20 Durchläufe)
+  kette_128  Decoder: Auftrag → letztes Byte, zweite Sendung (rv 0 + rv 2)        44720 …   57639  (2 Schlitze; Stufe 14 rv 2, 4 Durchläufe)
+  kette_128  Schlitzende → letztes dekodiertes Byte, erste Sendung                 9241 …   98731  (26 Schlitze; Stufe 14 rv 0, 20 Durchläufe)
+  kette_128  Schlitzende → letztes dekodiertes Byte, zweite Sendung               49793 …   63752  (2 Schlitze; Stufe 14 rv 2, 4 Durchläufe)
+
+Schlitze des Laufs: Nr Gruppe Stufe rv neu Platz Kette P Es/N0 Pegel Ablage | Modell: Durchläufe Merker richtig (ohne Vorwissen) | Lauf 390/391: Decoder Takte, Schlitzende → letztes Byte | Lauf 128: ebenso
+   0 stufen       Stufe  0 rv 0 neu 1 Platz 0 Kette 0 P   2   2.7 dB  -6.0 dB  +150 Hz |  3 1 1 |  10965  13433 |  10965  13958
+   1 stufen       Stufe  1 rv 0 neu 1 Platz 1 Kette 0 P  17   4.2 dB  -6.0 dB  +130 Hz |  3 1 1 |   7200   9668 |   7200  10193
+   2 stufen       Stufe  2 rv 0 neu 1 Platz 2 Kette 0 P  32   5.8 dB  -6.0 dB  +110 Hz |  3 1 1 |   7289   9757 |   7289  10282
+   3 stufen       Stufe  3 rv 0 neu 1 Platz 3 Kette 0 P  47   7.5 dB  -6.0 dB   +90 Hz |  3 1 1 |   6248   8716 |   6248   9241
+   4 stufen       Stufe  4 rv 0 neu 1 Platz 4 Kette 0 P  62   8.5 dB  -6.0 dB   +70 Hz |  3 1 1 |   7066   9535 |   7066  10060
+   5 stufen       Stufe  5 rv 0 neu 1 Platz 5 Kette 0 P  77  10.5 dB  +0.0 dB   +50 Hz |  4 1 1 |  14369  17877 |  14369  18402
+   6 stufen       Stufe  6 rv 0 neu 1 Platz 6 Kette 0 P  92  13.0 dB  +0.0 dB   +30 Hz |  3 1 1 |  11929  15437 |  11929  15962
+   7 stufen       Stufe  7 rv 0 neu 1 Platz 7 Kette 0 P 107  14.3 dB  +0.0 dB   +10 Hz |  4 1 1 |  15692  19200 |  15692  19725
+   8 stufen       Stufe  8 rv 0 neu 1 Platz 0 Kette 0 P 122  15.6 dB  +0.0 dB   -10 Hz |  3 1 1 |  12378  15886 |  12378  16411
+   9 stufen       Stufe  9 rv 0 neu 1 Platz 1 Kette 0 P 137  17.9 dB  +0.0 dB   -30 Hz |  4 1 1 |  20015  24563 |  20015  25088
+  10 stufen       Stufe 10 rv 0 neu 1 Platz 2 Kette 0 P 152  19.5 dB  +0.0 dB   -50 Hz |  3 1 1 |  18963  23511 |  18963  24036
+  11 stufen       Stufe 11 rv 0 neu 1 Platz 3 Kette 0 P 167  21.1 dB  +0.0 dB   -70 Hz |  3 1 1 |  18221  22769 |  18221  23294
+  12 stufen       Stufe 12 rv 0 neu 1 Platz 4 Kette 0 P 182  22.5 dB  +0.0 dB   -90 Hz |  4 1 1 |  27177  32765 |  27177  33290
+  13 stufen       Stufe 13 rv 0 neu 1 Platz 5 Kette 0 P 197  24.5 dB  +0.0 dB  -110 Hz |  4 1 1 |  30225  35813 |  30225  36338
+  14 stufen       Stufe 14 rv 0 neu 1 Platz 6 Kette 0 P 212  26.4 dB  +0.0 dB  -130 Hz |  4 1 1 |  28090  33678 |  28090  34203
+  15 wiederholung Stufe 10 rv 0 neu 1 Platz 5 Kette 0 P 236  12.5 dB  +0.0 dB   -90 Hz | 20 0 0 |  76763  81311 |  76763  81836
+  16 wiederholung Stufe 10 rv 2 neu 0 Platz 5 Kette 1 P 251  12.5 dB  +0.0 dB   -90 Hz |  4 1 1 (0) |  44720  49268 |  44720  49793
+  17 wiederholung Stufe 14 rv 0 neu 1 Platz 6 Kette 0 P 275  19.0 dB  +0.0 dB   -90 Hz | 20 0 0 |  92618  98206 |  92618  98731
+  18 wiederholung Stufe 14 rv 2 neu 0 Platz 6 Kette 1 P 290  19.0 dB  +0.0 dB   -90 Hz |  4 1 1 (0) |  57639  63227 |  57639  63752
+  19 vorwissen    Stufe  0 rv 0 neu 1 Platz 1 Kette 0 P 314  -1.2 dB  -6.0 dB  -230 Hz |  4 1 1 |  13737  16204 |  13737  16729
+  20 vorwissen    Stufe  0 rv 0 neu 1 Platz 1 Kette 1 P 328  -1.2 dB  -6.0 dB  -230 Hz |  6 1 1 (1) |  19281  21750 |  19281  22275
+  21 vorwissen    Stufe  0 rv 0 neu 1 Platz 1 Kette 1 P 342  -1.2 dB  -6.0 dB  -230 Hz |  4 1 1 (1) |  13737  16205 |  13737  16730
+  22 vorwissen    Stufe  0 rv 0 neu 1 Platz 1 Kette 1 P 356  -1.2 dB  -6.0 dB  -230 Hz |  5 1 1 (1) |  16509  18977 |  16509  19502
+  23 vorwissen    Stufe  0 rv 0 neu 1 Platz 1 Kette 1 P 370  -1.2 dB  -6.0 dB  -230 Hz |  5 1 1 (1) |  16509  18977 |  16509  19502
+  24 vorwissen    Stufe  0 rv 0 neu 1 Platz 1 Kette 1 P 384  -1.2 dB  -6.0 dB  -230 Hz |  6 1 1 (0) |  19281  21749 |  19281  22274
+  25 nachbar      Stufe 14 rv 0 neu 1 Platz 2 Kette 0 P 408  27.4 dB  +0.0 dB   +60 Hz |  3 1 1 |  24057  29645 |  24057  30170
+  26 nachbar      Stufe 13 rv 0 neu 1 Platz 3 Kette 1 P 422  25.5 dB  +0.0 dB   +60 Hz |  3 1 1 (1) |  25575  31163 |  25575  31688
+  27 nachbar      Stufe 12 rv 0 neu 1 Platz 4 Kette 1 P 436  23.5 dB  +0.0 dB   +60 Hz |  3 1 1 (1) |  23284  28872 |  23284  29397
+
+Blocklauf (Formen 2 und 3, C3.8) – Summenzeilen (k6 = Softwertstrom sw_w_*)
+  block_390: NG_TB_SIM PASS werte=16802 fehler=0 slots=2/6 richtig=2 takte=2318194 proben=5937 rx_sat=0 k0=5937/0/-1 k1=4160/0/-1 k2=363/0/-1 k3=2/0/-1 k4=72/0/-1 k5=4179/0/-1 k6=2089/0/-1
+  block_128: NG_TB_SIM PASS werte=16815 fehler=0 slots=2/6 richtig=2 takte=761569 proben=5950 rx_sat=0 k0=5950/0/-1 k1=4160/0/-1 k2=363/0/-1 k3=2/0/-1 k4=72/0/-1 k5=4179/0/-1 k6=2089/0/-1
+
+Blocklauf: Takte je Auftrag (TSL = Fenster des letzten Blocksymbols am Empfänger vollständig)
+  block_390  Form 2: Kontext aus nach TSL                                          1118 …    1119  (2 Aufträge; N = 9)
+  block_390  Form 2: sw_start nach TSL                                             1425 …    1768  (2 Aufträge; N = 9)
+  block_390  Form 2: sw_ende nach TSL                                              2166 …    2509  (2 Aufträge; N = 9)
+  block_390  Form 3: Kontext aus nach TSL                                          1108 …    1108  (2 Aufträge; N = 4)
+  block_390  Form 3: sw_start nach TSL                                             1285 …    1437  (2 Aufträge; N = 4)
+  block_390  Form 3: sw_ende nach TSL                                              1626 …    1778  (2 Aufträge; N = 4)
+  block_128  Form 2: Kontext aus nach TSL                                          1118 …    1119  (2 Aufträge; N = 9)
+  block_128  Form 2: sw_start nach TSL                                             1425 …    1768  (2 Aufträge; N = 9)
+  block_128  Form 2: sw_ende nach TSL                                              2166 …    2509  (2 Aufträge; N = 9)
+  block_128  Form 3: Kontext aus nach TSL                                          1108 …    1108  (2 Aufträge; N = 4)
+  block_128  Form 3: sw_start nach TSL                                             1285 …    1437  (2 Aufträge; N = 4)
+  block_128  Form 3: sw_ende nach TSL                                              1626 …    1778  (2 Aufträge; N = 4)
+
+Blocklauf: Nr Stufe Empfangsform Kette P Es/N0 Pegel Ablage | Modell: Zweig (1 = wiener), Vorzeichen der Softwerte = gesendete Bits bzw. Durchläufe Merker richtig
+   0 Stufe  0 Form 2 Kette 0 P   2  12.0 dB  -6.0 dB  +120 Hz | Zweig 0, 1.000
+   1 Stufe  2 Form 0 Kette 1 P  16   9.0 dB  -6.0 dB  +120 Hz |  2 1 1
+   2 Stufe  1 Form 3 Kette 1 P  30   6.0 dB  -6.0 dB  +120 Hz | Zweig 1, 0.991
+   3 Stufe  4 Form 2 Kette 1 P  44   9.0 dB  -6.0 dB  +120 Hz | Zweig 1, 0.996
+   4 Stufe 10 Form 0 Kette 1 P  58  20.0 dB  +0.0 dB  +120 Hz |  3 1 1
+   5 Stufe  3 Form 3 Kette 0 P  82   8.0 dB  -6.0 dB  -200 Hz | Zweig 0, 0.991
+
+NG_TB_RESULT kette PASS checks=51 failed=0

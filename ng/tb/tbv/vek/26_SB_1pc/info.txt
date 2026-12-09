@@ -1,0 +1,16 @@
+name = SB_1pc
+art = SB
+fall = SB
+K = 64
+L = 192
+E = 720
+T = 256
+t0 = 96
+ek = None
+gesendet = 14283563662877252704
+best = 32
+pm_best = 188
+block = 14283563662877252704
+pruef = 1
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

@@ -1,0 +1,16 @@
+name = AL2_kennung_fffe
+art = SW
+fall = AL2
+K = 36
+L = 108
+E = 160
+T = 144
+t0 = 54
+ek = 65534
+gesendet = 9870766893
+best = 45
+pm_best = 0
+block = 9870766893
+pruef = 65534
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

@@ -1,0 +1,17 @@
+Prüfstand ng/tb/vorverz (ng_vorverz, Stand C4r)
+
+K1 lint ng_vorverz: PASS
+K2 Vektoren aus dem Modell: PASS
+   einheit: 18103 Werte, 0 am Anschlag, Stufen 0 ... 511, p von -536862720 bis 536862720
+   zufall: 18103 Werte, 5766 am Anschlag, Stufen 0 ... 511, p von -2147442688 bis 2147491840
+   vv: 18103 Werte, 6733 am Anschlag, Stufen 0 ... 511, p von -1486774272 bis 1486757889
+K3 LAT = 7 (höchstens 10): PASS
+K4 Testbench: PASS checks=55 failed=0
+INFO einheit/0: 18103 Werte, 0 Anschlag, 0 falsch, 0 Latenz, sat_clr 0 (0 mit Anschlag)
+INFO zufall/0: 18103 Werte, 5766 Anschlag, 0 falsch, 0 Latenz, sat_clr 0 (0 mit Anschlag)
+INFO vv/0: 18103 Werte, 6733 Anschlag, 0 falsch, 0 Latenz, sat_clr 36 (17 mit Anschlag)
+INFO einheit/1: 18103 Werte, 0 Anschlag, 0 falsch, 0 Latenz, sat_clr 0 (0 mit Anschlag)
+INFO zufall/1: 18103 Werte, 5766 Anschlag, 0 falsch, 0 Latenz, sat_clr 155 (10 mit Anschlag)
+INFO vv/1: 18103 Werte, 6733 Anschlag, 0 falsch, 0 Latenz, sat_clr 0 (0 mit Anschlag)
+
+NG_TB_RESULT vorverz PASS checks=58 failed=0

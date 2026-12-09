@@ -1,0 +1,74 @@
+== 1. Schwellen 1 % / 10 % aus stufenleiter.tsv (Interpolation wie fec_vergleich.schwelle)
+  Stufe 0: 1 %  -2.44 dB  10 %  -2.94 dB  Differenz 0.50 dB
+  Stufe 1: 1 %  -0.24 dB  10 %  -0.68 dB  Differenz 0.44 dB
+  Stufe 2: 1 %   1.80 dB  10 %   1.44 dB  Differenz 0.36 dB
+  Stufe 3: 1 %   3.65 dB  10 %   3.26 dB  Differenz 0.38 dB
+  Stufe 4: 1 %   4.68 dB  10 %   4.35 dB  Differenz 0.34 dB
+  Stufe 5: 1 %   6.69 dB  10 %   6.35 dB  Differenz 0.34 dB
+  Stufe 6: 1 %   9.23 dB  10 %   8.94 dB  Differenz 0.28 dB
+  Stufe 7: 1 %  10.56 dB  10 %  10.25 dB  Differenz 0.31 dB
+  Stufe 8: 1 %  11.85 dB  10 %  11.59 dB  Differenz 0.26 dB
+  Stufe 9: 1 %  10.82 dB  10 %  10.56 dB  Differenz 0.26 dB
+  Stufe 10: 1 %  14.09 dB  10 %  13.75 dB  Differenz 0.34 dB
+  Stufe 11: 1 %  15.64 dB  10 %  15.39 dB  Differenz 0.25 dB
+  Stufe 12: 1 %  17.20 dB  10 %  17.02 dB  Differenz 0.19 dB
+  Stufe 13: 1 %  18.70 dB  10 %  18.36 dB  Differenz 0.34 dB
+  Stufe 14: 1 %  20.55 dB  10 %  20.25 dB  Differenz 0.31 dB
+  Stufe 15: 1 %  22.49 dB  10 %  22.21 dB  Differenz 0.28 dB
+  Differenz 1 %-10 %: min 0.19 max 0.50 Mittel 0.32 dB
+
+== 2. Steuerformate: Normalapproximation (NA) und Schaetzung NA + 1,5 dB
+  DCI 36 Bit AL1                   k= 36 n= 36  NA   2.38 dB  Schaetzung   3.88 dB
+  DCI 36 Bit AL2                   k= 36 n= 72  NA  -1.45 dB  Schaetzung   0.05 dB
+  DCI 36 Bit AL4                   k= 36 n=144  NA  -4.84 dB  Schaetzung  -3.34 dB
+  heute DLCTRL 48 Bit              k= 48 n= 64  NA   0.42 dB  Schaetzung   1.92 dB
+  heute ULCTRL 24 Bit              k= 24 n= 32  NA   1.17 dB  Schaetzung   2.67 dB
+  Leitblock 24 Bit / 3 Sym         k= 24 n=108  NA  -4.93 dB  Schaetzung  -3.43 dB
+  Leitblock 24 Bit / 1 Sym         k= 24 n= 36  NA   0.52 dB  Schaetzung   2.02 dB
+  RA-Anfrage 34 Bit / 4 Sym        k= 34 n=144  NA  -5.05 dB  Schaetzung  -3.55 dB
+  RA-Anfrage heute 24 Bit / 1 Sym  k= 24 n= 32  NA   1.17 dB  Schaetzung   2.67 dB
+  2 Sym alles robust               k= 12 n= 64  NA  -4.72 dB  Schaetzung  -3.22 dB
+  4 Sym alles robust               k= 30 n=144  NA  -5.50 dB  Schaetzung  -4.00 dB
+  robust nutzbar bei -3,5 dB (Schaetzung) in 64 Zellen: 10.9 Bit
+  robust nutzbar bei -3,5 dB (Schaetzung) in 144 Zellen: 34.5 Bit
+
+== 3. Tonerkennung (Energie, nichtkohaerent), Es/N0 je Datenzelle bei 40 Traegern = -3,5 dB
+  Es/N0  -3.5 dB, UE sendet 1 Toene (je +12.5 dB): SR 1 Ton Pfa1e-3 Pd 0.9910 | Quittung 2 Toene Pfa1e-3 Pd 1.0000, Pfa1e-4 Pd 0.9999
+  Es/N0  -3.5 dB, UE sendet 3 Toene (je  +7.7 dB): SR 1 Ton Pfa1e-3 Pd 0.4506 | Quittung 2 Toene Pfa1e-3 Pd 0.8195, Pfa1e-4 Pd 0.6340
+  Es/N0  -3.5 dB, UE sendet 9 Toene (je  +3.0 dB): SR 1 Ton Pfa1e-3 Pd 0.0618 | Quittung 2 Toene Pfa1e-3 Pd 0.1476, Pfa1e-4 Pd 0.0519
+  Es/N0   0.0 dB, UE sendet 1 Toene (je +16.0 dB): SR 1 Ton Pfa1e-3 Pd 1.0000 | Quittung 2 Toene Pfa1e-3 Pd 1.0000, Pfa1e-4 Pd 1.0000
+  Es/N0   0.0 dB, UE sendet 3 Toene (je +11.2 dB): SR 1 Ton Pfa1e-3 Pd 0.9408 | Quittung 2 Toene Pfa1e-3 Pd 0.9995, Pfa1e-4 Pd 0.9966
+  Es/N0   0.0 dB, UE sendet 9 Toene (je  +6.5 dB): SR 1 Ton Pfa1e-3 Pd 0.2798 | Quittung 2 Toene Pfa1e-3 Pd 0.6082, Pfa1e-4 Pd 0.3826
+
+== 4. Verzoegerung UL (Symbole -> ms), Zeitachse = DL-Symbol an der BS, t = 64*n + s
+  N= 1: heute          Einzel  114.2/ 182.1  Stoss  114.2/ 182.1
+        SR Normalweg   Einzel   38.8/  47.1  Stoss   38.8/  47.1
+        SR Schnellweg  Einzel   21.8/  30.1  Stoss   21.8/  30.1
+        fest R=1       je UE      19.4/  27.8  (P=1)
+        SR+fest        Stoss      19.4/  27.8
+  N= 4: heute          Einzel  114.2/ 182.1  Stoss  116.2/ 186.1
+        SR Normalweg   Einzel   38.8/  47.1  Stoss   45.4/  64.1
+        SR Schnellweg  Einzel   21.8/  30.1  Stoss   37.8/  56.2
+        fest R=1       je UE      44.9/  78.8  (P=4)
+        SR+fest        Stoss      36.4/  60.2
+  N=14: heute          Einzel  114.2/ 182.1  Stoss  116.2/ 186.1
+        SR Normalweg   Einzel   38.8/  47.1  Stoss   67.3/ 107.2
+        SR Schnellweg  Einzel   21.8/  30.1  Stoss   62.0/ 102.1
+        fest R=1       je UE     129.9/ 248.8  (P=14)
+        SR+fest        Stoss      60.1/ 107.2
+  Kontrolle Jitter heute (Std Einzel): 39.3 ms
+
+== 5. Steueranteil je Rahmen (Zellen)
+  heute DL               Daten 15624  Steuer  544  Anteil 3.36 %
+  heute UL               Daten 15624  Steuer  544  Anteil 3.36 %
+  neu DL 4 SE (D0 396)      Daten 13932  Steuer 1260  Anteil 8.29 %
+  neu DL 2 SE (D0 468)      Daten 14508  Steuer  684  Anteil 4.50 %
+  neu UL                 Daten 14508  Steuer  624  Anteil 4.12 %  (Toene 320, Sondierung 160, RA 144)
+  Datenzellen neu/heute DL: 0.892 (4 SE) 0.929 (2 SE); UL 0.929
+
+== 6. Sonstiges
+  Dekodierdurchsatz UE: 4 x 3360 bit / 17 ms = 0.79 Mbit/s
+  Puffer HARQ BS (8 UL-TB im Flug, 468 Zellen x 8 bit/Zelle x 6 bit LLR): 180 kbit
+  TA-Schritt 1/8 Abtastwert = 0.4883 us = 146 m Umweg (hin+zurueck 73 m Entfernung)
+  Zellradius aus 1 Symbol Schutzzeit minus Umschaltzeit u: r = (265,6 us - u) * c / 2: u=50us -> 32.3 km, u=100us -> 24.8 km
+  Payload neuer Schlitz 468/504 = 0.929

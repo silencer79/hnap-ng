@@ -1,0 +1,43 @@
+BS Sendepegel -15.0 dB, Stick Verstaerkung 15.7 dB, Signal testsignal.txt
+Aufnahme vv_m15_ein_1.bin: 18432000 Werte (9.00 s), am Anschlag 0.0000 %
+Testsignal gefunden: 55 halbe Perioden, Guete 0.98, 26 ganze Perioden ab Wert 11842616; Taktversatz +0.95 ppm, Streuung der Lage 0.06 Werte
+Effektivwert 18.3 LSB = -16.9 dBFS
+Ablage -422 Hz (-0.96 ppm bei 439,7 MHz); Verstaerkung je Periode: Streuung 0.055 dB
+
+Restfehler gegen die Signalleistung (ohne das Rauschen des Sticks):
+  nur lineares Filter (= Verzerrung der Endstufe)    -32.2 dB
+  Tabelle Verstaerkung(Betrag)                        -36.3 dB
+  Polynom ohne Gedaechtnis (Ordnung 1, 3, 5, 7)       -35.7 dB
+  Polynom mit Gedaechtnis (5 Abgriffe)                -35.8 dB
+  Rauschen im Mittel ueber 26 Perioden                -35.2 dB
+
+Dichte gegen das Dach (dB):            im Kanal   100-180 kHz   180-270 kHz   270-450 kHz
+  Signal                                  -0.0       -36.8         -43.7         -53.0
+  Rest nach linearem Filter              -36.5       -39.0         -43.7         -53.0
+  Rest nach Tabelle                      -46.6       -51.2         -53.4         -61.3
+
+Kennlinie (Bezug: Verstaerkung bei -15 ... -6 dB unter dem Effektivwert)
+  Betrag dB gegen Effektivwert   Verstaerkung dB   Phase Grad   Werte
+                        -12.5             -0.01        -0.11    3140
+                        -11.5             -0.02        -0.07    3965
+                        -10.4             -0.00         0.13    4785
+                         -9.5              0.03        -0.00    5831
+                         -8.5              0.01        -0.05    7526
+                         -7.5             -0.01         0.07    8291
+                         -6.5              0.00         0.09   10072
+                         -5.5              0.00         0.00   11438
+                         -4.5              0.01        -0.00   13383
+                         -3.5             -0.00         0.01   15482
+                         -2.5             -0.00        -0.01   17293
+                         -1.5              0.00        -0.01   19078
+                         -0.5             -0.01         0.00   20694
+                          0.5             -0.01         0.00   20765
+                          1.5             -0.01         0.00   19415
+                          2.5             -0.02        -0.00   16696
+                          3.5             -0.03         0.02   14156
+                          4.5             -0.03         0.01    9066
+                          5.5             -0.03         0.03    5666
+                          6.5             -0.04        -0.12    3160
+                          7.4             -0.24        -0.22    1027
+                          8.4             -1.09        -0.21     344
+                          9.4             -2.10        -0.22      80

@@ -1,0 +1,36 @@
+=== hnap_pl.m2  05:30:00
+UE lchan-CRC-Fehler 3
+[UE] NG: +4 Pakete 0xA6, Prüfsumme falsch 3, Syndrom verfehlt 3; Stufe:Zahl/falsch 2:4/3; Durchläufe 16.8, SNR 4.3 dB, Ablage +1535 Hz, tau +2.0/8; gesamt 4 (falsch 3); PL C
+CNT_CRC_OK_CTRL 0x108 = 860 CNT_CRC_BAD_CTRL 0x10c = 57 CNT_SYNC 0x120 = 115 
+5 packets transmitted, 5 received, 0% packet loss, time 817ms
+BS RA-Bursts 0
+=== hnap_pl  05:30:27
+UE lchan-CRC-Fehler 1
+[UE] NG: +2 Pakete 0xA6, Prüfsumme falsch 1, Syndrom verfehlt 1; Stufe:Zahl/falsch 2:2/1; Durchläufe 13.0, SNR 2.0 dB, Ablage +1285 Hz, tau -0.5/8; gesamt 2 (falsch 1); ERR_
+CNT_CRC_OK_CTRL 0x108 = 717 CNT_CRC_BAD_CTRL 0x10c = 79 CNT_SYNC 0x120 = 100 
+5 packets transmitted, 5 received, 0% packet loss, time 806ms
+BS RA-Bursts 0
+=== hnap_pl.m2  05:30:54
+UE lchan-CRC-Fehler 10
+[UE] NG: +12 Pakete 0xA6, Prüfsumme falsch 10, Syndrom verfehlt 10; Stufe:Zahl/falsch 2:12/10; Durchläufe 17.8, SNR 11.5 dB, Ablage +166 Hz, tau +0.0/8; gesamt 12 (falsch 10
+CNT_CRC_OK_CTRL 0x108 = 794 CNT_CRC_BAD_CTRL 0x10c = 76 CNT_SYNC 0x120 = 109 
+5 packets transmitted, 5 received, 0% packet loss, time 802ms
+BS RA-Bursts 1
+=== hnap_pl  05:31:21
+UE lchan-CRC-Fehler 0
+[UE] NG: +1 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:1/0; Durchläufe 18.0, SNR 3.0 dB, Ablage +1396 Hz, tau +0.0/8; gesamt 1 (falsch 0); ERR_
+CNT_CRC_OK_CTRL 0x108 = 715 CNT_CRC_BAD_CTRL 0x10c = 111 CNT_SYNC 0x120 = 104 
+5 packets transmitted, 5 received, 0% packet loss, time 813ms
+BS RA-Bursts 1
+=== hnap_pl.m2  05:31:49
+UE lchan-CRC-Fehler 3
+[UE] NG: +4 Pakete 0xA6, Prüfsumme falsch 3, Syndrom verfehlt 3; Stufe:Zahl/falsch 2:4/3; Durchläufe 18.0, SNR 3.9 dB, Ablage +820 Hz, tau -0.2/8; gesamt 4 (falsch 3); PL CN
+CNT_CRC_OK_CTRL 0x108 = 731 CNT_CRC_BAD_CTRL 0x10c = 98 CNT_SYNC 0x120 = 104 
+5 packets transmitted, 5 received, 0% packet loss, time 816ms
+BS RA-Bursts 0
+=== hnap_pl  05:32:16
+UE lchan-CRC-Fehler 4
+[UE] NG: +5 Pakete 0xA6, Prüfsumme falsch 4, Syndrom verfehlt 5; Stufe:Zahl/falsch 2:5/4; Durchläufe 20.0, SNR 5.3 dB, Ablage +566 Hz, tau -0.4/8; gesamt 5 (falsch 4); ERR_S
+CNT_CRC_OK_CTRL 0x108 = 771 CNT_CRC_BAD_CTRL 0x10c = 57 CNT_SYNC 0x120 = 104 
+5 packets transmitted, 5 received, 0% packet loss, time 809ms
+BS RA-Bursts 1

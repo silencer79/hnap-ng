@@ -1,0 +1,107 @@
+== CONFIG (phy_config_default_64) ==
+nfft=64 cp_len=4 samplerate=256000 num_data_sc=32 num_pilot_sc=8 pilot_symbols_per_slot=7
+subcarrier_alloc[liquid idx 0..63]:
+  2 2 1 2 2 2 2 1 2 2 2 2 1 2 2 2
+  2 1 2 2 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 2 2 1 2
+  2 2 2 1 2 2 2 2 1 2 2 2 2 1 2 2
+pilot_symbols[0..13]: 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+
+== MCS TABLE ==
+cells_per_slot=504
+mcs bps fec            tbs_bits tbs_bytes enc_bytes enc_bits num_repacked used_cells unused_cells ilv_M ilv_N pad_bits_last_sym
+  0   2 V27(r=1/2)          496        62       126     1008          504        504            0    12    11 0
+  1   2 V27P34(r=3/4)       744        93       125     1000          500        500            4    12    11 0
+  2   4 V27(r=1/2)         1000       125       252     2016          504        504            0    16    16 0
+  3   4 V27P34(r=3/4)      1500       187       251     2008          502        502            2    16    16 0
+  4   6 V27(r=1/2)         1504       188       378     3024          504        504            0    20    19 0
+  5   6 V27P34(r=3/4)      2256       282       377     3016          503        503            1    20    19 2
+  6   8 V27(r=1/2)         2008       251       504     4032          504        504            0    23    22 0
+ulctrl_slot_size_bits=24 bytes=3 enc_bytes=8
+dlctrl_bytes_incl_crc=6 enc_bytes=14 qpsk_syms=56
+
+== PILOT SYMBOL TABLES (1=PILOT) ==
+DL (BS tx / UE rx):
+  1 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+  0 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+  0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 0
+  1 0 1 0 1 0 1 0 1 0 1 0 1 0 0 0
+UL (UE tx / BS rx):
+  1 0 1 0 1 0 1 0 1 0 1 0 1 0 0 1
+  0 1 0 1 0 1 0 1 0 1 0 1 0 0 1 0
+  1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+  0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 0
+
+== SYNC SEQUENCES ==
+M_S0=20 M_S1=40
+S0[liquid idx]:
+  +1 +0 -1 +0 -1 +0 +1 +0 -1 +0 +1 +0 -1 +0 -1 +0
+  -1 +0 -1 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0
+  +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 -1 +0 -1 +0
+  +1 +0 -1 +0 +1 +0 -1 +0 -1 +0 -1 +0 -1 +0 -1 +0
+S1[liquid idx]:
+  -1 -1 -1 -1 +1 +1 -1 -1 +1 +1 -1 +1 +1 -1 -1 -1
+  +1 +1 +1 -1 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0
+  +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +0 +1 -1 +1 -1
+  +1 -1 +1 +1 -1 +1 -1 -1 +1 -1 -1 +1 -1 +1 -1 -1
+S0/S1 LFSR-Modell: OK
+
+== PILOT M-SEQUENCE (m=8, g=0x8E, a=0x80) ==
+LFSR-Modell: OK
+erste 32 Bits: 10110001 11101000 01111111 10010000
+Pilot-Reihenfolge je Symbol (liquid idx k=(i+32)%64, i aufsteigend): 46 51 56 61 2 7 12 17
+Pilotsymbol #0 nach Reset: X[46]=+1 X[51]=-1 X[56]=+1 X[61]=+1 X[ 2]=-1 X[ 7]=-1 X[12]=-1 X[17]=+1
+Pilotsymbol #1 nach Reset: X[46]=+1 X[51]=+1 X[56]=+1 X[61]=-1 X[ 2]=+1 X[ 7]=-1 X[12]=-1 X[17]=-1
+Pilotsymbol #2 nach Reset: X[46]=-1 X[51]=+1 X[56]=+1 X[61]=+1 X[ 2]=+1 X[ 7]=+1 X[12]=+1 X[17]=+1
+Pilotsymbol #3 nach Reset: X[46]=+1 X[51]=-1 X[56]=-1 X[61]=+1 X[ 2]=-1 X[ 7]=-1 X[12]=-1 X[17]=-1
+ofdmframegen-Pilotkontrolle (40 Symbole, Sequenz laeuft ohne Reset weiter): OK; |FFT64(Pilot)|=10.119287 (=64/sqrt(40)=10.119289)
+
+== MODEM ==
+qpsk   bps=2  Soft-Demapper-Modell vs. liquid: 0 Abweichungen in 800000 Softbits
+qam16  bps=4  Soft-Demapper-Modell vs. liquid: 0 Abweichungen in 1600000 Softbits
+qam64  bps=6  Soft-Demapper-Modell vs. liquid: 0 Abweichungen in 2400000 Softbits
+qam256 bps=8  Soft-Demapper-Modell vs. liquid: 0 Abweichungen in 3200000 Softbits
+
+== FEC/CRC/SCRAMBLER MODEL CHECKS ==
+Faltungscodierer-Modell (g0=133o,g1=171o, A vor B, Punktierung A0 B0 A1 B2): OK (2000 Zufallsbloecke je Rate)
+CRC-Modell (32-bit-Register, init 0xFFFFFFFF, reflektiert, CRC8 poly 0xE0, CRC16 poly 0xA001, Ausgang invertiert): OK
+CRC8 ("123456789")=0x23  CRC16("123456789")=0xb4d3
+CRC8 (5x 0x00)=0xd7  CRC8(2x 0x00)=0x24  CRC16(2x 0x00)=0xb001
+scramble_data(10x 0x00): b4 6a 8b c5 b4 6a 8b c5 b4 6a
+fec V27 (0x80) -> df 2c 00 00
+fec V27P34 (0x80) -> dc c0 00
+
+== INTERLEAVER ==
+mcs 0: n=126 Bytes, 1008 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=17
+mcs 1: n=125 Bytes, 1000 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=30
+mcs 2: n=252 Bytes, 2016 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=11
+mcs 3: n=251 Bytes, 2008 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=19
+mcs 4: n=378 Bytes, 3024 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=11
+mcs 5: n=377 Bytes, 3016 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=17
+mcs 6: n=504 Bytes, 4032 Bits, Bit-Permutation OK (encode + decode_soft), Fixpunkte=24
+
+== CELL ORDER ==
+DL slot 0: Symbole 4..17, davon 6 Pilot-Symbole und 8 Nicht-Pilot-Symbole -> 512 verfuegbare Zellen (get_tbs_size rechnet mit 504)
+UL slot 0: Symbole 0..13, davon 7 Pilot-Symbole und 7 Nicht-Pilot-Symbole -> 504 verfuegbare Zellen (get_tbs_size rechnet mit 504)
+
+== CONTROL CHANNEL GOLDEN VECTORS ==
+DLCTRL dd={2,3,0,1} ud={4,0,5,0} uc={6,7}
+  roh+crc8  : 32 10 04 05 76 ca
+  scrambled : 86 7a 8f c0 c2 a0
+  encoded   : df 16 00 57 71 0a 81 97 e8 ea 20 1e c0 00
+  qpsk syms : 3 1 3 3 0 1 1 2 0 0 0 0 1 1 1 3 1 3 0 1 0 0 2 2 2 0 0 1 2 1 1 3 3 2 2 0 3 2 2 2 0 2 0 0 0 1 3 2 3 0 0 0 0 0 0 0
+  phy_mod: 56 Zellen belegt, 8 Daten-Zellen in Symbol 0..1 bleiben Null
+SYNC-INFO rxgain=70 txgain=0
+  roh+crc8  : 46 00 df
+  scrambled : f2 6a 54
+  encoded   : e6 64 b8 2b 2a 40 7b 00
+  qpsk syms : 3 2 1 2 1 2 1 0 2 3 2 0 0 2 2 3 0 2 2 2 1 0 0 0 1 3 2 3 0 0 0 0
+
+== TX CHAIN GOLDEN VECTORS (DL slot 0, subframe-buffer 0) ==
+mcs 0: tbs=62 B enc=126 B repacked=504 (bw=504) phy_mod written=504 | phy_demod_soft: written=1006 von 1008 LLR, NICHT beschrieben: 2 (ab Index 1006)
+mcs 1: tbs=93 B enc=125 B repacked=500 (bw=500) phy_mod written=500 | phy_demod_soft: written=998 von 1000 LLR, NICHT beschrieben: 2 (ab Index 998)
+mcs 2: tbs=125 B enc=252 B repacked=504 (bw=504) phy_mod written=504 | phy_demod_soft: written=2012 von 2016 LLR, NICHT beschrieben: 4 (ab Index 2012)
+mcs 3: tbs=187 B enc=251 B repacked=502 (bw=502) phy_mod written=502 | phy_demod_soft: written=2004 von 2008 LLR, NICHT beschrieben: 4 (ab Index 2004)
+mcs 4: tbs=188 B enc=378 B repacked=504 (bw=504) phy_mod written=504 | phy_demod_soft: written=3018 von 3024 LLR, NICHT beschrieben: 6 (ab Index 3018)
+mcs 5: tbs=282 B enc=377 B repacked=503 (bw=503) phy_mod written=503 | phy_demod_soft: written=3012 von 3016 LLR, NICHT beschrieben: 4 (ab Index 3012)
+mcs 6: tbs=251 B enc=504 B repacked=504 (bw=504) phy_mod written=504 | phy_demod_soft: written=4024 von 4032 LLR, NICHT beschrieben: 8 (ab Index 4024)

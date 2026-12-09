@@ -1,0 +1,1560 @@
+teil	stufe	fall	variante	esn0_db	bloecke	fehler	bler	zusatz	sek
+B	0	pegel+6	F:f_v=17,w_v=18,skala=1	-0.25	4000	35	0.00875	it=5.39	10
+B	0	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	-0.25	4000	36	0.009	it=5.38	10
+B	0	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	-0.25	4000	34	0.0085	it=5.39	10
+B	0	nenn	Fnk:f_v=17,w_v=18,skala=1	-1.75	4500	27	0.006	it=6.23	27
+B	0	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	-1.75	4500	26	0.00577778	it=6.14	27
+B	0	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	-1.75	4500	17	0.00377778	it=6.20	27
+B	0	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	-1.75	4500	332	0.0737778	it=8.70	27
+B	0	nenn	Gnk:gerade=0,skala=1	-1.75	4500	14	0.00311111	it=6.19	27
+B	0	nenn	F:f_v=17,w_v=18,skala=1	-0.25	4000	30	0.0075	it=5.08	38
+B	0	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	-0.25	4000	30	0.0075	it=5.08	38
+B	0	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	-0.25	4000	30	0.0075	it=5.08	38
+B	0	nenn	F:f_v=11,w_v=12,skala=1	-0.25	4000	31	0.00775	it=5.07	38
+B	0	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	-0.25	4000	28	0.007	it=5.08	38
+B	0	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	-0.25	4000	32	0.008	it=5.08	38
+B	0	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	-0.25	4000	28	0.007	it=5.08	38
+B	0	nenn	F:skala=0.7071,f_v=17,w_v=18	-0.25	4000	27	0.00675	it=5.10	38
+B	0	nenn	F:skala=1.4142,f_v=17,w_v=18	-0.25	4000	33	0.00825	it=5.11	38
+B	0	nenn	Fp:f_v=17,w_v=18,skala=1	-0.25	4000	28	0.007	it=5.04	38
+B	0	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	-0.25	4000	38	0.0095	it=5.14	38
+B	0	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	-0.25	4000	28	0.007	it=5.05	38
+B	0	pegel+6	F:f_v=17,w_v=18,skala=1	-0.50	4000	76	0.019	it=5.91	12
+B	0	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	-0.50	4000	75	0.01875	it=5.88	12
+B	0	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	-0.50	4000	76	0.019	it=5.91	12
+B	0	nenn	Fnk:f_v=17,w_v=18,skala=1	-1.50	4500	8	0.00177778	it=5.66	25
+B	0	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	-1.50	4500	5	0.00111111	it=5.58	25
+B	0	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	-1.50	4500	6	0.00133333	it=5.65	25
+B	0	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	-1.50	4500	170	0.0377778	it=7.41	25
+B	0	nenn	Gnk:gerade=0,skala=1	-1.50	4500	1	0.000222222	it=5.64	25
+B	0	nenn	Fnk:f_v=17,w_v=18,skala=1	-2.00	4500	63	0.014	it=7.01	30
+B	0	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	-2.00	4500	50	0.0111111	it=6.86	30
+B	0	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	-2.00	4500	55	0.0122222	it=6.98	30
+B	0	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	-2.00	4500	660	0.146667	it=10.36	30
+B	0	nenn	Gnk:gerade=0,skala=1	-2.00	4500	39	0.00866667	it=6.97	30
+B	0	nenn	F:f_v=17,w_v=18,skala=1	-0.50	4000	55	0.01375	it=5.53	41
+B	0	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	-0.50	4000	53	0.01325	it=5.53	41
+B	0	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	-0.50	4000	55	0.01375	it=5.54	41
+B	0	nenn	F:f_v=11,w_v=12,skala=1	-0.50	4000	57	0.01425	it=5.54	41
+B	0	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	-0.50	4000	53	0.01325	it=5.53	41
+B	0	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	-0.50	4000	57	0.01425	it=5.54	41
+B	0	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	-0.50	4000	55	0.01375	it=5.54	41
+B	0	nenn	F:skala=0.7071,f_v=17,w_v=18	-0.50	4000	60	0.015	it=5.56	41
+B	0	nenn	F:skala=1.4142,f_v=17,w_v=18	-0.50	4000	57	0.01425	it=5.58	41
+B	0	nenn	Fp:f_v=17,w_v=18,skala=1	-0.50	4000	53	0.01325	it=5.47	41
+B	0	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	-0.50	4000	70	0.0175	it=5.62	41
+B	0	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	-0.50	4000	53	0.01325	it=5.50	41
+B	0	nenn	Fnk:f_v=17,w_v=18,skala=1	-2.25	3000	117	0.039	it=8.02	21
+B	0	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	-2.25	3000	106	0.0353333	it=7.80	21
+B	0	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	-2.25	3000	102	0.034	it=7.96	21
+B	0	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	-2.25	3000	748	0.249333	it=12.27	21
+B	0	nenn	Gnk:gerade=0,skala=1	-2.25	3000	104	0.0346667	it=7.92	21
+B	0	nenn	Fnk:f_v=17,w_v=18,skala=1	-1.25	4500	3	0.000666667	it=5.27	23
+B	0	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	-1.25	4500	2	0.000444444	it=5.22	23
+B	0	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	-1.25	4500	0	0	it=5.26	23
+B	0	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	-1.25	4500	94	0.0208889	it=6.60	23
+B	0	nenn	Gnk:gerade=0,skala=1	-1.25	4500	0	0	it=5.25	23
+B	0	nenn	Fnk:f_v=17,w_v=18,skala=1	-1.00	4500	3	0.000666667	it=4.97	21
+B	0	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	-1.00	4500	4	0.000888889	it=4.94	21
+B	0	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	-1.00	4500	0	0	it=4.96	21
+B	0	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	-1.00	4500	28	0.00622222	it=5.82	21
+B	0	nenn	Gnk:gerade=0,skala=1	-1.00	4500	0	0	it=4.95	21
+B	10	pegel+6	F:f_v=17,w_v=18,skala=1	16.50	3000	105	0.035	it=10.06	22
+B	10	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	16.50	3000	107	0.0356667	it=10.07	22
+B	10	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	16.50	3000	101	0.0336667	it=10.07	22
+B	10	nenn	Fnk:f_v=17,w_v=18,skala=1	15.75	4500	165	0.0366667	it=11.33	70
+B	10	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	15.75	4500	133	0.0295556	it=11.04	70
+B	10	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	15.75	4500	161	0.0357778	it=11.35	70
+B	10	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	15.75	4500	1675	0.372222	it=16.23	70
+B	10	nenn	Gnk:gerade=0,skala=1	15.75	4500	157	0.0348889	it=11.33	70
+B	10	nenn	F:f_v=17,w_v=18,skala=1	16.50	4000	55	0.01375	it=9.01	98
+B	10	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	16.50	4000	58	0.0145	it=9.01	98
+B	10	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	16.50	4000	58	0.0145	it=9.01	98
+B	10	nenn	F:f_v=11,w_v=12,skala=1	16.50	4000	54	0.0135	it=9.01	98
+B	10	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	16.50	4000	59	0.01475	it=9.04	98
+B	10	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	16.50	4000	67	0.01675	it=9.09	98
+B	10	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	16.50	4000	57	0.01425	it=9.01	98
+B	10	nenn	F:skala=0.7071,f_v=17,w_v=18	16.50	4000	41	0.01025	it=8.98	98
+B	10	nenn	F:skala=1.4142,f_v=17,w_v=18	16.50	4000	165	0.04125	it=9.84	98
+B	10	nenn	Fp:f_v=17,w_v=18,skala=1	16.50	4000	54	0.0135	it=8.87	98
+B	10	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	16.50	4000	51	0.01275	it=8.86	98
+B	10	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	16.50	4000	56	0.014	it=8.86	98
+B	10	pegel+6	F:f_v=17,w_v=18,skala=1	16.75	4000	47	0.01175	it=8.34	26
+B	10	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	16.75	4000	47	0.01175	it=8.34	26
+B	10	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	16.75	4000	46	0.0115	it=8.34	26
+B	10	nenn	Fnk:f_v=17,w_v=18,skala=1	16.25	4500	0	0	it=7.64	56
+B	10	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	16.25	4500	0	0	it=7.52	56
+B	10	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	16.25	4500	0	0	it=7.63	56
+B	10	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	16.25	4500	128	0.0284444	it=10.34	56
+B	10	nenn	Gnk:gerade=0,skala=1	16.25	4500	0	0	it=7.63	56
+B	10	nenn	Fnk:f_v=17,w_v=18,skala=1	16.00	4500	17	0.00377778	it=9.03	64
+B	10	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	16.00	4500	16	0.00355556	it=8.84	64
+B	10	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	16.00	4500	15	0.00333333	it=9.02	64
+B	10	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	16.00	4500	591	0.131333	it=13.11	64
+B	10	nenn	Gnk:gerade=0,skala=1	16.00	4500	16	0.00355556	it=9.02	64
+B	10	nenn	F:f_v=17,w_v=18,skala=1	16.75	4000	16	0.004	it=7.67	91
+B	10	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	16.75	4000	17	0.00425	it=7.67	91
+B	10	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	16.75	4000	16	0.004	it=7.66	91
+B	10	nenn	F:f_v=11,w_v=12,skala=1	16.75	4000	16	0.004	it=7.66	91
+B	10	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	16.75	4000	16	0.004	it=7.67	91
+B	10	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	16.75	4000	16	0.004	it=7.71	91
+B	10	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	16.75	4000	15	0.00375	it=7.66	91
+B	10	nenn	F:skala=0.7071,f_v=17,w_v=18	16.75	4000	7	0.00175	it=7.61	91
+B	10	nenn	F:skala=1.4142,f_v=17,w_v=18	16.75	4000	55	0.01375	it=8.25	91
+B	10	nenn	Fp:f_v=17,w_v=18,skala=1	16.75	4000	13	0.00325	it=7.54	91
+B	10	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	16.75	4000	14	0.0035	it=7.54	91
+B	10	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	16.75	4000	16	0.004	it=7.54	91
+B	10	pegel+6	F:f_v=17,w_v=18,skala=1	17.00	4000	5	0.00125	it=7.20	23
+B	10	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	17.00	4000	7	0.00175	it=7.19	23
+B	10	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	17.00	4000	6	0.0015	it=7.20	23
+B	10	nenn	Fnk:f_v=17,w_v=18,skala=1	16.50	4500	0	0	it=6.75	49
+B	10	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	16.50	4500	0	0	it=6.67	49
+B	10	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	16.50	4500	0	0	it=6.76	49
+B	10	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	16.50	4500	30	0.00666667	it=8.54	49
+B	10	nenn	Gnk:gerade=0,skala=1	16.50	4500	0	0	it=6.75	49
+B	10	nenn	F:f_v=17,w_v=18,skala=1	17.00	4000	4	0.001	it=6.70	78
+B	10	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	17.00	4000	3	0.00075	it=6.70	78
+B	10	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	17.00	4000	4	0.001	it=6.70	78
+B	10	nenn	F:f_v=11,w_v=12,skala=1	17.00	4000	5	0.00125	it=6.69	78
+B	10	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	17.00	4000	6	0.0015	it=6.70	78
+B	10	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	17.00	4000	4	0.001	it=6.75	78
+B	10	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	17.00	4000	3	0.00075	it=6.70	78
+B	10	nenn	F:skala=0.7071,f_v=17,w_v=18	17.00	4000	1	0.00025	it=6.67	78
+B	10	nenn	F:skala=1.4142,f_v=17,w_v=18	17.00	4000	10	0.0025	it=7.12	78
+B	10	nenn	Fp:f_v=17,w_v=18,skala=1	17.00	4000	4	0.001	it=6.62	78
+B	10	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	17.00	4000	4	0.001	it=6.62	78
+B	10	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	17.00	4000	5	0.00125	it=6.63	78
+B	14	pegel+6	F:f_v=17,w_v=18,skala=1	23.50	500	136	0.272	it=14.03	6
+B	14	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	23.50	500	136	0.272	it=14.02	6
+B	14	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	23.50	500	136	0.272	it=14.07	6
+B	14	nenn	Fnk:f_v=17,w_v=18,skala=1	22.75	4500	104	0.0231111	it=10.96	88
+B	14	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	22.75	4500	81	0.018	it=10.68	88
+B	14	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	22.75	4500	114	0.0253333	it=10.97	88
+B	14	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	22.75	4500	1885	0.418889	it=16.71	88
+B	14	nenn	Gnk:gerade=0,skala=1	22.75	4500	110	0.0244444	it=10.96	88
+B	14	nenn	F:f_v=17,w_v=18,skala=1	23.50	4000	78	0.0195	it=9.36	127
+B	14	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	23.50	4000	82	0.0205	it=9.36	127
+B	14	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	23.50	4000	80	0.02	it=9.36	127
+B	14	nenn	F:f_v=11,w_v=12,skala=1	23.50	4000	83	0.02075	it=9.37	127
+B	14	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	23.50	4000	91	0.02275	it=9.43	127
+B	14	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	23.50	4000	158	0.0395	it=10.29	127
+B	14	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	23.50	4000	81	0.02025	it=9.37	127
+B	14	nenn	F:skala=0.7071,f_v=17,w_v=18	23.50	4000	51	0.01275	it=9.22	127
+B	14	nenn	F:skala=1.4142,f_v=17,w_v=18	23.50	4000	290	0.0725	it=10.62	127
+B	14	nenn	Fp:f_v=17,w_v=18,skala=1	23.50	4000	59	0.01475	it=9.11	127
+B	14	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	23.50	4000	62	0.0155	it=9.11	127
+B	14	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	23.50	4000	59	0.01475	it=9.10	127
+B	14	pegel+6	F:f_v=17,w_v=18,skala=1	24.00	1250	128	0.1024	it=10.35	13
+B	14	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	24.00	1250	130	0.104	it=10.36	13
+B	14	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	24.00	1250	129	0.1032	it=10.35	13
+B	14	nenn	Fnk:f_v=17,w_v=18,skala=1	23.25	4500	0	0	it=7.47	73
+B	14	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	23.25	4500	0	0	it=7.35	73
+B	14	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	23.25	4500	0	0	it=7.46	73
+B	14	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	23.25	4500	231	0.0513333	it=10.89	73
+B	14	nenn	Gnk:gerade=0,skala=1	23.25	4500	0	0	it=7.46	73
+B	14	nenn	Fnk:f_v=17,w_v=18,skala=1	23.00	4500	11	0.00244444	it=8.76	82
+B	14	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	23.00	4500	9	0.002	it=8.58	82
+B	14	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	23.00	4500	12	0.00266667	it=8.76	82
+B	14	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	23.00	4500	748	0.166222	it=13.59	82
+B	14	nenn	Gnk:gerade=0,skala=1	23.00	4500	12	0.00266667	it=8.75	82
+B	14	nenn	F:f_v=17,w_v=18,skala=1	23.75	4000	15	0.00375	it=7.84	116
+B	14	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	23.75	4000	15	0.00375	it=7.84	116
+B	14	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	23.75	4000	15	0.00375	it=7.85	116
+B	14	nenn	F:f_v=11,w_v=12,skala=1	23.75	4000	15	0.00375	it=7.84	116
+B	14	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	23.75	4000	14	0.0035	it=7.88	116
+B	14	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	23.75	4000	36	0.009	it=8.51	116
+B	14	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	23.75	4000	16	0.004	it=7.84	116
+B	14	nenn	F:skala=0.7071,f_v=17,w_v=18	23.75	4000	5	0.00125	it=7.72	116
+B	14	nenn	F:skala=1.4142,f_v=17,w_v=18	23.75	4000	104	0.026	it=8.76	116
+B	14	nenn	Fp:f_v=17,w_v=18,skala=1	23.75	4000	15	0.00375	it=7.64	116
+B	14	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	23.75	4000	17	0.00425	it=7.64	116
+B	14	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	23.75	4000	15	0.00375	it=7.64	116
+B	14	pegel+6	F:f_v=17,w_v=18,skala=1	24.25	1750	117	0.0668571	it=8.93	15
+B	14	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	24.25	1750	112	0.064	it=8.93	15
+B	14	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	24.25	1750	115	0.0657143	it=8.92	15
+B	14	nenn	Fnk:f_v=17,w_v=18,skala=1	23.50	4500	0	0	it=6.60	62
+B	14	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	23.50	4500	0	0	it=6.53	62
+B	14	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	23.50	4500	0	0	it=6.60	62
+B	14	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	23.50	4500	52	0.0115556	it=8.93	62
+B	14	nenn	Gnk:gerade=0,skala=1	23.50	4500	0	0	it=6.60	62
+B	14	nenn	F:f_v=17,w_v=18,skala=1	24.00	4000	5	0.00125	it=6.90	99
+B	14	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	24.00	4000	5	0.00125	it=6.90	99
+B	14	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	24.00	4000	6	0.0015	it=6.90	99
+B	14	nenn	F:f_v=11,w_v=12,skala=1	24.00	4000	5	0.00125	it=6.90	99
+B	14	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	24.00	4000	6	0.0015	it=6.92	99
+B	14	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	24.00	4000	14	0.0035	it=7.40	99
+B	14	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	24.00	4000	5	0.00125	it=6.90	99
+B	14	nenn	F:skala=0.7071,f_v=17,w_v=18	24.00	4000	1	0.00025	it=6.81	99
+B	14	nenn	F:skala=1.4142,f_v=17,w_v=18	24.00	4000	40	0.01	it=7.59	99
+B	14	nenn	Fp:f_v=17,w_v=18,skala=1	24.00	4000	4	0.001	it=6.76	99
+B	14	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	24.00	4000	4	0.001	it=6.76	99
+B	14	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	24.00	4000	4	0.001	it=6.76	99
+B	14	pegel+6	F:f_v=17,w_v=18,skala=1	24.50	3250	104	0.032	it=7.85	24
+B	14	pegel+6	F:sh_y=1,f_v=17,w_v=18,skala=1	24.50	3250	105	0.0323077	it=7.84	24
+B	14	pegel+6	F:sh_y=3,f_v=17,w_v=18,skala=1	24.50	3250	103	0.0316923	it=7.84	24
+B	14	nenn	Fnk:f_v=17,w_v=18,skala=1	23.75	4500	0	0	it=5.93	58
+B	14	nenn	Fnk:sh_max=3,f_v=17,w_v=18,skala=1	23.75	4500	0	0	it=5.85	58
+B	14	nenn	Fnk:gerade=0,f_v=17,w_v=18,skala=1	23.75	4500	0	0	it=5.93	58
+B	14	nenn	Fnk:mitteln=0,f_v=17,w_v=18,skala=1	23.75	4500	10	0.00222222	it=7.56	58
+B	14	nenn	Gnk:gerade=0,skala=1	23.75	4500	0	0	it=5.92	58
+B	14	nenn	F:f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.14	91
+B	14	nenn	F:sh_y=1,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.14	91
+B	14	nenn	F:sh_y=3,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.14	91
+B	14	nenn	F:f_v=11,w_v=12,skala=1	24.25	4000	0	0	it=6.14	91
+B	14	nenn	F:w_z=14,n_z=10,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.17	91
+B	14	nenn	F:w_z=12,n_z=8,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.53	91
+B	14	nenn	F:gewichtet=1,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.14	91
+B	14	nenn	F:skala=0.7071,f_v=17,w_v=18	24.25	4000	0	0	it=6.08	91
+B	14	nenn	F:skala=1.4142,f_v=17,w_v=18	24.25	4000	6	0.0015	it=6.64	91
+B	14	nenn	Fp:f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.02	91
+B	14	nenn	Fp:p_roh=1,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.01	91
+B	14	nenn	Fp:p_roh=1,gewichtet=1,f_v=17,w_v=18,skala=1	24.25	4000	0	0	it=6.02	91
+S	2	nenn	F:skala=1,f_v=17,w_v=18	2.75	4000	71	0.01775	it=7.54	26
+S	2	nenn	F:skala=1.4142,f_v=17,w_v=18	2.75	4000	101	0.02525	it=7.85	26
+S	2	nenn	F:skala=0.8409,f_v=17,w_v=18	2.75	4000	68	0.017	it=7.53	26
+S	2	nenn	F:skala=0.7071,f_v=17,w_v=18	2.75	4000	67	0.01675	it=7.57	26
+S	2	nenn	F:skala=0.5946,f_v=17,w_v=18	2.75	4000	72	0.018	it=7.66	26
+S	2	nenn	F:skala=0.5,f_v=17,w_v=18	2.75	4000	76	0.019	it=7.79	26
+S	2	nenn	F:f_v=8,w_v=9,skala=1	2.75	4000	70	0.0175	it=7.55	26
+S	7	nenn	F:skala=1,f_v=17,w_v=18	11.25	4000	89	0.02225	it=8.57	45
+S	7	nenn	F:skala=1.4142,f_v=17,w_v=18	11.25	4000	182	0.0455	it=9.22	45
+S	7	nenn	F:skala=0.8409,f_v=17,w_v=18	11.25	4000	82	0.0205	it=8.50	45
+S	7	nenn	F:skala=0.7071,f_v=17,w_v=18	11.25	4000	84	0.021	it=8.52	45
+S	7	nenn	F:skala=0.5946,f_v=17,w_v=18	11.25	4000	80	0.02	it=8.62	45
+S	7	nenn	F:skala=0.5,f_v=17,w_v=18	11.25	4000	83	0.02075	it=8.79	45
+S	7	nenn	F:f_v=8,w_v=9,skala=1	11.25	4000	90	0.0225	it=8.57	45
+S	10	nenn	Fnk:skala=1,f_v=17,w_v=18	15.75	3000	113	0.0376667	it=11.34	30
+S	10	nenn	Fnk:skala=0.7071,f_v=17,w_v=18	15.75	3000	117	0.039	it=11.63	30
+S	10	nenn	Fnk:skala=0.5,f_v=17,w_v=18	15.75	3000	183	0.061	it=12.42	30
+S	10	nenn	F:skala=1,f_v=17,w_v=18	16.50	4000	55	0.01375	it=9.01	63
+S	10	nenn	F:skala=1.4142,f_v=17,w_v=18	16.50	4000	165	0.04125	it=9.84	63
+S	10	nenn	F:skala=0.8409,f_v=17,w_v=18	16.50	4000	43	0.01075	it=8.95	63
+S	10	nenn	F:skala=0.7071,f_v=17,w_v=18	16.50	4000	41	0.01025	it=8.98	63
+S	10	nenn	F:skala=0.5946,f_v=17,w_v=18	16.50	4000	39	0.00975	it=9.10	63
+S	10	nenn	F:skala=0.5,f_v=17,w_v=18	16.50	4000	44	0.011	it=9.32	63
+S	10	nenn	F:f_v=8,w_v=9,skala=1	16.50	4000	57	0.01425	it=9.05	63
+S	14	nenn	F:skala=1,f_v=17,w_v=18	23.50	4000	78	0.0195	it=9.36	79
+S	14	nenn	F:skala=1.4142,f_v=17,w_v=18	23.50	4000	290	0.0725	it=10.62	79
+S	14	nenn	F:skala=0.8409,f_v=17,w_v=18	23.50	4000	58	0.0145	it=9.20	79
+S	14	nenn	F:skala=0.7071,f_v=17,w_v=18	23.50	4000	51	0.01275	it=9.22	79
+S	14	nenn	F:skala=0.5946,f_v=17,w_v=18	23.50	4000	55	0.01375	it=9.37	79
+S	14	nenn	F:skala=0.5,f_v=17,w_v=18	23.50	4000	63	0.01575	it=9.62	79
+S	14	nenn	F:f_v=8,w_v=9,skala=1	23.50	4000	91	0.02275	it=9.50	79
+S	14	nenn	Fnk:skala=1,f_v=17,w_v=18	22.75	4500	104	0.0231111	it=10.96	49
+S	14	nenn	Fnk:skala=0.7071,f_v=17,w_v=18	22.75	4500	120	0.0266667	it=11.29	49
+S	14	nenn	Fnk:skala=0.5,f_v=17,w_v=18	22.75	4500	193	0.0428889	it=12.23	49
+S	2	nenn	F:skala=1,f_v=17,w_v=18	3.00	4000	17	0.00425	it=6.48	23
+S	2	nenn	F:skala=1.4142,f_v=17,w_v=18	3.00	4000	18	0.0045	it=6.70	23
+S	2	nenn	F:skala=0.8409,f_v=17,w_v=18	3.00	4000	14	0.0035	it=6.47	23
+S	2	nenn	F:skala=0.7071,f_v=17,w_v=18	3.00	4000	12	0.003	it=6.50	23
+S	2	nenn	F:skala=0.5946,f_v=17,w_v=18	3.00	4000	15	0.00375	it=6.55	23
+S	2	nenn	F:skala=0.5,f_v=17,w_v=18	3.00	4000	16	0.004	it=6.64	23
+S	2	nenn	F:f_v=8,w_v=9,skala=1	3.00	4000	15	0.00375	it=6.49	23
+S	10	nenn	F:skala=1,f_v=17,w_v=18	16.25	1750	125	0.0714286	it=11.18	34
+S	10	nenn	F:skala=1.4142,f_v=17,w_v=18	16.25	1750	206	0.117714	it=12.13	34
+S	10	nenn	F:skala=0.8409,f_v=17,w_v=18	16.25	1750	101	0.0577143	it=11.04	34
+S	10	nenn	F:skala=0.7071,f_v=17,w_v=18	16.25	1750	100	0.0571429	it=11.09	34
+S	10	nenn	F:skala=0.5946,f_v=17,w_v=18	16.25	1750	112	0.064	it=11.30	34
+S	10	nenn	F:skala=0.5,f_v=17,w_v=18	16.25	1750	131	0.0748571	it=11.61	34
+S	10	nenn	F:f_v=8,w_v=9,skala=1	16.25	1750	117	0.0668571	it=11.18	34
+S	7	nenn	F:skala=1,f_v=17,w_v=18	11.50	4000	20	0.005	it=7.12	37
+S	7	nenn	F:skala=1.4142,f_v=17,w_v=18	11.50	4000	47	0.01175	it=7.55	37
+S	7	nenn	F:skala=0.8409,f_v=17,w_v=18	11.50	4000	18	0.0045	it=7.07	37
+S	7	nenn	F:skala=0.7071,f_v=17,w_v=18	11.50	4000	17	0.00425	it=7.08	37
+S	7	nenn	F:skala=0.5946,f_v=17,w_v=18	11.50	4000	16	0.004	it=7.13	37
+S	7	nenn	F:skala=0.5,f_v=17,w_v=18	11.50	4000	19	0.00475	it=7.26	37
+S	7	nenn	F:f_v=8,w_v=9,skala=1	11.50	4000	22	0.0055	it=7.12	37
+S	10	nenn	F:skala=1,f_v=17,w_v=18	16.75	4000	16	0.004	it=7.67	55
+S	10	nenn	F:skala=1.4142,f_v=17,w_v=18	16.75	4000	55	0.01375	it=8.25	55
+S	10	nenn	F:skala=0.8409,f_v=17,w_v=18	16.75	4000	9	0.00225	it=7.60	55
+S	10	nenn	F:skala=0.7071,f_v=17,w_v=18	16.75	4000	7	0.00175	it=7.61	55
+S	10	nenn	F:skala=0.5946,f_v=17,w_v=18	16.75	4000	9	0.00225	it=7.70	55
+S	10	nenn	F:skala=0.5,f_v=17,w_v=18	16.75	4000	12	0.003	it=7.85	55
+S	10	nenn	F:f_v=8,w_v=9,skala=1	16.75	4000	17	0.00425	it=7.67	55
+S	10	nenn	Fnk:skala=1,f_v=17,w_v=18	16.00	4500	17	0.00377778	it=9.03	38
+S	10	nenn	Fnk:skala=0.7071,f_v=17,w_v=18	16.00	4500	19	0.00422222	it=9.20	38
+S	10	nenn	Fnk:skala=0.5,f_v=17,w_v=18	16.00	4500	24	0.00533333	it=9.70	38
+S	14	nenn	Fnk:skala=1,f_v=17,w_v=18	23.00	4500	11	0.00244444	it=8.76	44
+S	14	nenn	Fnk:skala=0.7071,f_v=17,w_v=18	23.00	4500	9	0.002	it=8.94	44
+S	14	nenn	Fnk:skala=0.5,f_v=17,w_v=18	23.00	4500	16	0.00355556	it=9.54	44
+S	14	nenn	F:skala=1,f_v=17,w_v=18	23.75	4000	15	0.00375	it=7.84	68
+S	14	nenn	F:skala=1.4142,f_v=17,w_v=18	23.75	4000	104	0.026	it=8.76	68
+S	14	nenn	F:skala=0.8409,f_v=17,w_v=18	23.75	4000	9	0.00225	it=7.73	68
+S	14	nenn	F:skala=0.7071,f_v=17,w_v=18	23.75	4000	5	0.00125	it=7.72	68
+S	14	nenn	F:skala=0.5946,f_v=17,w_v=18	23.75	4000	6	0.0015	it=7.82	68
+S	14	nenn	F:skala=0.5,f_v=17,w_v=18	23.75	4000	5	0.00125	it=7.98	68
+S	14	nenn	F:f_v=8,w_v=9,skala=1	23.75	4000	18	0.0045	it=7.95	68
+S	7	nenn	F:skala=1,f_v=17,w_v=18	11.75	4000	3	0.00075	it=6.14	33
+S	7	nenn	F:skala=1.4142,f_v=17,w_v=18	11.75	4000	12	0.003	it=6.45	33
+S	7	nenn	F:skala=0.8409,f_v=17,w_v=18	11.75	4000	3	0.00075	it=6.12	33
+S	7	nenn	F:skala=0.7071,f_v=17,w_v=18	11.75	4000	3	0.00075	it=6.13	33
+S	7	nenn	F:skala=0.5946,f_v=17,w_v=18	11.75	4000	3	0.00075	it=6.17	33
+S	7	nenn	F:skala=0.5,f_v=17,w_v=18	11.75	4000	3	0.00075	it=6.27	33
+S	7	nenn	F:f_v=8,w_v=9,skala=1	11.75	4000	3	0.00075	it=6.16	33
+S	10	nenn	F:skala=1,f_v=17,w_v=18	17.00	4000	4	0.001	it=6.70	47
+S	10	nenn	F:skala=1.4142,f_v=17,w_v=18	17.00	4000	10	0.0025	it=7.12	47
+S	10	nenn	F:skala=0.8409,f_v=17,w_v=18	17.00	4000	2	0.0005	it=6.66	47
+S	10	nenn	F:skala=0.7071,f_v=17,w_v=18	17.00	4000	1	0.00025	it=6.67	47
+S	10	nenn	F:skala=0.5946,f_v=17,w_v=18	17.00	4000	1	0.00025	it=6.74	47
+S	10	nenn	F:skala=0.5,f_v=17,w_v=18	17.00	4000	1	0.00025	it=6.84	47
+S	10	nenn	F:f_v=8,w_v=9,skala=1	17.00	4000	4	0.001	it=6.72	47
+S	14	nenn	F:skala=1,f_v=17,w_v=18	24.00	4000	5	0.00125	it=6.90	60
+S	14	nenn	F:skala=1.4142,f_v=17,w_v=18	24.00	4000	40	0.01	it=7.59	60
+S	14	nenn	F:skala=0.8409,f_v=17,w_v=18	24.00	4000	4	0.001	it=6.80	60
+S	14	nenn	F:skala=0.7071,f_v=17,w_v=18	24.00	4000	1	0.00025	it=6.81	60
+S	14	nenn	F:skala=0.5946,f_v=17,w_v=18	24.00	4000	2	0.0005	it=6.87	60
+S	14	nenn	F:skala=0.5,f_v=17,w_v=18	24.00	4000	2	0.0005	it=6.99	60
+S	14	nenn	F:f_v=8,w_v=9,skala=1	24.00	4000	6	0.0015	it=6.98	60
+S	14	nenn	F:skala=1,f_v=17,w_v=18	24.25	4000	0	0	it=6.14	51
+S	14	nenn	F:skala=1.4142,f_v=17,w_v=18	24.25	4000	6	0.0015	it=6.64	51
+S	14	nenn	F:skala=0.8409,f_v=17,w_v=18	24.25	4000	0	0	it=6.08	51
+S	14	nenn	F:skala=0.7071,f_v=17,w_v=18	24.25	4000	0	0	it=6.08	51
+S	14	nenn	F:skala=0.5946,f_v=17,w_v=18	24.25	4000	0	0	it=6.12	51
+S	14	nenn	F:skala=0.5,f_v=17,w_v=18	24.25	4000	0	0	it=6.21	51
+S	14	nenn	F:f_v=8,w_v=9,skala=1	24.25	4000	0	0	it=6.20	51
+A	0	nenn	G	-0.25	4000	28	0.007	it=5.07	14
+A	0	nenn	F	-0.25	4000	31	0.00775	it=5.07	14
+A	0	nenn	Gp	-0.25	4000	30	0.0075	it=5.06	14
+A	0	nenn	Fp	-0.25	4000	28	0.007	it=5.04	14
+A	2	nenn	G	2.75	4000	70	0.0175	it=7.54	15
+A	2	nenn	F	2.75	4000	75	0.01875	it=7.54	15
+A	2	nenn	Gp	2.75	4000	74	0.0185	it=7.51	15
+A	2	nenn	Fp	2.75	4000	72	0.018	it=7.51	15
+A	0	nenn	Gn	-1.75	4500	31	0.00688889	it=6.18	22
+A	0	nenn	Fn	-1.75	4500	23	0.00511111	it=6.15	22
+A	0	nenn	Gnk	-1.75	4500	24	0.00533333	it=6.23	22
+A	0	nenn	Fnk	-1.75	4500	28	0.00622222	it=6.22	22
+A	2	nenn	Gn	2.00	4500	66	0.0146667	it=8.60	24
+A	2	nenn	Fn	2.00	4500	65	0.0144444	it=8.59	24
+A	2	nenn	Gnk	2.00	4500	66	0.0146667	it=8.69	24
+A	2	nenn	Fnk	2.00	4500	69	0.0153333	it=8.68	24
+A	7	nenn	Gn	10.50	1500	116	0.0773333	it=11.31	15
+A	7	nenn	Fn	10.50	1500	107	0.0713333	it=11.28	15
+A	7	nenn	Gnk	10.50	1500	152	0.101333	it=11.86	15
+A	7	nenn	Fnk	10.50	1500	147	0.098	it=11.85	15
+A	7	nenn	G	11.25	4000	85	0.02125	it=8.56	25
+A	7	nenn	F	11.25	4000	84	0.021	it=8.56	25
+A	7	nenn	Gp	11.25	4000	83	0.02075	it=8.45	25
+A	7	nenn	Fp	11.25	4000	86	0.0215	it=8.44	25
+A	2	nenn	G	3.00	4000	16	0.004	it=6.47	13
+A	2	nenn	F	3.00	4000	15	0.00375	it=6.48	13
+A	2	nenn	Gp	3.00	4000	14	0.0035	it=6.46	13
+A	2	nenn	Fp	3.00	4000	14	0.0035	it=6.46	13
+A	0	nenn	G	-0.50	4000	59	0.01475	it=5.54	15
+A	0	nenn	F	-0.50	4000	57	0.01425	it=5.54	15
+A	0	nenn	Gp	-0.50	4000	55	0.01375	it=5.51	15
+A	0	nenn	Fp	-0.50	4000	50	0.0125	it=5.48	15
+A	2	nenn	Gn	2.25	4500	9	0.002	it=7.26	21
+A	2	nenn	Fn	2.25	4500	7	0.00155556	it=7.26	21
+A	2	nenn	Gnk	2.25	4500	9	0.002	it=7.32	21
+A	2	nenn	Fnk	2.25	4500	8	0.00177778	it=7.32	21
+A	0	nenn	Gn	-2.00	4500	58	0.0128889	it=6.89	23
+A	0	nenn	Fn	-2.00	4500	51	0.0113333	it=6.87	23
+A	0	nenn	Gnk	-2.00	4500	64	0.0142222	it=7.02	23
+A	0	nenn	Fnk	-2.00	4500	59	0.0131111	it=7.01	23
+A	7	nenn	G	11.50	4000	17	0.00425	it=7.12	21
+A	7	nenn	F	11.50	4000	21	0.00525	it=7.12	21
+A	7	nenn	Gp	11.50	4000	16	0.004	it=7.04	21
+A	7	nenn	Fp	11.50	4000	16	0.004	it=7.03	21
+A	7	nenn	Gn	10.75	4500	57	0.0126667	it=8.72	34
+A	7	nenn	Fn	10.75	4500	56	0.0124444	it=8.70	34
+A	7	nenn	Gnk	10.75	4500	79	0.0175556	it=9.03	34
+A	7	nenn	Fnk	10.75	4500	76	0.0168889	it=9.04	34
+A	7	nenn	Gn	11.00	4500	7	0.00155556	it=7.20	29
+A	7	nenn	Fn	11.00	4500	6	0.00133333	it=7.19	29
+A	7	nenn	Gnk	11.00	4500	11	0.00244444	it=7.39	29
+A	7	nenn	Fnk	11.00	4500	10	0.00222222	it=7.39	29
+A	10	nenn	G	16.50	4000	39	0.00975	it=8.97	39
+A	10	nenn	F	16.50	4000	40	0.01	it=8.98	39
+A	10	nenn	Gp	16.50	4000	43	0.01075	it=8.81	39
+A	10	nenn	Fp	16.50	4000	40	0.01	it=8.81	39
+A	14	nenn	G	23.50	4000	51	0.01275	it=9.20	50
+A	14	nenn	F	23.50	4000	54	0.0135	it=9.22	50
+A	14	nenn	Gp	23.50	4000	40	0.01	it=8.95	50
+A	14	nenn	Fp	23.50	4000	42	0.0105	it=8.98	50
+A	10	nenn	Gn	15.75	4500	98	0.0217778	it=10.99	62
+A	10	nenn	Fn	15.75	4500	103	0.0228889	it=10.98	62
+A	10	nenn	Gnk	15.75	4500	180	0.04	it=11.61	62
+A	10	nenn	Fnk	15.75	4500	187	0.0415556	it=11.61	62
+A	14	nenn	Gn	22.75	4500	56	0.0124444	it=10.54	76
+A	14	nenn	Fn	22.75	4500	58	0.0128889	it=10.57	76
+A	14	nenn	Gnk	22.75	4500	119	0.0264444	it=11.26	76
+A	14	nenn	Fnk	22.75	4500	118	0.0262222	it=11.29	76
+A	10	nenn	G	16.25	2000	112	0.056	it=11.05	23
+A	10	nenn	F	16.25	2000	111	0.0555	it=11.06	23
+A	10	nenn	Gp	16.25	2000	108	0.054	it=10.85	23
+A	10	nenn	Fp	16.25	2000	109	0.0545	it=10.82	23
+A	10	nenn	G	16.75	4000	8	0.002	it=7.62	33
+A	10	nenn	F	16.75	4000	10	0.0025	it=7.62	33
+A	10	nenn	Gp	16.75	4000	8	0.002	it=7.50	33
+A	10	nenn	Fp	16.75	4000	9	0.00225	it=7.51	33
+A	14	nenn	G	23.75	4000	6	0.0015	it=7.70	43
+A	14	nenn	F	23.75	4000	5	0.00125	it=7.72	43
+A	14	nenn	Gp	23.75	4000	5	0.00125	it=7.53	43
+A	14	nenn	Fp	23.75	4000	7	0.00175	it=7.55	43
+A	10	nenn	Gn	16.00	4500	11	0.00244444	it=8.83	53
+A	10	nenn	Fn	16.00	4500	11	0.00244444	it=8.82	53
+A	10	nenn	Gnk	16.00	4500	20	0.00444444	it=9.18	53
+A	10	nenn	Fnk	16.00	4500	22	0.00488889	it=9.20	53
+A	14	nenn	Gn	23.00	4500	3	0.000666667	it=8.50	63
+A	14	nenn	Fn	23.00	4500	4	0.000888889	it=8.51	63
+A	14	nenn	Gnk	23.00	4500	9	0.002	it=8.92	63
+A	14	nenn	Fnk	23.00	4500	9	0.002	it=8.95	63
+C	0	pegel-12	G	-0.25	4000	27	0.00675	it=5.10	7
+C	0	pegel-12	F	-0.25	4000	28	0.007	it=5.10	7
+C	0	pegel-24	G	-0.25	4000	34	0.0085	it=5.12	7
+C	0	pegel-24	F	-0.25	4000	30	0.0075	it=5.12	7
+C	0	pegel+3	G	-0.25	4000	30	0.0075	it=5.10	7
+C	0	pegel+3	F	-0.25	4000	35	0.00875	it=5.12	7
+C	0	pegel+6	G	-0.25	4000	31	0.00775	it=5.31	7
+C	0	pegel+6	F	-0.25	4000	28	0.007	it=5.39	7
+C	0	zeit-2	G	-0.25	2500	106	0.0424	it=6.66	5
+C	0	zeit-2	F	-0.25	2500	109	0.0436	it=6.66	5
+C	0	zeit1	G	-0.25	4000	27	0.00675	it=5.07	7
+C	0	zeit1	F	-0.25	4000	23	0.00575	it=5.07	7
+C	0	zeit-1	G	-0.25	4000	20	0.005	it=5.12	7
+C	0	zeit-1	F	-0.25	4000	21	0.00525	it=5.13	7
+C	0	zeit2	G	-0.25	4000	25	0.00625	it=5.07	7
+C	0	zeit2	F	-0.25	4000	27	0.00675	it=5.07	7
+C	0	zweiweg	G	5.75	4000	0	0	it=3.15	4
+C	0	zweiweg	F	5.75	4000	0	0	it=3.15	4
+C	0	abl-400	G	-0.25	4000	21	0.00525	it=5.04	7
+C	0	abl-400	F	-0.25	4000	18	0.0045	it=5.04	7
+C	0	abl400	G	-0.25	4000	18	0.0045	it=5.05	7
+C	0	abl400	F	-0.25	4000	19	0.00475	it=5.06	7
+C	0	pegel-24	G	-0.50	4000	44	0.011	it=5.50	7
+C	0	pegel-24	F	-0.50	4000	46	0.0115	it=5.50	7
+C	0	pegel-12	G	-0.50	4000	54	0.0135	it=5.56	7
+C	0	pegel-12	F	-0.50	4000	54	0.0135	it=5.55	7
+C	0	pegel+3	G	-0.50	4000	55	0.01375	it=5.57	8
+C	0	pegel+3	F	-0.50	4000	49	0.01225	it=5.58	8
+C	0	pegel+6	G	-0.50	4000	69	0.01725	it=5.82	8
+C	0	pegel+6	F	-0.50	4000	75	0.01875	it=5.90	8
+C	0	zeit-1	G	-0.50	4000	51	0.01275	it=5.57	7
+C	0	zeit-1	F	-0.50	4000	49	0.01225	it=5.58	7
+C	0	zeit1	G	-0.50	4000	58	0.0145	it=5.57	8
+C	0	zeit1	F	-0.50	4000	55	0.01375	it=5.56	8
+C	0	zeit-2	G	0.00	4000	98	0.0245	it=5.87	8
+C	0	zeit-2	F	0.00	4000	97	0.02425	it=5.85	8
+C	0	zeit2	G	-0.50	4000	60	0.015	it=5.59	8
+C	0	zeit2	F	-0.50	4000	63	0.01575	it=5.57	8
+C	0	zweiweg	G	5.25	4000	0	0	it=3.23	4
+C	0	zweiweg	F	5.25	4000	0	0	it=3.23	4
+C	0	abl-400	G	-0.50	4000	28	0.007	it=5.44	7
+C	0	abl-400	F	-0.50	4000	30	0.0075	it=5.44	7
+C	0	abl400	G	-0.50	4000	51	0.01275	it=5.55	7
+C	0	abl400	F	-0.50	4000	50	0.0125	it=5.55	7
+C	0	zweiweg	G	4.75	4000	0	0	it=3.30	4
+C	0	zweiweg	F	4.75	4000	0	0	it=3.30	4
+C	0	zeit-2	G	0.25	4000	35	0.00875	it=5.30	7
+C	0	zeit-2	F	0.25	4000	40	0.01	it=5.29	7
+C	0	abl-400	G	-0.75	4000	92	0.023	it=6.15	8
+C	0	abl-400	F	-0.75	4000	102	0.0255	it=6.16	8
+C	0	zweiweg	G	4.25	4000	0	0	it=3.36	4
+C	0	zweiweg	F	4.25	4000	0	0	it=3.37	4
+C	0	zeit-2	G	0.50	4000	24	0.006	it=4.91	6
+C	0	zeit-2	F	0.50	4000	23	0.00575	it=4.91	6
+C	0	zweiweg	G	3.75	4000	0	0	it=3.47	4
+C	0	zweiweg	F	3.75	4000	0	0	it=3.47	4
+C	0	zweiweg	G	3.25	4000	0	0	it=3.57	5
+C	0	zweiweg	F	3.25	4000	0	0	it=3.57	5
+C	0	zweiweg	G	2.75	4000	0	0	it=3.70	5
+C	0	zweiweg	F	2.75	4000	0	0	it=3.70	5
+C	0	zweiweg	G	2.25	4000	2	0.0005	it=3.95	5
+C	0	zweiweg	F	2.25	4000	1	0.00025	it=3.95	5
+C	0	zweiweg	G	1.75	4000	2	0.0005	it=4.28	5
+C	0	zweiweg	F	1.75	4000	3	0.00075	it=4.28	5
+C	0	zweiweg	G	1.25	4000	15	0.00375	it=4.73	6
+C	0	zweiweg	F	1.25	4000	16	0.004	it=4.73	6
+C	0	zweiweg	G	1.00	4000	35	0.00875	it=5.00	7
+C	0	zweiweg	F	1.00	4000	31	0.00775	it=5.01	7
+C	0	zweiweg	G	0.75	4000	86	0.0215	it=5.45	7
+C	0	zweiweg	F	0.75	4000	87	0.02175	it=5.47	7
+C	10	pegel-24	G	16.50	4000	47	0.01175	it=8.89	20
+C	10	pegel-24	F	16.50	4000	45	0.01125	it=8.89	20
+C	10	pegel+3	G	16.50	4000	49	0.01225	it=8.89	20
+C	10	pegel+3	F	16.50	4000	54	0.0135	it=8.90	20
+C	10	pegel-12	G	16.50	4000	38	0.0095	it=8.88	20
+C	10	pegel-12	F	16.50	4000	36	0.009	it=8.88	20
+C	10	pegel+6	G	16.50	4000	75	0.01875	it=9.58	21
+C	10	pegel+6	F	16.50	4000	109	0.02725	it=9.93	21
+C	10	zeit-2	G	16.50	750	132	0.176	it=12.88	5
+C	10	zeit-2	F	16.50	750	132	0.176	it=12.93	5
+C	10	zeit1	G	16.50	4000	41	0.01025	it=8.93	20
+C	10	zeit1	F	16.50	4000	35	0.00875	it=8.94	20
+C	10	zeit2	G	16.50	4000	35	0.00875	it=8.87	20
+C	10	zeit2	F	16.50	4000	33	0.00825	it=8.86	20
+C	10	zeit-1	G	16.50	4000	103	0.02575	it=9.45	21
+C	10	zeit-1	F	16.50	4000	100	0.025	it=9.45	21
+C	10	abl-400	G	16.50	4000	43	0.01075	it=8.96	20
+C	10	abl-400	F	16.50	4000	48	0.012	it=8.96	20
+C	10	zweiweg	G	22.50	3500	104	0.0297143	it=7.50	14
+C	10	zweiweg	F	22.50	3500	104	0.0297143	it=7.49	14
+C	10	abl400	G	16.50	4000	33	0.00825	it=8.88	18
+C	10	abl400	F	16.50	4000	33	0.00825	it=8.90	18
+C	10	pegel-12	G	16.25	2250	116	0.0515556	it=10.99	13
+C	10	pegel-12	F	16.25	2250	110	0.0488889	it=10.98	13
+C	10	pegel+3	G	16.75	4000	6	0.0015	it=7.55	17
+C	10	pegel+3	F	16.75	4000	7	0.00175	it=7.57	17
+C	10	pegel-24	G	16.75	4000	5	0.00125	it=7.56	18
+C	10	pegel-24	F	16.75	4000	6	0.0015	it=7.57	18
+C	10	pegel+6	G	16.75	4000	22	0.0055	it=8.04	19
+C	10	pegel+6	F	16.75	4000	34	0.0085	it=8.26	19
+C	10	zeit1	G	16.25	2250	104	0.0462222	it=10.95	13
+C	10	zeit1	F	16.25	2250	107	0.0475556	it=10.95	13
+C	10	zeit-2	G	17.00	4000	69	0.01725	it=8.80	20
+C	10	zeit-2	F	17.00	4000	71	0.01775	it=8.79	20
+C	10	zeit1	G	16.75	4000	7	0.00175	it=7.58	18
+C	10	zeit1	F	16.75	4000	5	0.00125	it=7.59	18
+C	10	zeit-1	G	16.75	4000	29	0.00725	it=7.93	18
+C	10	zeit-1	F	16.75	4000	26	0.0065	it=7.95	18
+C	10	zeit2	G	16.25	2250	116	0.0515556	it=11.09	14
+C	10	zeit2	F	16.25	2250	107	0.0475556	it=11.10	14
+C	10	abl400	G	16.25	2000	108	0.054	it=11.03	12
+C	10	abl400	F	16.25	2000	109	0.0545	it=11.07	12
+C	10	abl-400	G	16.75	4000	3	0.00075	it=7.56	17
+C	10	abl-400	F	16.75	4000	4	0.001	it=7.56	17
+C	10	zweiweg	G	22.75	4000	39	0.00975	it=6.96	16
+C	10	zweiweg	F	22.75	4000	41	0.01025	it=6.98	16
+C	10	zweiweg	G	23.00	4000	8	0.002	it=6.43	14
+C	10	zweiweg	F	23.00	4000	7	0.00175	it=6.43	14
+C	10	zeit-2	G	17.25	4000	22	0.0055	it=7.61	16
+C	10	zeit-2	F	17.25	4000	20	0.005	it=7.60	16
+C	14	pegel+6	G	23.50	750	143	0.190667	it=13.08	7
+C	14	pegel+6	F	23.50	750	194	0.258667	it=14.01	7
+C	14	zeit-2	G	23.50	750	101	0.134667	it=12.62	6
+C	14	zeit-2	F	23.50	750	102	0.136	it=12.65	6
+C	14	pegel-12	G	23.50	4000	51	0.01275	it=9.21	27
+C	14	pegel-12	F	23.50	4000	54	0.0135	it=9.21	27
+C	14	pegel-24	G	23.50	4000	52	0.013	it=9.24	27
+C	14	pegel-24	F	23.50	4000	58	0.0145	it=9.26	27
+C	14	pegel+3	G	23.50	4000	48	0.012	it=9.20	27
+C	14	pegel+3	F	23.50	4000	46	0.0115	it=9.22	27
+C	14	zeit-1	G	23.50	3250	105	0.0323077	it=9.83	23
+C	14	zeit-1	F	23.50	3250	102	0.0313846	it=9.83	23
+C	14	zeit1	G	23.50	4000	54	0.0135	it=9.15	27
+C	14	zeit1	F	23.50	4000	61	0.01525	it=9.18	27
+C	14	abl-400	G	23.50	4000	46	0.0115	it=9.16	27
+C	14	abl-400	F	23.50	4000	49	0.01225	it=9.16	27
+C	14	zeit2	G	23.50	4000	75	0.01875	it=9.26	27
+C	14	zeit2	F	23.50	4000	74	0.0185	it=9.26	27
+C	14	zweiweg	G	29.50	500	133	0.266	it=15.24	4
+C	14	zweiweg	F	29.50	500	133	0.266	it=15.26	4
+C	14	abl400	G	23.50	4000	49	0.01225	it=9.20	26
+C	14	abl400	F	23.50	4000	54	0.0135	it=9.21	26
+C	14	pegel+6	G	24.00	2250	106	0.0471111	it=9.26	16
+C	14	pegel+6	F	24.00	2250	176	0.0782222	it=9.99	16
+C	14	pegel-24	G	23.75	4000	7	0.00175	it=7.78	24
+C	14	pegel-24	F	23.75	4000	9	0.00225	it=7.79	24
+C	14	pegel+3	G	23.75	4000	10	0.0025	it=7.76	24
+C	14	pegel+3	F	23.75	4000	9	0.00225	it=7.79	24
+C	14	pegel-12	G	23.75	4000	13	0.00325	it=7.78	24
+C	14	pegel-12	F	23.75	4000	13	0.00325	it=7.79	24
+C	14	zeit-2	G	24.00	4000	80	0.02	it=8.99	26
+C	14	zeit-2	F	24.00	4000	87	0.02175	it=9.00	26
+C	14	zeit1	G	23.75	4000	10	0.0025	it=7.71	24
+C	14	zeit1	F	23.75	4000	8	0.002	it=7.74	24
+C	14	zeit2	G	23.75	4000	11	0.00275	it=7.80	24
+C	14	zeit2	F	23.75	4000	13	0.00325	it=7.81	24
+C	14	zeit-1	G	23.75	4000	39	0.00975	it=8.18	25
+C	14	zeit-1	F	23.75	4000	39	0.00975	it=8.19	25
+C	14	zweiweg	G	30.00	500	115	0.23	it=15.02	5
+C	14	zweiweg	F	30.00	500	117	0.234	it=15.04	5
+C	14	abl-400	G	23.75	4000	3	0.00075	it=7.70	22
+C	14	abl-400	F	23.75	4000	3	0.00075	it=7.72	22
+C	14	abl400	G	23.75	4000	6	0.0015	it=7.74	21
+C	14	abl400	F	23.75	4000	9	0.00225	it=7.75	21
+C	14	zweiweg	G	30.50	750	103	0.137333	it=13.59	6
+C	14	zweiweg	F	30.50	750	107	0.142667	it=13.59	6
+C	14	zeit-2	G	24.25	4000	22	0.0055	it=7.69	21
+C	14	zeit-2	F	24.25	4000	22	0.0055	it=7.69	21
+C	14	pegel+6	G	24.25	4000	84	0.021	it=7.92	22
+C	14	pegel+6	F	24.25	4000	152	0.038	it=8.54	22
+C	14	zweiweg	G	31.00	2000	104	0.052	it=13.06	15
+C	14	zweiweg	F	31.00	2000	104	0.052	it=13.05	15
+C	14	pegel+6	G	24.50	4000	35	0.00875	it=7.02	20
+C	14	pegel+6	F	24.50	4000	82	0.0205	it=7.52	20
+C	14	pegel+6	G	24.75	4000	23	0.00575	it=6.39	19
+C	14	pegel+6	F	24.75	4000	53	0.01325	it=6.79	19
+C	14	zweiweg	G	31.25	3750	107	0.0285333	it=12.53	28
+C	14	zweiweg	F	31.25	3750	108	0.0288	it=12.57	28
+C	14	pegel+6	G	25.00	4000	6	0.0015	it=5.76	17
+C	14	pegel+6	F	25.00	4000	21	0.00525	it=6.07	17
+C	14	zweiweg	G	31.50	4000	41	0.01025	it=11.74	28
+C	14	zweiweg	F	31.50	4000	49	0.01225	it=11.79	28
+C	14	zweiweg	G	31.75	4000	24	0.006	it=11.34	26
+C	14	zweiweg	F	31.75	4000	26	0.0065	it=11.38	26
+D	2	ausst8196	evm_zeit_fest_gegen_gleit_db	NA	0	0	-79.4214	dB	0
+D	2	ausst8196	evm_empfang_fest_db	NA	0	0	-37.3255	dB	0
+D	2	ausst8196	randtraeger_gegen_median_db	NA	0	0	-0.0738394	dB	0
+D	2	ausst8196	evm_empfang_gleit_db	NA	0	0	-37.326	dB	0
+D	2	ausst8196	evm_zellen_s20_db	NA	0	0	-115.862	dB	0
+D	4	ausst8196	evm_zeit_fest_gegen_gleit_db	NA	0	0	-79.5953	dB	0
+D	4	ausst8196	evm_empfang_fest_db	NA	0	0	-37.2591	dB	0
+D	4	ausst8196	randtraeger_gegen_median_db	NA	0	0	-0.0742569	dB	0
+D	4	ausst8196	evm_empfang_gleit_db	NA	0	0	-37.2597	dB	0
+D	4	ausst8196	evm_zellen_s20_db	NA	0	0	-118.569	dB	0
+D	6	ausst8196	evm_zeit_fest_gegen_gleit_db	NA	0	0	-79.5535	dB	0
+D	6	ausst8196	evm_empfang_fest_db	NA	0	0	-37.3047	dB	0
+D	6	ausst8196	randtraeger_gegen_median_db	NA	0	0	-0.0735976	dB	0
+D	6	ausst8196	evm_empfang_gleit_db	NA	0	0	-37.3052	dB	0
+D	6	ausst8196	evm_zellen_s20_db	NA	0	0	-151.949	dB	0
+D	8	ausst8196	evm_zeit_fest_gegen_gleit_db	NA	0	0	-79.527	dB	0
+D	8	ausst8196	evm_empfang_fest_db	NA	0	0	-37.3607	dB	0
+D	8	ausst8196	randtraeger_gegen_median_db	NA	0	0	-0.0766331	dB	0
+D	8	ausst8196	evm_empfang_gleit_db	NA	0	0	-37.3612	dB	0
+D	8	ausst8196	evm_zellen_s20_db	NA	0	0	-120.48	dB	0
+D	2	ausst8196	spitze_vor_g33	NA	0	0	30149	I16	2
+D	2	ausst8196	spitze_nach_g33	NA	0	0	30161	I16	2
+D	2	ausst8196	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	2
+D	2	ausst8196	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	2
+D	2	ausst8196	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	2
+D	2	ausst8196	effektivwert_nach_g33	NA	0	0	8138.1	I16 (Betrag)	2
+D	2	ausst8196	papr_999_db	NA	0	0	8.25581	dB (0,1 % der Werte darüber)	2
+D	2	ausst8196	spitze_nach_ratenwandler	NA	0	0	29483	I16	2
+D	2	ausst8196	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	2
+D	4	ausst8196	spitze_vor_g33	NA	0	0	29602	I16	3
+D	4	ausst8196	spitze_nach_g33	NA	0	0	29549	I16	3
+D	4	ausst8196	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	3
+D	4	ausst8196	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	3
+D	4	ausst8196	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	3
+D	4	ausst8196	effektivwert_nach_g33	NA	0	0	8139.45	I16 (Betrag)	3
+D	4	ausst8196	papr_999_db	NA	0	0	8.29262	dB (0,1 % der Werte darüber)	3
+D	4	ausst8196	spitze_nach_ratenwandler	NA	0	0	30192.3	I16	3
+D	4	ausst8196	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	3
+D	6	ausst8196	spitze_vor_g33	NA	0	0	31099	I16	4
+D	6	ausst8196	spitze_nach_g33	NA	0	0	30878	I16	4
+D	6	ausst8196	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	4
+D	6	ausst8196	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	4
+D	6	ausst8196	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	4
+D	6	ausst8196	effektivwert_nach_g33	NA	0	0	8139.46	I16 (Betrag)	4
+D	6	ausst8196	papr_999_db	NA	0	0	8.29466	dB (0,1 % der Werte darüber)	4
+D	6	ausst8196	spitze_nach_ratenwandler	NA	0	0	28090.9	I16	4
+D	6	ausst8196	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	4
+D	8	ausst8196	spitze_vor_g33	NA	0	0	31408	I16	5
+D	8	ausst8196	spitze_nach_g33	NA	0	0	31378	I16	5
+D	8	ausst8196	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	5
+D	8	ausst8196	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	5
+D	8	ausst8196	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	5
+D	8	ausst8196	effektivwert_nach_g33	NA	0	0	8138.53	I16 (Betrag)	5
+D	8	ausst8196	papr_999_db	NA	0	0	8.31169	dB (0,1 % der Werte darüber)	5
+D	8	ausst8196	spitze_nach_ratenwandler	NA	0	0	30370.9	I16	6
+D	8	ausst8196	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	6
+D	2	ausst7305	spitze_vor_g33	NA	0	0	27077	I16	7
+D	2	ausst7305	spitze_nach_g33	NA	0	0	27055	I16	7
+D	2	ausst7305	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	7
+D	2	ausst7305	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	7
+D	2	ausst7305	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	7
+D	2	ausst7305	effektivwert_nach_g33	NA	0	0	7251.43	I16 (Betrag)	7
+D	2	ausst7305	papr_999_db	NA	0	0	8.25191	dB (0,1 % der Werte darüber)	7
+D	2	ausst7305	spitze_nach_ratenwandler	NA	0	0	27601.5	I16	7
+D	2	ausst7305	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	7
+D	4	ausst7305	spitze_vor_g33	NA	0	0	26007	I16	8
+D	4	ausst7305	spitze_nach_g33	NA	0	0	26050	I16	8
+D	4	ausst7305	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	8
+D	4	ausst7305	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	8
+D	4	ausst7305	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	8
+D	4	ausst7305	effektivwert_nach_g33	NA	0	0	7254.75	I16 (Betrag)	8
+D	4	ausst7305	papr_999_db	NA	0	0	8.28626	dB (0,1 % der Werte darüber)	8
+D	4	ausst7305	spitze_nach_ratenwandler	NA	0	0	26050	I16	8
+D	4	ausst7305	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	8
+D	6	ausst7305	spitze_vor_g33	NA	0	0	27289	I16	9
+D	6	ausst7305	spitze_nach_g33	NA	0	0	27250	I16	9
+D	6	ausst7305	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	9
+D	6	ausst7305	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	9
+D	6	ausst7305	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	9
+D	6	ausst7305	effektivwert_nach_g33	NA	0	0	7253.84	I16 (Betrag)	9
+D	6	ausst7305	papr_999_db	NA	0	0	8.28253	dB (0,1 % der Werte darüber)	9
+D	6	ausst7305	spitze_nach_ratenwandler	NA	0	0	27128.4	I16	9
+D	6	ausst7305	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	9
+D	8	ausst7305	spitze_vor_g33	NA	0	0	25714	I16	10
+D	8	ausst7305	spitze_nach_g33	NA	0	0	25695	I16	10
+D	8	ausst7305	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	10
+D	8	ausst7305	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	10
+D	8	ausst7305	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	10
+D	8	ausst7305	effektivwert_nach_g33	NA	0	0	7254.7	I16 (Betrag)	10
+D	8	ausst7305	papr_999_db	NA	0	0	8.29839	dB (0,1 % der Werte darüber)	10
+D	8	ausst7305	spitze_nach_ratenwandler	NA	0	0	24903.5	I16	11
+D	8	ausst7305	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	11
+D	2	ausst6510	spitze_vor_g33	NA	0	0	22671	I16	11
+D	2	ausst6510	spitze_nach_g33	NA	0	0	22637	I16	11
+D	2	ausst6510	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	11
+D	2	ausst6510	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	11
+D	2	ausst6510	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	11
+D	2	ausst6510	effektivwert_nach_g33	NA	0	0	6462.42	I16 (Betrag)	11
+D	2	ausst6510	papr_999_db	NA	0	0	8.23359	dB (0,1 % der Werte darüber)	11
+D	2	ausst6510	spitze_nach_ratenwandler	NA	0	0	22648.8	I16	12
+D	2	ausst6510	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	12
+D	4	ausst6510	spitze_vor_g33	NA	0	0	24557	I16	12
+D	4	ausst6510	spitze_nach_g33	NA	0	0	24525	I16	13
+D	4	ausst6510	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	13
+D	4	ausst6510	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	13
+D	4	ausst6510	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	13
+D	4	ausst6510	effektivwert_nach_g33	NA	0	0	6462.31	I16 (Betrag)	13
+D	4	ausst6510	papr_999_db	NA	0	0	8.27437	dB (0,1 % der Werte darüber)	13
+D	4	ausst6510	spitze_nach_ratenwandler	NA	0	0	22129.9	I16	13
+D	4	ausst6510	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	13
+D	6	ausst6510	spitze_vor_g33	NA	0	0	23901	I16	14
+D	6	ausst6510	spitze_nach_g33	NA	0	0	24122	I16	14
+D	6	ausst6510	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	14
+D	6	ausst6510	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	14
+D	6	ausst6510	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	14
+D	6	ausst6510	effektivwert_nach_g33	NA	0	0	6464.29	I16 (Betrag)	14
+D	6	ausst6510	papr_999_db	NA	0	0	8.2923	dB (0,1 % der Werte darüber)	14
+D	6	ausst6510	spitze_nach_ratenwandler	NA	0	0	22380.1	I16	14
+D	6	ausst6510	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	14
+D	8	ausst6510	spitze_vor_g33	NA	0	0	23674	I16	15
+D	8	ausst6510	spitze_nach_g33	NA	0	0	23758	I16	15
+D	8	ausst6510	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	15
+D	8	ausst6510	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	15
+D	8	ausst6510	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	15
+D	8	ausst6510	effektivwert_nach_g33	NA	0	0	6464.18	I16 (Betrag)	15
+D	8	ausst6510	papr_999_db	NA	0	0	8.28473	dB (0,1 % der Werte darüber)	15
+D	8	ausst6510	spitze_nach_ratenwandler	NA	0	0	22297.6	I16	15
+D	8	ausst6510	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	15
+D	2	ausst5802	spitze_vor_g33	NA	0	0	21595	I16	16
+D	2	ausst5802	spitze_nach_g33	NA	0	0	21567	I16	16
+D	2	ausst5802	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	16
+D	2	ausst5802	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	16
+D	2	ausst5802	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	16
+D	2	ausst5802	effektivwert_nach_g33	NA	0	0	5760.39	I16 (Betrag)	16
+D	2	ausst5802	papr_999_db	NA	0	0	8.25088	dB (0,1 % der Werte darüber)	16
+D	2	ausst5802	spitze_nach_ratenwandler	NA	0	0	19643.9	I16	16
+D	2	ausst5802	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	16
+D	4	ausst5802	spitze_vor_g33	NA	0	0	20051	I16	17
+D	4	ausst5802	spitze_nach_g33	NA	0	0	20045	I16	17
+D	4	ausst5802	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	17
+D	4	ausst5802	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	17
+D	4	ausst5802	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	17
+D	4	ausst5802	effektivwert_nach_g33	NA	0	0	5761.39	I16 (Betrag)	17
+D	4	ausst5802	papr_999_db	NA	0	0	8.27234	dB (0,1 % der Werte darüber)	17
+D	4	ausst5802	spitze_nach_ratenwandler	NA	0	0	20490.3	I16	17
+D	4	ausst5802	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	17
+D	6	ausst5802	spitze_vor_g33	NA	0	0	20801	I16	18
+D	6	ausst5802	spitze_nach_g33	NA	0	0	20787	I16	18
+D	6	ausst5802	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	18
+D	6	ausst5802	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	18
+D	6	ausst5802	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	18
+D	6	ausst5802	effektivwert_nach_g33	NA	0	0	5760.02	I16 (Betrag)	18
+D	6	ausst5802	papr_999_db	NA	0	0	8.28495	dB (0,1 % der Werte darüber)	18
+D	6	ausst5802	spitze_nach_ratenwandler	NA	0	0	20069.6	I16	19
+D	6	ausst5802	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	19
+D	8	ausst5802	spitze_vor_g33	NA	0	0	21075	I16	20
+D	8	ausst5802	spitze_nach_g33	NA	0	0	21344	I16	20
+D	8	ausst5802	saettigung_vor_g33	NA	0	0	0	Anteil der Werte (0 von 5718000)	20
+D	8	ausst5802	saettigung_nach_g33	NA	0	0	0	Anteil der Werte (0 von 5910000)	20
+D	8	ausst5802	schlitze_mit_saettigung	NA	0	0	0	Anteil der Schlitze (nach G33)	20
+D	8	ausst5802	effektivwert_nach_g33	NA	0	0	5761.16	I16 (Betrag)	20
+D	8	ausst5802	papr_999_db	NA	0	0	8.30104	dB (0,1 % der Werte darüber)	20
+D	8	ausst5802	spitze_nach_ratenwandler	NA	0	0	19456.7	I16	20
+D	8	ausst5802	saettigung_nach_ratenwandler	NA	0	0	0	Anteil der Werte (0 von 6400800, 400 Schlitze)	20
+D	6	folge430	evm_zeit_fest_gegen_gleit_db	NA	0	0	-79.5941	dB	20
+D	6	folge430	d100_fest	NA	0	0	-24.9097	dB	20
+D	6	folge430	d120_fest	NA	0	0	-87.3696	dB	20
+D	6	folge430	d150_fest	NA	0	0	-70.1262	dB	20
+D	6	folge430	d240_fest	NA	0	0	-90.2474	dB	20
+D	6	folge430	res_stufe_fest	NA	0	0	14.5578	dB	20
+D	6	folge430	res_lin_fest	NA	0	0	14.4399	dB	20
+D	6	folge430	oob_db_fest	NA	0	0	-42.4281	dB	20
+D	6	folge430	d100_gleit	NA	0	0	-24.9092	dB	20
+D	6	folge430	d120_gleit	NA	0	0	-90.3463	dB	20
+D	6	folge430	d150_gleit	NA	0	0	-70.1255	dB	20
+D	6	folge430	d240_gleit	NA	0	0	-90.2474	dB	20
+D	6	folge430	res_stufe_gleit	NA	0	0	14.5572	dB	20
+D	6	folge430	res_lin_gleit	NA	0	0	14.4394	dB	20
+D	6	folge430	oob_db_gleit	NA	0	0	-42.4271	dB	20
+D	8	folge430	evm_zeit_fest_gegen_gleit_db	NA	0	0	-79.5602	dB	21
+D	8	folge430	d100_fest	NA	0	0	-25.1881	dB	21
+D	8	folge430	d120_fest	NA	0	0	-87.5062	dB	21
+D	8	folge430	d150_fest	NA	0	0	-70.2011	dB	21
+D	8	folge430	d240_fest	NA	0	0	-90.1995	dB	21
+D	8	folge430	res_stufe_fest	NA	0	0	14.8384	dB	21
+D	8	folge430	res_lin_fest	NA	0	0	14.7206	dB	21
+D	8	folge430	oob_db_fest	NA	0	0	-42.5953	dB	21
+D	8	folge430	d100_gleit	NA	0	0	-25.1877	dB	21
+D	8	folge430	d120_gleit	NA	0	0	-90.5922	dB	21
+D	8	folge430	d150_gleit	NA	0	0	-70.1994	dB	21
+D	8	folge430	d240_gleit	NA	0	0	-90.1995	dB	21
+D	8	folge430	res_stufe_gleit	NA	0	0	14.838	dB	21
+D	8	folge430	res_lin_gleit	NA	0	0	14.7201	dB	21
+D	8	folge430	oob_db_gleit	NA	0	0	-42.5945	dB	21
+E	0	sgw	G	-0.25	4000	26	0.0065	it=5.09	8
+E	0	sgw	F	-0.25	4000	29	0.00725	it=5.10	8
+E	0	sfest	G	-0.25	4000	28	0.007	it=5.09	8
+E	0	sfest	F	-0.25	4000	27	0.00675	it=5.10	8
+E	10	sgw	G	16.50	4000	47	0.01175	it=9.27	21
+E	10	sgw	F	16.50	4000	52	0.013	it=9.27	21
+E	10	sfest	G	16.50	4000	51	0.01275	it=9.28	21
+E	10	sfest	F	16.50	4000	50	0.0125	it=9.27	21
+E	14	sfest	G	23.50	2250	101	0.0448889	it=10.83	17
+E	14	sfest	F	23.50	2250	102	0.0453333	it=10.87	17
+E	14	sgw	G	23.50	2500	113	0.0452	it=10.84	18
+E	14	sgw	F	23.50	2500	115	0.046	it=10.86	18
+E	0	sgw	G	-0.50	4000	66	0.0165	it=5.61	8
+E	0	sgw	F	-0.50	4000	67	0.01675	it=5.60	8
+E	0	sfest	G	-0.50	4000	63	0.01575	it=5.61	8
+E	0	sfest	F	-0.50	4000	65	0.01625	it=5.61	8
+E	10	sgw	G	16.75	4000	6	0.0015	it=7.77	18
+E	10	sgw	F	16.75	4000	5	0.00125	it=7.77	18
+E	10	sfest	G	16.75	4000	6	0.0015	it=7.77	18
+E	10	sfest	F	16.75	4000	6	0.0015	it=7.77	18
+E	14	sgw	G	23.75	4000	53	0.01325	it=8.90	25
+E	14	sgw	F	23.75	4000	57	0.01425	it=8.91	25
+E	14	sfest	G	23.75	4000	54	0.0135	it=8.90	25
+E	14	sfest	F	23.75	4000	55	0.01375	it=8.92	25
+E	14	sgw	G	24.00	4000	3	0.00075	it=7.56	21
+E	14	sgw	F	24.00	4000	3	0.00075	it=7.57	21
+E	14	sfest	G	24.00	4000	5	0.00125	it=7.56	21
+E	14	sfest	F	24.00	4000	4	0.001	it=7.58	21
+G	0	t=0	Gnk	-1.75	4000	806	0.2015		163
+G	0	t=1	Gnk	-1.75	4000	88	0.022		163
+G	0	t=2	Gnk	-1.75	4000	47	0.01175		163
+G	0	t=3	Gnk	-1.75	4000	29	0.00725		163
+G	0	t=4	Gnk	-1.75	4000	23	0.00575		163
+G	0	t=5	Gnk	-1.75	4000	25	0.00625		163
+G	0	t=6	Gnk	-1.75	4000	22	0.0055		163
+G	0	t=7	Gnk	-1.75	4000	21	0.00525		163
+G	0	t=8	Gnk	-1.75	4000	24	0.006		163
+G	0	t=9	Gnk	-1.75	4000	28	0.007		163
+G	0	t=0	Fnk	-1.75	4000	835	0.20875		163
+G	0	t=1	Fnk	-1.75	4000	84	0.021		163
+G	0	t=2	Fnk	-1.75	4000	42	0.0105		163
+G	0	t=3	Fnk	-1.75	4000	40	0.01		163
+G	0	t=4	Fnk	-1.75	4000	25	0.00625		163
+G	0	t=5	Fnk	-1.75	4000	29	0.00725		163
+G	0	t=6	Fnk	-1.75	4000	27	0.00675		163
+G	0	t=7	Fnk	-1.75	4000	20	0.005		163
+G	0	t=8	Fnk	-1.75	4000	24	0.006		163
+G	0	t=9	Fnk	-1.75	4000	25	0.00625		163
+G	0	t=0	Fnk:sh_max=3	-1.75	4000	835	0.20875		163
+G	0	t=1	Fnk:sh_max=3	-1.75	4000	84	0.021		163
+G	0	t=2	Fnk:sh_max=3	-1.75	4000	42	0.0105		163
+G	0	t=3	Fnk:sh_max=3	-1.75	4000	40	0.01		163
+G	0	t=4	Fnk:sh_max=3	-1.75	4000	25	0.00625		163
+G	0	t=5	Fnk:sh_max=3	-1.75	4000	30	0.0075		163
+G	0	t=6	Fnk:sh_max=3	-1.75	4000	27	0.00675		163
+G	0	t=7	Fnk:sh_max=3	-1.75	4000	22	0.0055		163
+G	0	t=8	Fnk:sh_max=3	-1.75	4000	21	0.00525		163
+G	0	t=9	Fnk:sh_max=3	-1.75	4000	22	0.0055		163
+G	0	t=0	Gnk:g_min=0.125	-1.75	4000	806	0.2015		163
+G	0	t=1	Gnk:g_min=0.125	-1.75	4000	88	0.022		163
+G	0	t=2	Gnk:g_min=0.125	-1.75	4000	47	0.01175		163
+G	0	t=3	Gnk:g_min=0.125	-1.75	4000	29	0.00725		163
+G	0	t=4	Gnk:g_min=0.125	-1.75	4000	24	0.006		163
+G	0	t=5	Gnk:g_min=0.125	-1.75	4000	26	0.0065		163
+G	0	t=6	Gnk:g_min=0.125	-1.75	4000	22	0.0055		163
+G	0	t=7	Gnk:g_min=0.125	-1.75	4000	24	0.006		163
+G	0	t=8	Gnk:g_min=0.125	-1.75	4000	23	0.00575		163
+G	0	t=9	Gnk:g_min=0.125	-1.75	4000	24	0.006		163
+G	10	t=0	Gnk	16.25	4000	212	0.053		333
+G	10	t=1	Gnk	16.25	4000	12	0.003		333
+G	10	t=2	Gnk	16.25	4000	4	0.001		333
+G	10	t=3	Gnk	16.25	4000	1	0.00025		333
+G	10	t=4	Gnk	16.25	4000	2	0.0005		333
+G	10	t=5	Gnk	16.25	4000	1	0.00025		333
+G	10	t=6	Gnk	16.25	4000	4	0.001		333
+G	10	t=7	Gnk	16.25	4000	1	0.00025		333
+G	10	t=8	Gnk	16.25	4000	1	0.00025		333
+G	10	t=9	Gnk	16.25	4000	1	0.00025		333
+G	10	t=0	Fnk	16.25	4000	208	0.052		333
+G	10	t=1	Fnk	16.25	4000	12	0.003		333
+G	10	t=2	Fnk	16.25	4000	4	0.001		333
+G	10	t=3	Fnk	16.25	4000	3	0.00075		333
+G	10	t=4	Fnk	16.25	4000	3	0.00075		333
+G	10	t=5	Fnk	16.25	4000	1	0.00025		333
+G	10	t=6	Fnk	16.25	4000	5	0.00125		333
+G	10	t=7	Fnk	16.25	4000	1	0.00025		333
+G	10	t=8	Fnk	16.25	4000	1	0.00025		333
+G	10	t=9	Fnk	16.25	4000	2	0.0005		333
+G	10	t=0	Fnk:sh_max=3	16.25	4000	208	0.052		333
+G	10	t=1	Fnk:sh_max=3	16.25	4000	12	0.003		333
+G	10	t=2	Fnk:sh_max=3	16.25	4000	4	0.001		333
+G	10	t=3	Fnk:sh_max=3	16.25	4000	3	0.00075		333
+G	10	t=4	Fnk:sh_max=3	16.25	4000	3	0.00075		333
+G	10	t=5	Fnk:sh_max=3	16.25	4000	1	0.00025		333
+G	10	t=6	Fnk:sh_max=3	16.25	4000	4	0.001		333
+G	10	t=7	Fnk:sh_max=3	16.25	4000	1	0.00025		333
+G	10	t=8	Fnk:sh_max=3	16.25	4000	0	0		333
+G	10	t=9	Fnk:sh_max=3	16.25	4000	2	0.0005		333
+G	10	t=0	Gnk:g_min=0.125	16.25	4000	212	0.053		333
+G	10	t=1	Gnk:g_min=0.125	16.25	4000	12	0.003		333
+G	10	t=2	Gnk:g_min=0.125	16.25	4000	4	0.001		333
+G	10	t=3	Gnk:g_min=0.125	16.25	4000	1	0.00025		333
+G	10	t=4	Gnk:g_min=0.125	16.25	4000	2	0.0005		333
+G	10	t=5	Gnk:g_min=0.125	16.25	4000	1	0.00025		333
+G	10	t=6	Gnk:g_min=0.125	16.25	4000	3	0.00075		333
+G	10	t=7	Gnk:g_min=0.125	16.25	4000	1	0.00025		333
+G	10	t=8	Gnk:g_min=0.125	16.25	4000	0	0		333
+G	10	t=9	Gnk:g_min=0.125	16.25	4000	2	0.0005		333
+F	M	flach_nennpegel	marken_ganz	NA	33	0	33		2
+F	M	flach_nennpegel	marken_gelesen_G	NA	33	0	33		2
+F	M	flach_nennpegel	marken_gelesen_F	NA	33	0	33		2
+F	0	flach_nennpegel	G	NA	10	0	0	evm=-25.56	2
+F	0	flach_nennpegel	Gs	NA	10	0	0	beide=0	2
+F	0	flach_nennpegel	F	NA	10	0	0	evm=-25.54;beide=0;gut=10;dmax=0.03	2
+F	1	flach_nennpegel	G	NA	8	0	0	evm=-25.87	2
+F	1	flach_nennpegel	Gs	NA	8	0	0	beide=0	2
+F	1	flach_nennpegel	F	NA	8	0	0	evm=-25.86;beide=0;gut=8;dmax=0.02	2
+F	2	flach_nennpegel	G	NA	9	0	0	evm=-25.92	2
+F	2	flach_nennpegel	Gs	NA	9	0	0	beide=0	2
+F	2	flach_nennpegel	F	NA	9	0	0	evm=-25.91;beide=0;gut=9;dmax=0.04	2
+F	3	flach_nennpegel	G	NA	8	0	0	evm=-25.28	2
+F	3	flach_nennpegel	Gs	NA	8	0	0	beide=0	2
+F	3	flach_nennpegel	F	NA	8	0	0	evm=-25.26;beide=0;gut=8;dmax=0.08	2
+F	4	flach_nennpegel	G	NA	8	0	0	evm=-25.61	2
+F	4	flach_nennpegel	Gs	NA	8	0	0	beide=0	2
+F	4	flach_nennpegel	F	NA	8	0	0	evm=-25.57;beide=0;gut=8;dmax=0.05	2
+F	5	flach_nennpegel	G	NA	9	0	0	evm=-24.40	2
+F	5	flach_nennpegel	Gs	NA	9	0	0	beide=0	2
+F	5	flach_nennpegel	F	NA	9	0	0	evm=-24.39;beide=0;gut=9;dmax=0.02	2
+F	6	flach_nennpegel	G	NA	8	0	0	evm=-24.93	2
+F	6	flach_nennpegel	Gs	NA	8	0	0	beide=0	2
+F	6	flach_nennpegel	F	NA	8	0	0	evm=-24.91;beide=0;gut=8;dmax=0.05	2
+F	7	flach_nennpegel	G	NA	10	0	0	evm=-26.16	2
+F	7	flach_nennpegel	Gs	NA	10	0	0	beide=0	2
+F	7	flach_nennpegel	F	NA	10	0	0	evm=-26.13;beide=0;gut=10;dmax=0.06	2
+F	8	flach_nennpegel	G	NA	9	0	0	evm=-25.54	2
+F	8	flach_nennpegel	Gs	NA	9	0	0	beide=0	2
+F	8	flach_nennpegel	F	NA	9	0	0	evm=-25.52;beide=0;gut=9;dmax=0.03	2
+F	9	flach_nennpegel	G	NA	22	0	0	evm=-24.49	2
+F	9	flach_nennpegel	Gs	NA	22	0	0	beide=0	2
+F	9	flach_nennpegel	F	NA	22	0	0	evm=-24.49;beide=0;gut=22;dmax=0.02	2
+F	10	flach_nennpegel	G	NA	20	0	0	evm=-25.57	2
+F	10	flach_nennpegel	Gs	NA	20	0	0	beide=0	2
+F	10	flach_nennpegel	F	NA	20	0	0	evm=-25.55;beide=0;gut=20;dmax=0.03	2
+F	11	flach_nennpegel	G	NA	21	0	0	evm=-25.84	2
+F	11	flach_nennpegel	Gs	NA	21	0	0	beide=0	2
+F	11	flach_nennpegel	F	NA	21	0	0	evm=-25.80;beide=0;gut=21;dmax=0.04	2
+F	12	flach_nennpegel	G	NA	23	0	0	evm=-25.22	2
+F	12	flach_nennpegel	Gs	NA	23	0	0	beide=0	2
+F	12	flach_nennpegel	F	NA	23	0	0	evm=-25.22;beide=0;gut=23;dmax=0.04	2
+F	13	flach_nennpegel	G	NA	20	1	0.05	evm=-25.40	2
+F	13	flach_nennpegel	Gs	NA	20	1	0.05	beide=1	2
+F	13	flach_nennpegel	F	NA	20	1	0.05	evm=-25.40;beide=1;gut=19;dmax=0.04	2
+F	14	flach_nennpegel	G	NA	19	3	0.157895	evm=-26.64	2
+F	14	flach_nennpegel	Gs	NA	19	3	0.157895	beide=3	2
+F	14	flach_nennpegel	F	NA	19	3	0.157895	evm=-26.64;beide=3;gut=16;dmax=0.04	2
+F	M	leiter_3	marken_ganz	NA	88	0	88		7
+F	M	leiter_3	marken_gelesen_G	NA	88	0	88		7
+F	M	leiter_3	marken_gelesen_F	NA	88	0	88		7
+F	0	leiter_3	G	NA	32	8	0.25	evm=0.88	8
+F	0	leiter_3	Gs	NA	32	8	0.25	beide=8	8
+F	0	leiter_3	F	NA	32	8	0.25	evm=0.88;beide=8;gut=24;dmax=0.02	8
+F	1	leiter_3	G	NA	31	10	0.322581	evm=-1.62	8
+F	1	leiter_3	Gs	NA	31	10	0.322581	beide=9	8
+F	1	leiter_3	F	NA	31	9	0.290323	evm=-1.62;beide=9;gut=21;dmax=0.02	8
+F	2	leiter_3	G	NA	26	10	0.384615	evm=-4.09	8
+F	2	leiter_3	Gs	NA	26	10	0.384615	beide=10	8
+F	2	leiter_3	F	NA	26	10	0.384615	evm=-4.09;beide=10;gut=16;dmax=0.01	8
+F	3	leiter_3	G	NA	28	9	0.321429	evm=-5.67	8
+F	3	leiter_3	Gs	NA	28	9	0.321429	beide=9	8
+F	3	leiter_3	F	NA	28	9	0.321429	evm=-5.66;beide=9;gut=19;dmax=0.01	8
+F	4	leiter_3	G	NA	26	7	0.269231	evm=-6.01	8
+F	4	leiter_3	Gs	NA	26	7	0.269231	beide=7	8
+F	4	leiter_3	F	NA	26	7	0.269231	evm=-6.01;beide=7;gut=19;dmax=0.01	8
+F	5	leiter_3	G	NA	22	8	0.363636	evm=-8.56	8
+F	5	leiter_3	Gs	NA	22	8	0.363636	beide=8	8
+F	5	leiter_3	F	NA	22	8	0.363636	evm=-8.56;beide=8;gut=14;dmax=0.01	8
+F	6	leiter_3	G	NA	26	13	0.5	evm=-11.19	8
+F	6	leiter_3	Gs	NA	26	13	0.5	beide=13	8
+F	6	leiter_3	F	NA	26	13	0.5	evm=-11.20;beide=13;gut=13;dmax=0.01	8
+F	7	leiter_3	G	NA	25	11	0.44	evm=-12.37	8
+F	7	leiter_3	Gs	NA	25	11	0.44	beide=11	8
+F	7	leiter_3	F	NA	25	12	0.48	evm=-12.36;beide=11;gut=13;dmax=0.02	8
+F	8	leiter_3	G	NA	24	7	0.291667	evm=-12.92	8
+F	8	leiter_3	Gs	NA	24	7	0.291667	beide=7	8
+F	8	leiter_3	F	NA	24	8	0.333333	evm=-12.91;beide=7;gut=16;dmax=0.01	8
+F	9	leiter_3	G	NA	53	18	0.339623	evm=-15.76	8
+F	9	leiter_3	Gs	NA	53	18	0.339623	beide=18	8
+F	9	leiter_3	F	NA	53	18	0.339623	evm=-15.76;beide=18;gut=35;dmax=0.02	8
+F	10	leiter_3	G	NA	46	16	0.347826	evm=-17.37	8
+F	10	leiter_3	Gs	NA	46	16	0.347826	beide=16	8
+F	10	leiter_3	F	NA	46	17	0.369565	evm=-17.36;beide=16;gut=29;dmax=0.02	8
+F	11	leiter_3	G	NA	42	19	0.452381	evm=-18.75	8
+F	11	leiter_3	Gs	NA	42	19	0.452381	beide=19	8
+F	11	leiter_3	F	NA	42	19	0.452381	evm=-18.74;beide=19;gut=23;dmax=0.03	8
+F	12	leiter_3	G	NA	48	23	0.479167	evm=-19.76	8
+F	12	leiter_3	Gs	NA	48	24	0.5	beide=24	8
+F	12	leiter_3	F	NA	48	24	0.5	evm=-19.75;beide=23;gut=24;dmax=0.02	8
+F	13	leiter_3	G	NA	50	23	0.46	evm=-21.57	8
+F	13	leiter_3	Gs	NA	50	24	0.48	beide=24	8
+F	13	leiter_3	F	NA	50	25	0.5	evm=-21.56;beide=23;gut=25;dmax=0.04	8
+F	14	leiter_3	G	NA	57	35	0.614035	evm=-23.05	8
+F	14	leiter_3	Gs	NA	57	35	0.614035	beide=34	8
+F	14	leiter_3	F	NA	57	35	0.614035	evm=-23.02;beide=34;gut=21;dmax=0.03	8
+F	M	leiter_1	marken_ganz	NA	75	0	75		8
+F	M	leiter_1	marken_gelesen_G	NA	75	0	75		8
+F	M	leiter_1	marken_gelesen_F	NA	75	0	75		8
+F	0	leiter_1	G	NA	17	14	0.823529	evm=4.10	8
+F	0	leiter_1	Gs	NA	17	14	0.823529	beide=14	8
+F	0	leiter_1	F	NA	17	14	0.823529	evm=4.12;beide=14;gut=3;dmax=0.03	8
+F	1	leiter_1	G	NA	21	16	0.761905	evm=1.91	8
+F	1	leiter_1	Gs	NA	21	16	0.761905	beide=16	8
+F	1	leiter_1	F	NA	21	16	0.761905	evm=1.92;beide=16;gut=5;dmax=0.07	8
+F	2	leiter_1	G	NA	24	20	0.833333	evm=-0.83	8
+F	2	leiter_1	Gs	NA	24	20	0.833333	beide=20	8
+F	2	leiter_1	F	NA	24	20	0.833333	evm=-0.82;beide=20;gut=4;dmax=0.01	8
+F	3	leiter_1	G	NA	23	16	0.695652	evm=-2.97	8
+F	3	leiter_1	Gs	NA	23	16	0.695652	beide=16	8
+F	3	leiter_1	F	NA	23	16	0.695652	evm=-2.97;beide=16;gut=7;dmax=0.00	8
+F	4	leiter_1	G	NA	21	14	0.666667	evm=-3.78	8
+F	4	leiter_1	Gs	NA	21	14	0.666667	beide=14	8
+F	4	leiter_1	F	NA	21	14	0.666667	evm=-3.78;beide=14;gut=7;dmax=0.01	8
+F	5	leiter_1	G	NA	21	18	0.857143	evm=-6.19	8
+F	5	leiter_1	Gs	NA	21	18	0.857143	beide=18	8
+F	5	leiter_1	F	NA	21	18	0.857143	evm=-6.19;beide=18;gut=3;dmax=0.00	8
+F	6	leiter_1	G	NA	22	19	0.863636	evm=-8.68	8
+F	6	leiter_1	Gs	NA	22	19	0.863636	beide=19	8
+F	6	leiter_1	F	NA	22	19	0.863636	evm=-8.68;beide=19;gut=3;dmax=0.00	8
+F	7	leiter_1	G	NA	20	16	0.8	evm=-10.07	8
+F	7	leiter_1	Gs	NA	20	16	0.8	beide=16	8
+F	7	leiter_1	F	NA	20	16	0.8	evm=-10.08;beide=16;gut=4;dmax=0.00	8
+F	8	leiter_1	G	NA	21	16	0.761905	evm=-11.53	8
+F	8	leiter_1	Gs	NA	21	16	0.761905	beide=16	8
+F	8	leiter_1	F	NA	21	16	0.761905	evm=-11.53;beide=16;gut=5;dmax=0.01	8
+F	9	leiter_1	G	NA	44	39	0.886364	evm=-13.70	8
+F	9	leiter_1	Gs	NA	44	39	0.886364	beide=39	8
+F	9	leiter_1	F	NA	44	39	0.886364	evm=-13.69;beide=39;gut=5;dmax=0.01	8
+F	10	leiter_1	G	NA	45	37	0.822222	evm=-15.50	8
+F	10	leiter_1	Gs	NA	45	37	0.822222	beide=37	8
+F	10	leiter_1	F	NA	45	37	0.822222	evm=-15.49;beide=37;gut=8;dmax=0.01	8
+F	11	leiter_1	G	NA	48	44	0.916667	evm=-16.96	8
+F	11	leiter_1	Gs	NA	48	44	0.916667	beide=44	8
+F	11	leiter_1	F	NA	48	44	0.916667	evm=-16.96;beide=44;gut=4;dmax=0.01	8
+F	12	leiter_1	G	NA	44	42	0.954545	evm=-18.40	8
+F	12	leiter_1	Gs	NA	44	42	0.954545	beide=42	8
+F	12	leiter_1	F	NA	44	42	0.954545	evm=-18.40;beide=42;gut=2;dmax=0.01	8
+F	13	leiter_1	G	NA	46	46	1	evm=nan	8
+F	13	leiter_1	Gs	NA	46	46	1	beide=46	8
+F	13	leiter_1	F	NA	46	46	1	evm=nan;beide=46;gut=0;dmax=nan	8
+F	14	leiter_1	G	NA	44	43	0.977273	evm=-22.28	8
+F	14	leiter_1	Gs	NA	44	43	0.977273	beide=43	8
+F	14	leiter_1	F	NA	44	43	0.977273	evm=-22.27;beide=43;gut=1;dmax=0.00	8
+F	M	leiter_2	marken_ganz	NA	91	0	91		8
+F	M	leiter_2	marken_gelesen_G	NA	91	0	91		8
+F	M	leiter_2	marken_gelesen_F	NA	91	0	91		8
+F	0	leiter_2	G	NA	28	12	0.428571	evm=2.98	9
+F	0	leiter_2	Gs	NA	28	12	0.428571	beide=12	9
+F	0	leiter_2	F	NA	28	12	0.428571	evm=2.95;beide=12;gut=16;dmax=0.22	9
+F	1	leiter_2	G	NA	26	10	0.384615	evm=0.11	9
+F	1	leiter_2	Gs	NA	26	10	0.384615	beide=10	9
+F	1	leiter_2	F	NA	26	10	0.384615	evm=0.11;beide=10;gut=16;dmax=0.03	9
+F	2	leiter_2	G	NA	24	9	0.375	evm=-2.77	9
+F	2	leiter_2	Gs	NA	24	9	0.375	beide=9	9
+F	2	leiter_2	F	NA	24	9	0.375	evm=-2.76;beide=9;gut=15;dmax=0.01	9
+F	3	leiter_2	G	NA	25	8	0.32	evm=-3.19	9
+F	3	leiter_2	Gs	NA	25	8	0.32	beide=8	9
+F	3	leiter_2	F	NA	25	8	0.32	evm=-3.19;beide=8;gut=17;dmax=0.01	9
+F	4	leiter_2	G	NA	25	12	0.48	evm=-4.39	9
+F	4	leiter_2	Gs	NA	25	12	0.48	beide=12	9
+F	4	leiter_2	F	NA	25	12	0.48	evm=-4.38;beide=12;gut=13;dmax=0.01	9
+F	5	leiter_2	G	NA	25	10	0.4	evm=-6.66	9
+F	5	leiter_2	Gs	NA	25	10	0.4	beide=10	9
+F	5	leiter_2	F	NA	25	10	0.4	evm=-6.66;beide=10;gut=15;dmax=0.01	9
+F	6	leiter_2	G	NA	25	9	0.36	evm=-9.61	9
+F	6	leiter_2	Gs	NA	25	9	0.36	beide=9	9
+F	6	leiter_2	F	NA	25	9	0.36	evm=-9.61;beide=9;gut=16;dmax=0.01	9
+F	7	leiter_2	G	NA	28	15	0.535714	evm=-10.73	9
+F	7	leiter_2	Gs	NA	28	15	0.535714	beide=15	9
+F	7	leiter_2	F	NA	28	15	0.535714	evm=-10.72;beide=15;gut=13;dmax=0.01	9
+F	8	leiter_2	G	NA	27	16	0.592593	evm=-12.09	9
+F	8	leiter_2	Gs	NA	27	16	0.592593	beide=16	9
+F	8	leiter_2	F	NA	27	16	0.592593	evm=-12.08;beide=16;gut=11;dmax=0.01	9
+F	9	leiter_2	G	NA	54	32	0.592593	evm=-14.31	9
+F	9	leiter_2	Gs	NA	54	32	0.592593	beide=32	9
+F	9	leiter_2	F	NA	54	32	0.592593	evm=-14.31;beide=32;gut=22;dmax=0.01	9
+F	10	leiter_2	G	NA	55	29	0.527273	evm=-15.88	9
+F	10	leiter_2	Gs	NA	55	28	0.509091	beide=28	9
+F	10	leiter_2	F	NA	55	28	0.509091	evm=-15.88;beide=28;gut=26;dmax=0.02	9
+F	11	leiter_2	G	NA	51	28	0.54902	evm=-17.25	9
+F	11	leiter_2	Gs	NA	51	27	0.529412	beide=27	9
+F	11	leiter_2	F	NA	51	27	0.529412	evm=-17.25;beide=27;gut=23;dmax=0.02	9
+F	12	leiter_2	G	NA	56	39	0.696429	evm=-18.74	9
+F	12	leiter_2	Gs	NA	56	41	0.732143	beide=40	9
+F	12	leiter_2	F	NA	56	40	0.714286	evm=-18.73;beide=39;gut=16;dmax=0.02	9
+F	13	leiter_2	G	NA	51	37	0.72549	evm=-20.67	9
+F	13	leiter_2	Gs	NA	51	37	0.72549	beide=36	9
+F	13	leiter_2	F	NA	51	37	0.72549	evm=-20.66;beide=36;gut=13;dmax=0.03	9
+F	14	leiter_2	G	NA	54	45	0.833333	evm=-22.44	9
+F	14	leiter_2	Gs	NA	54	45	0.833333	beide=45	9
+F	14	leiter_2	F	NA	54	46	0.851852	evm=-22.42;beide=45;gut=8;dmax=0.02	9
+F	M	leiter_4	marken_ganz	NA	81	0	81		7
+F	M	leiter_4	marken_gelesen_G	NA	81	0	81		7
+F	M	leiter_4	marken_gelesen_F	NA	81	0	81		7
+F	0	leiter_4	G	NA	21	8	0.380952	evm=1.33	9
+F	0	leiter_4	Gs	NA	21	8	0.380952	beide=8	9
+F	0	leiter_4	F	NA	21	8	0.380952	evm=1.33;beide=8;gut=13;dmax=0.01	9
+F	1	leiter_4	G	NA	22	8	0.363636	evm=-1.92	9
+F	1	leiter_4	Gs	NA	22	8	0.363636	beide=8	9
+F	1	leiter_4	F	NA	22	8	0.363636	evm=-1.91;beide=8;gut=14;dmax=0.01	9
+F	2	leiter_4	G	NA	19	8	0.421053	evm=-3.32	9
+F	2	leiter_4	Gs	NA	19	8	0.421053	beide=8	9
+F	2	leiter_4	F	NA	19	8	0.421053	evm=-3.32;beide=8;gut=11;dmax=0.01	9
+F	3	leiter_4	G	NA	20	8	0.4	evm=-5.88	9
+F	3	leiter_4	Gs	NA	20	8	0.4	beide=8	9
+F	3	leiter_4	F	NA	20	8	0.4	evm=-5.88;beide=8;gut=12;dmax=0.01	9
+F	4	leiter_4	G	NA	17	7	0.411765	evm=-7.06	9
+F	4	leiter_4	Gs	NA	17	7	0.411765	beide=7	9
+F	4	leiter_4	F	NA	17	7	0.411765	evm=-7.06;beide=7;gut=10;dmax=0.00	9
+F	5	leiter_4	G	NA	20	9	0.45	evm=-9.18	9
+F	5	leiter_4	Gs	NA	20	9	0.45	beide=9	9
+F	5	leiter_4	F	NA	20	9	0.45	evm=-9.18;beide=9;gut=11;dmax=0.01	9
+F	6	leiter_4	G	NA	22	8	0.363636	evm=-11.36	9
+F	6	leiter_4	Gs	NA	22	8	0.363636	beide=8	9
+F	6	leiter_4	F	NA	22	8	0.363636	evm=-11.36;beide=8;gut=14;dmax=0.01	9
+F	7	leiter_4	G	NA	23	8	0.347826	evm=-12.10	9
+F	7	leiter_4	Gs	NA	23	8	0.347826	beide=8	9
+F	7	leiter_4	F	NA	23	8	0.347826	evm=-12.09;beide=8;gut=15;dmax=0.01	9
+F	8	leiter_4	G	NA	25	9	0.36	evm=-13.88	9
+F	8	leiter_4	Gs	NA	25	9	0.36	beide=9	9
+F	8	leiter_4	F	NA	25	9	0.36	evm=-13.87;beide=9;gut=16;dmax=0.01	9
+F	9	leiter_4	G	NA	47	18	0.382979	evm=-16.37	9
+F	9	leiter_4	Gs	NA	47	18	0.382979	beide=18	9
+F	9	leiter_4	F	NA	47	18	0.382979	evm=-16.37;beide=18;gut=29;dmax=0.02	9
+F	10	leiter_4	G	NA	53	17	0.320755	evm=-17.78	9
+F	10	leiter_4	Gs	NA	53	17	0.320755	beide=17	9
+F	10	leiter_4	F	NA	53	17	0.320755	evm=-17.78;beide=17;gut=36;dmax=0.01	9
+F	11	leiter_4	G	NA	53	20	0.377358	evm=-18.87	9
+F	11	leiter_4	Gs	NA	53	20	0.377358	beide=19	9
+F	11	leiter_4	F	NA	53	19	0.358491	evm=-18.86;beide=19;gut=33;dmax=0.02	9
+F	12	leiter_4	G	NA	50	20	0.4	evm=-19.82	9
+F	12	leiter_4	Gs	NA	50	20	0.4	beide=20	9
+F	12	leiter_4	F	NA	50	20	0.4	evm=-19.82;beide=20;gut=30;dmax=0.03	9
+F	13	leiter_4	G	NA	51	23	0.45098	evm=-21.43	9
+F	13	leiter_4	Gs	NA	51	24	0.470588	beide=24	9
+F	13	leiter_4	F	NA	51	24	0.470588	evm=-21.44;beide=23;gut=27;dmax=0.02	9
+F	14	leiter_4	G	NA	49	34	0.693878	evm=-22.61	9
+F	14	leiter_4	Gs	NA	49	34	0.693878	beide=33	9
+F	14	leiter_4	F	NA	49	33	0.673469	evm=-22.61;beide=32;gut=14;dmax=0.03	9
+F	M	leiter_5	marken_ganz	NA	84	0	84		6
+F	M	leiter_5	marken_gelesen_G	NA	84	0	84		6
+F	M	leiter_5	marken_gelesen_F	NA	84	0	84		6
+F	0	leiter_5	G	NA	25	5	0.2	evm=-2.51	13
+F	0	leiter_5	Gs	NA	25	5	0.2	beide=5	13
+F	0	leiter_5	F	NA	25	5	0.2	evm=-2.51;beide=5;gut=20;dmax=0.01	13
+F	1	leiter_5	G	NA	27	5	0.185185	evm=-4.07	13
+F	1	leiter_5	Gs	NA	27	5	0.185185	beide=5	13
+F	1	leiter_5	F	NA	27	5	0.185185	evm=-4.07;beide=5;gut=22;dmax=0.01	13
+F	2	leiter_5	G	NA	29	6	0.206897	evm=-5.66	13
+F	2	leiter_5	Gs	NA	29	6	0.206897	beide=6	13
+F	2	leiter_5	F	NA	29	6	0.206897	evm=-5.65;beide=6;gut=23;dmax=0.01	13
+F	3	leiter_5	G	NA	28	4	0.142857	evm=-7.31	13
+F	3	leiter_5	Gs	NA	28	4	0.142857	beide=4	13
+F	3	leiter_5	F	NA	28	4	0.142857	evm=-7.30;beide=4;gut=24;dmax=0.01	13
+F	4	leiter_5	G	NA	21	3	0.142857	evm=-8.91	13
+F	4	leiter_5	Gs	NA	21	3	0.142857	beide=3	13
+F	4	leiter_5	F	NA	21	3	0.142857	evm=-8.91;beide=3;gut=18;dmax=0.01	13
+F	5	leiter_5	G	NA	30	7	0.233333	evm=-10.63	13
+F	5	leiter_5	Gs	NA	30	7	0.233333	beide=5	13
+F	5	leiter_5	F	NA	30	5	0.166667	evm=-10.62;beide=5;gut=23;dmax=0.02	13
+F	6	leiter_5	G	NA	30	6	0.2	evm=-13.86	13
+F	6	leiter_5	Gs	NA	30	6	0.2	beide=6	13
+F	6	leiter_5	F	NA	30	6	0.2	evm=-13.86;beide=6;gut=24;dmax=0.01	13
+F	7	leiter_5	G	NA	24	5	0.208333	evm=-15.10	13
+F	7	leiter_5	Gs	NA	24	5	0.208333	beide=5	13
+F	7	leiter_5	F	NA	24	5	0.208333	evm=-15.10;beide=5;gut=19;dmax=0.02	13
+F	8	leiter_5	G	NA	22	5	0.227273	evm=-15.75	13
+F	8	leiter_5	Gs	NA	22	5	0.227273	beide=5	13
+F	8	leiter_5	F	NA	22	5	0.227273	evm=-15.74;beide=5;gut=17;dmax=0.02	13
+F	9	leiter_5	G	NA	51	15	0.294118	evm=-17.83	13
+F	9	leiter_5	Gs	NA	51	15	0.294118	beide=15	13
+F	9	leiter_5	F	NA	51	15	0.294118	evm=-17.83;beide=15;gut=36;dmax=0.02	13
+F	10	leiter_5	G	NA	51	14	0.27451	evm=-19.53	13
+F	10	leiter_5	Gs	NA	51	14	0.27451	beide=14	13
+F	10	leiter_5	F	NA	51	14	0.27451	evm=-19.53;beide=14;gut=37;dmax=0.02	13
+F	11	leiter_5	G	NA	39	9	0.230769	evm=-20.69	13
+F	11	leiter_5	Gs	NA	39	9	0.230769	beide=9	13
+F	11	leiter_5	F	NA	39	9	0.230769	evm=-20.67;beide=9;gut=30;dmax=0.03	13
+F	12	leiter_5	G	NA	44	10	0.227273	evm=-21.45	13
+F	12	leiter_5	Gs	NA	44	10	0.227273	beide=10	13
+F	12	leiter_5	F	NA	44	10	0.227273	evm=-21.45;beide=10;gut=34;dmax=0.03	13
+F	13	leiter_5	G	NA	49	13	0.265306	evm=-22.88	13
+F	13	leiter_5	Gs	NA	49	13	0.265306	beide=13	13
+F	13	leiter_5	F	NA	49	13	0.265306	evm=-22.87;beide=13;gut=36;dmax=0.04	13
+F	14	leiter_5	G	NA	48	18	0.375	evm=-23.91	13
+F	14	leiter_5	Gs	NA	48	19	0.395833	beide=19	13
+F	14	leiter_5	F	NA	48	19	0.395833	evm=-23.89;beide=18;gut=29;dmax=0.09	13
+F	M	leiter_6	marken_ganz	NA	87	0	87		5
+F	M	leiter_6	marken_gelesen_G	NA	87	0	87		5
+F	M	leiter_6	marken_gelesen_F	NA	87	0	87		5
+F	0	leiter_6	G	NA	21	1	0.047619	evm=-4.98	14
+F	0	leiter_6	Gs	NA	21	1	0.047619	beide=1	14
+F	0	leiter_6	F	NA	21	1	0.047619	evm=-4.98;beide=1;gut=20;dmax=0.01	14
+F	1	leiter_6	G	NA	20	2	0.1	evm=-5.51	14
+F	1	leiter_6	Gs	NA	20	2	0.1	beide=2	14
+F	1	leiter_6	F	NA	20	2	0.1	evm=-5.51;beide=2;gut=18;dmax=0.01	14
+F	2	leiter_6	G	NA	26	1	0.0384615	evm=-6.94	14
+F	2	leiter_6	Gs	NA	26	1	0.0384615	beide=1	14
+F	2	leiter_6	F	NA	26	1	0.0384615	evm=-6.94;beide=1;gut=25;dmax=0.01	14
+F	3	leiter_6	G	NA	29	1	0.0344828	evm=-8.98	14
+F	3	leiter_6	Gs	NA	29	1	0.0344828	beide=1	14
+F	3	leiter_6	F	NA	29	1	0.0344828	evm=-8.98;beide=1;gut=28;dmax=0.02	14
+F	4	leiter_6	G	NA	23	0	0	evm=-9.83	14
+F	4	leiter_6	Gs	NA	23	0	0	beide=0	14
+F	4	leiter_6	F	NA	23	0	0	evm=-9.82;beide=0;gut=23;dmax=0.02	14
+F	5	leiter_6	G	NA	25	1	0.04	evm=-12.00	14
+F	5	leiter_6	Gs	NA	25	1	0.04	beide=1	14
+F	5	leiter_6	F	NA	25	1	0.04	evm=-12.00;beide=1;gut=24;dmax=0.01	14
+F	6	leiter_6	G	NA	28	2	0.0714286	evm=-15.12	14
+F	6	leiter_6	Gs	NA	28	2	0.0714286	beide=2	14
+F	6	leiter_6	F	NA	28	2	0.0714286	evm=-15.11;beide=2;gut=26;dmax=0.02	14
+F	7	leiter_6	G	NA	26	4	0.153846	evm=-15.87	14
+F	7	leiter_6	Gs	NA	26	4	0.153846	beide=4	14
+F	7	leiter_6	F	NA	26	4	0.153846	evm=-15.87;beide=4;gut=22;dmax=0.01	14
+F	8	leiter_6	G	NA	25	3	0.12	evm=-17.34	14
+F	8	leiter_6	Gs	NA	25	3	0.12	beide=3	14
+F	8	leiter_6	F	NA	25	3	0.12	evm=-17.34;beide=3;gut=22;dmax=0.01	14
+F	9	leiter_6	G	NA	54	6	0.111111	evm=-19.49	14
+F	9	leiter_6	Gs	NA	54	7	0.12963	beide=7	14
+F	9	leiter_6	F	NA	54	7	0.12963	evm=-19.48;beide=6;gut=47;dmax=0.02	14
+F	10	leiter_6	G	NA	52	9	0.173077	evm=-20.63	14
+F	10	leiter_6	Gs	NA	52	9	0.173077	beide=9	14
+F	10	leiter_6	F	NA	52	9	0.173077	evm=-20.60;beide=9;gut=43;dmax=0.02	14
+F	11	leiter_6	G	NA	43	9	0.209302	evm=-22.06	14
+F	11	leiter_6	Gs	NA	43	9	0.209302	beide=9	14
+F	11	leiter_6	F	NA	43	9	0.209302	evm=-22.04;beide=9;gut=34;dmax=0.05	14
+F	12	leiter_6	G	NA	55	11	0.2	evm=-22.21	14
+F	12	leiter_6	Gs	NA	55	11	0.2	beide=11	14
+F	12	leiter_6	F	NA	55	11	0.2	evm=-22.20;beide=11;gut=44;dmax=0.03	14
+F	13	leiter_6	G	NA	54	10	0.185185	evm=-23.49	14
+F	13	leiter_6	Gs	NA	54	10	0.185185	beide=10	14
+F	13	leiter_6	F	NA	54	10	0.185185	evm=-23.46;beide=10;gut=44;dmax=0.05	14
+F	14	leiter_6	G	NA	43	14	0.325581	evm=-24.72	14
+F	14	leiter_6	Gs	NA	43	14	0.325581	beide=14	14
+F	14	leiter_6	F	NA	43	14	0.325581	evm=-24.71;beide=14;gut=29;dmax=0.03	14
+F	M	leiter_7	marken_ganz	NA	84	0	84		8
+F	M	leiter_7	marken_gelesen_G	NA	84	0	84		8
+F	M	leiter_7	marken_gelesen_F	NA	84	0	84		8
+F	0	leiter_7	G	NA	26	20	0.769231	evm=6.30	17
+F	0	leiter_7	Gs	NA	26	20	0.769231	beide=20	17
+F	0	leiter_7	F	NA	26	21	0.807692	evm=6.34;beide=20;gut=5;dmax=0.05	17
+F	1	leiter_7	G	NA	25	20	0.8	evm=2.04	17
+F	1	leiter_7	Gs	NA	25	20	0.8	beide=20	17
+F	1	leiter_7	F	NA	25	20	0.8	evm=2.03;beide=20;gut=5;dmax=0.01	17
+F	2	leiter_7	G	NA	25	24	0.96	evm=1.93	17
+F	2	leiter_7	Gs	NA	25	24	0.96	beide=24	17
+F	2	leiter_7	F	NA	25	24	0.96	evm=1.92;beide=24;gut=1;dmax=-0.01	17
+F	3	leiter_7	G	NA	28	27	0.964286	evm=-1.13	17
+F	3	leiter_7	Gs	NA	28	27	0.964286	beide=27	17
+F	3	leiter_7	F	NA	28	27	0.964286	evm=-1.12;beide=27;gut=1;dmax=0.01	17
+F	4	leiter_7	G	NA	25	24	0.96	evm=-3.37	17
+F	4	leiter_7	Gs	NA	25	24	0.96	beide=24	17
+F	4	leiter_7	F	NA	25	24	0.96	evm=-3.36;beide=24;gut=1;dmax=0.01	17
+F	5	leiter_7	G	NA	29	29	1	evm=nan	17
+F	5	leiter_7	Gs	NA	29	29	1	beide=29	17
+F	5	leiter_7	F	NA	29	29	1	evm=nan;beide=29;gut=0;dmax=nan	17
+F	6	leiter_7	G	NA	25	24	0.96	evm=-8.85	17
+F	6	leiter_7	Gs	NA	25	24	0.96	beide=24	17
+F	6	leiter_7	F	NA	25	24	0.96	evm=-8.85;beide=24;gut=1;dmax=0.00	17
+F	7	leiter_7	G	NA	27	27	1	evm=nan	17
+F	7	leiter_7	Gs	NA	27	27	1	beide=27	17
+F	7	leiter_7	F	NA	27	27	1	evm=nan;beide=27;gut=0;dmax=nan	17
+F	8	leiter_7	G	NA	25	25	1	evm=nan	17
+F	8	leiter_7	Gs	NA	25	25	1	beide=25	17
+F	8	leiter_7	F	NA	25	25	1	evm=nan;beide=25;gut=0;dmax=nan	17
+F	9	leiter_7	G	NA	48	48	1	evm=nan	17
+F	9	leiter_7	Gs	NA	48	48	1	beide=48	17
+F	9	leiter_7	F	NA	48	48	1	evm=nan;beide=48;gut=0;dmax=nan	17
+F	10	leiter_7	G	NA	48	48	1	evm=nan	17
+F	10	leiter_7	Gs	NA	48	48	1	beide=48	17
+F	10	leiter_7	F	NA	48	48	1	evm=nan;beide=48;gut=0;dmax=nan	17
+F	11	leiter_7	G	NA	39	39	1	evm=nan	17
+F	11	leiter_7	Gs	NA	39	39	1	beide=39	17
+F	11	leiter_7	F	NA	39	39	1	evm=nan;beide=39;gut=0;dmax=nan	17
+F	12	leiter_7	G	NA	48	48	1	evm=nan	17
+F	12	leiter_7	Gs	NA	48	48	1	beide=48	17
+F	12	leiter_7	F	NA	48	48	1	evm=nan;beide=48;gut=0;dmax=nan	17
+F	13	leiter_7	G	NA	47	47	1	evm=nan	17
+F	13	leiter_7	Gs	NA	47	47	1	beide=47	17
+F	13	leiter_7	F	NA	47	47	1	evm=nan;beide=47;gut=0;dmax=nan	17
+F	14	leiter_7	G	NA	48	48	1	evm=nan	17
+F	14	leiter_7	Gs	NA	48	48	1	beide=48	17
+F	14	leiter_7	F	NA	48	48	1	evm=nan;beide=48;gut=0;dmax=nan	17
+F	M	leiter_8	marken_ganz	NA	82	0	82		8
+F	M	leiter_8	marken_gelesen_G	NA	82	0	82		8
+F	M	leiter_8	marken_gelesen_F	NA	82	0	82		8
+F	0	leiter_8	G	NA	24	17	0.708333	evm=7.10	17
+F	0	leiter_8	Gs	NA	24	17	0.708333	beide=17	17
+F	0	leiter_8	F	NA	24	18	0.75	evm=7.16;beide=17;gut=6;dmax=0.17	17
+F	1	leiter_8	G	NA	26	21	0.807692	evm=2.66	17
+F	1	leiter_8	Gs	NA	26	21	0.807692	beide=20	17
+F	1	leiter_8	F	NA	26	21	0.807692	evm=2.63;beide=20;gut=4;dmax=0.02	17
+F	2	leiter_8	G	NA	27	27	1	evm=nan	17
+F	2	leiter_8	Gs	NA	27	27	1	beide=27	17
+F	2	leiter_8	F	NA	27	27	1	evm=nan;beide=27;gut=0;dmax=nan	17
+F	3	leiter_8	G	NA	27	26	0.962963	evm=-2.48	17
+F	3	leiter_8	Gs	NA	27	26	0.962963	beide=26	17
+F	3	leiter_8	F	NA	27	26	0.962963	evm=-2.48;beide=26;gut=1;dmax=0.00	17
+F	4	leiter_8	G	NA	27	27	1	evm=nan	17
+F	4	leiter_8	Gs	NA	27	27	1	beide=27	17
+F	4	leiter_8	F	NA	27	27	1	evm=nan;beide=27;gut=0;dmax=nan	17
+F	5	leiter_8	G	NA	24	23	0.958333	evm=-5.82	17
+F	5	leiter_8	Gs	NA	24	23	0.958333	beide=23	17
+F	5	leiter_8	F	NA	24	23	0.958333	evm=-5.82;beide=23;gut=1;dmax=0.01	17
+F	6	leiter_8	G	NA	25	25	1	evm=nan	17
+F	6	leiter_8	Gs	NA	25	25	1	beide=25	17
+F	6	leiter_8	F	NA	25	25	1	evm=nan;beide=25;gut=0;dmax=nan	17
+F	7	leiter_8	G	NA	22	22	1	evm=nan	17
+F	7	leiter_8	Gs	NA	22	22	1	beide=22	17
+F	7	leiter_8	F	NA	22	22	1	evm=nan;beide=22;gut=0;dmax=nan	17
+F	8	leiter_8	G	NA	23	23	1	evm=nan	17
+F	8	leiter_8	Gs	NA	23	23	1	beide=23	17
+F	8	leiter_8	F	NA	23	23	1	evm=nan;beide=23;gut=0;dmax=nan	17
+F	9	leiter_8	G	NA	44	43	0.977273	evm=-13.57	17
+F	9	leiter_8	Gs	NA	44	43	0.977273	beide=43	17
+F	9	leiter_8	F	NA	44	43	0.977273	evm=-13.56;beide=43;gut=1;dmax=0.01	17
+F	10	leiter_8	G	NA	44	44	1	evm=nan	17
+F	10	leiter_8	Gs	NA	44	44	1	beide=44	17
+F	10	leiter_8	F	NA	44	44	1	evm=nan;beide=44;gut=0;dmax=nan	17
+F	11	leiter_8	G	NA	47	47	1	evm=nan	17
+F	11	leiter_8	Gs	NA	47	47	1	beide=47	17
+F	11	leiter_8	F	NA	47	47	1	evm=nan;beide=47;gut=0;dmax=nan	17
+F	12	leiter_8	G	NA	41	41	1	evm=nan	17
+F	12	leiter_8	Gs	NA	41	41	1	beide=41	17
+F	12	leiter_8	F	NA	41	41	1	evm=nan;beide=41;gut=0;dmax=nan	17
+F	13	leiter_8	G	NA	47	47	1	evm=nan	17
+F	13	leiter_8	Gs	NA	47	47	1	beide=47	17
+F	13	leiter_8	F	NA	47	47	1	evm=nan;beide=47;gut=0;dmax=nan	17
+F	14	leiter_8	G	NA	50	50	1	evm=nan	17
+F	14	leiter_8	Gs	NA	50	50	1	beide=50	17
+F	14	leiter_8	F	NA	50	50	1	evm=nan;beide=50;gut=0;dmax=nan	17
+F	M	leiter_9	marken_ganz	NA	84	0	84		7
+F	M	leiter_9	marken_gelesen_G	NA	84	0	84		7
+F	M	leiter_9	marken_gelesen_F	NA	84	0	84		7
+F	0	leiter_9	G	NA	23	8	0.347826	evm=1.26	20
+F	0	leiter_9	Gs	NA	23	8	0.347826	beide=8	20
+F	0	leiter_9	F	NA	23	8	0.347826	evm=1.26;beide=8;gut=15;dmax=0.03	20
+F	1	leiter_9	G	NA	22	11	0.5	evm=-0.70	20
+F	1	leiter_9	Gs	NA	22	11	0.5	beide=11	20
+F	1	leiter_9	F	NA	22	11	0.5	evm=-0.69;beide=11;gut=11;dmax=0.01	20
+F	2	leiter_9	G	NA	26	13	0.5	evm=-2.69	20
+F	2	leiter_9	Gs	NA	26	13	0.5	beide=13	20
+F	2	leiter_9	F	NA	26	13	0.5	evm=-2.69;beide=13;gut=13;dmax=0.01	20
+F	3	leiter_9	G	NA	28	13	0.464286	evm=-4.39	20
+F	3	leiter_9	Gs	NA	28	13	0.464286	beide=13	20
+F	3	leiter_9	F	NA	28	13	0.464286	evm=-4.39;beide=13;gut=15;dmax=0.01	20
+F	4	leiter_9	G	NA	26	13	0.5	evm=-5.24	20
+F	4	leiter_9	Gs	NA	26	13	0.5	beide=13	20
+F	4	leiter_9	F	NA	26	13	0.5	evm=-5.24;beide=13;gut=13;dmax=0.01	20
+F	5	leiter_9	G	NA	25	11	0.44	evm=-7.43	20
+F	5	leiter_9	Gs	NA	25	11	0.44	beide=11	20
+F	5	leiter_9	F	NA	25	11	0.44	evm=-7.43;beide=11;gut=14;dmax=0.01	20
+F	6	leiter_9	G	NA	23	10	0.434783	evm=-10.19	20
+F	6	leiter_9	Gs	NA	23	10	0.434783	beide=10	20
+F	6	leiter_9	F	NA	23	10	0.434783	evm=-10.18;beide=10;gut=13;dmax=0.01	20
+F	7	leiter_9	G	NA	22	8	0.363636	evm=-11.71	20
+F	7	leiter_9	Gs	NA	22	8	0.363636	beide=8	20
+F	7	leiter_9	F	NA	22	8	0.363636	evm=-11.71;beide=8;gut=14;dmax=0.01	20
+F	8	leiter_9	G	NA	23	11	0.478261	evm=-13.13	20
+F	8	leiter_9	Gs	NA	23	11	0.478261	beide=11	20
+F	8	leiter_9	F	NA	23	11	0.478261	evm=-13.12;beide=11;gut=12;dmax=0.01	20
+F	9	leiter_9	G	NA	46	19	0.413043	evm=-15.36	20
+F	9	leiter_9	Gs	NA	46	19	0.413043	beide=19	20
+F	9	leiter_9	F	NA	46	19	0.413043	evm=-15.36;beide=19;gut=27;dmax=0.02	20
+F	10	leiter_9	G	NA	49	21	0.428571	evm=-16.76	20
+F	10	leiter_9	Gs	NA	49	21	0.428571	beide=21	20
+F	10	leiter_9	F	NA	49	21	0.428571	evm=-16.76;beide=21;gut=28;dmax=0.02	20
+F	11	leiter_9	G	NA	51	23	0.45098	evm=-18.20	20
+F	11	leiter_9	Gs	NA	51	23	0.45098	beide=23	20
+F	11	leiter_9	F	NA	51	23	0.45098	evm=-18.19;beide=23;gut=28;dmax=0.02	20
+F	12	leiter_9	G	NA	49	26	0.530612	evm=-19.47	20
+F	12	leiter_9	Gs	NA	49	27	0.55102	beide=27	20
+F	12	leiter_9	F	NA	49	27	0.55102	evm=-19.47;beide=26;gut=22;dmax=0.02	20
+F	13	leiter_9	G	NA	52	30	0.576923	evm=-20.49	20
+F	13	leiter_9	Gs	NA	52	30	0.576923	beide=30	20
+F	13	leiter_9	F	NA	52	31	0.596154	evm=-20.48;beide=30;gut=21;dmax=0.03	20
+F	14	leiter_9	G	NA	47	37	0.787234	evm=-22.70	20
+F	14	leiter_9	Gs	NA	47	37	0.787234	beide=37	20
+F	14	leiter_9	F	NA	47	37	0.787234	evm=-22.70;beide=37;gut=10;dmax=0.01	20
+F	M	leiter_10	marken_ganz	NA	85	0	85		7
+F	M	leiter_10	marken_gelesen_G	NA	85	0	85		7
+F	M	leiter_10	marken_gelesen_F	NA	85	0	85		7
+F	0	leiter_10	G	NA	24	15	0.625	evm=0.35	21
+F	0	leiter_10	Gs	NA	24	15	0.625	beide=15	21
+F	0	leiter_10	F	NA	24	15	0.625	evm=0.34;beide=15;gut=9;dmax=0.02	21
+F	1	leiter_10	G	NA	25	17	0.68	evm=-2.15	21
+F	1	leiter_10	Gs	NA	25	17	0.68	beide=16	21
+F	1	leiter_10	F	NA	25	16	0.64	evm=-2.14;beide=16;gut=8;dmax=0.01	21
+F	2	leiter_10	G	NA	25	18	0.72	evm=-3.62	21
+F	2	leiter_10	Gs	NA	25	18	0.72	beide=18	21
+F	2	leiter_10	F	NA	25	18	0.72	evm=-3.62;beide=18;gut=7;dmax=0.00	21
+F	3	leiter_10	G	NA	25	17	0.68	evm=-6.18	21
+F	3	leiter_10	Gs	NA	25	17	0.68	beide=17	21
+F	3	leiter_10	F	NA	25	17	0.68	evm=-6.18;beide=17;gut=8;dmax=0.01	21
+F	4	leiter_10	G	NA	27	18	0.666667	evm=-6.24	21
+F	4	leiter_10	Gs	NA	27	18	0.666667	beide=18	21
+F	4	leiter_10	F	NA	27	18	0.666667	evm=-6.24;beide=18;gut=9;dmax=0.00	21
+F	5	leiter_10	G	NA	25	18	0.72	evm=-8.04	21
+F	5	leiter_10	Gs	NA	25	18	0.72	beide=18	21
+F	5	leiter_10	F	NA	25	18	0.72	evm=-8.04;beide=18;gut=7;dmax=0.01	21
+F	6	leiter_10	G	NA	24	15	0.625	evm=-10.87	21
+F	6	leiter_10	Gs	NA	24	15	0.625	beide=15	21
+F	6	leiter_10	F	NA	24	15	0.625	evm=-10.86;beide=15;gut=9;dmax=0.01	21
+F	7	leiter_10	G	NA	27	15	0.555556	evm=-11.95	21
+F	7	leiter_10	Gs	NA	27	15	0.555556	beide=15	21
+F	7	leiter_10	F	NA	27	15	0.555556	evm=-11.95;beide=15;gut=12;dmax=0.01	21
+F	8	leiter_10	G	NA	29	19	0.655172	evm=-14.18	21
+F	8	leiter_10	Gs	NA	29	19	0.655172	beide=19	21
+F	8	leiter_10	F	NA	29	19	0.655172	evm=-14.18;beide=19;gut=10;dmax=0.01	21
+F	9	leiter_10	G	NA	49	31	0.632653	evm=-16.31	21
+F	9	leiter_10	Gs	NA	49	31	0.632653	beide=31	21
+F	9	leiter_10	F	NA	49	31	0.632653	evm=-16.30;beide=31;gut=18;dmax=0.01	21
+F	10	leiter_10	G	NA	45	28	0.622222	evm=-16.65	21
+F	10	leiter_10	Gs	NA	45	28	0.622222	beide=28	21
+F	10	leiter_10	F	NA	45	28	0.622222	evm=-16.65;beide=28;gut=17;dmax=0.02	21
+F	11	leiter_10	G	NA	50	30	0.6	evm=-18.55	21
+F	11	leiter_10	Gs	NA	50	30	0.6	beide=30	21
+F	11	leiter_10	F	NA	50	30	0.6	evm=-18.55;beide=30;gut=20;dmax=0.02	21
+F	12	leiter_10	G	NA	48	30	0.625	evm=-19.91	21
+F	12	leiter_10	Gs	NA	48	31	0.645833	beide=31	21
+F	12	leiter_10	F	NA	48	31	0.645833	evm=-19.91;beide=30;gut=17;dmax=0.03	21
+F	13	leiter_10	G	NA	47	31	0.659574	evm=-21.40	21
+F	13	leiter_10	Gs	NA	47	31	0.659574	beide=31	21
+F	13	leiter_10	F	NA	47	32	0.680851	evm=-21.37;beide=31;gut=15;dmax=0.03	21
+F	14	leiter_10	G	NA	46	34	0.73913	evm=-23.15	21
+F	14	leiter_10	Gs	NA	46	34	0.73913	beide=34	21
+F	14	leiter_10	F	NA	46	34	0.73913	evm=-23.14;beide=34;gut=12;dmax=0.03	21
+F	M	leiter_12	marken_ganz	NA	86	0	86		5
+F	M	leiter_12	marken_gelesen_G	NA	86	0	86		5
+F	M	leiter_12	marken_gelesen_F	NA	86	0	86		5
+F	0	leiter_12	G	NA	27	4	0.148148	evm=-3.49	23
+F	0	leiter_12	Gs	NA	27	4	0.148148	beide=4	23
+F	0	leiter_12	F	NA	27	4	0.148148	evm=-3.50;beide=4;gut=23;dmax=0.01	23
+F	1	leiter_12	G	NA	24	5	0.208333	evm=-4.77	23
+F	1	leiter_12	Gs	NA	24	5	0.208333	beide=5	23
+F	1	leiter_12	F	NA	24	5	0.208333	evm=-4.78;beide=5;gut=19;dmax=0.01	23
+F	2	leiter_12	G	NA	25	4	0.16	evm=-6.45	23
+F	2	leiter_12	Gs	NA	25	4	0.16	beide=4	23
+F	2	leiter_12	F	NA	25	4	0.16	evm=-6.46;beide=4;gut=21;dmax=0.01	23
+F	3	leiter_12	G	NA	20	2	0.1	evm=-8.16	23
+F	3	leiter_12	Gs	NA	20	2	0.1	beide=2	23
+F	3	leiter_12	F	NA	20	2	0.1	evm=-8.16;beide=2;gut=18;dmax=0.01	23
+F	4	leiter_12	G	NA	27	3	0.111111	evm=-9.17	23
+F	4	leiter_12	Gs	NA	27	3	0.111111	beide=3	23
+F	4	leiter_12	F	NA	27	3	0.111111	evm=-9.17;beide=3;gut=24;dmax=0.01	23
+F	5	leiter_12	G	NA	25	2	0.08	evm=-11.50	23
+F	5	leiter_12	Gs	NA	25	2	0.08	beide=2	23
+F	5	leiter_12	F	NA	25	2	0.08	evm=-11.49;beide=2;gut=23;dmax=0.01	23
+F	6	leiter_12	G	NA	27	4	0.148148	evm=-13.71	23
+F	6	leiter_12	Gs	NA	27	4	0.148148	beide=4	23
+F	6	leiter_12	F	NA	27	4	0.148148	evm=-13.70;beide=4;gut=23;dmax=0.01	23
+F	7	leiter_12	G	NA	26	7	0.269231	evm=-15.15	23
+F	7	leiter_12	Gs	NA	26	7	0.269231	beide=7	23
+F	7	leiter_12	F	NA	26	7	0.269231	evm=-15.15;beide=7;gut=19;dmax=0.01	23
+F	8	leiter_12	G	NA	27	4	0.148148	evm=-16.26	23
+F	8	leiter_12	Gs	NA	27	4	0.148148	beide=4	23
+F	8	leiter_12	F	NA	27	4	0.148148	evm=-16.25;beide=4;gut=23;dmax=0.02	23
+F	9	leiter_12	G	NA	55	10	0.181818	evm=-18.50	23
+F	9	leiter_12	Gs	NA	55	11	0.2	beide=11	23
+F	9	leiter_12	F	NA	55	11	0.2	evm=-18.48;beide=10;gut=44;dmax=0.03	23
+F	10	leiter_12	G	NA	42	7	0.166667	evm=-19.48	23
+F	10	leiter_12	Gs	NA	42	6	0.142857	beide=6	23
+F	10	leiter_12	F	NA	42	7	0.166667	evm=-19.47;beide=7;gut=35;dmax=0.02	23
+F	11	leiter_12	G	NA	43	8	0.186047	evm=-21.15	23
+F	11	leiter_12	Gs	NA	43	8	0.186047	beide=8	23
+F	11	leiter_12	F	NA	43	8	0.186047	evm=-21.13;beide=8;gut=35;dmax=0.02	23
+F	12	leiter_12	G	NA	52	10	0.192308	evm=-21.67	23
+F	12	leiter_12	Gs	NA	52	12	0.230769	beide=11	23
+F	12	leiter_12	F	NA	52	11	0.211538	evm=-21.66;beide=10;gut=41;dmax=0.04	23
+F	13	leiter_12	G	NA	55	10	0.181818	evm=-23.03	23
+F	13	leiter_12	Gs	NA	55	11	0.2	beide=11	23
+F	13	leiter_12	F	NA	55	12	0.218182	evm=-23.01;beide=10;gut=43;dmax=0.04	23
+F	14	leiter_12	G	NA	52	14	0.269231	evm=-23.80	23
+F	14	leiter_12	Gs	NA	52	14	0.269231	beide=14	23
+F	14	leiter_12	F	NA	52	14	0.269231	evm=-23.79;beide=14;gut=38;dmax=0.05	23
+F	M	leiter_11	marken_ganz	NA	90	0	90		6
+F	M	leiter_11	marken_gelesen_G	NA	90	0	90		6
+F	M	leiter_11	marken_gelesen_F	NA	90	0	90		6
+F	0	leiter_11	G	NA	26	5	0.192308	evm=-2.04	23
+F	0	leiter_11	Gs	NA	26	5	0.192308	beide=5	23
+F	0	leiter_11	F	NA	26	5	0.192308	evm=-2.04;beide=5;gut=21;dmax=0.01	23
+F	1	leiter_11	G	NA	25	6	0.24	evm=-3.38	23
+F	1	leiter_11	Gs	NA	25	6	0.24	beide=6	23
+F	1	leiter_11	F	NA	25	6	0.24	evm=-3.38;beide=6;gut=19;dmax=0.01	23
+F	2	leiter_11	G	NA	27	6	0.222222	evm=-5.36	23
+F	2	leiter_11	Gs	NA	27	6	0.222222	beide=6	23
+F	2	leiter_11	F	NA	27	6	0.222222	evm=-5.37;beide=6;gut=21;dmax=0.01	23
+F	3	leiter_11	G	NA	23	7	0.304348	evm=-7.15	23
+F	3	leiter_11	Gs	NA	23	7	0.304348	beide=7	23
+F	3	leiter_11	F	NA	23	7	0.304348	evm=-7.15;beide=7;gut=16;dmax=0.01	23
+F	4	leiter_11	G	NA	21	5	0.238095	evm=-8.14	23
+F	4	leiter_11	Gs	NA	21	5	0.238095	beide=5	23
+F	4	leiter_11	F	NA	21	5	0.238095	evm=-8.14;beide=5;gut=16;dmax=0.01	23
+F	5	leiter_11	G	NA	22	6	0.272727	evm=-10.16	23
+F	5	leiter_11	Gs	NA	22	6	0.272727	beide=6	23
+F	5	leiter_11	F	NA	22	6	0.272727	evm=-10.16;beide=6;gut=16;dmax=0.01	23
+F	6	leiter_11	G	NA	26	7	0.269231	evm=-12.15	23
+F	6	leiter_11	Gs	NA	26	7	0.269231	beide=7	23
+F	6	leiter_11	F	NA	26	7	0.269231	evm=-12.15;beide=7;gut=19;dmax=0.01	23
+F	7	leiter_11	G	NA	24	5	0.208333	evm=-13.20	23
+F	7	leiter_11	Gs	NA	24	5	0.208333	beide=5	23
+F	7	leiter_11	F	NA	24	5	0.208333	evm=-13.20;beide=5;gut=19;dmax=0.01	23
+F	8	leiter_11	G	NA	26	9	0.346154	evm=-15.36	23
+F	8	leiter_11	Gs	NA	26	9	0.346154	beide=9	23
+F	8	leiter_11	F	NA	26	9	0.346154	evm=-15.35;beide=9;gut=17;dmax=0.02	23
+F	9	leiter_11	G	NA	58	19	0.327586	evm=-17.29	23
+F	9	leiter_11	Gs	NA	58	19	0.327586	beide=19	23
+F	9	leiter_11	F	NA	58	19	0.327586	evm=-17.29;beide=19;gut=39;dmax=0.03	23
+F	10	leiter_11	G	NA	50	19	0.38	evm=-19.10	23
+F	10	leiter_11	Gs	NA	50	19	0.38	beide=19	23
+F	10	leiter_11	F	NA	50	19	0.38	evm=-19.09;beide=19;gut=31;dmax=0.02	23
+F	11	leiter_11	G	NA	50	18	0.36	evm=-20.07	23
+F	11	leiter_11	Gs	NA	50	18	0.36	beide=18	23
+F	11	leiter_11	F	NA	50	18	0.36	evm=-20.07;beide=18;gut=32;dmax=0.03	23
+F	12	leiter_11	G	NA	49	20	0.408163	evm=-21.04	23
+F	12	leiter_11	Gs	NA	49	19	0.387755	beide=19	23
+F	12	leiter_11	F	NA	49	19	0.387755	evm=-21.02;beide=19;gut=29;dmax=0.03	23
+F	13	leiter_11	G	NA	59	20	0.338983	evm=-22.04	23
+F	13	leiter_11	Gs	NA	59	20	0.338983	beide=20	23
+F	13	leiter_11	F	NA	59	20	0.338983	evm=-22.04;beide=20;gut=39;dmax=0.03	23
+F	14	leiter_11	G	NA	53	20	0.377358	evm=-23.32	23
+F	14	leiter_11	Gs	NA	53	20	0.377358	beide=20	23
+F	14	leiter_11	F	NA	53	21	0.396226	evm=-23.32;beide=20;gut=32;dmax=0.05	23
+F	M	leiter_13	marken_ganz	NA	77	0	77		4
+F	M	leiter_13	marken_gelesen_G	NA	77	0	77		4
+F	M	leiter_13	marken_gelesen_F	NA	77	0	77		4
+F	0	leiter_13	G	NA	21	0	0	evm=-6.05	25
+F	0	leiter_13	Gs	NA	21	0	0	beide=0	25
+F	0	leiter_13	F	NA	21	1	0.047619	evm=-6.05;beide=0;gut=20;dmax=0.01	25
+F	1	leiter_13	G	NA	22	1	0.0454545	evm=-5.08	25
+F	1	leiter_13	Gs	NA	22	1	0.0454545	beide=1	25
+F	1	leiter_13	F	NA	22	1	0.0454545	evm=-5.09;beide=1;gut=21;dmax=0.02	25
+F	2	leiter_13	G	NA	14	2	0.142857	evm=-8.69	25
+F	2	leiter_13	Gs	NA	14	2	0.142857	beide=2	25
+F	2	leiter_13	F	NA	14	2	0.142857	evm=-8.69;beide=2;gut=12;dmax=0.01	25
+F	3	leiter_13	G	NA	19	0	0	evm=-9.93	25
+F	3	leiter_13	Gs	NA	19	0	0	beide=0	25
+F	3	leiter_13	F	NA	19	0	0	evm=-9.93;beide=0;gut=19;dmax=0.01	25
+F	4	leiter_13	G	NA	22	1	0.0454545	evm=-11.94	25
+F	4	leiter_13	Gs	NA	22	1	0.0454545	beide=1	25
+F	4	leiter_13	F	NA	22	1	0.0454545	evm=-11.94;beide=1;gut=21;dmax=0.01	25
+F	5	leiter_13	G	NA	21	0	0	evm=-13.45	25
+F	5	leiter_13	Gs	NA	21	0	0	beide=0	25
+F	5	leiter_13	F	NA	21	0	0	evm=-13.45;beide=0;gut=21;dmax=0.01	25
+F	6	leiter_13	G	NA	20	0	0	evm=-15.69	25
+F	6	leiter_13	Gs	NA	20	0	0	beide=0	25
+F	6	leiter_13	F	NA	20	0	0	evm=-15.68;beide=0;gut=20;dmax=0.02	25
+F	7	leiter_13	G	NA	21	3	0.142857	evm=-16.42	25
+F	7	leiter_13	Gs	NA	21	3	0.142857	beide=3	25
+F	7	leiter_13	F	NA	21	3	0.142857	evm=-16.42;beide=3;gut=18;dmax=0.02	25
+F	8	leiter_13	G	NA	25	4	0.16	evm=-17.88	25
+F	8	leiter_13	Gs	NA	25	4	0.16	beide=4	25
+F	8	leiter_13	F	NA	25	4	0.16	evm=-17.88;beide=4;gut=21;dmax=0.02	25
+F	9	leiter_13	G	NA	44	6	0.136364	evm=-19.88	25
+F	9	leiter_13	Gs	NA	44	6	0.136364	beide=6	25
+F	9	leiter_13	F	NA	44	6	0.136364	evm=-19.87;beide=6;gut=38;dmax=0.03	25
+F	10	leiter_13	G	NA	49	5	0.102041	evm=-20.89	25
+F	10	leiter_13	Gs	NA	49	4	0.0816327	beide=4	25
+F	10	leiter_13	F	NA	49	4	0.0816327	evm=-20.89;beide=4;gut=44;dmax=0.03	25
+F	11	leiter_13	G	NA	51	5	0.0980392	evm=-22.44	25
+F	11	leiter_13	Gs	NA	51	5	0.0980392	beide=5	25
+F	11	leiter_13	F	NA	51	5	0.0980392	evm=-22.45;beide=5;gut=46;dmax=0.04	25
+F	12	leiter_13	G	NA	49	5	0.102041	evm=-23.09	25
+F	12	leiter_13	Gs	NA	49	5	0.102041	beide=5	25
+F	12	leiter_13	F	NA	49	5	0.102041	evm=-23.09;beide=5;gut=44;dmax=0.04	25
+F	13	leiter_13	G	NA	42	8	0.190476	evm=-23.58	25
+F	13	leiter_13	Gs	NA	42	8	0.190476	beide=8	25
+F	13	leiter_13	F	NA	42	8	0.190476	evm=-23.58;beide=8;gut=34;dmax=0.04	25
+F	14	leiter_13	G	NA	45	15	0.333333	evm=-24.52	25
+F	14	leiter_13	Gs	NA	45	15	0.333333	beide=15	25
+F	14	leiter_13	F	NA	45	15	0.333333	evm=-24.52;beide=15;gut=30;dmax=0.03	25

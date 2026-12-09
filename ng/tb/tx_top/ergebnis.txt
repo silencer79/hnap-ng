@@ -1,0 +1,976 @@
+# ng/tb/tx_top – Prüfstand NG-Sendekette ng/rtl/ng_tx_top.v (ng_tx_ctl, ng_tx_coder) im Kernaufbau gegen ng/sim/rahmen_fest.py
+Lauf:       2026-11-29 09:09
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/tx_top <schritt>, Schritte teil1 … teil13, abschluss (je einzeln; C1: 1–5, C2: 6–8, C3: 9–13)
+Werkzeuge:  Verilator 5.020 2024-01-01 rev (Debian 5.020-1), Python 3.12.3, numpy 1.26.4
+Ergebnis:   NG_TB_RESULT tx_top PASS checks=707 failed=0
+
+Läufe (Werte = verglichene Abtastwerte hinter ng_txlp; err = Pulse je err_vec-Bit; sat = Sättigungen im Sollstrom):
+  dl_voll     PASS Werte=73984 Takte=9470108 Aufträge=46 err=- sat=5 [9 s]
+  dl_leer     PASS Werte=56576 Takte=7241884 Aufträge=14 err=- sat=0 [7 s]
+  dl_pace     PASS Werte=56576 Takte=7241884 Aufträge=14 err=- sat=0 [7 s]
+  dl_w0l0     PASS Werte=47872 Takte=6127772 Aufträge=15 err=- sat=13 [6 s]
+  dl_w1l0     PASS Werte=47872 Takte=6127772 Aufträge=15 err=- sat=13 [6 s]
+  dl_w0l1     PASS Werte=47872 Takte=6127772 Aufträge=15 err=- sat=7 [6 s]
+  frist_128   PASS Werte=47872 Takte=6127772 Aufträge=16 err=- sat=0 [6 s]
+  frist_ll1   PASS Werte=47872 Takte=6127772 Aufträge=16 err=2:73 sat=0 [6 s]
+  dl_390      PASS Werte=47872 Takte=18694434 Aufträge=15 err=- sat=0 [18 s]
+  dl_390_128  PASS Werte=47872 Takte=6127772 Aufträge=15 err=- sat=0 [6 s]
+  fehler      PASS Werte=65280 Takte=8355996 Aufträge=31 err=1:3 sat=0 [8 s]
+  ue          PASS Werte=52224 Takte=10324764 Aufträge=22 err=- sat=1 [10 s]
+  sw_a        PASS Werte=113152 Takte=14485404 Aufträge=53 err=- sat=0 [15 s]
+  sw_rand     PASS Werte=60928 Takte=7800732 Aufträge=9 err=- sat=10 [8 s]
+  sw_ll1      PASS Werte=52224 Takte=6686620 Aufträge=9 err=2:8 sat=0 [7 s]
+  sw_390      PASS Werte=52224 Takte=20395452 Aufträge=13 err=- sat=0 [20 s]
+  sw_390_128  PASS Werte=52224 Takte=6686620 Aufträge=13 err=- sat=0 [7 s]
+  sw_ue       PASS Werte=52224 Takte=10323612 Aufträge=22 err=- sat=1 [10 s]
+  sw1_tafel1  PASS Werte=56576 Takte=7241884 Aufträge=14 err=- sat=0 [7 s]
+  ton_e       PASS Werte=56576 Takte=10880668 Aufträge=7 err=- sat=0 [11 s]
+  ton_b       PASS Werte=56576 Takte=10883612 Aufträge=5 err=- sat=0 [11 s]
+  ton_f       PASS Werte=47872 Takte=9766556 Aufträge=4 err=- sat=0 [10 s]
+  ton_390     PASS Werte=47872 Takte=29791663 Aufträge=4 err=- sat=0 [30 s]
+  ton_e_390   PASS Werte=56576 Takte=33190575 Aufträge=7 err=- sat=0 [33 s]
+  ton_b_390   PASS Werte=56576 Takte=33199557 Aufträge=5 err=- sat=0 [32 s]
+  ton_aus0    PASS Werte=56576 Takte=10880668 Aufträge=7 err=- sat=0 [11 s]
+  ton_ohne_sw PASS Werte=56576 Takte=10883612 Aufträge=5 err=- sat=0 [15 s]
+  sb_a        PASS Werte=143616 Takte=18384796 Aufträge=24 err=- sat=0 [18 s]
+  sb_rand     PASS Werte=143616 Takte=18384796 Aufträge=6 err=- sat=4 [18 s]
+  sb_390      PASS Werte=39168 Takte=15297084 Aufträge=4 err=- sat=0 [15 s]
+  sb_390_128  PASS Werte=39168 Takte=5015452 Aufträge=4 err=- sat=0 [5 s]
+  sb_sw0      PASS Werte=39168 Takte=5015452 Aufträge=3 err=- sat=0 [5 s]
+  sb_ng3      PASS Werte=39168 Takte=5015452 Aufträge=4 err=- sat=0 [5 s]
+  ra_a        PASS Werte=82688 Takte=14223004 Aufträge=18 err=- sat=0 [14 s]
+  ra_rand     PASS Werte=82688 Takte=14225948 Aufträge=8 err=- sat=4 [14 s]
+  ra_390      PASS Werte=13056 Takte=16196015 Aufträge=4 err=- sat=0 [16 s]
+  ra_390_128  PASS Werte=13056 Takte=5310108 Aufträge=4 err=- sat=0 [5 s]
+
+Frist (Lauf frist_128, 128 Takte je Abtastwert, LATCH_LEAD 2, BS): Coder-Auftrag Stufe 14 von der Annahme bis
+  done höchstens 11847 Takte; Reserve von done bis zum tx_sym_start des NG_REF (dort wird das erste
+  Datensymbol ausgewertet) mindestens 5554 Takte; Frist ab lt = 2 · 68 · 128 = 17 408 Takte.
+  dl_voll    Reserve min / Coder max je Stufe: 0: 12771/4630, 1: 13225/4176, 2: 13615/3786, 3: 13594/3807, 4: 11891/5510, 5: 11602/5799, 6: 10424/6977, 7: 10657/6744, 8: 10247/7154, 9: 8603/8798, 10: 7575/9826, 11: 7153/10248, 12: 7188/10213, 13: 5728/11673, 14: 5554/11847
+  dl_leer    Reserve min / Coder max je Stufe: 1: 13225/4176, 6: 10424/6977, 9: 8603/8798, 10: 7575/9826, 11: 7153/10248, 13: 5728/11673, 14: 5554/11847
+  dl_pace    Reserve min / Coder max je Stufe: 1: 13225/4176, 6: 10424/6977, 9: 8603/8798, 10: 7575/9826, 11: 7153/10248, 13: 5728/11673, 14: 5554/11847
+  dl_w0l0    Reserve min / Coder max je Stufe: 0: 12771/4630, 1: 13225/4176, 2: 13615/3786, 5: 11602/5799, 8: 10247/7154, 9: 8603/8798, 11: 7153/10248, 12: 7188/10213, 13: 5728/11673, 14: 5554/11847
+  dl_w1l0    Reserve min / Coder max je Stufe: 0: 12771/4630, 1: 13225/4176, 2: 13615/3786, 5: 11602/5799, 8: 10247/7154, 9: 8603/8798, 11: 7153/10248, 12: 7188/10213, 13: 5728/11673, 14: 5554/11847
+  dl_w0l1    Reserve min / Coder max je Stufe: 0: 12771/4630, 1: 13225/4176, 2: 13615/3786, 5: 11602/5799, 8: 10247/7154, 9: 8603/8798, 11: 7153/10248, 12: 7188/10213, 13: 5728/11673, 14: 5554/11847
+  frist_128  Reserve min / Coder max je Stufe: 14: 5554/11847
+  frist_ll1  Reserve min / Coder max je Stufe: 0: 4067/4630, 2: 4911/3786, 5: 2898/5799, 8: 1543/7154, 13: -2976/11673, 14: -3150/11847
+  dl_390     Reserve min / Coder max je Stufe: 0: 48471/4630, 3: 49294/3807, 7: 46357/6744, 9: 44303/8798, 12: 42888/10213, 14: 41254/11847
+  dl_390_128 Reserve min / Coder max je Stufe: 0: 12771/4630, 3: 13594/3807, 7: 10657/6744, 9: 8603/8798, 12: 7188/10213, 14: 5554/11847
+  fehler     Reserve min / Coder max je Stufe: 0: 12771/4630, 2: 13615/3786, 3: 13594/3807, 5: 11602/5799, 7: 10657/6744, 8: 10247/7154, 10: 7575/9826, 12: 7188/10213, 13: 5728/11673, 14: 5554/11847
+  ue         Reserve min / Coder max je Stufe: 0: 21603/4630, 3: 22426/3807, 5: 20434/5799, 6: 19256/6977, 7: 19489/6744, 8: 19079/7154, 9: 17435/8798, 11: 15985/10248, 12: 16020/10213, 13: 14560/11673, 14: 14386/11847
+UE (Lauf ue): 15 Sendeabschnitte; letzter Abtastwert != 0 hinter G33 höchstens 34 Abtastwerte nach dem Ende
+  des letzten Symbols (PTT.tail 34 nötig: 1 Auslauf W1 + 32 Nachlauf G33 + 1 Vorausrechnung).
+Sättigungen im Sollstrom je Lauf (hinter G33 / vor G33): dl_voll 5/13, dl_leer 0/0, dl_pace 0/0, dl_w0l0 13/13, dl_w1l0 13/13, dl_w0l1 7/13, frist_128 0/0, frist_ll1 0/0, dl_390 0/0, dl_390_128 0/0, fehler 0/0, ue 1/1
+Sättigungen nach Nutzlast (Summe über alle Läufe, Schlitz-Sendungen mehrfach gezählt): Läufe mit Nullnutzlast
+  (4 Schlitze Nullnutzlast, QPSK 1/5) 52 vor / 38 hinter G33; Läufe nur mit Zufalls-/Musternutzlast (94 Schlitze)
+  1 vor / 1 hinter G33; NG-Schlitze in allen Läufen 158; überlagerte Abtastwerte (alt und NG != 0) 117, davon
+  mit Überlauf der Summe 0.
+ue_u2_akt (Lauf ue, symtab_ng1, Vorlauf 0; nur gemessen, kein Prüfpunkt): 5 Sendungen U2, Anstieg bei DL 0 + [67], Abstand zum frühesten SREF-Ereignis [68], Abfall bei DL 0 + [1088], Flanken = Sendeentscheidung: True
+
+Coder-Auftrag kind 6 (Steuerworte), gemessen in Takten: Dauer = Annahme bis done; lt -> Annahme = vom
+  lt-Ereignis von DL 0 (tb_stb) bis zur Annahme im Coder; Reserve = von done bis zum tx_sym_start von DL 63
+  davor (dort wird SE0 ausgewertet; negativ = zu spät) bzw. bis zum Sendebeginn von SE0 (tx_sym_start DL 0):
+  Raster 128 LL 1 L  72 kand 0,2      Dauer [181]   Bits 160  lt -> Annahme [7]  Reserve Auswertung min -188, Sendebeginn min 8516  (sw_ll1, 1 Aufträge)
+  Raster 128 LL 1 L  72 kand 1        Dauer [91]    Bits  80  lt -> Annahme [7]  Reserve Auswertung min -98, Sendebeginn min 8606  (sw_ll1, 1 Aufträge)
+  Raster 128 LL 1 L  72 kand 2        Dauer [91]    Bits  80  lt -> Annahme [7]  Reserve Auswertung min -98, Sendebeginn min 8606  (sw_ll1, 1 Aufträge)
+  Raster 128 LL 1 L  72 kand 4,1      Dauer [361]   Bits 320  lt -> Annahme [7]  Reserve Auswertung min -368, Sendebeginn min 8336  (sw_ll1, 1 Aufträge)
+  Raster 128 LL 2 L   0 kand -        Dauer [1]     Bits   0  lt -> Annahme [7]  Reserve Auswertung min 8696, Sendebeginn min 17400  (sw_a, 2 Aufträge)
+  Raster 128 LL 2 L   1 kand 0,1,2    Dauer [481]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8216, Sendebeginn min 16920  (sw_rand, 1 Aufträge)
+  Raster 128 LL 2 L   1 kand 4        Dauer [481]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8216, Sendebeginn min 16920  (sw_rand, 1 Aufträge)
+  Raster 128 LL 2 L   1 kand 4,4,4    Dauer [1441]  Bits 720  lt -> Annahme [7]  Reserve Auswertung min 7256, Sendebeginn min 15960  (sw_rand, 1 Aufträge)
+  Raster 128 LL 2 L   8 kand 3,2      Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8426, Sendebeginn min 17130  (sw_rand, 1 Aufträge)
+  Raster 128 LL 2 L  71 kand 1        Dauer [92]    Bits  80  lt -> Annahme [7]  Reserve Auswertung min 8605, Sendebeginn min 17309  (sw_390_128, 1 Aufträge)
+  Raster 128 LL 2 L  71 kand 3,2      Dauer [273]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8424, Sendebeginn min 17128  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand -        Dauer [1]     Bits   0  lt -> Annahme [7]  Reserve Auswertung min 8696, Sendebeginn min 17400  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 0        Dauer [91]    Bits  80  lt -> Annahme [7]  Reserve Auswertung min 8606, Sendebeginn min 17310  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 0,4      Dauer [361]   Bits 320  lt -> Annahme [7]  Reserve Auswertung min 8336, Sendebeginn min 17040  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 1,0,2    Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8426, Sendebeginn min 17130  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 1,3      Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8426, Sendebeginn min 17130  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 2        Dauer [91]    Bits  80  lt -> Annahme [7]  Reserve Auswertung min 8606, Sendebeginn min 17310  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 2,2      Dauer [181]   Bits 160  lt -> Annahme [7]  Reserve Auswertung min 8516, Sendebeginn min 17220  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 3,0      Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8426, Sendebeginn min 17130  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 3,2      Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8426, Sendebeginn min 17130  (sw_390_128, sw_a, 2 Aufträge)
+  Raster 128 LL 2 L  72 kand 4        Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8426, Sendebeginn min 17130  (sw_a, 2 Aufträge)
+  Raster 128 LL 2 L  72 kand 4,0      Dauer [361]   Bits 320  lt -> Annahme [7]  Reserve Auswertung min 8336, Sendebeginn min 17040  (sw_390_128, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 4,1,0    Dauer [451]   Bits 400  lt -> Annahme [7]  Reserve Auswertung min 8246, Sendebeginn min 16950  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L  72 kand 4,4,4    Dauer [811]   Bits 720  lt -> Annahme [7]  Reserve Auswertung min 7886, Sendebeginn min 16590  (sw_rand, 1 Aufträge)
+  Raster 128 LL 2 L 127 kand 4        Dauer [272]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 8425, Sendebeginn min 17129  (sw_a, 1 Aufträge)
+  Raster 128 LL 2 L 127 kand 4,4,4    Dauer [814]   Bits 720  lt -> Annahme [7]  Reserve Auswertung min 7883, Sendebeginn min 16587  (sw_rand, 1 Aufträge)
+  Raster 390 LL 2 L  71 kand 1        Dauer [92]    Bits  80  lt -> Annahme [7]  Reserve Auswertung min 26455, Sendebeginn min 53009  (sw_390, 1 Aufträge)
+  Raster 390 LL 2 L  72 kand 3,2      Dauer [271]   Bits 240  lt -> Annahme [7]  Reserve Auswertung min 26276, Sendebeginn min 52830  (sw_390, 1 Aufträge)
+  Raster 390 LL 2 L  72 kand 4,0      Dauer [361]   Bits 320  lt -> Annahme [7]  Reserve Auswertung min 26186, Sendebeginn min 52740  (sw_390, 1 Aufträge)
+ue_u2_akt (Lauf sw_ue, Vorlauf 23 Abtastwerte): 5 Sendungen U2; Anstieg bei DL 0 + [44] Abtastwerten, Abstand zum frühesten SREF-Ereignis (DL 0 + 135) [91]; Abfall bei DL 0 + [1065]; Flanken = Sendeentscheidung: True
+
+Tonsymbole (Läufe ton_*): gesendet / ue_sr_done / Töne je Symbol / Abstand ue_t2_akt -> SREF-Ereignis (DL 0 + 135) / Abfall ue_t2_akt (Lage im DL-Unterrahmen):
+  ton_e        aktiv: 8 Tonsymbole, 5 mit SR, n = [1, 2, 3, 4, 5], Abstand [295] (Vorlauf 23), Abfall bei DL 0 + [2016]
+  ton_b        aktiv: 7 Tonsymbole, 5 mit SR, n = [1], Abstand [272] (Vorlauf 0), Abfall bei DL 0 + [2039]
+  ton_f        aktiv: 5 Tonsymbole, 3 mit SR, n = [1], Abstand - (Vorlauf 23), Abfall bei DL 0 + -
+  ton_390      aktiv: 5 Tonsymbole, 3 mit SR, n = [1], Abstand - (Vorlauf 23), Abfall bei DL 0 + -
+  ton_e_390    aktiv: 8 Tonsymbole, 5 mit SR, n = [1, 2, 3, 4, 5], Abstand [295] (Vorlauf 23), Abfall bei DL 0 + [2016]
+  ton_b_390    aktiv: 7 Tonsymbole, 5 mit SR, n = [1], Abstand [272] (Vorlauf 0), Abfall bei DL 0 + [2039]
+  ton_aus0     Typ 13 LEER: 0 Tonsymbole, 0 mit SR, n = -, Abstand - (Vorlauf 23), Abfall bei DL 0 + -
+  ton_ohne_sw  Typ 13 LEER: 0 Tonsymbole, 0 mit SR, n = -, Abstand - (Vorlauf 0), Abfall bei DL 0 + -
+  Regelzeilen abgedeckt: T1 F 2q*, T1 F 2q*+1, T1 F nur SR, T1 F PTT ohne Ton, T1 durch e23 gesperrt (F), T1 durch e23 gesperrt (E/B/aus), T1 E SR, T1 B SR, T1 aus SR, T2 E Quittungen, T2 E Quittungen+SR, T2 E PTT ohne Ton, T2 B 2q*, T2 B 2q*+1, T2 B nur SR, T2 B PTT ohne Ton, T2 F/aus nie
+Zeitlagen der Tonsymbole (C2.14, gemessen am RTL; Raster = Takte je Abtastwert): PTT steigt vor dem Sendebeginn / fällt nach dem Ende (Abtastwerte, allein stehend = PTT.lead 68 / PTT.tail 34, größer = von einem Nachbarsymbol fortgesetzt); Punkt P vor dem Sendebeginn (Abtastwerte, Takte); Annahme des Auftrags Typ 13 vor dem Sendebeginn (Takte); rahmen_fest-Tonsymbole mit Ereignis <= 1 Abtastwert neben P oder B (unsicher):
+  ton_e        Raster 128: PTT davor [68, 1020, 1088], danach [34, 986]; Punkt P [137] Abtastwerte = 17526 … 17526 Takte; Annahme 8700 … 8700 Takte; unsicher 2
+  ton_b        Raster 128: PTT davor [68], danach [34, 986]; Punkt P [137] Abtastwerte = 17526 … 17526 Takte; Annahme 8700 … 8700 Takte; unsicher 0
+  ton_f        Raster 128: PTT davor [68, 1020], danach [34, 986]; Punkt P [137] Abtastwerte = 17526 … 17526 Takte; Annahme 8700 … 8700 Takte; unsicher 1
+  ton_390      Raster 390: PTT davor [68, 1020], danach [34, 986]; Punkt P [137] Abtastwerte = 53488 … 53488 Takte; Annahme 26550 … 26550 Takte; unsicher 1
+  ton_e_390    Raster 390: PTT davor [68, 1020, 1088], danach [34, 986]; Punkt P [137] Abtastwerte = 53488 … 53488 Takte; Annahme 26550 … 26550 Takte; unsicher 2
+  ton_b_390    Raster 390: PTT davor [68], danach [34, 986]; Punkt P [137] Abtastwerte = 53489 … 53489 Takte; Annahme 26550 … 26550 Takte; unsicher 0
+
+Coder-Auftrag kind 7 (C3), gemessen in Takten: Dauer = Annahme bis done; Reserve = von done bis zum tx_sym_start der Referenz (dort wird das erste Blocksymbol ausgewertet):
+  SB Raster 128 L   1: Dauer [1441], Reserve min 15960 Takte (sb_rand, 1 Aufträge)
+  SB Raster 128 L   8: Dauer [811], Reserve min 16590 Takte (sb_rand, 1 Aufträge)
+  SB Raster 128 L 191: Dauer [812], Reserve min 16589 Takte (sb_390_128, 1 Aufträge)
+  SB Raster 128 L 192: Dauer [811], Reserve min 16590 Takte (sb_a, 2 Aufträge)
+  SB Raster 128 L 255: Dauer [812], Reserve min 16589 Takte (sb_rand, 1 Aufträge)
+  SB Raster 390 L 191: Dauer [812], Reserve min 52289 Takte (sb_390, 1 Aufträge)
+
+Coder-Auftrag kind 7 (C3), gemessen in Takten: Dauer = Annahme bis done; Reserve = von done bis zum tx_sym_start der Referenz (dort wird das erste Blocksymbol ausgewertet):
+  RA Raster 128 L   0: Dauer [1], Reserve min 26232 Takte (ra_a, 1 Aufträge)
+  RA Raster 128 L   1: Dauer [641], Reserve min 25592 Takte (ra_rand, 1 Aufträge)
+  RA Raster 128 L   8: Dauer [361], Reserve min 25872 Takte (ra_rand, 1 Aufträge)
+  RA Raster 128 L 102: Dauer [362], Reserve min 25871 Takte (ra_390_128, ra_a, 3 Aufträge)
+  RA Raster 128 L 127: Dauer [362], Reserve min 25871 Takte (ra_rand, 1 Aufträge)
+  RA Raster 390 L 102: Dauer [362], Reserve min 79683 Takte (ra_390, 1 Aufträge)
+ue_u1_akt (Lauf ra_a, Vorlauf 23): 6 Sendungen U1, Anstieg [228] Abtastwerte vor DL K/49 (Empfangslage), Flanken = Sendeentscheidung: True
+ue_u1_akt (Lauf ra_rand, Vorlauf 0): 2 Sendungen U1, Anstieg [205] Abtastwerte vor DL K/49 (Empfangslage), Flanken = Sendeentscheidung: True
+ue_u1_akt (Lauf ra_390, Vorlauf 23): 2 Sendungen U1, Anstieg [228] Abtastwerte vor DL K/49 (Empfangslage), Flanken = Sendeentscheidung: True
+ue_u1_akt (Lauf ra_390_128, Vorlauf 23): 2 Sendungen U1, Anstieg [228] Abtastwerte vor DL K/49 (Empfangslage), Flanken = Sendeentscheidung: True
+
+Vergleich mit dem RTL des Stands C2 (vergleich_c2.py, kein Prüfpunkt): dieselben Läufe der Schritte 1, 2, 6 mit ng/stand/c2_rtl (Prüfstand C2) und mit dem lebenden RTL; o.log Zeile für Zeile samt Takt (ohne WB/U1/SB), o.smp, o.sum (ohne N_SB_TX); Differenzzeilen: C = Annahme eines Coder-Auftrags (kind, Stufe, rv, Parität, Schlitz, Takt), D = done (Takt, err, done_len, Dauer, Schreibzugriffe, erste/letzte Adresse, Vortakt):
+  dl_voll     rc [0, 0]; o.log gleich (2767 Zeilen, 0 Differenzzeilen); o.smp gleich (73984 Werte); o.sum gleich
+  dl_leer     rc [0, 0]; o.log gleich (1824 Zeilen, 0 Differenzzeilen); o.smp gleich (56576 Werte); o.sum gleich
+  dl_pace     rc [0, 0]; o.log gleich (1824 Zeilen, 0 Differenzzeilen); o.smp gleich (56576 Werte); o.sum gleich
+  dl_w0l0     rc [0, 0]; o.log gleich (1601 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  dl_w1l0     rc [0, 0]; o.log gleich (1601 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  dl_w0l1     rc [0, 0]; o.log gleich (1601 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  frist_128   rc [0, 0]; o.log gleich (1616 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  frist_ll1   rc [0, 0]; o.log gleich (1624 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  dl_390      rc [0, 0]; o.log gleich (1601 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  dl_390_128  rc [0, 0]; o.log gleich (1601 Zeilen, 0 Differenzzeilen); o.smp gleich (47872 Werte); o.sum gleich
+  fehler      rc [0, 0]; o.log gleich (2295 Zeilen, 0 Differenzzeilen); o.smp gleich (65280 Werte); o.sum gleich
+  ue          rc [0, 0]; o.log ANDERS (2835 Zeilen, 8 Differenzzeilen); o.smp gleich (80661 Werte); o.sum gleich
+      Stand C2: C 5 0 0 0 0 5163171
+      Stand C2: D 5163245 0 64 74 64 9472 9535 1
+      Stand C3: C 5 0 0 0 0 5189283
+      Stand C3: D 5189357 0 64 74 64 9472 9535 1
+      Stand C2: C 5 0 0 0 0 9619619
+      Stand C2: D 9619693 0 64 74 64 9472 9535 1
+      Stand C3: C 5 0 0 0 0 9645731
+      Stand C3: D 9645805 0 64 74 64 9472 9535 1
+  sw_a        rc [0, 0]; o.log gleich (6961 Zeilen, 0 Differenzzeilen); o.smp gleich (113152 Werte); o.sum gleich
+  sw_rand     rc [0, 0]; o.log gleich (4780 Zeilen, 0 Differenzzeilen); o.smp gleich (60928 Werte); o.sum gleich
+  sw_ll1      rc [0, 0]; o.log gleich (2292 Zeilen, 0 Differenzzeilen); o.smp gleich (52224 Werte); o.sum gleich
+  sw_390      rc [0, 0]; o.log gleich (2364 Zeilen, 0 Differenzzeilen); o.smp gleich (52224 Werte); o.sum gleich
+  sw_390_128  rc [0, 0]; o.log gleich (2364 Zeilen, 0 Differenzzeilen); o.smp gleich (52224 Werte); o.sum gleich
+  sw_ue       rc [0, 0]; o.log ANDERS (2833 Zeilen, 8 Differenzzeilen); o.smp gleich (80638 Werte); o.sum gleich
+      Stand C2: C 5 0 0 0 0 5162019
+      Stand C2: D 5162093 0 64 74 64 9472 9535 1
+      Stand C3: C 5 0 0 0 0 5188131
+      Stand C3: D 5188205 0 64 74 64 9472 9535 1
+      Stand C2: C 5 0 0 0 0 9618467
+      Stand C2: D 9618541 0 64 74 64 9472 9535 1
+      Stand C3: C 5 0 0 0 0 9644579
+      Stand C3: D 9644653 0 64 74 64 9472 9535 1
+  sw1_tafel1  rc [0, 0]; o.log gleich (1824 Zeilen, 0 Differenzzeilen); o.smp gleich (56576 Werte); o.sum gleich
+  ton_e       rc [0, 0]; o.log gleich (2934 Zeilen, 0 Differenzzeilen); o.smp gleich (84990 Werte); o.sum gleich
+  ton_b       rc [0, 0]; o.log gleich (2887 Zeilen, 0 Differenzzeilen); o.smp gleich (85013 Werte); o.sum gleich
+  ton_f       rc [0, 0]; o.log gleich (2558 Zeilen, 0 Differenzzeilen); o.smp gleich (76286 Werte); o.sum gleich
+  ton_390     rc [0, 0]; o.log gleich (2558 Zeilen, 0 Differenzzeilen); o.smp gleich (76286 Werte); o.sum gleich
+  ton_e_390   rc [0, 0]; o.log gleich (2934 Zeilen, 0 Differenzzeilen); o.smp gleich (84990 Werte); o.sum gleich
+  ton_b_390   rc [0, 0]; o.log gleich (2887 Zeilen, 0 Differenzzeilen); o.smp gleich (85013 Werte); o.sum gleich
+  ton_aus0    rc [0, 0]; o.log gleich (2842 Zeilen, 0 Differenzzeilen); o.smp gleich (84990 Werte); o.sum gleich
+  ton_ohne_sw rc [0, 0]; o.log gleich (2811 Zeilen, 0 Differenzzeilen); o.smp gleich (85013 Werte); o.sum gleich
+
+Bestand (K1–K8, symtab_ng1, sw_en = 0): 147 Prüfpunkte, 0 fehlgeschlagen; neu C1 (K9–K12): 116, 0 fehlgeschlagen; neu C2 (K13–K16, Töne): 212, 0 fehlgeschlagen; neu C3 (K17–K20, Systemblock, Anfrage): 232, 0 fehlgeschlagen; übrige (K0) 0, 0 fehlgeschlagen.
+Hinweis: Der Abschnitt „Synthese“ unten stammt vom 2026-11-27, also vom RTL vor C1, C2 und C3 (Stand M2, Bericht C1.9) ohne Steuerbereich, Tonsymbole, Systemblock und Anfrage; mit dem RTL von C2 und C3 ist make synth nicht gelaufen.
+
+Prüfpunkte:
+  K1   lint ng_top mit Untermodulen (verilator -Wall)                 OK   rc=0, Meldungen=0 Zeilen
+  K1   lint ng_tx_top mit Untermodulen (verilator -Wall)              OK   rc=0, Meldungen=0 Zeilen
+  K1   lint hnap_top_bd mit Untermodulen (verilator -Wall)            OK   rc=0, Meldungen=0 Zeilen
+  K2   rahmen_fest --selbsttest                                       OK   RAHMEN_FEST PASS fehler=0, 1.7 s
+  K3   Verilator-Bau tb_tx_top                                        OK   rc=0, 6 s
+  K4   dl_voll: Lauf beendet                                          OK   rc=0, 9 s, 9470108 Takte
+  K4   dl_voll: Sendepositionen lückenlos, davor nur Nullwerte        OK   73984 Werte (0..73983), davor 0
+  K4   dl_voll: Abtaststrom I/Q = rahmen_fest                         OK   73984 Werte, 0 abweichend
+  K4   dl_voll: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/5, first 0/34, ptt 0/0 abweichend
+  K4   dl_voll: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_voll: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   46 ist, 46 soll
+  K4   dl_voll: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K4   dl_voll: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   46 Aufträge, abweichend 0
+  K4   dl_voll: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   442 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_voll: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 5 soll 5
+  K4   dl_leer: Lauf beendet                                          OK   rc=0, 7 s, 7241884 Takte
+  K4   dl_leer: Sendepositionen lückenlos, davor nur Nullwerte        OK   56576 Werte (0..56575), davor 0
+  K4   dl_leer: Abtaststrom I/Q = rahmen_fest                         OK   56576 Werte, 0 abweichend
+  K4   dl_leer: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/0, first 0/19, ptt 0/0 abweichend
+  K4   dl_leer: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_leer: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   14 ist, 14 soll
+  K4   dl_leer: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K4   dl_leer: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   14 Aufträge, abweichend 0
+  K4   dl_leer: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   91 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_leer: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 0 soll 0
+  K4   dl_pace: Lauf beendet                                          OK   rc=0, 7 s, 7241884 Takte
+  K4   dl_pace: Sendepositionen lückenlos, davor nur Nullwerte        OK   56576 Werte (0..56575), davor 0
+  K4   dl_pace: Abtaststrom I/Q = rahmen_fest                         OK   56576 Werte, 0 abweichend
+  K4   dl_pace: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/0, first 0/19, ptt 0/0 abweichend
+  K4   dl_pace: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_pace: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   14 ist, 14 soll
+  K4   dl_pace: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K4   dl_pace: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   14 Aufträge, abweichend 0
+  K4   dl_pace: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   91 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_pace: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 0 soll 0
+  K4   dl_w0l0: Lauf beendet                                          OK   rc=0, 6 s, 6127772 Takte
+  K4   dl_w0l0: Sendepositionen lückenlos, davor nur Nullwerte        OK   47872 Werte (0..47871), davor 0
+  K4   dl_w0l0: Abtaststrom I/Q = rahmen_fest                         OK   47872 Werte, 0 abweichend
+  K4   dl_w0l0: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/13, first 0/11, ptt 0/0 abweichend
+  K4   dl_w0l0: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_w0l0: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   15 ist, 15 soll
+  K4   dl_w0l0: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K4   dl_w0l0: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   15 Aufträge, abweichend 0
+  K4   dl_w0l0: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   130 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_w0l0: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 13 soll 13
+  K4   dl_w1l0: Lauf beendet                                          OK   rc=0, 6 s, 6127772 Takte
+  K4   dl_w1l0: Sendepositionen lückenlos, davor nur Nullwerte        OK   47872 Werte (0..47871), davor 0
+  K4   dl_w1l0: Abtaststrom I/Q = rahmen_fest                         OK   47872 Werte, 0 abweichend
+  K4   dl_w1l0: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/13, first 0/11, ptt 0/0 abweichend
+  K4   dl_w1l0: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_w1l0: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   15 ist, 15 soll
+  K4   dl_w1l0: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K4   dl_w1l0: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   15 Aufträge, abweichend 0
+  K4   dl_w1l0: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   130 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_w1l0: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 13 soll 13
+  K4   dl_w0l1: Lauf beendet                                          OK   rc=0, 6 s, 6127772 Takte
+  K4   dl_w0l1: Sendepositionen lückenlos, davor nur Nullwerte        OK   47872 Werte (0..47871), davor 0
+  K4   dl_w0l1: Abtaststrom I/Q = rahmen_fest                         OK   47872 Werte, 0 abweichend
+  K4   dl_w0l1: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/7, first 0/11, ptt 0/0 abweichend
+  K4   dl_w0l1: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_w0l1: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   15 ist, 15 soll
+  K4   dl_w0l1: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K4   dl_w0l1: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   15 Aufträge, abweichend 0
+  K4   dl_w0l1: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   130 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_w0l1: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 7 soll 7
+  K4   frist_128: Lauf beendet                                        OK   rc=0, 6 s, 6127772 Takte
+  K4   frist_128: Sendepositionen lückenlos, davor nur Nullwerte      OK   47872 Werte (0..47871), davor 0
+  K4   frist_128: Abtaststrom I/Q = rahmen_fest                       OK   47872 Werte, 0 abweichend
+  K4   frist_128: Sättigungsmerker, tx_first, PTT = rahmen_fest       OK   sat 0/0, first 0/11, ptt 0/0 abweichend
+  K4   frist_128: tx_stb 4 Takte nach tb_stb, Software ohne Fehler    OK   txstb_bad=0 sw_err=0 miss=0
+  K4   frist_128: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   16 ist, 16 soll
+  K4   frist_128: Fehlerpulse err_vec[9:0] = Modell                   OK   ist  soll 
+  K4   frist_128: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   16 Aufträge, abweichend 0
+  K4   frist_128: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   143 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   frist_128: ERR tx_sat-Pulse = Sättigungen im Sollstrom         OK   ist 0 soll 0
+  K4   frist_ll1: Lauf beendet                                        OK   rc=0, 6 s, 6127772 Takte
+  K4   frist_ll1: Sendepositionen lückenlos, davor nur Nullwerte      OK   47872 Werte (0..47871), davor 0
+  K4   frist_ll1: Abtaststrom I/Q = rahmen_fest                       OK   47872 Werte, 0 abweichend
+  K4   frist_ll1: Sättigungsmerker, tx_first, PTT = rahmen_fest       OK   sat 0/0, first 0/11, ptt 0/0 abweichend
+  K4   frist_ll1: tx_stb 4 Takte nach tb_stb, Software ohne Fehler    OK   txstb_bad=0 sw_err=0 miss=0
+  K4   frist_ll1: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   16 ist, 16 soll
+  K4   frist_ll1: Fehlerpulse err_vec[9:0] = Modell                   OK   ist 2:73  soll 2:73 
+  K4   frist_ll1: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   16 Aufträge, abweichend 0
+  K4   frist_ll1: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   78 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   frist_ll1: ERR tx_sat-Pulse = Sättigungen im Sollstrom         OK   ist 0 soll 0
+  K4   dl_390: Lauf beendet                                           OK   rc=0, 18 s, 18694434 Takte
+  K4   dl_390: Sendepositionen lückenlos, davor nur Nullwerte         OK   47872 Werte (0..47871), davor 0
+  K4   dl_390: Abtaststrom I/Q = rahmen_fest                          OK   47872 Werte, 0 abweichend
+  K4   dl_390: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/11, ptt 0/0 abweichend
+  K4   dl_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   15 ist, 15 soll
+  K4   dl_390: Fehlerpulse err_vec[9:0] = Modell                      OK   ist  soll 
+  K4   dl_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   15 Aufträge, abweichend 0
+  K4   dl_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   130 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K4   dl_390_128: Lauf beendet                                       OK   rc=0, 6 s, 6127772 Takte
+  K4   dl_390_128: Sendepositionen lückenlos, davor nur Nullwerte     OK   47872 Werte (0..47871), davor 0
+  K4   dl_390_128: Abtaststrom I/Q = rahmen_fest                      OK   47872 Werte, 0 abweichend
+  K4   dl_390_128: Sättigungsmerker, tx_first, PTT = rahmen_fest      OK   sat 0/0, first 0/11, ptt 0/0 abweichend
+  K4   dl_390_128: tx_stb 4 Takte nach tb_stb, Software ohne Fehler   OK   txstb_bad=0 sw_err=0 miss=0
+  K4   dl_390_128: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   15 ist, 15 soll
+  K4   dl_390_128: Fehlerpulse err_vec[9:0] = Modell                  OK   ist  soll 
+  K4   dl_390_128: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   15 Aufträge, abweichend 0
+  K4   dl_390_128: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   130 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   dl_390_128: ERR tx_sat-Pulse = Sättigungen im Sollstrom        OK   ist 0 soll 0
+  K4   fehler: Lauf beendet                                           OK   rc=0, 8 s, 8355996 Takte
+  K4   fehler: Sendepositionen lückenlos, davor nur Nullwerte         OK   65280 Werte (0..65279), davor 0
+  K4   fehler: Abtaststrom I/Q = rahmen_fest                          OK   65280 Werte, 0 abweichend
+  K4   fehler: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/21, ptt 0/0 abweichend
+  K4   fehler: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K4   fehler: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   31 ist, 31 soll
+  K4   fehler: Fehlerpulse err_vec[9:0] = Modell                      OK   ist 1:3  soll 1:3 
+  K4   fehler: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   31 Aufträge, abweichend 0
+  K4   fehler: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   264 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   fehler: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K4   ue: Lauf beendet                                               OK   rc=0, 10 s, 10324764 Takte
+  K4   ue: Sendepositionen lückenlos, davor nur Nullwerte             OK   52224 Werte (26112..78335), davor 28437
+  K4   ue: Abtaststrom I/Q = rahmen_fest                              OK   52224 Werte, 0 abweichend
+  K4   ue: Sättigungsmerker, tx_first, PTT = rahmen_fest              OK   sat 0/1, first 0/16, ptt 0/18054 abweichend
+  K4   ue: tx_stb 4 Takte nach tb_stb, Software ohne Fehler           OK   txstb_bad=0 sw_err=0 miss=0
+  K4   ue: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell   OK   22 ist, 22 soll
+  K4   ue: Fehlerpulse err_vec[9:0] = Modell                          OK   ist  soll 
+  K4   ue: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   22 Aufträge, abweichend 0
+  K4   ue: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   208 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K4   ue: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34)   OK   0 Werte != 0 ohne PTT
+  K4   ue: ERR tx_sat-Pulse = Sättigungen im Sollstrom                OK   ist 1 soll 1
+  K5   Frist 128 Takte: Stufe 14 in 11 Schlitzen, kein err_vec[2]     OK   err_vec[2]=0, Schlitze=11, Coder je Auftrag max 11847 Takte, Reserve min 5554 Takte
+  K5   Gegenprobe LATCH_LEAD = 1: err_vec[2] wie vorhergesagt (> 0)   OK   err_vec[2]=73, Modell 73, verspätete Schlitze 5
+  K6   win_en = txlp_en = 0: alte Symbole = tx.py (Bestand)           OK   7888 Werte alter Symbole, Strom RTL = Modell: True
+  K7   390/391 und 128 Takte: derselbe Strom (beide = Modell)         OK   47872 / 47872 Werte, Takte 18694434 / 6127772
+  K4   ue: Nachlauf hinter G33 <= PTT.tail 34, kein Wert != 0 vor dem Abschnitt OK   Abschnitte 15, größter Nachlauf 34 Abtastwerte, Vorlauf-Werte 0
+  K4   Abdeckung: alle 15 Stufen (BS), Bänke 0/1, Paritäten 0/1, rv 0-3, leere Schlitze OK   Stufen BS 15, UE 11, Bänke [0, 1], Paritäten [0, 1], rv [0, 1, 2, 3], leere/ohne Zellen gesendete BS-Schlitze 33
+  K9   sw_a: Lauf beendet                                             OK   rc=0, 15 s, 14485404 Takte
+  K9   sw_a: Sendepositionen lückenlos, davor nur Nullwerte           OK   113152 Werte (0..113151), davor 0
+  K9   sw_a: Abtaststrom I/Q = rahmen_fest                            OK   113152 Werte, 0 abweichend
+  K9   sw_a: Sättigungsmerker, tx_first, PTT = rahmen_fest            OK   sat 0/0, first 0/87, ptt 0/0 abweichend
+  K9   sw_a: tx_stb 4 Takte nach tb_stb, Software ohne Fehler         OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw_a: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   53 ist, 53 soll
+  K9   sw_a: Fehlerpulse err_vec[9:0] = Modell                        OK   ist  soll 
+  K9   sw_a: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   53 Aufträge, abweichend 0
+  K9   sw_a: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   473 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw_a: ERR tx_sat-Pulse = Sättigungen im Sollstrom              OK   ist 0 soll 0
+  K9   sw_a: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x01, err_budget-Pulse 0
+  K9   sw_a: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   16 Aufträge (Modell 16), abweichend 0
+  K9   sw_a: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   16 Aufträge, rechtzeitig 16, Reserve min 8246 Takte
+  K9   sw_a: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   72 Aufträge, abweichend 0
+  K9   sw_a: ue_u2_akt an der BS immer 0                              OK   0 Wechsel
+  K9   sw_rand: Lauf beendet                                          OK   rc=0, 8 s, 7800732 Takte
+  K9   sw_rand: Sendepositionen lückenlos, davor nur Nullwerte        OK   60928 Werte (0..60927), davor 0
+  K9   sw_rand: Abtaststrom I/Q = rahmen_fest                         OK   60928 Werte, 0 abweichend
+  K9   sw_rand: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/10, first 0/29, ptt 0/0 abweichend
+  K9   sw_rand: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw_rand: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   9 ist, 9 soll
+  K9   sw_rand: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K9   sw_rand: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   9 Aufträge, abweichend 0
+  K9   sw_rand: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   44 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw_rand: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 10 soll 10
+  K9   sw_rand: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 10) OK   ERR_STATUS=0x10, err_budget-Pulse 0
+  K9   sw_rand: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   6 Aufträge (Modell 6), abweichend 0
+  K9   sw_rand: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   6 Aufträge, rechtzeitig 6, Reserve min 7256 Takte
+  K9   sw_rand: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   24 Aufträge, abweichend 0
+  K9   sw_rand: ue_u2_akt an der BS immer 0                           OK   0 Wechsel
+  K9   sw_ll1: Lauf beendet                                           OK   rc=0, 7 s, 6686620 Takte
+  K9   sw_ll1: Sendepositionen lückenlos, davor nur Nullwerte         OK   52224 Werte (0..52223), davor 0
+  K9   sw_ll1: Abtaststrom I/Q = rahmen_fest                          OK   52224 Werte, 0 abweichend
+  K9   sw_ll1: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/19, ptt 0/0 abweichend
+  K9   sw_ll1: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw_ll1: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   9 ist, 9 soll
+  K9   sw_ll1: Fehlerpulse err_vec[9:0] = Modell                      OK   ist 2:8  soll 2:8 
+  K9   sw_ll1: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   9 Aufträge, abweichend 0
+  K9   sw_ll1: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   52 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw_ll1: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K9   sw_ll1: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 8, Sättigungen 0) OK   ERR_STATUS=0x80, err_budget-Pulse 8
+  K9   sw_ll1: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   4 Aufträge (Modell 4), abweichend 0
+  K9   sw_ll1: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   4 Aufträge, rechtzeitig 0, Reserve min -368 Takte
+  K9   sw_ll1: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   16 Aufträge, abweichend 0
+  K9   sw_ll1: ue_u2_akt an der BS immer 0                            OK   0 Wechsel
+  K9   sw_390: Lauf beendet                                           OK   rc=0, 20 s, 20395452 Takte
+  K9   sw_390: Sendepositionen lückenlos, davor nur Nullwerte         OK   52224 Werte (0..52223), davor 0
+  K9   sw_390: Abtaststrom I/Q = rahmen_fest                          OK   52224 Werte, 0 abweichend
+  K9   sw_390: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/19, ptt 0/0 abweichend
+  K9   sw_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   13 ist, 13 soll
+  K9   sw_390: Fehlerpulse err_vec[9:0] = Modell                      OK   ist  soll 
+  K9   sw_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   13 Aufträge, abweichend 0
+  K9   sw_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   124 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K9   sw_390: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x00, err_budget-Pulse 0
+  K9   sw_390: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   3 Aufträge (Modell 3), abweichend 0
+  K9   sw_390: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   3 Aufträge, rechtzeitig 3, Reserve min 26186 Takte
+  K9   sw_390: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   16 Aufträge, abweichend 0
+  K9   sw_390: ue_u2_akt an der BS immer 0                            OK   0 Wechsel
+  K9   sw_390_128: Lauf beendet                                       OK   rc=0, 7 s, 6686620 Takte
+  K9   sw_390_128: Sendepositionen lückenlos, davor nur Nullwerte     OK   52224 Werte (0..52223), davor 0
+  K9   sw_390_128: Abtaststrom I/Q = rahmen_fest                      OK   52224 Werte, 0 abweichend
+  K9   sw_390_128: Sättigungsmerker, tx_first, PTT = rahmen_fest      OK   sat 0/0, first 0/19, ptt 0/0 abweichend
+  K9   sw_390_128: tx_stb 4 Takte nach tb_stb, Software ohne Fehler   OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw_390_128: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   13 ist, 13 soll
+  K9   sw_390_128: Fehlerpulse err_vec[9:0] = Modell                  OK   ist  soll 
+  K9   sw_390_128: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   13 Aufträge, abweichend 0
+  K9   sw_390_128: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   124 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw_390_128: ERR tx_sat-Pulse = Sättigungen im Sollstrom        OK   ist 0 soll 0
+  K9   sw_390_128: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x00, err_budget-Pulse 0
+  K9   sw_390_128: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   3 Aufträge (Modell 3), abweichend 0
+  K9   sw_390_128: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   3 Aufträge, rechtzeitig 3, Reserve min 8336 Takte
+  K9   sw_390_128: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   16 Aufträge, abweichend 0
+  K9   sw_390_128: ue_u2_akt an der BS immer 0                        OK   0 Wechsel
+  K9   sw_ue: Lauf beendet                                            OK   rc=0, 10 s, 10323612 Takte
+  K9   sw_ue: Sendepositionen lückenlos, davor nur Nullwerte          OK   52224 Werte (26112..78335), davor 28414
+  K9   sw_ue: Abtaststrom I/Q = rahmen_fest                           OK   52224 Werte, 0 abweichend
+  K9   sw_ue: Sättigungsmerker, tx_first, PTT = rahmen_fest           OK   sat 0/1, first 0/16, ptt 0/18054 abweichend
+  K9   sw_ue: tx_stb 4 Takte nach tb_stb, Software ohne Fehler        OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw_ue: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   22 ist, 22 soll
+  K9   sw_ue: Fehlerpulse err_vec[9:0] = Modell                       OK   ist  soll 
+  K9   sw_ue: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   22 Aufträge, abweichend 0
+  K9   sw_ue: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   208 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw_ue: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K9   sw_ue: ERR tx_sat-Pulse = Sättigungen im Sollstrom             OK   ist 1 soll 1
+  K9   sw_ue: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 1) OK   err_budget-Pulse 0, tx_sat-Pulse 1
+  K9   sw_ue: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   5 Sendungen U2, 10 Flanken ist, 10 soll
+  K9   sw_ue: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K9   sw1_tafel1: Lauf beendet                                       OK   rc=0, 7 s, 7241884 Takte
+  K9   sw1_tafel1: Sendepositionen lückenlos, davor nur Nullwerte     OK   56576 Werte (0..56575), davor 0
+  K9   sw1_tafel1: Abtaststrom I/Q = rahmen_fest                      OK   56576 Werte, 0 abweichend
+  K9   sw1_tafel1: Sättigungsmerker, tx_first, PTT = rahmen_fest      OK   sat 0/0, first 0/19, ptt 0/0 abweichend
+  K9   sw1_tafel1: tx_stb 4 Takte nach tb_stb, Software ohne Fehler   OK   txstb_bad=0 sw_err=0 miss=0
+  K9   sw1_tafel1: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   14 ist, 14 soll
+  K9   sw1_tafel1: Fehlerpulse err_vec[9:0] = Modell                  OK   ist  soll 
+  K9   sw1_tafel1: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   14 Aufträge, abweichend 0
+  K9   sw1_tafel1: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   91 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K9   sw1_tafel1: ERR tx_sat-Pulse = Sättigungen im Sollstrom        OK   ist 0 soll 0
+  K10  Abdeckung: kand 0–4 ausgewertet, 5–7 übergangen, L 72/1/71/127, 0–3 Einträge, Überdeckung, Paritäten, ohne COMMIT/Eintrag, D0–D3 in Stufe 0 und 14, >= 16 Unterrahmen OK   kand [0, 1, 2, 3, 4] / übergangen [0, 3, 5, 6, 7], L [1, 8, 71, 72, 127], Einträge je Auftrag [0, 1, 2, 3], Überdeckungen 11, Paritäten [0, 1], ohne COMMIT 1, ohne gültigen Eintrag 3, Schlitz/Stufe [(0, 0), (0, 14), (1, 0), (1, 14), (2, 0), (2, 14), (3, 0), (3, 14)], längster Lauf 18 Unterrahmen
+  K9   sw_390: 390/391 und 128 Takte liefern denselben Strom (beide = Modell) OK   52224 / 52224 Werte, Takte 20395452 / 6686620
+  K8   Mutante 0 ng_tx_coder: Bankbasis 4159                          OK   erkannt in dl_voll
+  K8   Mutante 1 ng_tx_coder: ns_last ein Bit zu früh                 OK   erkannt in dl_voll
+  K8   Mutante 2 ng_tx_coder: E-1 für Qm 6 falsch                     OK   erkannt in dl_voll
+  K8   Mutante 3 ng_tx_coder: Leser ohne Rücksetzen am ersten Datensymbol OK   erkannt in dl_voll
+  K8   Mutante 4 ng_tx_coder: Schreibadresse zählt mit dem Eingang    OK   erkannt in dl_voll
+  K8   Mutante 5 ng_tx_coder: rv nicht an ng_ldpc_enc                 OK   erkannt in dl_voll
+  K8   Mutante 6 ng_tx_ctl: Stufe aus den falschen Deskriptorbits     OK   erkannt in dl_voll
+  K8   Mutante 7 ng_tx_ctl: erstes Datensymbol = first_of_slot (Vorlage) OK   erkannt in dl_voll
+  K8   Mutante 8 ng_tx_ctl: BS sendet leere Schlitze nicht            OK   erkannt in dl_leer
+  K8   Mutante 9 ng_tx_ctl: Bank bleibt nach zurückgezogenem letzten Auftrag belegt OK   erkannt in fehler
+  K8   Mutante 10 ng_tx_ctl: Stufe 15 gilt als gültig                 OK   erkannt in dl_leer
+  K8   Mutante 11 ng_tx_top: Weiche schaltet um statt zu addieren (Auslauf verdrängt alten Abtastwert 0) OK   erkannt in dl_voll
+  K8   Mutante 12 ng_tx_top: Sättigungsmerker des NG-Senders fehlt    OK   erkannt in dl_w0l0
+  K8   Mutante 13 ng_tx_top: win_en und lp_en vertauscht              OK   erkannt in dl_w1l0
+  K8   Mutante 14 ng_tx_top: tx_first nicht durchgereicht             OK   erkannt in dl_voll
+  K12  Mutante 0 ng_tx_coder: Ringadresse im TXMEM ohne Eintrag k     OK   erkannt in sw_rand
+  K12  Mutante 1 ng_tx_coder: Ringbereich ab Byte 384 statt 448       OK   erkannt in sw_rand
+  K12  Mutante 2 ng_tx_coder: Schreibbasis SE1 9809 statt 9728 + 80   OK   erkannt in sw_rand
+  K12  Mutante 3 ng_tx_coder: Leser SE2 auf der Basis von SE1 (9728 + 80 statt + 160) OK   erkannt in sw_rand
+  K12  Mutante 4 ng_tx_coder: Überdeckung: nächster Eintrag schreibt ohne eigene Startadresse weiter OK   erkannt in sw_rand
+  K12  Mutante 5 ng_tx_ctl: Überdeckung ohne Eintrag 0                OK   erkannt in sw_rand
+  K12  Mutante 6 ng_ofdm_tx: Pilotzeile des SE aus dem Zähler m statt aus dem slot-Feld OK   erkannt in sw_rand
+  K12  Mutante 7 ng_tx_ctl: SE ohne Zellen wird nicht gesendet (Piloten nicht immer) OK   erkannt in sw_a
+  K12  Mutante 8 ng_tx_ctl: SREF nur mit Steuerwort                   OK   erkannt in sw_a
+  K12  Mutante 9 ng_tx_coder: ns_last beim SE nach 80 Bit             OK   erkannt in sw_rand
+  K12  Mutante 10 ng_tx_coder: Bitfolge im Ringbyte gespiegelt        OK   erkannt in sw_rand
+  K12  Mutante 11 ng_tx_coder: Ring ohne Umlauf (j statt j mod L)     OK   erkannt in sw_rand
+  K12  Mutante 12 ng_tx_ctl: verspäteter Auftrag kind 6 wird an SE0 nicht verworfen OK   erkannt in sw_ll1
+  K12  Mutante 13 ng_tx_ctl: AL3 ohne SE2                             OK   erkannt in sw_rand
+  K12  Mutante 14 ng_tx_ctl: Auftrag kind 6 auch ohne gültigen Eintrag OK   erkannt in sw_rand
+  K15  symtab_ng3 = symtab_ng2 mit genau vier Worten (UL/UL-SF0 14: 0xD0C, 30: 0xD4C; Naht §1 Nr. 2) OK   geänderte Adressen ['0x8e', '0x9e', '0xce', '0xde'], alte Werte wie Naht: True
+  K15  ng/rtl/rom/symtab_ng3.hex (C2.5) = symtab_ng3                  OK   256 Worte, abweichend 0
+  K15  ng/rtl/rom/schlitz_ton.hex (C2.5) = ton_fest (Naht §2.1: [7] gültig, [5:0] Ton; 64 + n TON_AMP[n]) OK   80 Worte, abweichend 0; Töne 0–7 auf Plätzen [42, 55, 5, 18, 50, 63, 13, 45], A_1 … A_5 = [1483635, 1049088, 856577, 741817, 663502]
+  K13  ton_e: Lauf beendet                                            OK   rc=0, 11 s, 10880668 Takte
+  K13  ton_e: Sendepositionen lückenlos, davor nur Nullwerte          OK   56576 Werte (26112..82687), davor 28414
+  K13  ton_e: Abtaststrom I/Q = rahmen_fest                           OK   56576 Werte, 0 abweichend
+  K13  ton_e: Sättigungsmerker, tx_first, PTT = rahmen_fest           OK   sat 0/0, first 0/7, ptt 0/8670 abweichend
+  K13  ton_e: tx_stb 4 Takte nach tb_stb, Software ohne Fehler        OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_e: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   7 ist, 7 soll
+  K13  ton_e: Fehlerpulse err_vec[9:0] = Modell                       OK   ist  soll 
+  K13  ton_e: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   7 Aufträge, abweichend 0
+  K13  ton_e: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   91 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_e: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_e: ERR tx_sat-Pulse = Sättigungen im Sollstrom             OK   ist 0 soll 0
+  K13  ton_e: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_e: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   3 Sendungen U2, 6 Flanken ist, 6 soll
+  K13  ton_e: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K13  ton_e: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   26 ist, 26 soll, davon gesendet 8
+  K13  ton_e: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel        OK   26 Symbole, la_on = 1 soll 9, abweichend 0
+  K13  ton_e: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 5/5, Töne 20/20 (Summe N_TON_TX 20), ue_ton_st-Wechsel 13/13
+  K13  ton_e: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   16/16 Flanken, Abstand [295] (Soll >= 295), Abfall bei DL 0 + [2016]
+  K13  ton_e: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   13 Lesungen, abweichend 0
+  K13  ton_e: q_ok-Liste vollständig eingespielt                      OK   N_QOK 18, Liste 18
+  K13  ton_e: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 26, gesendet 8, Töne 20, UE_TON-Lesungen 12, unsicher gemeldet 2
+  K13  ton_e: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   56576 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_e: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   9 Tonsymbole mit la_on (allein stehend vorn 7), PTT davor [68, 1020, 1088], danach [34, 986] Abtastwerte, Punkt P [137] Abtastwerte vor dem Sendebeginn
+  K13  ton_b: Lauf beendet                                            OK   rc=0, 11 s, 10883612 Takte
+  K13  ton_b: Sendepositionen lückenlos, davor nur Nullwerte          OK   56576 Werte (26112..82687), davor 28437
+  K13  ton_b: Abtaststrom I/Q = rahmen_fest                           OK   56576 Werte, 0 abweichend
+  K13  ton_b: Sättigungsmerker, tx_first, PTT = rahmen_fest           OK   sat 0/0, first 0/5, ptt 0/6698 abweichend
+  K13  ton_b: tx_stb 4 Takte nach tb_stb, Software ohne Fehler        OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_b: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   5 ist, 5 soll
+  K13  ton_b: Fehlerpulse err_vec[9:0] = Modell                       OK   ist  soll 
+  K13  ton_b: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   5 Aufträge, abweichend 0
+  K13  ton_b: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   65 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_b: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_b: ERR tx_sat-Pulse = Sättigungen im Sollstrom             OK   ist 0 soll 0
+  K13  ton_b: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_b: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   3 Sendungen U2, 6 Flanken ist, 6 soll
+  K13  ton_b: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [67] (Vorlauf 0), Abstand min 68, Abfall frühestens DL 0 + 1088
+  K13  ton_b: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   26 ist, 26 soll, davon gesendet 7
+  K13  ton_b: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel        OK   26 Symbole, la_on = 1 soll 9, abweichend 0
+  K13  ton_b: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 5/5, Töne 7/7 (Summe N_TON_TX 7), ue_ton_st-Wechsel 12/12
+  K13  ton_b: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   14/14 Flanken, Abstand [272] (Soll >= 272), Abfall bei DL 0 + [2039]
+  K13  ton_b: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   13 Lesungen, abweichend 0
+  K13  ton_b: q_ok-Liste vollständig eingespielt                      OK   N_QOK 15, Liste 15
+  K13  ton_b: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 26, gesendet 7, Töne 7, UE_TON-Lesungen 12, unsicher gemeldet 0
+  K13  ton_b: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   56576 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_b: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   9 Tonsymbole mit la_on (allein stehend vorn 9), PTT davor [68], danach [34, 986] Abtastwerte, Punkt P [137] Abtastwerte vor dem Sendebeginn
+  K13  ton_f: Lauf beendet                                            OK   rc=0, 10 s, 9766556 Takte
+  K13  ton_f: Sendepositionen lückenlos, davor nur Nullwerte          OK   47872 Werte (26112..73983), davor 28414
+  K13  ton_f: Abtaststrom I/Q = rahmen_fest                           OK   47872 Werte, 0 abweichend
+  K13  ton_f: Sättigungsmerker, tx_first, PTT = rahmen_fest           OK   sat 0/0, first 0/4, ptt 0/5032 abweichend
+  K13  ton_f: tx_stb 4 Takte nach tb_stb, Software ohne Fehler        OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_f: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K13  ton_f: Fehlerpulse err_vec[9:0] = Modell                       OK   ist  soll 
+  K13  ton_f: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K13  ton_f: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   52 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_f: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_f: ERR tx_sat-Pulse = Sättigungen im Sollstrom             OK   ist 0 soll 0
+  K13  ton_f: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_f: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   2 Sendungen U2, 4 Flanken ist, 4 soll
+  K13  ton_f: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K13  ton_f: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   22 ist, 22 soll, davon gesendet 5
+  K13  ton_f: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel        OK   22 Symbole, la_on = 1 soll 6, abweichend 0
+  K13  ton_f: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 3/3, Töne 5/5 (Summe N_TON_TX 5), ue_ton_st-Wechsel 8/8
+  K13  ton_f: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   0/0 Flanken, Abstand - (Soll >= 295), Abfall bei DL 0 + -
+  K13  ton_f: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   11 Lesungen, abweichend 0
+  K13  ton_f: q_ok-Liste vollständig eingespielt                      OK   N_QOK 11, Liste 11
+  K13  ton_f: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 22, gesendet 5, Töne 5, UE_TON-Lesungen 10, unsicher gemeldet 1
+  K13  ton_f: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   47872 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_f: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   6 Tonsymbole mit la_on (allein stehend vorn 5), PTT davor [68, 1020], danach [34, 986] Abtastwerte, Punkt P [137] Abtastwerte vor dem Sendebeginn
+  K13  ton_390: Lauf beendet                                          OK   rc=0, 30 s, 29791663 Takte
+  K13  ton_390: Sendepositionen lückenlos, davor nur Nullwerte        OK   47872 Werte (26112..73983), davor 28414
+  K13  ton_390: Abtaststrom I/Q = rahmen_fest                         OK   47872 Werte, 0 abweichend
+  K13  ton_390: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/0, first 0/4, ptt 0/5032 abweichend
+  K13  ton_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K13  ton_390: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K13  ton_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K13  ton_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   52 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_390: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 0 soll 0
+  K13  ton_390: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_390: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   2 Sendungen U2, 4 Flanken ist, 4 soll
+  K13  ton_390: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K13  ton_390: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   22 ist, 22 soll, davon gesendet 5
+  K13  ton_390: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel      OK   22 Symbole, la_on = 1 soll 6, abweichend 0
+  K13  ton_390: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 3/3, Töne 5/5 (Summe N_TON_TX 5), ue_ton_st-Wechsel 8/8
+  K13  ton_390: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   0/0 Flanken, Abstand - (Soll >= 295), Abfall bei DL 0 + -
+  K13  ton_390: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   11 Lesungen, abweichend 0
+  K13  ton_390: q_ok-Liste vollständig eingespielt                    OK   N_QOK 11, Liste 11
+  K13  ton_390: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 22, gesendet 5, Töne 5, UE_TON-Lesungen 10, unsicher gemeldet 1
+  K13  ton_390: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   47872 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_390: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   6 Tonsymbole mit la_on (allein stehend vorn 5), PTT davor [68, 1020], danach [34, 986] Abtastwerte, Punkt P [137] Abtastwerte vor dem Sendebeginn
+  K13  ton_e_390: Lauf beendet                                        OK   rc=0, 33 s, 33190575 Takte
+  K13  ton_e_390: Sendepositionen lückenlos, davor nur Nullwerte      OK   56576 Werte (26112..82687), davor 28414
+  K13  ton_e_390: Abtaststrom I/Q = rahmen_fest                       OK   56576 Werte, 0 abweichend
+  K13  ton_e_390: Sättigungsmerker, tx_first, PTT = rahmen_fest       OK   sat 0/0, first 0/7, ptt 0/8670 abweichend
+  K13  ton_e_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler    OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_e_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   7 ist, 7 soll
+  K13  ton_e_390: Fehlerpulse err_vec[9:0] = Modell                   OK   ist  soll 
+  K13  ton_e_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   7 Aufträge, abweichend 0
+  K13  ton_e_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   91 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_e_390: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_e_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom         OK   ist 0 soll 0
+  K13  ton_e_390: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_e_390: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   3 Sendungen U2, 6 Flanken ist, 6 soll
+  K13  ton_e_390: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K13  ton_e_390: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   26 ist, 26 soll, davon gesendet 8
+  K13  ton_e_390: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel    OK   26 Symbole, la_on = 1 soll 9, abweichend 0
+  K13  ton_e_390: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 5/5, Töne 20/20 (Summe N_TON_TX 20), ue_ton_st-Wechsel 13/13
+  K13  ton_e_390: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   16/16 Flanken, Abstand [295] (Soll >= 295), Abfall bei DL 0 + [2016]
+  K13  ton_e_390: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   13 Lesungen, abweichend 0
+  K13  ton_e_390: q_ok-Liste vollständig eingespielt                  OK   N_QOK 18, Liste 18
+  K13  ton_e_390: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 26, gesendet 8, Töne 20, UE_TON-Lesungen 12, unsicher gemeldet 2
+  K13  ton_e_390: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   56576 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_e_390: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   9 Tonsymbole mit la_on (allein stehend vorn 7), PTT davor [68, 1020, 1088], danach [34, 986] Abtastwerte, Punkt P [137] Abtastwerte vor dem Sendebeginn
+  K13  ton_b_390: Lauf beendet                                        OK   rc=0, 32 s, 33199557 Takte
+  K13  ton_b_390: Sendepositionen lückenlos, davor nur Nullwerte      OK   56576 Werte (26112..82687), davor 28437
+  K13  ton_b_390: Abtaststrom I/Q = rahmen_fest                       OK   56576 Werte, 0 abweichend
+  K13  ton_b_390: Sättigungsmerker, tx_first, PTT = rahmen_fest       OK   sat 0/0, first 0/5, ptt 0/6698 abweichend
+  K13  ton_b_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler    OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_b_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   5 ist, 5 soll
+  K13  ton_b_390: Fehlerpulse err_vec[9:0] = Modell                   OK   ist  soll 
+  K13  ton_b_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   5 Aufträge, abweichend 0
+  K13  ton_b_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   65 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_b_390: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_b_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom         OK   ist 0 soll 0
+  K13  ton_b_390: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_b_390: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   3 Sendungen U2, 6 Flanken ist, 6 soll
+  K13  ton_b_390: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [67] (Vorlauf 0), Abstand min 68, Abfall frühestens DL 0 + 1088
+  K13  ton_b_390: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   26 ist, 26 soll, davon gesendet 7
+  K13  ton_b_390: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel    OK   26 Symbole, la_on = 1 soll 9, abweichend 0
+  K13  ton_b_390: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 5/5, Töne 7/7 (Summe N_TON_TX 7), ue_ton_st-Wechsel 12/12
+  K13  ton_b_390: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   14/14 Flanken, Abstand [272] (Soll >= 272), Abfall bei DL 0 + [2039]
+  K13  ton_b_390: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   13 Lesungen, abweichend 0
+  K13  ton_b_390: q_ok-Liste vollständig eingespielt                  OK   N_QOK 15, Liste 15
+  K13  ton_b_390: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 26, gesendet 7, Töne 7, UE_TON-Lesungen 12, unsicher gemeldet 0
+  K13  ton_b_390: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   56576 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_b_390: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   9 Tonsymbole mit la_on (allein stehend vorn 9), PTT davor [68], danach [34, 986] Abtastwerte, Punkt P [137] Abtastwerte vor dem Sendebeginn
+  K13  ton_aus0: Lauf beendet                                         OK   rc=0, 11 s, 10880668 Takte
+  K13  ton_aus0: Sendepositionen lückenlos, davor nur Nullwerte       OK   56576 Werte (26112..82687), davor 28414
+  K13  ton_aus0: Abtaststrom I/Q = rahmen_fest                        OK   56576 Werte, 0 abweichend
+  K13  ton_aus0: Sättigungsmerker, tx_first, PTT = rahmen_fest        OK   sat 0/0, first 0/7, ptt 0/7344 abweichend
+  K13  ton_aus0: tx_stb 4 Takte nach tb_stb, Software ohne Fehler     OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_aus0: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   7 ist, 7 soll
+  K13  ton_aus0: Fehlerpulse err_vec[9:0] = Modell                    OK   ist  soll 
+  K13  ton_aus0: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   7 Aufträge, abweichend 0
+  K13  ton_aus0: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   91 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_aus0: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_aus0: ERR tx_sat-Pulse = Sättigungen im Sollstrom          OK   ist 0 soll 0
+  K13  ton_aus0: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_aus0: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   3 Sendungen U2, 6 Flanken ist, 6 soll
+  K13  ton_aus0: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K13  ton_aus0: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   0 ist, 0 soll, davon gesendet 0
+  K13  ton_aus0: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel     OK   26 Symbole, la_on = 1 soll 0, abweichend 0
+  K13  ton_aus0: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 0/0, Töne 0/0 (Summe N_TON_TX 0), ue_ton_st-Wechsel 0/0
+  K13  ton_aus0: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   0/0 Flanken, Abstand - (Soll >= 295), Abfall bei DL 0 + -
+  K13  ton_aus0: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   13 Lesungen, abweichend 0
+  K13  ton_aus0: q_ok-Liste vollständig eingespielt                   OK   N_QOK 18, Liste 18
+  K13  ton_aus0: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 0, gesendet 0, Töne 0, UE_TON-Lesungen 0, unsicher gemeldet 0
+  K13  ton_aus0: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   56576 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_aus0: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   0 Tonsymbole mit la_on (allein stehend vorn 0), PTT davor -, danach - Abtastwerte, Punkt P - Abtastwerte vor dem Sendebeginn
+  K13  ton_ohne_sw: Lauf beendet                                      OK   rc=0, 15 s, 10883612 Takte
+  K13  ton_ohne_sw: Sendepositionen lückenlos, davor nur Nullwerte    OK   56576 Werte (26112..82687), davor 28437
+  K13  ton_ohne_sw: Abtaststrom I/Q = rahmen_fest                     OK   56576 Werte, 0 abweichend
+  K13  ton_ohne_sw: Sättigungsmerker, tx_first, PTT = rahmen_fest     OK   sat 0/0, first 0/5, ptt 0/5270 abweichend
+  K13  ton_ohne_sw: tx_stb 4 Takte nach tb_stb, Software ohne Fehler  OK   txstb_bad=0 sw_err=0 miss=0
+  K13  ton_ohne_sw: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   5 ist, 5 soll
+  K13  ton_ohne_sw: Fehlerpulse err_vec[9:0] = Modell                 OK   ist  soll 
+  K13  ton_ohne_sw: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   5 Aufträge, abweichend 0
+  K13  ton_ohne_sw: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   65 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K13  ton_ohne_sw: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K13  ton_ohne_sw: ERR tx_sat-Pulse = Sättigungen im Sollstrom       OK   ist 0 soll 0
+  K13  ton_ohne_sw: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K13  ton_ohne_sw: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   3 Sendungen U2, 6 Flanken ist, 6 soll
+  K13  ton_ohne_sw: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [67] (Vorlauf 0), Abstand min 68, Abfall frühestens DL 0 + 1088
+  K13  ton_ohne_sw: Tonsymbole: Aufträge Typ 13 (send, Töne 0–7, SR, SR-Ton) = Regel §2.3 OK   0 ist, 0 soll, davon gesendet 0
+  K13  ton_ohne_sw: PTT-Vorschau UL 14/30 (la_on am Punkt P) = Regel  OK   26 Symbole, la_on = 1 soll 0, abweichend 0
+  K13  ton_ohne_sw: ue_sr_done (Punkt B), cnt_ton_tx je Tonsymbol, ue_ton_st = Regel OK   sr_done 0/0, Töne 0/0 (Summe N_TON_TX 0), ue_ton_st-Wechsel 0/0
+  K13  ton_ohne_sw: ue_t2_akt: Flanken = P von T2 / Latch-Punkt lt 63; Abstand zum SREF-Ereignis >= 272 + Vorlauf OK   0/0 Flanken, Abstand - (Soll >= 272), Abfall bei DL 0 + -
+  K13  ton_ohne_sw: UE_TON gelesen ([0] sr, Konfiguration, [29:16] ue_ton_st) = Regel OK   13 Lesungen, abweichend 0
+  K13  ton_ohne_sw: q_ok-Liste vollständig eingespielt                OK   N_QOK 15, Liste 15
+  K13  ton_ohne_sw: Tonsignale = rahmen_fest mit Tonteil (toene: Aufträge, la_on, sr_done, n, ton_st, t2_akt, UE_TON) OK   Tonsymbole 0, gesendet 0, Töne 0, UE_TON-Lesungen 0, unsicher gemeldet 0
+  K13  ton_ohne_sw: Gegenvergleich Modelle: rahmen_fest mit Tonteil = rahmen_fest C1 + ton_fest (Strom, Regelfolgen) OK   56576 Werte je Spalte, abweichend Strom -, Regel -
+  K13  ton_ohne_sw: PTT am Tonsymbol (la_on): allein stehend PTT.lead davor / PTT.tail danach, sonst fortgesetzt; Punkt P 68 + PTT.lead + 1 davor OK   0 Tonsymbole mit la_on (allein stehend vorn 0), PTT davor -, danach - Abtastwerte, Punkt P - Abtastwerte vor dem Sendebeginn
+  K14  Abdeckung: jede Zeile der Regel §2.3, q* = 0 … 3, n = 1 … 5 Töne, q_ok-Fälle, D3 im Folgeunterrahmen OK   Zeilen 17/17, q_ok-Fälle 4/4, q* [0, 1, 2, 3], n [1, 2, 3, 4, 5], T2 mit D3 8
+  K14  ton_390: 390/391 und 128 Takte liefern denselben Strom mit Tönen (beide = Modell, wie ton_f) OK   47872 / 47872 Werte, Takte 29791663 / 9766556
+  K14  ton_e_390: 390/391 und 128 Takte liefern denselben Strom mit Tönen (beide = Modell, wie ton_e) OK   56576 / 56576 Werte, Takte 33190575 / 10880668
+  K14  ton_b_390: 390/391 und 128 Takte liefern denselben Strom mit Tönen (beide = Modell, wie ton_b) OK   56576 / 56576 Werte, Takte 33199557 / 10883612
+  K15  Sollstrom Tonsymbol (Fenster W1, 69 Werte) = ton_fest.sende_ton bei leeren Nachbarn OK   34 Tonsymbole verglichen, abweichend 0
+  K14  ton_aus0: Typ 13 ist LEER (ton_en = 0), Strom = Stand C1, keine Tonsignale OK   Prüfpunkte des Laufs bestanden: True, gesendete Tonsymbole 0, ue_t2_akt-Flanken 0
+  K14  ton_ohne_sw: Typ 13 ist LEER (sw_en = 0), Strom = Stand C1, keine Tonsignale OK   Prüfpunkte des Laufs bestanden: True, gesendete Tonsymbole 0, ue_t2_akt-Flanken 0
+  K16  Mutante 0 ng_ofdm_tx: Amplitude A_(n-1) statt A_n              OK   erkannt in ton_e
+  K16  Mutante 1 ng_ofdm_tx: Imaginärteil des Tons 0                  OK   erkannt in ton_e
+  K16  Mutante 2 ng_ofdm_tx: SR-Ton nicht gesetzt                     OK   erkannt in ton_e
+  K16  Mutante 3 ng_ofdm_tx: Tonplatz nicht vorausgelesen (um einen Platz versetzt) OK   erkannt in ton_e
+  K16  Mutante 4 ng_tx_ctl: q* = größtes statt kleinstes q            OK   erkannt in ton_b
+  K16  Mutante 5 ng_tx_ctl: e23 sperrt T1 nicht                       OK   erkannt in ton_e
+  K16  Mutante 6 ng_tx_ctl: q_ok ohne Vergleich des Unterrahmens      OK   erkannt in ton_e
+  K16  Mutante 7 ng_tx_ctl: D3 rückt nicht in den Bericht des Folgeunterrahmens OK   erkannt in ton_e
+  K16  Mutante 8 ng_tx_ctl: ue_t2_akt am Latch-Punkt nicht gelöscht   OK   erkannt in ton_e
+  K16  Mutante 9 ng_tx_ctl: PTT für T2 auch ohne Zuteilung            OK   erkannt in ton_e
+  K16  Mutante 10 ng_tx_ctl: sr_t1 übergangen (SR in T1 auch bei E/B) OK   erkannt in ton_b
+  K16  Mutante 11 ng_tx_ctl: ue_sr_done fehlt                         OK   erkannt in ton_e
+  K16  Mutante 12 ng_tx_ctl: cnt_ton_tx ein Puls zu wenig             OK   erkannt in ton_e
+  K16  Mutante 13 ng_tx_ctl: ue_ton_st von T1 nicht gesetzt           OK   erkannt in ton_e
+  K16  Mutante 14 ng_tx_ctl: Tonsymbol ohne PTT-Vorschau              OK   erkannt in ton_e
+  K16  Mutante 15 ng_tx_ctl: SR-Ton ohne Bereichsprüfung 8 … 43       OK   erkannt in ton_e
+  K16  Mutante 16 ng_tx_ctl: Maske ohne PTT-Vorschau (tp_r)           OK   erkannt in ton_f
+  K16  Mutante 17 ng_tx_top: Töne nicht an ng_ofdm_tx                 OK   erkannt in ton_e
+  K18  Systemblock Vektor 1 (Naht §15 Nr. 2): Nutzbits, CRC16, Block, Ring 192 bit (tbv_fest) OK   n 0x5A0129642000, Block 0x5A0129642000D9B3, Ring dc 42 5b 5e 69 56 59 c4 84 c7 8c 19 3d 1a 12 cd 97 48 c1 9d ef db c6 82
+  K18  Systemblock Vektor 2 (Naht §15 Nr. 2): Nutzbits, CRC16, Block, Ring 192 bit (tbv_fest) OK   n 0xFFA5FC0FC000, Block 0xFFA5FC0FC000B796, Ring 81 44 51 db de 5a 91 99 4c 9e df 0f 99 41 41 43 08 84 d6 c7 1c d9 44 d3
+  K18  Anfrage Vektor 1 (Naht §15 Nr. 3): Nutzbits, CRC8, Block, Ring 102 bit (tbv_fest) OK   n 0x2AF37BC, Block 0x2AF37BCCD, Ring 3e 6d ae 72 e6 34 d1 72 1e 0c 39 ed 3b
+  K18  Anfrage Vektor 2 (Naht §15 Nr. 3): Nutzbits, CRC8, Block, Ring 102 bit (tbv_fest) OK   n 0x0000005, Block 0x00000055A, Ring 21 88 12 03 80 22 0c 0c 8d 02 18 21 05
+  K18  Steuerwort T3 Vektor 1 (Naht §15 Nr. 1): Block, Ring 108 bit (tbv_fest, steuerblock) OK   Block 0x8A153FF4C, Ring a9 52 de f8 37 1b ee cc 1c 61 7a 89 69 03
+  K18  Steuerwort T3 Vektor 2 (Naht §15 Nr. 1): Block, Ring 108 bit (tbv_fest, steuerblock) OK   Block 0x48C24192D, Ring ad 09 f4 75 0c 00 29 b7 6c c7 a3 1d 8b 09
+  K18  Steuerwort T3 Vektor 3 (Naht §15 Nr. 1): Block, Ring 108 bit (tbv_fest, steuerblock) OK   Block 0x3CA70CC6C, Ring 85 4a 38 55 a5 90 7f c7 3e b7 1d 65 c9 0b
+  K18  perm_36 (Naht §10 Nr. 5): Ringplatz von Kodebit k des Stroms i = perm[k] + i·K, Prüfsumme §15 Nr. 4 OK   Prüfsumme 15759 (Naht 15759)
+  K18  perm_64 (Naht §10 Nr. 5): Ringplatz von Kodebit k des Stroms i = perm[k] + i·K, Prüfsumme §15 Nr. 4 OK   Prüfsumme 6621 (Naht 6621)
+  K18  perm_34 (Naht §10 Nr. 5): Ringplatz von Kodebit k des Stroms i = perm[k] + i·K, Prüfsumme §15 Nr. 4 OK   Prüfsumme 16758 (Naht 16758)
+  K18  Registerwerte (Naht §15 Nr. 5): SW_TAB0 mit AL3 und Systemblock 0xC06C100C, ohne 0x006C000C, 0x084 = 0x00010066 OK   0xC06C100C, 0x006C000C, 0x00010066
+  K18  Takte kind 7 = 1 + E + R (Naht §7, Y7): Systemblock 811, Anfrage 362; AL3-Wort mit L = 108: 272 OK   811 / 362 / 272
+  K19  symtab_ng4 = symtab_ng3 mit genau 25 Worten (Naht §2.1), Art 2 an DL-SF0 49 … 58, Art 3 an UL-SF0 53 … 57 (Typ 11 first / 12, slot 0, last am Ende) OK   geänderte Worte 25, alte Werte wie Naht: True, Form True, Lage True
+  K19  ng/rtl/rom/symtab_ng4.hex (C3.4) = symtab_ng4 (Naht §2.1)      OK   256 Worte, abweichend 0
+  K17  sb_a: Lauf beendet                                             OK   rc=0, 18 s, 18384796 Takte
+  K17  sb_a: Sendepositionen lückenlos, davor nur Nullwerte           OK   143616 Werte (0..143615), davor 0
+  K17  sb_a: Abtaststrom I/Q = rahmen_fest                            OK   143616 Werte, 0 abweichend
+  K17  sb_a: Sättigungsmerker, tx_first, PTT = rahmen_fest            OK   sat 0/0, first 0/124, ptt 0/0 abweichend
+  K17  sb_a: tx_stb 4 Takte nach tb_stb, Software ohne Fehler         OK   txstb_bad=0 sw_err=0 miss=0
+  K17  sb_a: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   24 ist, 24 soll
+  K17  sb_a: Fehlerpulse err_vec[9:0] = Modell                        OK   ist  soll 
+  K17  sb_a: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   24 Aufträge, abweichend 0
+  K17  sb_a: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   237 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  sb_a: ERR tx_sat-Pulse = Sättigungen im Sollstrom              OK   ist 0 soll 0
+  K17  sb_a: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x01, err_budget-Pulse 0
+  K17  sb_a: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   6 Aufträge (Modell 6), abweichend 0
+  K17  sb_a: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   6 Aufträge, rechtzeitig 6, Reserve min 8335 Takte
+  K17  sb_a: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   100 Aufträge, abweichend 0
+  K17  sb_a: ue_u2_akt an der BS immer 0                              OK   0 Wechsel
+  K17  sb_a: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   143616 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (24); Fehlerpulse gleich; Takte kind 7 [811, 811] (Modell [811, 811]); cnt_sb_tx 2 (Modell 2); ue_u1_akt 0 Flanken (Modell 0) gleich
+  K17  sb_a: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   2 Aufträge (Modell 2), abweichend 0
+  K17  sb_a: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 2) = Modell OK   50 Aufträge, abweichend 0
+  K17  sb_a: cnt_sb_tx: ein Puls je Systemblock mit Zellen, mit dem Auftrag von Symbol 58 (in Symbol 57) OK   ist 2 soll 2, Lagen [3876, 3876]
+  K17  sb_a: ue_u1_akt und ue_ra_done an der BS immer 0               OK   0 Wechsel, 0 Pulse
+  K17  sb_rand: Lauf beendet                                          OK   rc=0, 18 s, 18384796 Takte
+  K17  sb_rand: Sendepositionen lückenlos, davor nur Nullwerte        OK   143616 Werte (0..143615), davor 0
+  K17  sb_rand: Abtaststrom I/Q = rahmen_fest                         OK   143616 Werte, 0 abweichend
+  K17  sb_rand: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/4, first 0/124, ptt 0/0 abweichend
+  K17  sb_rand: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K17  sb_rand: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   6 ist, 6 soll
+  K17  sb_rand: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K17  sb_rand: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   6 Aufträge, abweichend 0
+  K17  sb_rand: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   56 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  sb_rand: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 4 soll 4
+  K17  sb_rand: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 4) OK   ERR_STATUS=0x11, err_budget-Pulse 0
+  K17  sb_rand: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   1 Aufträge (Modell 1), abweichend 0
+  K17  sb_rand: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   1 Aufträge, rechtzeitig 1, Reserve min 8425 Takte
+  K17  sb_rand: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   100 Aufträge, abweichend 0
+  K17  sb_rand: ue_u2_akt an der BS immer 0                           OK   0 Wechsel
+  K17  sb_rand: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   143616 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (6); Fehlerpulse gleich; Takte kind 7 [812, 1441, 811] (Modell [812, 1441, 811]); cnt_sb_tx 3 (Modell 3); ue_u1_akt 0 Flanken (Modell 0) gleich
+  K17  sb_rand: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   3 Aufträge (Modell 3), abweichend 0
+  K17  sb_rand: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 2) = Modell OK   50 Aufträge, abweichend 0
+  K17  sb_rand: cnt_sb_tx: ein Puls je Systemblock mit Zellen, mit dem Auftrag von Symbol 58 (in Symbol 57) OK   ist 3 soll 3, Lagen [3876, 3876, 3876]
+  K17  sb_rand: ue_u1_akt und ue_ra_done an der BS immer 0            OK   0 Wechsel, 0 Pulse
+  K17  sb_390: Lauf beendet                                           OK   rc=0, 15 s, 15297084 Takte
+  K17  sb_390: Sendepositionen lückenlos, davor nur Nullwerte         OK   39168 Werte (0..39167), davor 0
+  K17  sb_390: Abtaststrom I/Q = rahmen_fest                          OK   39168 Werte, 0 abweichend
+  K17  sb_390: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/5, ptt 0/0 abweichend
+  K17  sb_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K17  sb_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K17  sb_390: Fehlerpulse err_vec[9:0] = Modell                      OK   ist  soll 
+  K17  sb_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K17  sb_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   36 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  sb_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K17  sb_390: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x00, err_budget-Pulse 0
+  K17  sb_390: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   1 Aufträge (Modell 1), abweichend 0
+  K17  sb_390: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   1 Aufträge, rechtzeitig 1, Reserve min 26456 Takte
+  K17  sb_390: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   4 Aufträge, abweichend 0
+  K17  sb_390: ue_u2_akt an der BS immer 0                            OK   0 Wechsel
+  K17  sb_390: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   39168 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (4); Fehlerpulse gleich; Takte kind 7 [812] (Modell [812]); cnt_sb_tx 1 (Modell 1); ue_u1_akt 0 Flanken (Modell 0) gleich
+  K17  sb_390: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   1 Aufträge (Modell 1), abweichend 0
+  K17  sb_390: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 2) = Modell OK   20 Aufträge, abweichend 0
+  K17  sb_390: cnt_sb_tx: ein Puls je Systemblock mit Zellen, mit dem Auftrag von Symbol 58 (in Symbol 57) OK   ist 1 soll 1, Lagen [3876]
+  K17  sb_390: ue_u1_akt und ue_ra_done an der BS immer 0             OK   0 Wechsel, 0 Pulse
+  K17  sb_390_128: Lauf beendet                                       OK   rc=0, 5 s, 5015452 Takte
+  K17  sb_390_128: Sendepositionen lückenlos, davor nur Nullwerte     OK   39168 Werte (0..39167), davor 0
+  K17  sb_390_128: Abtaststrom I/Q = rahmen_fest                      OK   39168 Werte, 0 abweichend
+  K17  sb_390_128: Sättigungsmerker, tx_first, PTT = rahmen_fest      OK   sat 0/0, first 0/5, ptt 0/0 abweichend
+  K17  sb_390_128: tx_stb 4 Takte nach tb_stb, Software ohne Fehler   OK   txstb_bad=0 sw_err=0 miss=0
+  K17  sb_390_128: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K17  sb_390_128: Fehlerpulse err_vec[9:0] = Modell                  OK   ist  soll 
+  K17  sb_390_128: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K17  sb_390_128: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   36 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  sb_390_128: ERR tx_sat-Pulse = Sättigungen im Sollstrom        OK   ist 0 soll 0
+  K17  sb_390_128: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x00, err_budget-Pulse 0
+  K17  sb_390_128: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   1 Aufträge (Modell 1), abweichend 0
+  K17  sb_390_128: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   1 Aufträge, rechtzeitig 1, Reserve min 8606 Takte
+  K17  sb_390_128: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   4 Aufträge, abweichend 0
+  K17  sb_390_128: ue_u2_akt an der BS immer 0                        OK   0 Wechsel
+  K17  sb_390_128: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   39168 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (4); Fehlerpulse gleich; Takte kind 7 [812] (Modell [812]); cnt_sb_tx 1 (Modell 1); ue_u1_akt 0 Flanken (Modell 0) gleich
+  K17  sb_390_128: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   1 Aufträge (Modell 1), abweichend 0
+  K17  sb_390_128: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 2) = Modell OK   20 Aufträge, abweichend 0
+  K17  sb_390_128: cnt_sb_tx: ein Puls je Systemblock mit Zellen, mit dem Auftrag von Symbol 58 (in Symbol 57) OK   ist 1 soll 1, Lagen [3876]
+  K17  sb_390_128: ue_u1_akt und ue_ra_done an der BS immer 0         OK   0 Wechsel, 0 Pulse
+  K17  sb_sw0: Lauf beendet                                           OK   rc=0, 5 s, 5015452 Takte
+  K17  sb_sw0: Sendepositionen lückenlos, davor nur Nullwerte         OK   39168 Werte (0..39167), davor 0
+  K17  sb_sw0: Abtaststrom I/Q = rahmen_fest                          OK   39168 Werte, 0 abweichend
+  K17  sb_sw0: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/3, ptt 0/0 abweichend
+  K17  sb_sw0: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K17  sb_sw0: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   3 ist, 3 soll
+  K17  sb_sw0: Fehlerpulse err_vec[9:0] = Modell                      OK   ist  soll 
+  K17  sb_sw0: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   3 Aufträge, abweichend 0
+  K17  sb_sw0: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   39 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  sb_sw0: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K17  sb_sw0: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x00, err_budget-Pulse 0
+  K17  sb_sw0: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   39168 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (3); Fehlerpulse gleich; Takte kind 7 [] (Modell []); cnt_sb_tx 0 (Modell 0); ue_u1_akt 0 Flanken (Modell 0) gleich
+  K17  sb_sw0: Gegenprobe: kein Auftrag kind 7, cnt_sb_tx 0, Aufträge an den Lagen des Blocks mit Art 0 OK   kind 7: 0, cnt_sb_tx 0, Aufträge 20, davon Art != 0: 0
+  K17  sb_ng3: Lauf beendet                                           OK   rc=0, 5 s, 5015452 Takte
+  K17  sb_ng3: Sendepositionen lückenlos, davor nur Nullwerte         OK   39168 Werte (0..39167), davor 0
+  K17  sb_ng3: Abtaststrom I/Q = rahmen_fest                          OK   39168 Werte, 0 abweichend
+  K17  sb_ng3: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/4, ptt 0/0 abweichend
+  K17  sb_ng3: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K17  sb_ng3: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K17  sb_ng3: Fehlerpulse err_vec[9:0] = Modell                      OK   ist  soll 
+  K17  sb_ng3: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K17  sb_ng3: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   29 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  sb_ng3: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K17  sb_ng3: ERR_STATUS budget/tx_sat und Pulse = Modell (Fehlerpulse 0, Sättigungen 0) OK   ERR_STATUS=0x00, err_budget-Pulse 0
+  K17  sb_ng3: Coder kind 6: Schreibfolge = Naht §3, Endstand SE = rahmen_fest, done_len, Takte = 1 + Σ(80n + R) OK   1 Aufträge (Modell 1), abweichend 0
+  K17  sb_ng3: Frist kind 6: done vor der Auswertung von SE0 genau dann, wenn rahmen_fest rechtzeitig sagt OK   1 Aufträge, rechtzeitig 1, Reserve min 8425 Takte
+  K17  sb_ng3: Symbol-Aufträge SREF/SE (send, cells, Typ, Art, slot) = Modell OK   4 Aufträge, abweichend 0
+  K17  sb_ng3: ue_u2_akt an der BS immer 0                            OK   0 Wechsel
+  K17  sb_ng3: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   39168 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (4); Fehlerpulse gleich; Takte kind 7 [] (Modell []); cnt_sb_tx 0 (Modell 0); ue_u1_akt 0 Flanken (Modell 0) gleich
+  K17  sb_ng3: Gegenprobe: kein Auftrag kind 7, cnt_sb_tx 0, Aufträge an den Lagen des Blocks mit Art 0 OK   kind 7: 0, cnt_sb_tx 0, Aufträge 20, davon Art != 0: 0
+  K17  Abdeckung Systemblock: Längen, inaktiv, L = 0 (Systemblock: ohne COMMIT, sb_valid außerhalb SF0) OK   Fälle [('SB', 'L 0'), ('SB', 'L 1'), ('SB', 'L 191'), ('SB', 'L 192'), ('SB', 'L 255'), ('SB', 'L 8'), ('SB', 'inaktiv'), ('SB', 'ohne COMMIT'), ('SB', 'sb_valid außerhalb SF0')]
+  K17  Sollstrom Block (NG-Spur, Fenster W1) = schlitz_fest.Sender S1–S4 mit N Datensymbolen OK   8 Blöcke verglichen, abweichend 0
+  K17  sb_390: 390/391 und 128 Takte liefern denselben Strom (beide = Modell) OK   39168 / 39168 Werte, Takte 15297084 / 5015452
+  K17  ra_a: Lauf beendet                                             OK   rc=0, 14 s, 14223004 Takte
+  K17  ra_a: Sendepositionen lückenlos, davor nur Nullwerte           OK   82688 Werte (26112..108799), davor 28414
+  K17  ra_a: Abtaststrom I/Q = rahmen_fest                            OK   82688 Werte, 0 abweichend
+  K17  ra_a: Sättigungsmerker, tx_first, PTT = rahmen_fest            OK   sat 0/0, first 0/18, ptt 0/17544 abweichend
+  K17  ra_a: tx_stb 4 Takte nach tb_stb, Software ohne Fehler         OK   txstb_bad=0 sw_err=0 miss=0
+  K17  ra_a: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   18 ist, 18 soll
+  K17  ra_a: Fehlerpulse err_vec[9:0] = Modell                        OK   ist  soll 
+  K17  ra_a: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   18 Aufträge, abweichend 0
+  K17  ra_a: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   203 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  ra_a: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K17  ra_a: ERR tx_sat-Pulse = Sättigungen im Sollstrom              OK   ist 0 soll 0
+  K17  ra_a: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K17  ra_a: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   4 Sendungen U2, 8 Flanken ist, 8 soll
+  K17  ra_a: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K17  ra_a: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   82688 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (18); Fehlerpulse gleich; Takte kind 7 [1, 362, 362] (Modell [1, 362, 362]); cnt_sb_tx 0 (Modell 0); ue_u1_akt 12 Flanken (Modell 12) gleich
+  K17  ra_a: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   3 Aufträge (Modell 3), abweichend 0
+  K17  ra_a: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 3) = Modell OK   15 Aufträge, abweichend 0
+  K17  ra_a: ue_ra_done je Anfrage (Annahme des Auftrags kind 7 Schlitz 3), cnt_sb_tx am UE 0 OK   ue_ra_done 3 (soll 3), cnt_sb_tx 0
+  K17  ra_a: ue_u1_akt: Flanken = Sendeentscheidung U1 (lt-Punkt Referenz / Auswertung letztes Symbol) OK   6 Sendungen U1, 12 Flanken ist, 12 soll
+  K17  ra_a: ue_u1_akt steigt 205 + Vorlauf Abtastwerte vor DL K/49 (Empfangslage, Naht §4.1) OK   Abstand [228], Vorlauf 23
+  K17  ra_rand: Lauf beendet                                          OK   rc=0, 14 s, 14225948 Takte
+  K17  ra_rand: Sendepositionen lückenlos, davor nur Nullwerte        OK   82688 Werte (26112..108799), davor 28437
+  K17  ra_rand: Abtaststrom I/Q = rahmen_fest                         OK   82688 Werte, 0 abweichend
+  K17  ra_rand: Sättigungsmerker, tx_first, PTT = rahmen_fest         OK   sat 0/4, first 0/8, ptt 0/7208 abweichend
+  K17  ra_rand: tx_stb 4 Takte nach tb_stb, Software ohne Fehler      OK   txstb_bad=0 sw_err=0 miss=0
+  K17  ra_rand: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   8 ist, 8 soll
+  K17  ra_rand: Fehlerpulse err_vec[9:0] = Modell                     OK   ist  soll 
+  K17  ra_rand: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   8 Aufträge, abweichend 0
+  K17  ra_rand: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   77 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  ra_rand: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K17  ra_rand: ERR tx_sat-Pulse = Sättigungen im Sollstrom           OK   ist 4 soll 4
+  K17  ra_rand: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 4) OK   err_budget-Pulse 0, tx_sat-Pulse 4
+  K17  ra_rand: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   2 Sendungen U2, 4 Flanken ist, 4 soll
+  K17  ra_rand: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [67] (Vorlauf 0), Abstand min 68, Abfall frühestens DL 0 + 1088
+  K17  ra_rand: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   82688 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (8); Fehlerpulse gleich; Takte kind 7 [362, 641, 361] (Modell [362, 641, 361]); cnt_sb_tx 0 (Modell 0); ue_u1_akt 4 Flanken (Modell 4) gleich
+  K17  ra_rand: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   3 Aufträge (Modell 3), abweichend 0
+  K17  ra_rand: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 3) = Modell OK   15 Aufträge, abweichend 0
+  K17  ra_rand: ue_ra_done je Anfrage (Annahme des Auftrags kind 7 Schlitz 3), cnt_sb_tx am UE 0 OK   ue_ra_done 3 (soll 3), cnt_sb_tx 0
+  K17  ra_rand: ue_u1_akt: Flanken = Sendeentscheidung U1 (lt-Punkt Referenz / Auswertung letztes Symbol) OK   2 Sendungen U1, 4 Flanken ist, 4 soll
+  K17  ra_rand: ue_u1_akt steigt 205 + Vorlauf Abtastwerte vor DL K/49 (Empfangslage, Naht §4.1) OK   Abstand [205], Vorlauf 0
+  K17  ra_390: Lauf beendet                                           OK   rc=0, 16 s, 16196015 Takte
+  K17  ra_390: Sendepositionen lückenlos, davor nur Nullwerte         OK   13056 Werte (26112..39167), davor 28414
+  K17  ra_390: Abtaststrom I/Q = rahmen_fest                          OK   13056 Werte, 0 abweichend
+  K17  ra_390: Sättigungsmerker, tx_first, PTT = rahmen_fest          OK   sat 0/0, first 0/4, ptt 0/3808 abweichend
+  K17  ra_390: tx_stb 4 Takte nach tb_stb, Software ohne Fehler       OK   txstb_bad=0 sw_err=0 miss=0
+  K17  ra_390: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K17  ra_390: Fehlerpulse err_vec[9:0] = Modell                      OK   ist  soll 
+  K17  ra_390: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K17  ra_390: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   43 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  ra_390: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K17  ra_390: ERR tx_sat-Pulse = Sättigungen im Sollstrom            OK   ist 0 soll 0
+  K17  ra_390: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K17  ra_390: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   1 Sendungen U2, 2 Flanken ist, 2 soll
+  K17  ra_390: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K17  ra_390: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   13056 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (4); Fehlerpulse gleich; Takte kind 7 [362] (Modell [362]); cnt_sb_tx 0 (Modell 0); ue_u1_akt 4 Flanken (Modell 4) gleich
+  K17  ra_390: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   1 Aufträge (Modell 1), abweichend 0
+  K17  ra_390: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 3) = Modell OK   5 Aufträge, abweichend 0
+  K17  ra_390: ue_ra_done je Anfrage (Annahme des Auftrags kind 7 Schlitz 3), cnt_sb_tx am UE 0 OK   ue_ra_done 1 (soll 1), cnt_sb_tx 0
+  K17  ra_390: ue_u1_akt: Flanken = Sendeentscheidung U1 (lt-Punkt Referenz / Auswertung letztes Symbol) OK   2 Sendungen U1, 4 Flanken ist, 4 soll
+  K17  ra_390: ue_u1_akt steigt 205 + Vorlauf Abtastwerte vor DL K/49 (Empfangslage, Naht §4.1) OK   Abstand [228], Vorlauf 23
+  K17  ra_390_128: Lauf beendet                                       OK   rc=0, 5 s, 5310108 Takte
+  K17  ra_390_128: Sendepositionen lückenlos, davor nur Nullwerte     OK   13056 Werte (26112..39167), davor 28414
+  K17  ra_390_128: Abtaststrom I/Q = rahmen_fest                      OK   13056 Werte, 0 abweichend
+  K17  ra_390_128: Sättigungsmerker, tx_first, PTT = rahmen_fest      OK   sat 0/0, first 0/4, ptt 0/3808 abweichend
+  K17  ra_390_128: tx_stb 4 Takte nach tb_stb, Software ohne Fehler   OK   txstb_bad=0 sw_err=0 miss=0
+  K17  ra_390_128: Coder-Aufträge (kind, Stufe, rv, Parität, Slot) = Modell OK   4 ist, 4 soll
+  K17  ra_390_128: Fehlerpulse err_vec[9:0] = Modell                  OK   ist  soll 
+  K17  ra_390_128: Coder: Bitspeicher E Bits ab Bank·4160, done nach letztem Schreiben, Takte = Formel OK   4 Aufträge, abweichend 0
+  K17  ra_390_128: ng_mapper je Datensymbol 40 Zellen in 5 + 40·(Qm + 2) Takten, ho_stb = no_stb OK   43 Datensymbole, abweichend 0, Takte ho_stb != no_stb 0
+  K17  ra_390_128: PTT deckt jeden Abtastwert != 0 hinter G33 (Nachlauf 34) OK   0 Werte != 0 ohne PTT
+  K17  ra_390_128: ERR tx_sat-Pulse = Sättigungen im Sollstrom        OK   ist 0 soll 0
+  K17  ra_390_128: Pulse err_budget/err_tx_sat = Modell (Fehlerpulse 0, Sättigungen 0) OK   err_budget-Pulse 0, tx_sat-Pulse 0
+  K17  ra_390_128: K11 ue_u2_akt: Flanken = Sendeentscheidung U2 (lt-Punkt NG_REF / Auswertung letztes Symbol) OK   1 Sendungen U2, 2 Flanken ist, 2 soll
+  K17  ra_390_128: K11 ue_u2_akt steht >= 68 Abtastwerte vor dem frühesten SREF-Ereignis (DL 0 + 135) und bis danach OK   Anstieg bei DL 0 + [44] (Vorlauf 23), Abstand min 91, Abfall frühestens DL 0 + 1065
+  K17  ra_390_128: RTL = rahmen_fest C3 (C3.4): Abtaststrom, Merker, PTT, Aufträge, Fehlerpulse, Takte kind 7, cnt_sb_tx, U1 OK   13056 Werte, I/Q abweichend 0, Merker/PTT abweichend 0; Aufträge gleich (4); Fehlerpulse gleich; Takte kind 7 [362] (Modell [362]); cnt_sb_tx 0 (Modell 0); ue_u1_akt 4 Flanken (Modell 4) gleich
+  K17  ra_390_128: Coder kind 7: Bitspeicher[10240 + j] = Ring[j mod L], done_len = E, Takte = 1 + E + R, done vor der Auswertung des ersten Blocksymbols OK   1 Aufträge (Modell 1), abweichend 0
+  K17  ra_390_128: Symbol-Aufträge Referenz/Blocksymbole (send, cells, Typ, Art 3) = Modell OK   5 Aufträge, abweichend 0
+  K17  ra_390_128: ue_ra_done je Anfrage (Annahme des Auftrags kind 7 Schlitz 3), cnt_sb_tx am UE 0 OK   ue_ra_done 1 (soll 1), cnt_sb_tx 0
+  K17  ra_390_128: ue_u1_akt: Flanken = Sendeentscheidung U1 (lt-Punkt Referenz / Auswertung letztes Symbol) OK   2 Sendungen U1, 4 Flanken ist, 4 soll
+  K17  ra_390_128: ue_u1_akt steigt 205 + Vorlauf Abtastwerte vor DL K/49 (Empfangslage, Naht §4.1) OK   Abstand [228], Vorlauf 23
+  K17  Abdeckung Anfrage: Längen, inaktiv, L = 0 (Systemblock: ohne COMMIT, sb_valid außerhalb SF0) OK   Fälle [('RA', 'L 0'), ('RA', 'L 1'), ('RA', 'L 102'), ('RA', 'L 127'), ('RA', 'L 8')]
+  K17  Sollstrom Block (NG-Spur, Fenster W1) = schlitz_fest.Sender S1–S4 mit N Datensymbolen OK   8 Blöcke verglichen, abweichend 0
+  K17  ra_390: 390/391 und 128 Takte liefern denselben Strom (beide = Modell) OK   13056 / 13056 Werte, Takte 16196015 / 5310108
+  K20  Mutante 0 ng_tx_coder: Leser des ersten Blocksymbols ein Bit versetzt (10241) OK   erkannt in sb_a
+  K20  Mutante 1 ng_tx_coder: Block-Ring ohne Umlauf (j statt j mod L) OK   erkannt in sb_a
+  K20  Mutante 2 ng_tx_coder: Bitfolge im Ringbyte des Blocks gespiegelt OK   erkannt in sb_a
+  K20  Mutante 3 ng_tx_coder: Ringlänge der Anfrage aus SW_TAB.sb_l (Schlitz nicht unterschieden) OK   erkannt in ra_a
+  K20  Mutante 4 ng_tx_coder: Anfrage mit E = 720 Sendebit            OK   erkannt in ra_a
+  K20  Mutante 5 ng_tx_coder: erstes Blocksymbol ohne eigene Leser-Basis OK   erkannt in sb_a
+  K20  Mutante 6 ng_tx_coder: TXMEM-Byte des Blocks fest 448          OK   erkannt in sb_a
+  K20  Mutante 7 ng_tx_coder: Systemblock liest den Ring aus Schlitz 3 OK   erkannt in sb_a
+  K20  Mutante 8 ng_tx_ctl: sw_en wirkt nicht auf Art 1/2 (BS)        OK   erkannt in sb_sw0
+  K20  Mutante 9 ng_tx_ctl: Systemblock ohne sb_valid aktiv           OK   erkannt in sb_a
+  K20  Mutante 10 ng_tx_ctl: Auftrag kind 7 auch mit sb_l = 0         OK   erkannt in sb_a
+  K20  Mutante 11 ng_tx_ctl: Anfrage mit Zellen auch bei L = 0        OK   erkannt in ra_a
+  K20  Mutante 12 ng_tx_ctl: Blocksymbole nicht als NG-Symbole (e_ng) OK   erkannt in sb_a
+  K20  Mutante 13 ng_tx_ctl: ue_ra_done nicht mit dem Auftrag der Anfrage OK   erkannt in ra_a
+  K20  Mutante 14 ng_tx_ctl: cnt_sb_tx fehlt                          OK   erkannt in sb_a
+  K20  Mutante 15 ng_tx_ctl: ue_u1_akt aus Schlitz 2                  OK   erkannt in ra_a
+  K20  Mutante 16 ng_tx_ctl: Blocksymbole mit der Stufe des Deskriptors OK   erkannt in sb_a
+  K20  Mutante 17 ng_tx_ctl: inaktiver Systemblock sendet Referenz und Piloten OK   erkannt in sb_a
+  K20  Mutante 18 ng_tx_ctl: Bereich der Anfrage ohne Zellen nach dem letzten Blocksymbol nicht frei OK   erkannt in ra_a
+  K20  Mutante 19 ng_tx_ctl: alter RA-Auftrag kind 5 wieder am lt-Punkt von S0A (blockiert den Bereich) OK   erkannt in ra_a
+  K20  Mutante 20 ng_ofdm_tx: Pilotzeile der Blocksymbole aus dem slot-Feld (Art != 0 wie Art 1) OK   erkannt in sb_a
+  K20  Mutante 21 ng_tx_top: ns_blk nicht an ng_tx_coder              OK   erkannt in sb_a
+
+Synthese (make synth, 2026-11-27 12:42, 82 s, rc=0)
+Aufruf: systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/tx_top synth
+Teil xc7z020clg400-1, out of context, Takt 10,000 ns, E/A-Verzoegerung 2 ns
+WNS nach Synthese: 1.835 ns
+WNS nach Verdrahtung: 1.646 ns (2 Logikstufen, u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0])
+WNS Register -> Register: 1.646 ns (2 Logikstufen, u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0])
+WHS nach Verdrahtung: 0.086 ns
+Belegung nach Verdrahtung (report_utilization -hierarchical; Total LUTs = Slice LUTs):
+  |    Instance    |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_tx_top      |             (top) |       3304 |       3029 |     250 |   25 | 2621 |      2 |      5 |          9 |
+  |   (ng_tx_top)  |             (top) |         42 |         12 |      30 |    0 |    0 |      0 |      0 |          0 |
+  |   u_coder      |       ng_tx_coder |        700 |        693 |       0 |    7 |  674 |      0 |      2 |          0 |
+  |     (u_coder)  |       ng_tx_coder |         66 |         66 |       0 |    0 |  150 |      0 |      1 |          0 |
+  |     u_crc      |   hnap_crc_liquid |         34 |         34 |       0 |    0 |   10 |      0 |      0 |          0 |
+  |     u_enc      |     hnap_conv_enc |         40 |         40 |       0 |    0 |   30 |      0 |      0 |          0 |
+  |     u_ldpc     |       ng_ldpc_enc |        551 |        544 |       0 |    7 |  474 |      0 |      1 |          0 |
+  |     u_scr      |    hnap_scrambler |         11 |         11 |       0 |    0 |   10 |      0 |      0 |          0 |
+  |   u_ctl        |         ng_tx_ctl |        427 |        427 |       0 |    0 |  325 |      0 |      0 |          0 |
+  |   u_lp         |           ng_txlp |        133 |         89 |      44 |    0 |  116 |      0 |      0 |          1 |
+  |   u_mapper     |       hnap_mapper |         75 |         75 |       0 |    0 |   63 |      0 |      0 |          0 |
+  |   u_ngmap      |         ng_mapper |         77 |         77 |       0 |    0 |   87 |      0 |      0 |          0 |
+  |   u_ngofdm     |        ng_ofdm_tx |        886 |        797 |      80 |    9 |  706 |      1 |      1 |          4 |
+  |     (u_ngofdm) |        ng_ofdm_tx |        511 |        431 |      80 |    0 |  354 |      0 |      1 |          0 |
+  |     u_fft      |      hnap_fft64_0 |        375 |        366 |       0 |    9 |  352 |      1 |      0 |          4 |
+  |   u_ofdm       |      hnap_ofdm_tx |        757 |        748 |       0 |    9 |  577 |      1 |      2 |          4 |
+  |     (u_ofdm)   |      hnap_ofdm_tx |        360 |        360 |       0 |    0 |  213 |      0 |      1 |          0 |
+  |     u_fft      |        hnap_fft64 |        351 |        342 |       0 |    9 |  356 |      1 |      0 |          4 |
+  |     u_pn       |         hnap_mseq |         12 |         12 |       0 |    0 |    8 |      0 |      0 |          0 |
+  |     u_pre      | hnap_preamble_rom |         39 |         39 |       0 |    0 |    0 |      0 |      1 |          0 |
+  |   u_ptt        |          hnap_ptt |         59 |         59 |       0 |    0 |   36 |      0 |      0 |          0 |
+  |   u_symtab     |       hnap_symtab |        155 |         59 |      96 |    0 |   37 |      0 |      0 |          0 |
+Schlechtester Weg je Teil (Ziel = Register, Speicher oder DSP des Teils):
+  u_ctl: 2.631 ns (5 Logikstufen, lat_desc0[20] -> u_ctl/cq_mem_reg[0][0]/R)
+  u_coder_ohne_enc: 2.541 ns (5 Logikstufen, u_ctl/cq_rd_r_reg[1]/C -> u_coder/lw_addr_r_reg[0]/R)
+  u_coder/u_ldpc: 2.492 ns (10 Logikstufen, u_coder/u_ldpc/state_reg[1]/C -> u_coder/u_ldpc/ra_reg[9]/D)
+  u_ofdm_ohne_fft: 3.233 ns (4 Logikstufen, tx_sym_start -> u_ofdm/u_pn/v_r_reg[0]/R)
+  u_ofdm/u_fft: 1.646 ns (2 Logikstufen, u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0])
+  u_ngofdm_ohne_fft: 2.212 ns (4 Logikstufen, u_ngofdm/play_bank_r_reg/C -> u_ngofdm/ws_re_r_reg[25]/D)
+  u_ngofdm/u_fft: 1.759 ns (2 Logikstufen, u_ngofdm/u_fft/ph_reg/C -> u_ngofdm/u_fft/m1_reg/PCIN[0])
+  u_lp: 3.887 ns (6 Logikstufen, u_ofdm/tx_q_reg[4]/C -> u_lp/ram_reg_0_63_9_11/RAMB/I)
+  u_mapper: 4.470 ns (5 Logikstufen, u_ctl/mj_ent_reg[9]/C -> u_mapper/state_r_reg[2]/D)
+  u_ngmap: 4.339 ns (4 Logikstufen, u_ngmap/bin_r_reg[2]/C -> u_ngmap/bin_r_reg[0]/CE)
+  u_symtab: 4.672 ns (3 Logikstufen, u_ctl/st_sf_reg[1]/C -> u_symtab/tx_ent_reg[4]/D)
+  u_ptt: 3.663 ns (8 Logikstufen, ptt_cfg[13] -> u_ptt/gcnt_r_reg[13]/D)
+DSP-Zellen: 9, Latches (LDCE/LDPE): 0, Blockspeicher-Zellen: 7
+Blockspeicher (Zelle: Typ, Ausgangsregister DOA_REG/DOB_REG):
+  u_coder/bit_mem_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+  u_coder/u_ldpc/cmem_reg: RAMB18E1, DOA_REG 0, DOB_REG 1
+  u_ngofdm/obuf_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+  u_ngofdm/u_fft/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 0
+  u_ofdm/obuf_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+  u_ofdm/u_fft/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 0
+  u_ofdm/u_pre/q_r_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+Bitspeicher tx_bit_ram (u_coder/bit_mem*): 1 Blockspeicher-Zelle(n), Typ RAMB18E1
+DSP48 (Zelle: AREG BREG MREG PREG):
+  u_lp/d_p_r_reg: A 1 B 1 M 1 P 1
+  u_ngofdm/u_fft/m00: A 2 B 0 M 0 P 0
+  u_ngofdm/u_fft/m0_reg: A 2 B 0 M 0 P 1
+  u_ngofdm/u_fft/m10: A 2 B 0 M 0 P 0
+  u_ngofdm/u_fft/m1_reg: A 2 B 0 M 0 P 1
+  u_ofdm/u_fft/m00: A 2 B 0 M 0 P 0
+  u_ofdm/u_fft/m0_reg: A 2 B 0 M 0 P 1
+  u_ofdm/u_fft/m10: A 2 B 0 M 0 P 0
+  u_ofdm/u_fft/m1_reg: A 2 B 0 M 0 P 1
+Die 10 schlechtesten Wege (Register -> Register):
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[10]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[11]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[12]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[13]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[14]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[15]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[16]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[17]
+  1.646 ns (2 Logikstufen) u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[18]
+Ende Synthese
+
+NG_TB_RESULT tx_top PASS checks=707 failed=0

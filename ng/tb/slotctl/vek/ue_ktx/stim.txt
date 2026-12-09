@@ -1,0 +1,13 @@
+# ue_ktx – sy_cfo_prev = sync_cfo bei ktx_n = 0, sonst ktx_dtheta
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=16 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 20005 20000 0xbadf00d 0x12345678 20006
+lauf 53869
+ende 54905
+ktx 55005 3 0xcafe0001
+lauf 88685
+ende 89721
+ktx 89821 0 0xcafe0002
+lauf 123501
+ende 124537

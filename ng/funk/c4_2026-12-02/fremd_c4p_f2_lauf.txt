@@ -1,0 +1,17 @@
+5 packets transmitted, 5 received, 0% packet loss, time 803ms
+-25.000000 dB
+vor dem Ton:      rssi 101,00 … 102,00 dB (Mittel 101,62, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x60 0x80] x8
+Ton, nach 2 s:    rssi 71,00 … 72,00 dB (Mittel 71,75, n=8) | Gain [ 38.000000 dB ] x1 [ 41.000000 dB ] x7 | 0x2B8 0x05E: [ 0x60 0x81] x1 [ 0x60 0x80] x7
+Ton, am Ende:     rssi 72,00 … 72,00 dB (Mittel 72,00, n=8) | Gain [ 41.000000 dB ] x8 | 0x2B8 0x05E: [ 0x60 0x80] x8
+0
+1 s nach dem Ton: rssi 100,00 … 102,00 dB (Mittel 100,88, n=8) | Gain [ 56.000000 dB ] x5 [ 53.000000 dB ] x2 [ 59.000000 dB ] x1 | 0x2B8 0x05E: [ 0x60 0x80] x8
+10 s danach:      rssi 101,00 … 102,00 dB (Mittel 101,88, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x60 0x80] x8
+Verlauf der BS (Sekunde: Verstärkung, Paketpegel):
+40:64/-32.1 41:64/-32.6 42:64/-32.1 43:64/-32.6 44:64/-32.1 45:64/-32.1 46:64/-32.6 47:64/-32.1 48:35/-32.6 49:38/unter -42.1 50:38/unter -42.1 51:38/unter -42.1 52:41/unter -42.1 53:41/unter -42.1 54:41/unter -42.1 55:41/unter -42.1 56:41/unter -42.1 57:41/unter -42.1 58:41/unter -42.1 59:41/unter -42.1 60:41/unter -42.1 61:41/unter -42.1 62:41/unter -42.1 63:41/unter -42.1 64:41/unter -42.1 65:41/unter -42.1 66:41/unter -42.1 67:41/unter -42.1 68:44/unter -42.1 69:50/unter -42.1 70:53/unter -42.1 71:59/-42.1 72:62/-34.4 73:64/-32.6 74:64/-32.6 75:64/-32.6 76:64/-32.1 77:64/-32.6 78:64/-32.6 79:64/-32.6 80:64/-32.6 81:64/-32.1 82:64/-32.1 83:64/-32.1 84:64/-32.6 
+
+[NG BS] RX-Gain -> 35 dB (Breitbandpegel des Funkbausteins über -12 dB: Fremdsignal; Schritte nur aus dem Breitbandpegel bisher 2)
+[NG BS] RX-Gain -> 64 dB (Fremdsignal weg, wieder an der Obergrenze; Schritte nur aus dem Breitbandpegel bisher 2)
+[NG UE] bereit zur Anmeldung nach 1.3 s: NG_KTX n 15, Ablage -0 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1 mit Anfrage (Ring 102 bit, Bytes 26bcae2a…), Unterrahmen 73 (NG_KTX n 15, Ablage -0 Hz; S
+[NG UE] angemeldet: EK 0x0003, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SM
+BS nach der Anmeldung: rssi 86,00 … 103,00 dB (Mittel 99,60, n=5) | Gain [ 51.000000 dB ] x5 | 0x2B8 0x05E: [ 0x60 0x80] x5

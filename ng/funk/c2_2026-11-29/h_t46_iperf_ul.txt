@@ -1,0 +1,1 @@
+[  5]   0.00-21.02  sec   489 KBytes   190 Kbits/sec  57.423 ms  0/417 (0%)  receiver

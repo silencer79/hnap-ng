@@ -1,0 +1,20 @@
+=== Runde 1 (ue, Pause 1 s) 05:17:11
+CNT_SYNC 0x00000191 -> 0x000001a0  AFIFO 0x00239be4
+[ 2  2][MAC UE] successfully associated! userid: 3
+[PL UE] angemeldet als Nutzer 3, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+ping: socket: Address family not supported by protocol
+5 packets transmitted, 5 received, 0% packet loss, time 813ms rtt min/avg/max/mdev = 85.432/159.385/264.190/62.942 ms, pipe 2 
+=== Runde 2 (ue, Pause 1 s) 05:17:26
+CNT_SYNC 0x000001f6 -> 0x00000204  AFIFO 0x00476a76
+[PL UE] Anmeldung beendet
+[ 2  2][MAC UE] successfully associated! userid: 3
+[PL UE] angemeldet als Nutzer 3, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+ping: socket: Address family not supported by protocol
+5 packets transmitted, 5 received, 0% packet loss, time 809ms rtt min/avg/max/mdev = 102.846/170.043/302.483/72.852 ms, pipe 2 
+=== Runde 3 (ue, Pause 1 s) 05:17:42
+CNT_SYNC 0x00000253 -> 0x00000262  AFIFO 0x006b4b2b
+[PL UE] Anmeldung beendet
+[ 2  2][MAC UE] successfully associated! userid: 3
+[PL UE] angemeldet als Nutzer 3, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35
+ping: socket: Address family not supported by protocol
+5 packets transmitted, 5 received, 0% packet loss, time 820ms rtt min/avg/max/mdev = 115.909/185.925/328.059/77.271 ms, pipe 2 

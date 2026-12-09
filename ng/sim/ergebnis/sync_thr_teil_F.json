@@ -1,0 +1,1 @@
+{"auftraege": 96, "daten": {"F|RA-Fenster ohne Burst|ohne": {"akq": 5, "auftrag": 0, "fenster": 96000, "hist_rt": {}, "n_det": 37, "n_s1fehl": 12, "rt_fern": 0, "rt_liste": [-134, 706, 160, 201, 294]}}, "datum": "2026-11-29 05:44", "fenster": 4, "halt": 16, "prozesse": 4, "schnell": false, "teil": "F", "thr": [16.0, 12.8], "zeit": 107.17856931686401}

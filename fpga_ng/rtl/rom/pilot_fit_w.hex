@@ -1,0 +1,12 @@
+// pilot_fit_w.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// Pilot-Geradenfit: Adresse n = 0..7 (Bins 46,51,56,61,2,7,12,17): {w0[11:0] = 1052+4x, w1[11:0] = 8x+4 (s12)}, Nenner 8400; Adresse 8 = round(2^32/8400)
+// WIDTH=24 DEPTH=9
+3d4f74
+3e8f9c
+3fcfc4
+410fec
+424014
+43803c
+44c064
+46008c
+07cd4a

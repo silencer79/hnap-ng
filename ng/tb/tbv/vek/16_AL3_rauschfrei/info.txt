@@ -1,0 +1,16 @@
+name = AL3_rauschfrei
+art = SW
+fall = AL3
+K = 36
+L = 108
+E = 240
+T = 144
+t0 = 54
+ek = 59472
+gesendet = 30089802187
+best = 11
+pm_best = 0
+block = 30089802187
+pruef = 59472
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

@@ -1,0 +1,105 @@
+# Luftprobe 5 (C4a: Kontext und Stellwerte), 2026-11-29 23:05–23:57
+
+Stand: Bitstrom ng/stand/c4_bau (VERSION 0x0006_0000, FEATURES 0x79B, 31 040 LUT = 58,35 %, WNS +0,202 ns,
+WHS +0,010 ns; ap41 67/0, ap42 PASS), Programme ng/stand/c4_sw (Stand nach der letzten Änderung dieser Probe).
+Board 1 = BS (192.168.2.156, RX-Gain 22), Board 2 = UE (192.168.2.36, RX-Gain 40), Sender -10 dB, Antennen direkt
+an den Boards. Helfer: ng/funk/werkzeug/c4_*.sh. Auf den Boards: /lib/firmware/hnap_ng_c4.bit.bin, Programme C4 unter
+den normalen Namen, Rückweg C3 als .c3 + hnap_ng_c3.bit.bin. Danach beide Boards per Neustart zurück auf TETRA
+(geprüft). Nicht Teil von C4a und nicht gemessen: (f) Sondierung, (g) Gruppenbefehl (C4b).
+
+Vorbehalt wie in Luftprobe 4: der DL-Pegel schwankt zeitweise stark (SREF-Minimum bis 3 dB bei 23 dB im Mittel);
+gegen Ende ruhig (SREF 25,7 dB, 19 … 38).
+
+## (i) Gegenprobe, alle neuen Schalter aus (i_aus)
+Angemeldet, Ping 50/50, UL 707 kbit/s (LP4 721), DL 304 kbit/s bei gestörtem Pegel (LP4 344), verloren/spät 0.
+Zeitlage an der BS: Sekundenmittel -12,5 … -0,6 Achtel (43 von 52 in -4 ± 2). Kein Rückschritt gegen C3.
+
+## (a) Zeitlage in Achteln
+Musterbetrieb, UE --ta8 104 … 120 (treppe_ta8_*): tau an der BS +10,8 … -5,3 Achtel, je Schritt -1 Achtel; das Fenster
+(Minimum … Maximum) rückt je Schritt um genau 1 Achtel, auch über 112 (14 ganze Abtastwerte) und 120; UL 684/0 in
+jeder Stufe; CNT_TX_SAT 0, CNT_AFIFO_ERR steht im Lauf (springt nur beim Neustart des Programms, wie in C3).
+Innerhalb einer Stufe streut tau über 8 Achtel (ein ganzer Abtastwert): das Abtastraster des UE wandert gegen die BS
+und wird vom UE nur in ganzen Abtastwerten nachgezogen.
+Mit MAC und --fein (a_fein_*, b_soll20_*): Stellbefehle geschrieben = wirksam (NG_STELL_AB.wirksam stimmt), 1–2
+Befehle in Achteln je s, keine ganzzahligen TA-Befehle mehr. Sekundenmittel an der BS, Soll -4 ± 2 Achtel:
+  ohne Last 28 von 30 (-5,4 … -1,5) und 3-mal 19 von 20; unter Last 44 von 51 (-7,7 … +0,3) und 40 von 52 (-8,0 … 0,0).
+  Ohne die Funktion: 43 von 52 (-12,5 … -0,6). Das Ziel 95 % wird ohne Last knapp, unter Last nicht erreicht
+  (Ursache: Wandern des UE-Rasters um einen ganzen Abtastwert, siehe oben; einzelne Pakete streuen ± 15 Achtel).
+
+## (b) Sendeleistung
+Musterbetrieb, UE --pegel 0 … 127 (treppe_pegel_*): UL-SNR 33,7 / 33,0 / 30,7 / 28,0 / 24,7 / 21,1 / 17,2 / 13,2 / 9,4 dB
+bei 0 / 16 / 32 / 48 / 64 / 80 / 96 / 112 / 127; unter rund 25 dB 3,9 … 4,0 dB je 16 Schritte (Soll 4,0), darüber
+staucht die Messung (wahres SNR bei Pegel 0 rund 41 dB). UL ohne falschen Schlitz.
+Mit MAC, --ul-snr-soll 26: UL-SNR 25,9 / 26,0 / 26,0 dB (Sekundenmittel 24,8 … 28,0), NG_PEGEL 42, grobe Stufe 4–5 dB.
+Soll 20 bei UE-TX1 -10 / -20 / -30 dB: 20,1 / 20,1 / 20,0 dB (Sekundenmittel 19,5 … 20,7) – die Regelung gleicht 20 dB
+Unterschied aus (grobe Stufe 10 / 0 / 0 dB, NG_PEGEL 44 / 48 / 4). RP5 (grobe Stufe am Sender) arbeitet.
+Kosten: mit Soll 26 hat Stufe 14 im UL 1,8 % falsche Schlitze (ohne Regelung bei 34 dB: 0,6 %); UL 662 … 688 statt 707 kbit/s.
+
+## (c) Kanalmittelung im DL (mittel_*.txt; Musterbetrieb DL Stufe 0, AL3, abwechselnd je 11 s, 3 Wiederholungen)
+  BS-TX1  SREF    ohne Mittelung richtig (falsch)   mit Mittelung, Wächter aus     Steuerworte ohne / mit
+  -42     5,5 dB  100,0 % (0)                       99,2 % (2)                     882/882 / 875/882
+  -44     3,3 dB   99,6 % (11)                      98,9 % (5)                     882/883 / 875/883
+  -46     1,2 dB   90,7 % (255)                     94,9 % (111)                   867/883 / 866/882
+  -48    -1,2 dB   73,9 % (506)                     77,2 % (497)                   782/882 / 810/882
+Gewinn an der Grenze (bei 1,2 dB weniger als halb so viele falsche Schlitze), Verlust von rund 0,8 % bei gutem Pegel.
+Mit Zeitlagewächter (tau_sprung 4 bzw. 6 Achtel): bei 5,4 dB kein Verlust mehr (882/882), aber der Gewinn an der Grenze
+fällt weg (bei 1,2 dB 92,5 % / 92,2 % gegen 91,8 % ohne Mittelung; bei -1,3 dB kein Unterschied).
+ENTSCHEIDUNG O8: Wächter bleibt in der Vorgabe aus; geschaltet wird nach SNR (RM1).
+RM1 am Gerät: die Schwellen fehlten in der Andockschicht (RM1 war aus). Jetzt UE ein < 2 dB, aus > 4 dB (nur mit --fein).
+Die Streuungsbedingung der Regel ist entfernt (ngm_ue.c, ngm_bs.c): mit ihr schaltete die Mittelung auf dieser Strecke
+nie ein. Danach schaltet das UE bei BS-TX1 -46 dB von selbst ein (NG_KTX_ST.m 15); mac_sim 1208/0.
+Mit MAC bei -46 dB (SREF -5,6 dB, einzelne Läufe, nicht belastbar): Ping 50/50, DL Stufe 0 3025 richtig / 625 falsch.
+Nicht gemessen: Stufen 10 … 14 bei vollem Pegel mit Mittelung, AL2, Fehlerrate des Systemblocks.
+
+## (d) Kontext der BS im UL (mittel_ul_*.txt; Musterbetrieb UL Stufe 0, NG_MITTEL für alle Nutzer, abwechselnd)
+  UE-TX1  UL-SNR   ohne (NG_KTX_CFG 0x20)   mit ktx_bs + Mittelung (0x22)
+  -50     2,8 dB   100,0 % (0 falsch)       99,8 % (7)
+  -52     0,9 dB   100,0 % (0)              99,7 % (9)
+  -54    -1,3 dB    97,0 % (104)            99,6 % (13)
+Gewinn an der Grenze, 0,2 … 0,3 % Verlust darüber. Schwellen der BS deshalb ein < 0 dB, aus > 2 dB (nur mit --ktx-bs 1).
+ENTSCHEIDUNG O9: ktx_bs bleibt in der Vorgabe aus (Stand C3); mit --ktx-bs 1 einschaltbar und unter Verkehr geprüft.
+Nicht gemessen: UL-Ablage je Paket gegen ± 30 Hz (Bedingung für C4.19).
+
+## (e), (i) Alle Schalter ein (i_alle_ein: --fein, --ul-snr-soll 26, --ktx-bs 1, --pu-mitte 1)
+Ping 50/50 (rtt 22/33/55 ms), UL 688 kbit/s ohne Verlust (Stufe 14: 5391/33), DL 652 kbit/s (Stufe 14: 4218/3;
+LP3 654), verloren/spät 0. Quittungstöne arbeiten mit pu_mitte. Nicht gemessen: Rauschbezug mit/ohne pu_mitte und
+verpasste Töne an der Schwelle.
+
+## Offen
+- (h) Stellzeitpunkt (erster UL-Schlitz mit neuer Zeitlage gegen n + 2): nicht einzeln gemessen, nur in der Systemprobe.
+- Zeitlage unter Last nur in 77 … 86 % der Sekundenmittel im Soll. Vorschlag: das UE gleicht den Bruchteil seines
+  eigenen DL-Rasters (tau am DL) selbst über NG_TA aus, dann bleibt der BS nur die Laufzeit.
+- 10-Minuten-Lauf und 8 Neuanmeldungen mit --fein, Programme C3 am Bitstrom C4, Rückfall auf C3: nicht gefahren.
+- Die Systemprobe ng/tb/c3 lief nach der Änderung von RM1 erst im Schritt B4 von C4b wieder (dort alle Teile bestanden).
+- Wächter: ein Auslöser aus dem eigenen Zeitsprung des UE statt aus der Schätzung würde Verlust und Fehlauslösung
+  zugleich vermeiden (nicht gebaut).
+
+# Luftprobe 5, Teil 2 (C4b: Sondierung und Gruppenbefehl), 2026-11-30 02:20–02:45
+
+Stand: Bitstrom ng/stand/c4b_bau (VERSION 0x0006_0000, FEATURES 0x79B, 31 342 LUT = 58,91 %, WNS +0,103 ns,
+WHS +0,008 ns; ap41 67/0, ap42 PASS), Programme ng/stand/c4b_sw. Auf den Boards: /lib/firmware/hnap_ng_c4b.bit.bin,
+Programme C4b unter den normalen Namen, Rückweg C4a als .c4a + hnap_ng_c4.bit.bin, C3 als .c3 + hnap_ng_c3.bit.bin.
+Helfer c4b_uebertrage.sh, c4b_hoch.sh. Danach beide Boards per Neustart zurück auf TETRA (geprüft).
+
+## (f) Sondierung (--sond P an BS und UE, mit --fein --ul-snr-soll 26)
+P = 64, UE ohne Verkehr, freie Abfrage wie Vorgabe (f_sond64_ruhe, 59 s): geplant 53, Pakete Typ 9 53, mit Signal 53,
+verloren 0; tau aus der Sondierung -3,8 Achtel (aus Datenschlitzen -3,8), SNR 26,1 dB (26,1).
+P = 64, --abfrage-frei 0 (f_sond64_ohne_abfrage, 60 s): geplant 55, Pakete 55, mit Signal 55, verloren 0 = 0,92 je s
+(Soll 0,92); nur noch 222 UL-Datenschlitze in 60 s (mit freier Abfrage 3222); das UE bleibt angemeldet (entfernt 0),
+tau -4,0 Achtel, SNR 26,5 dB allein aus der Sondierung am Soll; Ping danach 20/20.
+Einzelne Sondierungen streuen in der Zeitlage -12 … +11 Achtel (18 von 55 in -4 ± 2): eine Messung je s auf dem
+wandernden Raster des UE (siehe Teil 1 (a)).
+Unter Last, alle Schalter ein, P = 64, --gruppe 1 (fg_alle_ein_last): Ping 50/50, UL 695 kbit/s ohne Verlust
+(Stufe 14: 5400/2), DL 641 kbit/s (Stufe 14: 4102/7) gegen 652 ohne Sondierung = -1,7 % (Soll 1/64 = 1,6 %).
+
+## (g) Gruppenbefehl (--gruppe 1 an der BS, mit --sond 8, --abfrage-frei 0; g_gruppe_sond8, 40 s ohne Verkehr)
+Gruppenworte (Kennungsart 3, Format G): BS gesendet 52 (41 mit Zeitlage, 14 mit Leistung), UE getroffen 49 (94 %);
+NG_UE_ID.gruppe 0, g_gilt 1; Stellbefehle geschrieben = wirksam; tau aus der Sondierung -3,9 Achtel
+(Sekundenmittel -8,0 … +1,6), SNR 26,0 dB (24,9 … 27,1). Sondierung P = 8: 295 geplant, 295 mit Signal, 0 verloren.
+Unter Last sendet die BS kaum Gruppenworte (3, davon 1 getroffen) – Format G gilt nur für ruhende Nutzer.
+
+## Offen (C4b)
+- Nur ein UE: mehrere Plätze eines Gruppenworts, zwei Versätze im Sondierplan, Leistungsregelung nah/fern ungemessen.
+- Treffer der Gruppenworte je Bündelung nicht getrennt gezählt; 3 von 52 verfehlt, Ursache nicht untersucht.
+- Musterbetrieb --sond P,V / --gruppe g,i (Naht §9) nicht gebaut; Mutantenläufe der neuen Teile nicht gefahren.
+- In der Systemprobe überschießt die Rückstellung über Format G nach einer künstlichen Verstellung um 4/8 (nicht geklärt).

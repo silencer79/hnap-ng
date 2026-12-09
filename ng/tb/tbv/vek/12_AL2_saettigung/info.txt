@@ -1,0 +1,16 @@
+name = AL2_saettigung
+art = SW
+fall = AL2
+K = 36
+L = 108
+E = 160
+T = 144
+t0 = 54
+ek = 43396
+gesendet = 22570608252
+best = 60
+pm_best = 0
+block = 22570608252
+pruef = 43396
+richtig = True
+par = VM 12, Skala 3/2^3, W 9, U 4

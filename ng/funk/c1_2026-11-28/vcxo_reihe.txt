@@ -1,0 +1,4 @@
+vcxo 141 rc=0 Typ 10 +59|SREF SNR 22.2 dB|NG_KTX n 15 -2.5 Hz|Typ 10 +59|SREF SNR 23.0 dB|NG_KTX n 15 -0.9 Hz|
+vcxo 145 rc=0 Typ 10 +44|SREF SNR 12.1 dB|NG_KTX n 15 +235.3 Hz|Typ 10 +51|SREF SNR 11.4 dB|NG_KTX n 15 +190.2 Hz|
+vcxo 133 rc=0 Typ 10 +47|SREF SNR 6.0 dB|NG_KTX n 15 -396.7 Hz|Typ 10 +28|SREF SNR 6.5 dB|NG_KTX n 0|
+vcxo 141 rc=0 Typ 10 +59|SREF SNR 21.8 dB|NG_KTX n 15 -2.9 Hz|Typ 10 +59|SREF SNR 21.4 dB|NG_KTX n 15 -1.5 Hz|

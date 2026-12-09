@@ -1,0 +1,12 @@
+# ue_abbruch – ng_abbruch in Zustand 2: Verlust, Suche ab 63 der neuen Zählung, neuer Fang
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=16 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 20005 20000 0x123456 0x12345678 20006
+abbruch 27005
+lauf 0
+lauf 200
+akq 15005 15000 0x123456 0x12345678 15006
+lauf 15209
+lauf 48869
+akq 49821 49816 0x123456 0x12345678 49822

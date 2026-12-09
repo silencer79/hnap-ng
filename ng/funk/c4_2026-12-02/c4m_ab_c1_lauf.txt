@@ -1,0 +1,12 @@
+   Anmeldungen in diesem Start: 0
+   Anmeldungen in diesem Start: 0
+8.09 s bis angemeldet;  EK 0x000c, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 2 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+6.10 s bis angemeldet;  EK 0x000d, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (1. Anmeldung, 2 RA-Bursts)
+   Anmeldungen in diesem Start: 1
+== BS: Anfragen je Sekunde mit Eingang (rach_timing, Referenz)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 15 (14 … 15), Referenz SNR 30.6 dB (30.6 … 30.6), Ablage +0 Hz (+0 … +0), tau -2.0/8 (-2 … -2)
+Anfragen Typ 12 +1 (gültig +1, falsch +0, verloren +0, Kennung fremd +0), rach_timing 14 (14 … 15), Referenz SNR 32.6 dB (32.6 … 32.6), Ablage +0 Hz (+0 … +0), tau +1.0/8 (1 … 1)
+== BS: Zeitlage des UL je Sekunde (TA und tau)
+TA 122/8] tau -3.9/8 (-4 … -3) TA 122/8] tau -4.2/8 (-12 … -3) TA 122/8] tau -3.9/8 (-5 … -3) TA 122/8] tau -4.0/8 (-5 … -3) TA 122/8] tau -3.8/8 (-5 … 4) TA 122/8] TA 122/8] TA 122/8] TA 117/8] tau -3.0/8 (-3 … -3) TA
+ 117/8] tau -3.9/8 (-5 … -3) TA 117/8] tau -3.9/8 (-4 … -3) TA 117/8] tau -4.0/8 (-12 … -3) TA 117/8] tau -3.9/8 (-4 … -3) TA 117/8] tau -3.8/8 (-4 … -3) TA 117/8] tau -4.0/8 (-12 … -3) TA 117/8] tau -3.8/8 (-4 … -3)

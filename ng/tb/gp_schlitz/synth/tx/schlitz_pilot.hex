@@ -1,0 +1,16 @@
+// schlitz_pilot.hex - erzeugt von ng/rtl/gen/schlitz_rom.py aus ng/sim/schlitz_fest.py; nicht von Hand aendern
+// Pilotvorzeichen je Datensymbol m = 0..12; Bit p = 1: Pilot p (Traeger -17, -6, +6, +17) negativ
+// WIDTH=4 DEPTH=13
+7
+2
+B
+2
+3
+3
+0
+6
+C
+4
+1
+B
+4

@@ -1,0 +1,22 @@
+--- mac_bs.c
++++ mac_bs.c
+@@ -24,6 +24,10 @@
+ #include "../runtime/test.h"
+ #endif
+ 
++// HNAP-PL (AP-50): der Empfaengerkontext eines Nutzers liegt in der PL; fs ist ein Handle der Andockschicht
++// (Kontextindex = userid). Entfernen: CTX_CMD "loeschen" und USERTAB.valid = 0 statt ofdmframesync_destroy.
++void pl_bs_release_receiver(ofdmframesync fs);
++
+ user_s* ue_create(uint userid)
+ {
+ 	// create user instance and association response
+@@ -52,7 +56,7 @@
+ 	ringbuf_destroy(ue->msg_control_queue);
+ 	mac_frag_destroy(ue->fragmenter);
+ 	mac_assmbl_destroy(ue->reassembler);
+-	ofdmframesync_destroy(ue->fs);
++	pl_bs_release_receiver(ue->fs);
+ 	free(ue);
+ }
+ 

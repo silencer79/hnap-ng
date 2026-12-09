@@ -1,0 +1,51 @@
+Schlitze 300, Qm 8, Effektivwert vor dem Tiefpass 8165, am Ausgang des Ratenwandlers 8142 (Bezug 8196), groesster Betrag 29291
+ohne Begrenzung        Mittel +0.00 dB | Spitze/Mittel 1e-3  8.34  1e-4  9.52  max 11.12 dB | Stoerung   -inf dB | Schulter 100k  -25.4  120k  -75.2  150k  -64.8  250k  -89.4  500k  -92.1 dB
+--- Bauform A: Betrag begrenzen vor dem Tiefpass G33 (256 kS/s)
+A 7.0 dB               Mittel -0.03 dB | Spitze/Mittel 1e-3  7.76  1e-4  8.52  max  9.52 dB | Stoerung  -34.5 dB | Schulter 100k  -25.3  120k  -75.0  150k  -64.7  250k  -90.2  500k  -94.0 dB
+A 6.0 dB               Mittel -0.08 dB | Spitze/Mittel 1e-3  7.34  1e-4  8.02  max  8.74 dB | Stoerung  -29.1 dB | Schulter 100k  -25.2  120k  -74.5  150k  -64.6  250k  -90.2  500k  -94.0 dB
+A 5.0 dB               Mittel -0.19 dB | Spitze/Mittel 1e-3  6.88  1e-4  7.46  max  8.11 dB | Stoerung  -24.6 dB | Schulter 100k  -24.8  120k  -73.5  150k  -64.2  250k  -90.2  500k  -94.0 dB
+--- Bauform C, Festkommamodell spitze_fest (Impulse abziehen bei 2,048 MS/s, 81 Abgriffe, 4 Erzeuger)
+C 9.0 dB               Mittel -0.00 dB | Spitze/Mittel 1e-3  8.29  1e-4  9.03  max  9.08 dB | Stoerung  -44.7 dB | Schulter 100k  -25.4  120k  -69.2  150k  -64.8  250k  -89.3  500k  -92.1 dB
+                       Gipfel je 1000 Werte 0.06, verworfen 0 von 154
+C 8.5 dB               Mittel -0.01 dB | Spitze/Mittel 1e-3  8.19  1e-4  8.57  max  8.60 dB | Stoerung  -40.2 dB | Schulter 100k  -25.3  120k  -65.3  150k  -64.8  250k  -89.2  500k  -92.0 dB
+                       Gipfel je 1000 Werte 0.16, verworfen 0 von 373
+C 8.0 dB               Mittel -0.02 dB | Spitze/Mittel 1e-3  7.94  1e-4  8.09  max  8.11 dB | Stoerung  -36.2 dB | Schulter 100k  -25.3  120k  -61.4  150k  -64.8  250k  -89.0  500k  -91.9 dB
+                       Gipfel je 1000 Werte 0.34, verworfen 0 von 809
+C 7.5 dB               Mittel -0.03 dB | Spitze/Mittel 1e-3  7.56  1e-4  7.61  max  7.64 dB | Stoerung  -32.7 dB | Schulter 100k  -25.3  120k  -58.0  150k  -64.7  250k  -88.7  500k  -91.7 dB
+                       Gipfel je 1000 Werte 0.64, verworfen 0 von 1545
+C 7.0 dB               Mittel -0.06 dB | Spitze/Mittel 1e-3  7.12  1e-4  7.14  max  7.21 dB | Stoerung  -29.6 dB | Schulter 100k  -25.2  120k  -54.9  150k  -64.7  250k  -88.1  500k  -91.4 dB
+                       Gipfel je 1000 Werte 1.11, verworfen 0 von 2665
+C 6.5 dB               Mittel -0.10 dB | Spitze/Mittel 1e-3  6.67  1e-4  6.69  max  6.85 dB | Stoerung  -26.9 dB | Schulter 100k  -25.1  120k  -52.2  150k  -64.7  250k  -87.2  500k  -90.8 dB
+                       Gipfel je 1000 Werte 1.99, verworfen 0 von 4774
+C 6.0 dB               Mittel -0.16 dB | Spitze/Mittel 1e-3  6.24  1e-4  6.26  max  6.87 dB | Stoerung  -24.5 dB | Schulter 100k  -25.0  120k  -49.8  150k  -64.6  250k  -86.1  500k  -90.1 dB
+                       Gipfel je 1000 Werte 3.05, verworfen 0 von 7329
+C 5.5 dB               Mittel -0.24 dB | Spitze/Mittel 1e-3  5.82  1e-4  5.86  max  6.98 dB | Stoerung  -22.4 dB | Schulter 100k  -24.7  120k  -47.6  150k  -64.4  250k  -84.8  500k  -89.2 dB
+                       Gipfel je 1000 Werte 4.63, verworfen 0 von 11112
+C 5.0 dB               Mittel -0.35 dB | Spitze/Mittel 1e-3  5.44  1e-4  5.60  max  7.13 dB | Stoerung  -20.4 dB | Schulter 100k  -24.5  120k  -45.7  150k  -64.3  250k  -83.4  500k  -88.2 dB
+                       Gipfel je 1000 Werte 6.22, verworfen 2 von 14945
+
+Schlitze 150, Qm 2, Effektivwert vor dem Tiefpass 8167, am Ausgang des Ratenwandlers 8142 (Bezug 8196), groesster Betrag 28557
+ohne Begrenzung        Mittel +0.00 dB | Spitze/Mittel 1e-3  8.32  1e-4  9.44  max 10.90 dB | Stoerung   -inf dB | Schulter 100k  -25.4  120k  -75.4  150k  -64.9  250k  -89.4  500k  -92.1 dB
+--- Bauform A: Betrag begrenzen vor dem Tiefpass G33 (256 kS/s)
+A 7.0 dB               Mittel -0.03 dB | Spitze/Mittel 1e-3  7.71  1e-4  8.50  max  9.42 dB | Stoerung  -35.1 dB | Schulter 100k  -25.4  120k  -75.2  150k  -64.8  250k  -90.2  500k  -94.0 dB
+A 6.0 dB               Mittel -0.08 dB | Spitze/Mittel 1e-3  7.31  1e-4  7.98  max  8.74 dB | Stoerung  -29.5 dB | Schulter 100k  -25.2  120k  -74.7  150k  -64.6  250k  -90.2  500k  -94.0 dB
+A 5.0 dB               Mittel -0.18 dB | Spitze/Mittel 1e-3  6.85  1e-4  7.44  max  7.99 dB | Stoerung  -25.0 dB | Schulter 100k  -24.9  120k  -73.7  150k  -64.3  250k  -90.2  500k  -94.0 dB
+--- Bauform C, Festkommamodell spitze_fest (Impulse abziehen bei 2,048 MS/s, 81 Abgriffe, 4 Erzeuger)
+C 9.0 dB               Mittel -0.00 dB | Spitze/Mittel 1e-3  8.28  1e-4  9.01  max  9.08 dB | Stoerung  -45.2 dB | Schulter 100k  -25.4  120k  -68.6  150k  -64.9  250k  -89.3  500k  -92.1 dB
+                       Gipfel je 1000 Werte 0.05, verworfen 0 von 66
+C 8.5 dB               Mittel -0.01 dB | Spitze/Mittel 1e-3  8.16  1e-4  8.56  max  8.60 dB | Stoerung  -40.8 dB | Schulter 100k  -25.4  120k  -65.0  150k  -64.8  250k  -89.2  500k  -92.0 dB
+                       Gipfel je 1000 Werte 0.15, verworfen 0 von 180
+C 8.0 dB               Mittel -0.02 dB | Spitze/Mittel 1e-3  7.92  1e-4  8.08  max  8.11 dB | Stoerung  -36.7 dB | Schulter 100k  -25.4  120k  -61.2  150k  -64.8  250k  -89.0  500k  -91.9 dB
+                       Gipfel je 1000 Werte 0.31, verworfen 0 von 369
+C 7.5 dB               Mittel -0.03 dB | Spitze/Mittel 1e-3  7.55  1e-4  7.61  max  7.64 dB | Stoerung  -33.2 dB | Schulter 100k  -25.4  120k  -57.8  150k  -64.8  250k  -88.7  500k  -91.7 dB
+                       Gipfel je 1000 Werte 0.59, verworfen 0 von 704
+C 7.0 dB               Mittel -0.06 dB | Spitze/Mittel 1e-3  7.11  1e-4  7.14  max  7.17 dB | Stoerung  -30.1 dB | Schulter 100k  -25.3  120k  -54.8  150k  -64.8  250k  -88.1  500k  -91.4 dB
+                       Gipfel je 1000 Werte 1.04, verworfen 0 von 1250
+C 6.5 dB               Mittel -0.10 dB | Spitze/Mittel 1e-3  6.66  1e-4  6.68  max  6.88 dB | Stoerung  -27.4 dB | Schulter 100k  -25.2  120k  -52.2  150k  -64.7  250k  -87.3  500k  -90.9 dB
+                       Gipfel je 1000 Werte 1.95, verworfen 0 von 2339
+C 6.0 dB               Mittel -0.15 dB | Spitze/Mittel 1e-3  6.22  1e-4  6.24  max  6.86 dB | Stoerung  -24.9 dB | Schulter 100k  -25.1  120k  -49.9  150k  -64.6  250k  -86.2  500k  -90.2 dB
+                       Gipfel je 1000 Werte 2.97, verworfen 0 von 3573
+C 5.5 dB               Mittel -0.23 dB | Spitze/Mittel 1e-3  5.81  1e-4  5.85  max  6.89 dB | Stoerung  -22.7 dB | Schulter 100k  -24.9  120k  -47.7  150k  -64.5  250k  -84.9  500k  -89.3 dB
+                       Gipfel je 1000 Werte 4.53, verworfen 0 von 5436
+C 5.0 dB               Mittel -0.34 dB | Spitze/Mittel 1e-3  5.42  1e-4  5.65  max  7.04 dB | Stoerung  -20.7 dB | Schulter 100k  -24.6  120k  -45.8  150k  -64.4  250k  -83.5  500k  -88.3 dB
+                       Gipfel je 1000 Werte 6.17, verworfen 1 von 7417

@@ -1,0 +1,11 @@
+# ue_naht15_verworfen – Neusuche mit b48 = 100 000, s = 100 990: d = +39 verworfen, frei + 1
+# erzeugt von ng/sim/sync_ablauf.py --vektoren; Format im Kopf des Programms
+kopf rolle=ue rx_en=1 halt=16 fenster=4 ra_vorw=1 rx_offset=0 ktx_n=0 ktx_dtheta=0x0
+lauf 0
+akq 66140 66135 0x123456 0x12345678 66141
+lauf 100004
+akq 100995 100990 0x777777 0x12345678 100996
+lauf 101131
+lauf 134820
+akq 135772 135767 0x123456 0x12345678 135773
+lauf 135840

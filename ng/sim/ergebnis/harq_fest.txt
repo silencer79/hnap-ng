@@ -1,0 +1,298 @@
+HARQ in Festkomma bei 520 Zellen – Teil H von ldpc_fest_messung.py (Arbeitspaket C2.1, ng/fpga/einbau_plan_c.md §5.2)
+Rohdaten ergebnis/harq_fest.tsv (Teil H = Feinpunkte; Teil Hv = Grobsuche mit 200 Blöcken je Punkt im 1-/2-dB-Raster,
+nur für die Lage der Feinpunkte und für die mit ≈ markierten Werte), Protokolle ergebnis/harq_fest_*.log (vorlauf, f1–f7),
+Selbsttest ergebnis/harq_fest_selbsttest.log. Erzeugt mit „ldpc_fest_messung.py harq_auswerten“.
+
+Modell unverändert: ldpc_fest.FEST = Param(wk=6, wl=9, wr=6, norm='3/4ab', max_it=20, ncb_max=8192, skala6={2: 5.656854249492381, 4: 4.0, 6: 4.0, 8: 4.0}, skala_faktor=1.0), NCB_MAX = 8192 (wirkt bei Stufen 9, 12, 13, 14).
+Kette wie ldpc_fest.txt Teil C: Zufallsnutzdaten → Kodierer → Ratenanpassung der RV → Bitverschachteler → Gray-QAM →
+reiner Rauschkanal → Max-Log-Softwerte mit wahrem N0 (ideale Kanalkenntnis) → Quantisierung (W_K 6) → Pufferplatz.
+Ablauf je Block wie im PL mit einem Pufferplatz (ldpc_fest.Zustand): jede empfangene Sendung wird sättigend in den Puffer
+addiert (W_L 9), Zeilenmaske = Vereinigung der Masken der empfangenen RV, danach dekodiert (20 Durchläufe, Abbruch im
+Lauf); ein Block mit richtigen Nutzbits (ideale Prüfsumme) ist fertig. Restfehler R_n = Anteil der Blöcke, die nach der
+n-ten empfangenen Sendung noch falsch sind. Gemeinsame Zufallszahlen: an einem Punkt sehen alle Folgen dieselben Blöcke
+und an derselben Stelle der Sendereihenfolge dasselbe Rauschen (gepaarter Vergleich).
+Folgen (Sendereihenfolge der rv):
+  (0,2,3,1)  IR, Vorgabe PE:75;  (0,0,0,0)  nur rv 0 (jede Wiederholung im gemischten Wort);
+  (0,0,2,3)  erste Wiederholung im gemischten Wort (rv 0), danach eigene Worte rv 2, 3 (Plan §5.2 C2.1);
+  (0,0,3,1)  dasselbe mit RV-Index = n_s nach C2-Naht §10 H4 (Gegenstück für die Festlegung in Abschnitt 4);
+  (x,2,3,1)  erste Sendung verfehlt, der Sender zählt sie: der Empfänger hat (2), (2,3), (2,3,1);
+  (r,0,2,3)  „0 nach Rauschen im Puffer“: die erste Sendung (rv 0) kam ohne Signal an, im Puffer liegt nur Rauschen
+             gleicher Leistung N0 mit Softwerten derselben Skala wie bei Signal (Empfänger glaubt Kanal 1: schlechtester
+             Fall), dann wiederholt die BS ohne Nachweis mit rv 0 (H4), danach 2, 3.
+  Gleich durch die gemeinsamen Zufallszahlen und daher nur einmal vermessen: n = 1 aller Folgen mit rv 0 vorn = (0,2,3,1)
+  n = 1; n = 2 von (0,0,2,3) und (0,0,3,1) = (0,0,0,0) n = 2.
+Schwelle = Es/N0 (dB je Datenzelle) bei 10 % bzw. 1 % Restfehler, linear in log10 zwischen den einschließenden Punkten
+(0,25-dB-Raster); ± = Zählstatistik wie in ldpc_fest.txt (Fehlerzahl an beiden Punkten um ±√f verschoben; Schätzung).
+Je Feinpunkt bis 40 Restfehler nach der höchsten dort gemessenen Sendung, mindestens 400, höchstens 1600 Blöcke (Stapel
+200). Feinpunkte 552 mit 627600 Blöcken (153 Prozess-Minuten, je Lauf 4 Prozesse, jeder Lauf unter 540 s; Frist erreicht:
+0 Punkte), Grobpunkte 617. „nie“ = an allen gemessenen Punkten bis +40 dB Restfehler über dem Ziel (bei +40 dB 400 von
+400 Blöcken falsch). Merker 1 mit falschen Nutzbits (falsches Kodewort, nur die Prüfsumme fängt es):
+15 in allen Feinpunkten.
+
+======================================================================================================================
+1. SELBSTTEST UND GEGENPROBE
+  ldpc_fest.py --selbsttest (Datei unverändert): Befunde 0 (ergebnis/harq_fest_selbsttest.log; Prüfungen a–e).
+  Gegenprobe gegen ldpc_fest.txt Teil C (ldpc_fest.tsv; dort nur nach der n-ten Sendung dekodiert, andere Zufallszahlen,
+  4000 Blöcke je Punkt; Plan §5.2: Stufe 10 8,51/4,08 dB, Stufe 14 mit NCB 8192 13,55/7,38 dB bei n = 2/4), 1 %:
+    Stufe 10 n = 2: Teil C   8.51 ±0.01   Teil H (0,2,3,1)   8.51 ±0.02   Δ +0.00 dB   Soll |Δ| ≤ 0,10: bestanden
+    Stufe 10 n = 4: Teil C   4.08 ±0.02   Teil H (0,2,3,1)   4.05 ±0.01   Δ -0.03 dB   Soll |Δ| ≤ 0,10: bestanden
+    Stufe 14 n = 2: Teil C  13.55 ±0.02   Teil H (0,2,3,1)  13.55 ±0.02   Δ -0.00 dB   Soll |Δ| ≤ 0,10: bestanden
+    Stufe 14 n = 4: Teil C   7.38 ±0.02   Teil H (0,2,3,1)   7.37 ±0.03   Δ -0.01 dB   Soll |Δ| ≤ 0,10: bestanden
+  Gegenprobe bestanden.
+  Zum Vergleich n = 1 gegen ldpc_fest.txt Teil B (F6.9.6c+, 1 %): Stufe 0 -0.00 dB, Stufe 2 +0.07 dB, Stufe 10 -0.04 dB, Stufe 14 -0.03 dB (Teil H − Teil B).
+
+======================================================================================================================
+2. SCHWELLEN: Es/N0 in dB für 10 % / 1 % Restfehler nach n empfangenen Sendungen (± Zählstatistik der 1-%-Schwelle;
+   ≈ = nur Grobsuche, 200 Blöcke je Punkt im 1-dB-Raster, Unsicherheit dort einige Zehntel dB)
+
+  Stufe  0 QPSK 1/5     k 208 bit, E 1040, BG2, Zc 26, Ncb 1300
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |  -3.09  -2.55 ±0.06 |  -6.18  -5.65 ±0.05 |  -7.97  -7.40 ±0.05 |  -8.96  -8.45 ±0.07 
+    (0,0,0,0) nur rv 0       |  -3.09  -2.55 ±0.06 |  -6.08  -5.55 ±0.04 |  -7.85  -7.42 ±0.03 |  -9.07  -8.56 ±0.06 
+    (0,0,2,3) gemischt       |  -3.09  -2.55 ±0.06 |  -6.08  -5.55 ±0.04 |  -7.95  -7.45 ±0.04 |  -9.23  -8.53 ±0.09 
+    (x,2,3,1) 1. verfehlt    |  -3.22  -2.70 ±0.04 |  -6.22  -5.61 ±0.06 |  -7.62  -7.02 ±0.05 |          –           
+    (r,0,2,3) Rauschen       |   0.01   0.54 ±0.06 | ≈-4.47 ≈-3.60 ±0.23 | ≈-6.70 ≈-6.00 ±0.36 |          –           
+
+  Stufe  2 QPSK 1/2     k 520 bit, E 1040, BG2, Zc 72, Ncb 3600
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |   1.37   1.80 ±0.03 |  -2.43  -2.06 ±0.05 |  -4.24  -3.86 ±0.05 |  -5.60  -5.28 ±0.03 
+    (0,0,0,0) nur rv 0       |   1.37   1.80 ±0.03 |  -1.64  -1.25 ±0.04 |  -3.38  -3.05 ±0.03 |  -4.65  -4.29 ±0.04 
+    (0,0,2,3) gemischt       |   1.37   1.80 ±0.03 |  -1.64  -1.25 ±0.04 |  -4.11  -3.79 ±0.03 |  -5.41  -5.01 ±0.04 
+    (0,0,3,1) gemischt, n_s  |   1.37   1.80 ±0.03 |  -1.64  -1.25 ±0.04 |  -3.76  -3.33 ±0.04 |  -5.32  -4.97 ±0.02 
+    (x,2,3,1) 1. verfehlt    |    nie    nie       |  -2.42  -2.06 ±0.04 |  -4.10  -3.72 ±0.03 |          –           
+    (r,0,2,3) Rauschen       |   4.75   5.23 ±0.06 | ≈-0.67 ≈-0.25 ±0.06 | ≈-2.91 ≈-2.34 ±0.08 |          –           
+
+  Stufe  5 16QAM 1/2    k 1040 bit, E 2080, BG2, Zc 104, Ncb 5200
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |   6.38   6.73 ±0.04 |   2.03   2.23 ±0.02 |   0.30   0.57 ±0.02 |  -1.20  -0.93 ±0.03 
+    (0,0,0,0) nur rv 0       |   6.38   6.73 ±0.04 |   3.81   4.16 ±0.04 |   2.46   2.79 ±0.05 |   1.59   1.92 ±0.05 
+    (0,0,2,3) gemischt       |   6.38   6.73 ±0.04 |   3.81   4.16 ±0.04 |   0.79   1.10 ±0.04 |  -0.53  -0.21 ±0.03 
+    (x,2,3,1) 1. verfehlt    |    nie    nie       |   2.14   2.39 ±0.03 |   1.32   1.67 ±0.03 |          –           
+    (r,0,2,3) Rauschen       |  13.94  14.25 ±0.04 | ≈ 3.37 ≈ 3.76 ±0.05 | ≈ 1.27 ≈ 1.72 ±0.06 |          –           
+
+  Stufe  9 64QAM 2/3    k 2080 bit, E 3120, BG2, Zc 208, Ncb 8192
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |  13.97  14.35 ±0.04 |   7.45   7.66 ±0.03 |   5.29   5.51 ±0.02 |   3.13   3.34 ±0.02 
+    (0,0,0,0) nur rv 0       |  13.97  14.35 ±0.04 |  11.34  11.64 ±0.03 |   9.99  10.35 ±0.07 |   9.08   9.40 ±0.04 
+    (0,0,2,3) gemischt       |  13.97  14.35 ±0.04 |  11.34  11.64 ±0.03 |   6.14   6.38 ±0.03 |   4.35   4.55 ±0.01 
+    (x,2,3,1) 1. verfehlt    |    nie    nie       |   8.89   9.15 ±0.03 |   6.26   6.53 ±0.02 |          –           
+    (r,0,2,3) Rauschen       |    nie    nie       | ≈14.21 ≈14.70 ±0.07 | ≈ 6.71 ≈ 7.50 ±0.15 |          –           
+
+  Stufe 10 64QAM 3/4    k 2336 bit, E 3120, BG1, Zc 112, Ncb 7392
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |  15.33  15.58 ±0.03 |   8.29   8.51 ±0.02 |   5.93   6.11 ±0.03 |   3.84   4.05 ±0.01 
+    (0,0,0,0) nur rv 0       |  15.33  15.58 ±0.03 |  12.51  12.78 ±0.03 |  11.03  11.23 ±0.02 |  10.05  10.31 ±0.03 
+    (0,0,2,3) gemischt       |  15.33  15.58 ±0.03 |  12.51  12.78 ±0.03 |   7.06   7.29 ±0.03 |   5.01   5.26 ±0.02 
+    (0,0,3,1) gemischt, n_s  |  15.33  15.58 ±0.03 |  12.51  12.78 ±0.03 |   8.74   9.03 ±0.02 |   5.23   5.46 ±0.03 
+    (x,2,3,1) 1. verfehlt    |    nie    nie       |   9.88  10.20 ±0.03 |   6.91   7.26 ±0.03 |          –           
+    (r,0,2,3) Rauschen       |    nie    nie       | ≈15.23 ≈15.71 ±0.07 | ≈ 7.81 ≈ 8.56 ±0.12 |          –           
+
+  Stufe 12 256QAM 2/3   k 2768 bit, E 4160, BG2, Zc 288, Ncb 8192
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |  18.64  18.97 ±0.04 |  11.58  11.87 ±0.03 |   9.51   9.78 ±0.02 |   5.34   5.54 ±0.02 
+    (0,0,0,0) nur rv 0       |  18.64  18.97 ±0.04 |  16.14  16.49 ±0.04 |  14.85  15.12 ±0.03 |  14.00  14.27 ±0.04 
+    (0,0,2,3) gemischt       |  18.64  18.97 ±0.04 |  16.14  16.49 ±0.04 |  10.07  10.30 ±0.02 |   8.16   8.39 ±0.03 
+    (x,2,3,1) 1. verfehlt    |    nie    nie       |  14.82  15.16 ±0.04 |   7.34   7.55 ±0.01 |          –           
+    (r,0,2,3) Rauschen       |    nie    nie       | ≈21.60 ≈22.44 ±0.19 | ≈16.30 ≈16.84 ±0.14 |          –           
+
+  Stufe 14 256QAM 5/6   k 3464 bit, E 4160, BG1, Zc 160, Ncb 8192
+    Folge                    |       n = 1          |       n = 2          |       n = 3          |       n = 4
+    (0,2,3,1) IR             |  22.28  22.49 ±0.02 |  13.31  13.55 ±0.02 |  10.81  11.02 ±0.02 |   7.20   7.37 ±0.03 
+    (0,0,0,0) nur rv 0       |  22.28  22.49 ±0.02 |  19.35  19.60 ±0.03 |  17.82  18.05 ±0.03 |  16.82  17.02 ±0.02 
+    (0,0,2,3) gemischt       |  22.28  22.49 ±0.02 |  19.35  19.60 ±0.03 |  11.89  12.10 ±0.03 |   9.62   9.84 ±0.03 
+    (0,0,3,1) gemischt, n_s  |  22.28  22.49 ±0.02 |  19.35  19.60 ±0.03 |  14.97  15.27 ±0.04 |   9.90  10.16 ±0.03 
+    (x,2,3,1) 1. verfehlt    |    nie    nie       |  16.36  16.63 ±0.03 |  10.12  10.40 ±0.03 |          –           
+    (r,0,2,3) Rauschen       |    nie    nie       | ≈23.36 ≈23.76 ±0.05 | ≈18.01 ≈18.63 ±0.09 |          –           
+
+  Größte Zählunsicherheit einer gemessenen Schwelle (Feinpunkte): 1 % ±0.09 dB, 10 % ±0.07 dB (Ziel ±0,15 dB); dazu die
+  Interpolation im 0,25-dB-Raster – die Gegenprobe (Abschnitt 1, anderes Raster der Zufallszahlen, 4000 Blöcke je Punkt)
+  weicht um höchstens 0,03 dB ab. Merker 1 mit falschen Nutzbits kam in 13 Zeilen je 1–2-mal vor (Spalte merker_falsch,
+  nahe oder unter der Schwelle, meist Stufe 0): die Prüfsumme muss jeden Block bestätigen, der Merker allein genügt nicht.
+
+======================================================================================================================
+3. VERGLEICHE an der 1-%-Schwelle in dB (positiv = braucht mehr Es/N0)
+  (a) Gewinn der Wiederholung: Schwelle nach n − Schwelle nach der Erstsendung (negativ = Gewinn)
+      Stufe          | IR n=2  n=3   n=4   | nur rv 0 n=2  n=3   n=4  | 10·log10(n): −3,01 −4,77 −6,02
+       0 QPSK 1/5    |  -3.09  -4.85  -5.90 |  -3.00      -4.87  -6.01
+       2 QPSK 1/2    |  -3.86  -5.66  -7.09 |  -3.05      -4.85  -6.09
+       5 16QAM 1/2   |  -4.50  -6.16  -7.66 |  -2.57      -3.94  -4.81
+       9 64QAM 2/3   |  -6.69  -8.84 -11.01 |  -2.71      -4.00  -4.95
+      10 64QAM 3/4   |  -7.07  -9.47 -11.53 |  -2.79      -4.35  -5.27
+      12 256QAM 2/3  |  -7.10  -9.19 -13.43 |  -2.48      -3.86  -4.70
+      14 256QAM 5/6  |  -8.94 -11.47 -15.12 |  -2.89      -4.45  -5.47
+  (b) Wiederholung im gemischten Wort (rv 0 statt der nächsten RV):
+      Stufe          | (0,0) − (0,2) | (0,0,2) − (0,2,3)  (0,0,2,3) − (0,2,3,1) | (0,0,3) − (0,0,2)  (0,0,3,1) − (0,0,2,3)
+       0 QPSK 1/5    |     +0.10     |        -0.05              -0.08         |            –                  –
+       2 QPSK 1/2    |     +0.81     |        +0.08              +0.27         |        +0.45              +0.04
+       5 16QAM 1/2   |     +1.93     |        +0.53              +0.72         |            –                  –
+       9 64QAM 2/3   |     +3.98     |        +0.87              +1.22         |            –                  –
+      10 64QAM 3/4   |     +4.27     |        +1.18              +1.21         |        +1.74              +0.19
+      12 256QAM 2/3  |     +4.62     |        +0.52              +2.85         |            –                  –
+      14 256QAM 5/6  |     +6.05     |        +1.08              +2.47         |        +3.16              +0.32
+  (c) Spielraum am Arbeitspunkt der äußeren Schleife: S10 der Erstsendung − S1 nach zwei Sendungen = so weit darf das
+      SNR der zweiten Sendung unter das der ersten fallen, damit nach ihr höchstens 1 % fehlen (Funkversuch C1: SNR je
+      Unterrahmen streut um rund ±8 dB):
+      St. 0: IR 2.6 / rv 0 2.5  St. 2: IR 3.4 / rv 0 2.6  St. 5: IR 4.1 / rv 0 2.2  St. 9: IR 6.3 / rv 0 2.3
+      St. 10: IR 6.8 / rv 0 2.5  St. 12: IR 6.8 / rv 0 2.1  St. 14: IR 8.7 / rv 0 2.7
+  (d) Erste Sendung verfehlt (Empfänger hat nur die Wiederholungen), gegen den Neuanfang mit rv 0 (0), (0,2), (0,2,3):
+      Stufe          | (2) − (0)  (2,3) − (0,2)  (2,3,1) − (0,2,3)
+       0 QPSK 1/5    |   -0.15        +0.04            +0.38
+       2 QPSK 1/2    |     nie        +0.00            +0.15
+       5 16QAM 1/2   |     nie        +0.16            +1.10
+       9 64QAM 2/3   |     nie        +1.49            +1.02
+      10 64QAM 3/4   |     nie        +1.69            +1.15
+      12 256QAM 2/3  |     nie        +3.28            -2.23
+      14 256QAM 5/6  |     nie        +3.08            -0.62
+  (e) Rauschen im Puffer (r) gegen denselben Ablauf ohne die Rauschsendung (≈ = Grobsuche):
+      Stufe          | (r,0) − (0)  (r,0,2) − (0,2)  (r,0,2,3) − (0,2,3)
+       0 QPSK 1/5    |    +3.09         ≈ +2.04           ≈ +1.40
+       2 QPSK 1/2    |    +3.42         ≈ +1.81           ≈ +1.52
+       5 16QAM 1/2   |    +7.52         ≈ +1.53           ≈ +1.15
+       9 64QAM 2/3   |      nie         ≈ +7.05           ≈ +1.99
+      10 64QAM 3/4   |      nie         ≈ +7.20           ≈ +2.45
+      12 256QAM 2/3  |      nie         ≈+10.57           ≈ +7.06
+      14 256QAM 5/6  |      nie         ≈+10.21           ≈ +7.61
+
+======================================================================================================================
+4. ERGEBNIS UND FESTLEGUNGEN (für C2-Naht §10 H4/H12/H14 und die MAC, Arbeitspaket C2.7)
+  4.1 Stufe 0 mit zwei Sendungen (Plan §7 Nr. 14): 1 % nach zwei Sendungen -5.65 dB mit rv (0, 2), -5.55 dB mit rv (0, 0)
+      gegen -2.55 dB nach einer – Gewinn 3.09 bzw. 3.00 dB; nach drei/vier Sendungen (IR) -7.40 / -8.45 dB. Bei Rate 1/5 liegt
+      die Stufe schon an der Mutterrate von BG2 (1/5): rv 2 bringt kaum neue Bits, IR und reine Wiederholung sind gleich
+      gut (Abschnitt 3 b). Im LT-Bezug (Schätzung mit echter Kanalschätzung, LT:4 −0,31 dB) wären es -3.40 dB nach zwei
+      Sendungen – nur unter der Annahme, dass der Schätzverlust von LT gleich bleibt; er wächst aber zu kleinem SNR hin
+      (LT:4-8: 1,94 dB bei −0,31 dB, 0,81 dB bei +5,50 dB), der Wert ist also zu günstig (offen, nicht gemessen).
+  4.2 NGM_RV_FOLGE = Index (0, 1, 2, 3) = rv (0, 2, 3, 1) bleibt (PE:75): Gewinn nach 2/3/4 Sendungen 3.1 … 8.9 /
+      4.8 … 11.5 / 5.9 … 15.1 dB (Abschnitt 3 a; andere Reihenfolgen nicht gemessen). ABWEICHUNG von C2-Naht §10 H4: der Index
+      einer Wiederholung im eigenen Wort ist NGM_RV_FOLGE[pos], nicht NGM_RV_FOLGE[n_s]. pos = Zahl der verschiedenen RV,
+      die der Empfänger nachweislich hat: 0 bei der Erstsendung und bei jedem Neuanfang des Pufferplatzes; nach einer
+      Sendung mit Nachweis, deren Index NGM_RV_FOLGE[pos] war, pos + 1 (höchstens 3); ohne Nachweis und nach rv 0 im
+      gemischten Wort bei pos ≥ 1 bleibt pos. n_s zählt wie in H4 weiter (Abbruch H5). Grund (Abschnitt 3 b): nach einer
+      gemischten Wiederholung gibt n_s die Folge (0,0,3,1), pos die gemessene (0,0,2,3); (0,0,3,1) braucht an Stufe 10/14
+      nach drei Sendungen 1.74/3.16 dB mehr (rv 3 lässt den Bereich von rv 2 aus), an Stufe 2 0.45 dB.
+  4.3 Gemischtes oder eigenes Wort: rv 0 statt rv 2 bei der zweiten Sendung kostet 0.10/0.81/1.93/3.98/4.27/4.62/6.05 dB (Stufen 0/2/5/9/10/12/14,
+      Abschnitt 3 b); danach holt (0,0,2,3) bis auf -0.05 … 1.18 dB auf (n = 3). Der Spielraum der zweiten Sendung am
+      Arbeitspunkt (3 c) ist mit rv 0 an allen Stufen nur 2.1 … 2.7 dB, mit rv 2 2.6 … 8.7 dB – bei ±8 dB Schwund je
+      Unterrahmen entscheidet das, ob die zweite Sendung trägt. Festlegung: eine Wiederholung darf ins gemischte Wort
+      (rv 0), wenn der Verlust bei n = 2 höchstens 1.0 dB ist (Schritt der äußeren Schleife 0,9 dB) – das sind die Stufen
+      0 … 2 (Stufen 3, 4 sind nicht gemessen, ihr Nachbar 5 verliert 1.93 dB → vorsichtig ausgeschlossen); darüber nur im
+      eigenen Wort; passt in diesem Unterrahmen keins mehr, wartet die Wiederholung (Frist H5 bleibt). Die Wiederholung im
+      gemischten Wort braucht dieselbe Stufe wie die neuen Blöcke (ein Wort, eine Stufe).
+  4.4 Neuanfang des Pufferplatzes ⇒ RV-Index 0: rv 2 allein (x) wird ab Stufe 2 nie dekodiert (bis +40 dB kein Block,
+      Abschnitt 3 d), nur bei Stufe 0 (Rate 1/5) gleich gut wie rv 0. Die BS weiß im UL, wann ihr Platz neu beginnt (H12:
+      nach einer Sendung ohne Signal oder mit W5.verloren ≠ 0, RX_DESC.neu = 1) – dann pos = 0, das Wort trägt Index 0. Im
+      DL kann die BS nicht wissen, ob das UE den Schlitz hatte (Verlust 1–4 bei gehörtem Wort, Nachweis über einen anderen
+      Schlitz des Worts): dann ist die nächste Sendung (rv 2) verloren, (2,3) liegt 0.00 … 3.28 dB über (0,2) und (2,3,1)
+      -2.23 … +1.15 dB gegen (0,2,3) – der Block kommt mit einer Sendung mehr durch; hingenommen (seltener Fall).
+  4.5 Rauschen im Puffer: Softwerte einer Sendung ohne Signal mit voller Skala kosten nach rv 0 an Stufe 0/2/5
+      3.1/3.4/7.5 dB, ab Stufe 9 (64QAM, 256QAM) dekodiert (r,0) bis +40 dB keinen Block, (r,0,2) liegt grob 7 … 11 dB
+      über (0,2). H12 (UL: nach einer Sendung ohne Signal neu = 1) ist damit zwingend, nicht nur günstig. Im DL hängt es an der
+      Skala der Softwerte im PL: rechnet der Entzerrer mit Kanal und Rauschen des Schlitzes (Referenz ohne Signal → kleine
+      Softwerte), ist der Fall harmlos; das hat diese Messung nicht geprüft (offen, Prüfstand eq_demap bzw. kette).
+  4.6 S10 nach n Sendungen (H14, Planer): Tafel NGM_S10_N unten = LT10 + (Schwelle nach n − Schwelle nach 1) der Folge
+      (0,2,3,1), d. h. der hier gemessene Gewinn auf die Stufentabelle LT (echte Schätzung, eine Sendung) übertragen; Zeile
+      n = 1 = LT10 wie S10 in ngm_plan.c. Stufen 1, 3, 4, 6, 7, 8, 11, 13 sind nicht gemessen: Gewinn linear in Bit je Zelle
+      zwischen den gemessenen Nachbarn (Schätzung). Die äußere Schleife (H14) zählt nur Erstsendungen; die Zeilen n ≥ 2
+      dienen der Entscheidung, ob unter S10(0) noch Daten geplant werden (Stufe 0 mit Wiederholung bis NGM_S10_N[1][0]
+      bzw. [3][0]) und dem PHY-Ersatz. Gilt nur im Rauschkanal; die Funkversuche zeigen 1-%-Punkte rund 2,5 dB über dem
+      Modell ohne Schwund – das gleicht Δ der äußeren Schleife aus, nicht diese Tafel.
+  4.7 Verlustkurven für phy_ersatz: (S10, S1) je Klasse, n und Stufe im LT-Bezug (unten), log10 linear wie p_fehler().
+
+======================================================================================================================
+5. C-INITIALISIERER (wörtlich für C2.7; Werte gerundet auf 0,01 dB; die interpolierten Stufen nennt der Kommentar)
+
+/* --- C2.1, ng/sim/ergebnis/harq_fest.txt (Festkomma ldpc_fest.FEST, 520 Zellen, reiner Rauschkanal) --- */
+/* RV-Index (Wort [3:2], rv = (0, 2, 3, 1)[Index]) einer Wiederholung im eigenen Wort, indiziert mit pos (nicht n_s):
+ * pos = 0 bei der Erstsendung und bei jedem Neuanfang des Pufferplatzes (UL: RX_DESC.neu = 1); nach einer Sendung mit
+ * Nachweis, deren Index NGM_RV_FOLGE[pos] war: pos = min(pos + 1, 3); sonst (ohne Nachweis; rv 0 im gemischten Wort bei
+ * pos >= 1) bleibt pos. n_s zählt für den Abbruch (H5) wie bisher. Ein Wort mit neuem Block trägt Index 0 (H4). */
+static const uint8_t NGM_RV_FOLGE[NGM_HARQ_SEND_MAX] = { 0u, 1u, 2u, 3u };
+/* Wiederholung im gemischten Wort (rv 0, neben neuen Blöcken derselben Stufe) nur bis zu dieser Stufe: Verlust gegen rv 2
+ * bei n = 2 höchstens 1.0 dB (gemessen 0.10/0.81/1.93/3.98/4.27/4.62/6.05 an den Stufen 0/2/5/9/10/12/14); darüber nur im eigenen Wort, sonst
+ * wartet sie (Frist H5). */
+#define NGM_GEMISCHT_MAX_STUFE 2u
+/* Es/N0 in dB für 10 % Restfehler nach n = 1 … 4 Sendungen mit NGM_RV_FOLGE, Bezug LT:4-18 (Zeile n = 1 = S10 in
+ * ngm_plan.c); n >= 2: LT10 + gemessener Gewinn im Rauschkanal. Interpoliert (Bit je Zelle): Stufen 1, 3, 4, 6, 7, 8, 11, 13. */
+static const double NGM_S10_N[NGM_HARQ_SEND_MAX][NGM_STUFEN] = {
+    { -1.22, 0.50, 2.27, 3.97, 5.07, 7.07, 9.59, 10.99, 12.23, 14.49, 16.10, 17.74, 19.11, 21.11, 23.04 },   /* n = 1 */
+    { -4.31, -2.90, -1.53, -0.01, 1.00, 2.72, 4.52, 5.55, 6.44, 7.97, 9.07, 10.69, 12.06, 13.09, 14.07 },   /* n = 2 */
+    { -6.10, -4.70, -3.34, -1.79, -0.77, 1.00, 2.65, 3.61, 4.43, 5.80, 6.70, 8.51, 9.99, 10.80, 11.57 },   /* n = 3 */
+    { -7.09, -5.85, -4.70, -3.20, -2.20, -0.51, 0.93, 1.78, 2.49, 3.65, 4.62, 5.15, 5.81, 6.91, 7.96 }   /* n = 4 */
+};
+
+/* phy_ersatz.c: Restfehler nach n empfangenen Sendungen, log10 linear durch (S10, S1) wie p_fehler(), Bezug LT wie
+ * LT10/LT1 (n = 1 der Klasse 0 = LT10/LT1). Index [Klasse][n − 1][Stufe]; Klassen:
+ *   0 = IR: rv 0, 2, 3, 1
+ *   1 = nur rv 0 (jede Wiederholung gemischt)
+ *   2 = gemischt, dann eigene Worte: rv 0, 0, 2, 3
+ *   3 = erste Sendung verfehlt, Empfänger hat rv 2, 3, 1 (n ≤ 3)
+ *   4 = Rauschen im Puffer, dann rv 0, 2, 3 (n ≤ 3; n = 2, 3 aus der Grobsuche)
+ * 99/100 = nie (bis +40 dB kein Block richtig) oder für diese Klasse nicht definiert (n = 4 bei 3, 4). Interpoliert
+ * (Bit je Zelle, ein „nie“-Nachbar ergibt „nie“): Stufen 1, 3, 4, 6, 7, 8, 11, 13. Wahl der Klasse aus dem Pufferplatz: kein rv 0
+ * im Puffer → 3; vorher eine Sendung ohne Signal mit neu = 0 → 4; nur rv 0 → 1; zweite Sendung rv 0, danach andere → 2;
+ * sonst 0. Schwankendes SNR (Schätzung, nicht gemessen): SNR = 10·log10(Mittel der linearen SNR der n Sendungen),
+ * P(falsch nach n | falsch nach n − 1) = R_n / R_(n − 1) mit diesen Kurven. */
+#define HQ_KLASSEN 5
+static const double HQ10[HQ_KLASSEN][4][NGM_STUFEN] = {
+    {   /* 0: IR: rv 0, 2, 3, 1 */
+        { -1.22, 0.50, 2.27, 3.97, 5.07, 7.07, 9.59, 10.99, 12.23, 14.49, 16.10, 17.74, 19.11, 21.11, 23.04 },
+        { -4.31, -2.90, -1.53, -0.01, 1.00, 2.72, 4.52, 5.55, 6.44, 7.97, 9.07, 10.69, 12.06, 13.09, 14.07 },
+        { -6.10, -4.70, -3.34, -1.79, -0.77, 1.00, 2.65, 3.61, 4.43, 5.80, 6.70, 8.51, 9.99, 10.80, 11.57 },
+        { -7.09, -5.85, -4.70, -3.20, -2.20, -0.51, 0.93, 1.78, 2.49, 3.65, 4.62, 5.15, 5.81, 6.91, 7.96 }
+    },
+    {   /* 1: nur rv 0 (jede Wiederholung gemischt) */
+        { -1.22, 0.50, 2.27, 3.97, 5.07, 7.07, 9.59, 10.99, 12.23, 14.49, 16.10, 17.74, 19.11, 21.11, 23.04 },
+        { -4.21, -2.50, -0.74, 1.10, 2.27, 4.50, 7.00, 8.39, 9.62, 11.86, 13.29, 15.12, 16.61, 18.39, 20.11 },
+        { -5.98, -4.26, -2.48, -0.51, 0.73, 3.15, 5.65, 7.04, 8.27, 10.51, 11.80, 13.76, 15.33, 16.98, 18.58 },
+        { -7.20, -5.50, -3.75, -1.66, -0.35, 2.28, 4.76, 6.15, 7.37, 9.59, 10.82, 12.85, 14.47, 16.06, 17.58 }
+    },
+    {   /* 2: gemischt, dann eigene Worte: rv 0, 0, 2, 3 */
+        { -1.22, 0.50, 2.27, 3.97, 5.07, 7.07, 9.59, 10.99, 12.23, 14.49, 16.10, 17.74, 19.11, 21.11, 23.04 },
+        { -4.21, -2.50, -0.74, 1.10, 2.27, 4.50, 7.00, 8.39, 9.62, 11.86, 13.29, 15.12, 16.61, 18.39, 20.11 },
+        { -6.08, -4.63, -3.21, -1.54, -0.46, 1.48, 3.26, 4.28, 5.16, 6.66, 7.83, 9.29, 10.54, 11.62, 12.65 },
+        { -7.36, -5.92, -4.51, -2.85, -1.77, 0.16, 1.78, 2.72, 3.52, 4.87, 5.78, 7.33, 8.64, 9.53, 10.38 }
+    },
+    {   /* 3: erste Sendung verfehlt, Empfänger hat rv 2, 3, 1 (n ≤ 3) */
+        { -1.35, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0 },
+        { -4.35, -2.92, -1.52, 0.04, 1.06, 2.83, 5.07, 6.33, 7.43, 9.41, 10.66, 13.29, 15.29, 16.23, 17.12 },
+        { -5.75, -4.44, -3.20, -1.37, -0.20, 2.01, 3.65, 4.61, 5.42, 6.78, 7.68, 7.56, 7.81, 9.38, 10.88 },
+        { 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0 }
+    },
+    {   /* 4: Rauschen im Puffer, dann rv 0, 2, 3 (n ≤ 3; n = 2, 3 aus der Grobsuche) */
+        { 1.88, 3.72, 5.65, 8.70, 10.51, 14.63, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0 },
+        { -2.61, -1.17, 0.23, 1.62, 2.55, 4.06, 7.65, 9.60, 11.37, 14.73, 16.01, 19.51, 22.07, 23.12, 24.12 },
+        { -4.83, -3.40, -2.01, -0.58, 0.38, 1.96, 3.77, 4.80, 5.69, 7.23, 8.58, 13.39, 16.77, 17.80, 18.77 },
+        { 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0, 99.0 }
+    }
+};
+static const double HQ1[HQ_KLASSEN][4][NGM_STUFEN] = {
+    {   /* 0: IR: rv 0, 2, 3, 1 */
+        { -0.31, 1.19, 2.78, 4.49, 5.50, 7.49, 10.01, 11.32, 12.63, 14.88, 16.48, 18.13, 19.53, 21.50, 23.43 },
+        { -3.40, -2.24, -1.08, 0.42, 1.32, 2.99, 4.79, 5.73, 6.68, 8.19, 9.41, 11.04, 12.43, 13.47, 14.49 },
+        { -5.16, -4.01, -2.88, -1.33, -0.41, 1.33, 2.97, 3.82, 4.70, 6.04, 7.01, 8.83, 10.34, 11.15, 11.96 },
+        { -6.21, -5.23, -4.31, -2.78, -1.87, -0.17, 1.24, 1.98, 2.75, 3.87, 4.95, 5.44, 6.10, 7.21, 8.31 }
+    },
+    {   /* 1: nur rv 0 (jede Wiederholung gemischt) */
+        { -0.31, 1.19, 2.78, 4.49, 5.50, 7.49, 10.01, 11.32, 12.63, 14.88, 16.48, 18.13, 19.53, 21.50, 23.43 },
+        { -3.31, -1.83, -0.27, 1.60, 2.69, 4.92, 7.40, 8.68, 9.97, 12.17, 13.69, 15.53, 17.05, 18.81, 20.54 },
+        { -5.18, -3.67, -2.07, -0.06, 1.10, 3.55, 6.05, 7.35, 8.65, 10.88, 12.13, 14.08, 15.67, 17.35, 18.98 },
+        { -6.32, -4.86, -3.31, -1.19, 0.04, 2.68, 5.15, 6.44, 7.73, 9.93, 11.21, 13.20, 14.83, 16.41, 17.96 }
+    },
+    {   /* 2: gemischt, dann eigene Worte: rv 0, 0, 2, 3 */
+        { -0.31, 1.19, 2.78, 4.49, 5.50, 7.49, 10.01, 11.32, 12.63, 14.88, 16.48, 18.13, 19.53, 21.50, 23.43 },
+        { -3.31, -1.83, -0.27, 1.60, 2.69, 4.92, 7.40, 8.68, 9.97, 12.17, 13.69, 15.53, 17.05, 18.81, 20.54 },
+        { -5.21, -4.01, -2.81, -1.11, -0.11, 1.86, 3.61, 4.52, 5.45, 6.91, 8.19, 9.61, 10.86, 11.96, 13.04 },
+        { -6.29, -5.15, -4.03, -2.36, -1.37, 0.55, 2.13, 2.95, 3.80, 5.09, 6.16, 7.65, 8.95, 9.87, 10.78 }
+    },
+    {   /* 3: erste Sendung verfehlt, Empfänger hat rv 2, 3, 1 (n ≤ 3) */
+        { -0.46, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0 },
+        { -3.37, -2.22, -1.08, 0.47, 1.40, 3.15, 5.39, 6.55, 7.72, 9.68, 11.10, 13.71, 15.71, 16.65, 17.56 },
+        { -4.78, -3.74, -2.74, -0.88, 0.21, 2.43, 4.04, 4.88, 5.75, 7.06, 8.16, 7.91, 8.10, 9.74, 11.33 },
+        { 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0 }
+    },
+    {   /* 4: Rauschen im Puffer, dann rv 0, 2, 3 (n ≤ 3; n = 2, 3 aus der Grobsuche) */
+        { 2.78, 4.43, 6.20, 9.24, 10.94, 15.01, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0 },
+        { -1.36, -0.30, 0.73, 2.14, 3.00, 4.52, 8.14, 10.01, 11.86, 15.24, 16.61, 20.30, 23.00, 23.86, 24.70 },
+        { -3.76, -2.56, -1.36, 0.07, 0.93, 2.49, 4.40, 5.39, 6.41, 8.03, 9.46, 14.10, 17.39, 18.49, 19.57 },
+        { 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0 }
+    }
+};

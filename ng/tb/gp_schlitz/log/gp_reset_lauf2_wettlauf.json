@@ -1,0 +1,760 @@
+{
+ "rs_ohne": {
+  "name": "rs_ohne_128",
+  "ok": true,
+  "rc": 0,
+  "werte": 45626,
+  "fehler": 0,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS werte=45626 fehler=0 slots=2/2 takte=290700 proben=2272 kette=0 fehl_erw=0 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=12/0/-1 k10=624/0/-1 k11=30/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k17",
+  "kat_fehler": {},
+  "rpt": [
+   "T 0 6 0 1 0 -8320 499 1765 2978 2979 8704 3 940 1070 3 1438 1579 1587 2147 5288 0 5032 8157 3 45056",
+   "T 1 8 0 1 0 -8320 499 1766 2979 2980 8704 3 940 1070 3 1438 1579 1587 2147 6328 0 6072 10237 3 0"
+  ]
+ },
+ "rs_e1_original": {
+  "name": "rs_e1_original",
+  "ok": true,
+  "rc": 0,
+  "werte": 28779,
+  "fehler": 0,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS werte=28779 fehler=0 slots=1/1 takte=290700 proben=2272 kette=0 fehl_erw=1 cq_warte=75 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=132/0/-1 k9=6/0/-1 k10=624/0/-1 k11=15/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k17=",
+  "kat_fehler": {},
+  "rel": 961,
+  "takt_nach_TS13": 1536,
+  "meldungen": [],
+  "schlitz1_fehler": []
+ },
+ "rs_e1_F2": {
+  "name": "rs_e1_F2",
+  "ok": true,
+  "rc": 0,
+  "werte": 28779,
+  "fehler": 0,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS werte=28779 fehler=0 slots=1/1 takte=290700 proben=2272 kette=0 fehl_erw=1 cq_warte=75 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=132/0/-1 k9=6/0/-1 k10=624/0/-1 k11=15/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k17=",
+  "kat_fehler": {},
+  "rel": 961,
+  "takt_nach_TS13": 1536,
+  "meldungen": [],
+  "schlitz1_fehler": []
+ },
+ "rs_e2_original": {
+  "name": "rs_e2_original",
+  "ok": false,
+  "rc": 0,
+  "werte": 34565,
+  "fehler": 6,
+  "sek": 2.0,
+  "summe": "NG_TB_SIM FAIL werte=34565 fehler=6 slots=2/1 takte=2332686 proben=2600 kette=0 fehl_erw=1 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=10/0/-1 k10=624/0/-1 k11=29/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k1",
+  "kat_fehler": {
+   "25": 2,
+   "26": 4
+  },
+  "rel": 979,
+  "takt_nach_TS13": 3840,
+  "meldungen": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    0,
+    25,
+    "B50"
+   ],
+   [
+    0,
+    25,
+    "B52"
+   ],
+   [
+    0,
+    26,
+    "B11"
+   ],
+   [
+    0,
+    26,
+    "B12"
+   ],
+   [
+    0,
+    26,
+    "B13"
+   ],
+   [
+    0,
+    26,
+    "B55"
+   ]
+  ],
+  "schlitz1_fehler": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ]
+  ]
+ },
+ "rs_e2_F2": {
+  "name": "rs_e2_F2",
+  "ok": false,
+  "rc": 0,
+  "werte": 34565,
+  "fehler": 6,
+  "sek": 2.0,
+  "summe": "NG_TB_SIM FAIL werte=34565 fehler=6 slots=2/1 takte=2332686 proben=2600 kette=0 fehl_erw=1 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=10/0/-1 k10=624/0/-1 k11=29/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k1",
+  "kat_fehler": {
+   "25": 2,
+   "26": 4
+  },
+  "rel": 979,
+  "takt_nach_TS13": 3840,
+  "meldungen": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    0,
+    25,
+    "B50"
+   ],
+   [
+    0,
+    25,
+    "B52"
+   ],
+   [
+    0,
+    26,
+    "B11"
+   ],
+   [
+    0,
+    26,
+    "B12"
+   ],
+   [
+    0,
+    26,
+    "B13"
+   ],
+   [
+    0,
+    26,
+    "B55"
+   ]
+  ],
+  "schlitz1_fehler": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ]
+  ]
+ },
+ "rs_lesen_original": {
+  "name": "rs_lesen_original",
+  "ok": false,
+  "rc": 0,
+  "werte": 42874,
+  "fehler": 6396,
+  "sek": 2.0,
+  "summe": "NG_TB_SIM FAIL werte=42874 fehler=6396 slots=2/1 takte=2332686 proben=2600 kette=0 fehl_erw=1 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=10/0/-1 k10=624/0/-1 k11=29/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1",
+  "kat_fehler": {
+   "24": 2227,
+   "25": 4165,
+   "26": 4
+  },
+  "rel": 1004,
+  "takt_nach_TS13": 7040,
+  "meldungen": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    0,
+    24,
+    "W10107"
+   ],
+   [
+    0,
+    25,
+    "B30"
+   ],
+   [
+    0,
+    25,
+    "B31"
+   ],
+   [
+    0,
+    26,
+    "B11"
+   ],
+   [
+    0,
+    26,
+    "B12"
+   ],
+   [
+    0,
+    26,
+    "B13"
+   ],
+   [
+    1,
+    24,
+    "W8374"
+   ],
+   [
+    1,
+    24,
+    "W8377"
+   ],
+   [
+    1,
+    24,
+    "W8380"
+   ],
+   [
+    1,
+    24,
+    "W8381"
+   ],
+   [
+    1,
+    24,
+    "W8384"
+   ],
+   [
+    1,
+    24,
+    "W8386"
+   ],
+   [
+    1,
+    24,
+    "W8390"
+   ],
+   [
+    1,
+    24,
+    "W8391"
+   ],
+   [
+    1,
+    24,
+    "W8392"
+   ],
+   [
+    1,
+    24,
+    "W8397"
+   ],
+   [
+    1,
+    24,
+    "W8399"
+   ],
+   [
+    1,
+    24,
+    "W8400"
+   ],
+   [
+    1,
+    24,
+    "W8403"
+   ],
+   [
+    1,
+    24,
+    "W8404"
+   ],
+   [
+    1,
+    24,
+    "W8407"
+   ],
+   [
+    1,
+    24,
+    "W8408"
+   ],
+   [
+    1,
+    24,
+    "W8417"
+   ],
+   [
+    1,
+    24,
+    "W8418"
+   ],
+   [
+    1,
+    24,
+    "W8420"
+   ],
+   [
+    1,
+    24,
+    "W8421"
+   ],
+   [
+    1,
+    24,
+    "W8423"
+   ],
+   [
+    1,
+    24,
+    "W8424"
+   ],
+   [
+    1,
+    25,
+    "B30"
+   ]
+  ],
+  "schlitz1_fehler": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    1,
+    24,
+    "W8374"
+   ],
+   [
+    1,
+    24,
+    "W8377"
+   ],
+   [
+    1,
+    24,
+    "W8380"
+   ],
+   [
+    1,
+    24,
+    "W8381"
+   ],
+   [
+    1,
+    24,
+    "W8384"
+   ],
+   [
+    1,
+    24,
+    "W8386"
+   ],
+   [
+    1,
+    24,
+    "W8390"
+   ],
+   [
+    1,
+    24,
+    "W8391"
+   ],
+   [
+    1,
+    24,
+    "W8392"
+   ],
+   [
+    1,
+    24,
+    "W8397"
+   ],
+   [
+    1,
+    24,
+    "W8399"
+   ],
+   [
+    1,
+    24,
+    "W8400"
+   ],
+   [
+    1,
+    24,
+    "W8403"
+   ],
+   [
+    1,
+    24,
+    "W8404"
+   ],
+   [
+    1,
+    24,
+    "W8407"
+   ],
+   [
+    1,
+    24,
+    "W8408"
+   ],
+   [
+    1,
+    24,
+    "W8417"
+   ],
+   [
+    1,
+    24,
+    "W8418"
+   ],
+   [
+    1,
+    24,
+    "W8420"
+   ],
+   [
+    1,
+    24,
+    "W8421"
+   ],
+   [
+    1,
+    24,
+    "W8423"
+   ],
+   [
+    1,
+    24,
+    "W8424"
+   ],
+   [
+    1,
+    25,
+    "B30"
+   ]
+  ]
+ },
+ "rs_lesen_F2": {
+  "name": "rs_lesen_F2",
+  "ok": false,
+  "rc": 0,
+  "werte": 40794,
+  "fehler": 4692,
+  "sek": 2.0,
+  "summe": "NG_TB_SIM FAIL werte=40794 fehler=4692 slots=2/1 takte=2332686 proben=2600 kette=0 fehl_erw=1 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=10/0/-1 k10=624/0/-1 k11=29/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1",
+  "kat_fehler": {
+   "24": 1561,
+   "25": 3127,
+   "26": 4
+  },
+  "rel": 1004,
+  "takt_nach_TS13": 7040,
+  "meldungen": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    0,
+    24,
+    "W10107"
+   ],
+   [
+    0,
+    24,
+    "W8375"
+   ],
+   [
+    0,
+    24,
+    "W8377"
+   ],
+   [
+    0,
+    24,
+    "W8385"
+   ],
+   [
+    0,
+    24,
+    "W8387"
+   ],
+   [
+    0,
+    24,
+    "W8389"
+   ],
+   [
+    0,
+    24,
+    "W8392"
+   ],
+   [
+    0,
+    24,
+    "W8394"
+   ],
+   [
+    0,
+    24,
+    "W8395"
+   ],
+   [
+    0,
+    24,
+    "W8396"
+   ],
+   [
+    0,
+    24,
+    "W8398"
+   ],
+   [
+    0,
+    24,
+    "W8402"
+   ],
+   [
+    0,
+    24,
+    "W8403"
+   ],
+   [
+    0,
+    24,
+    "W8404"
+   ],
+   [
+    0,
+    24,
+    "W8406"
+   ],
+   [
+    0,
+    24,
+    "W8407"
+   ],
+   [
+    0,
+    24,
+    "W8409"
+   ],
+   [
+    0,
+    24,
+    "W8411"
+   ],
+   [
+    0,
+    24,
+    "W8414"
+   ],
+   [
+    0,
+    24,
+    "W8415"
+   ],
+   [
+    0,
+    24,
+    "W8417"
+   ],
+   [
+    0,
+    24,
+    "W8418"
+   ],
+   [
+    0,
+    24,
+    "W8421"
+   ],
+   [
+    0,
+    24,
+    "W8422"
+   ],
+   [
+    0,
+    25,
+    "B30"
+   ],
+   [
+    0,
+    25,
+    "B31"
+   ],
+   [
+    0,
+    26,
+    "B11"
+   ],
+   [
+    0,
+    26,
+    "B12"
+   ],
+   [
+    0,
+    26,
+    "B13"
+   ]
+  ],
+  "schlitz1_fehler": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ]
+  ]
+ },
+ "rs_voll_original": {
+  "name": "rs_voll_original",
+  "ok": false,
+  "rc": 0,
+  "werte": 39377,
+  "fehler": 6,
+  "sek": 2.0,
+  "summe": "NG_TB_SIM FAIL werte=39377 fehler=6 slots=2/1 takte=2332686 proben=2600 kette=0 fehl_erw=1 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=10/0/-1 k10=624/0/-1 k11=29/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k1",
+  "kat_fehler": {
+   "25": 2,
+   "26": 4
+  },
+  "rel": 1004,
+  "takt_nach_TS13": 7040,
+  "meldungen": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    0,
+    25,
+    "B50"
+   ],
+   [
+    0,
+    25,
+    "B52"
+   ],
+   [
+    0,
+    26,
+    "B11"
+   ],
+   [
+    0,
+    26,
+    "B12"
+   ],
+   [
+    0,
+    26,
+    "B13"
+   ],
+   [
+    0,
+    26,
+    "B55"
+   ]
+  ],
+  "schlitz1_fehler": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ]
+  ]
+ },
+ "rs_voll_F2": {
+  "name": "rs_voll_F2",
+  "ok": false,
+  "rc": 0,
+  "werte": 37297,
+  "fehler": 8,
+  "sek": 2.0,
+  "summe": "NG_TB_SIM FAIL werte=37297 fehler=8 slots=2/1 takte=2332686 proben=2600 kette=0 fehl_erw=1 cq_warte=88 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=176/0/-1 k9=10/0/-1 k10=624/0/-1 k11=29/0/-1 k12=1144/0/-1 k13=1144/0/-1 k14=1040/0/-1 k15=26/0/-1 k16=26/0/-1 k1",
+  "kat_fehler": {
+   "25": 4,
+   "26": 4
+  },
+  "rel": 1004,
+  "takt_nach_TS13": 7040,
+  "meldungen": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    0,
+    25,
+    "B31"
+   ],
+   [
+    0,
+    25,
+    "B50"
+   ],
+   [
+    0,
+    25,
+    "B52"
+   ],
+   [
+    0,
+    26,
+    "B11"
+   ],
+   [
+    0,
+    26,
+    "B12"
+   ],
+   [
+    0,
+    26,
+    "B13"
+   ],
+   [
+    0,
+    26,
+    "B55"
+   ],
+   [
+    1,
+    25,
+    "B49"
+   ]
+  ],
+  "schlitz1_fehler": [
+   [
+    -1,
+    -1,
+    "WACHHUND: kein Fortschritt (Schlitz 1 im"
+   ],
+   [
+    1,
+    25,
+    "B49"
+   ]
+  ]
+ }
+}

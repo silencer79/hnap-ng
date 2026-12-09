@@ -1,0 +1,61 @@
+# Funkversuch M2 (HNAP-NG Stufe A, NG-Empfang im FPGA, beide Richtungen), 2026-11-28 00:10–00:28
+
+Aufbau: Board 1 (192.168.2.156) Basisstation, Board 2 (192.168.2.36) Endgerät, Antennen direkt an den Buchsen, TX1 −10 dB.
+Bitstrom: fpga_ng/tb/ap41/build/out/hnap_libresdr.bit.bin (sha256 f2a93461…eae7), am Board /lib/firmware/hnap_ng_m2.bit.bin.
+  Bau mit erfüllter Zeitvorgabe (rx_clk 6,250 ns): clk_fpga_0 +0,195 ns, rx_clk +0,618 ns; 33 606 LUT (63,2 %). VERSION 0x00020000.
+Programme: fpga_ng/sw/build/arm_static (hnap_pl 5077a0fc…, hnapctl 3a8b04b1…), am Board unter /root/hnap_ng (M1-Fassung als *.m1).
+Vorher liefen beide Boards mit TETRA (harter Neustart beider Boards gegen 17:06 am 27.11., kein Benutzer angemeldet); TETRA für den
+  Versuch angehalten (systemctl stop), danach hnap_up.sh stopp und Neustart – TETRA läuft wieder auf beiden.
+BS: hnap_up.sh start -r bs -b hnap_ng_m2.bit.bin -g 22 -t -10 --vcxo 141; hnap_pl -r bs -d mem --no-rf-enable -g 22 -t -10
+UE: hnap_up.sh start -r ue -b hnap_ng_m2.bit.bin -g 40 -t -10; hnap_pl -r ue -d mem --no-rf-enable -g 40 -t -10 --lo-correct
+  --ta-korr K [-m ST -u ST]; tap0 10.123.0.1/24 (BS), 10.123.0.2/24 (UE).
+Je Lauf: 50 Pings (0,2 s), dann iperf3 UDP 10 s BS→UE und 10 s UE→BS mit mehr Last, als die Strecke trägt (1200-Byte-Pakete).
+Zähler = Zuwachs von CNT_CRC_OK_DATA / CNT_CRC_BAD_DATA über den Lauf (jedes NG-Paket 0xA6 zählt einmal).
+
+Lauf       Stufe             ta_korr  UL an der BS      DL am UE          Ping     Durchsatz DL / UL     ULCTRL an der BS   tau an der BS
+                                      richtig/falsch    richtig/falsch             (kbit/s, empfangen)   richtig/falsch     (1/8 Abtastwert)
+s2_a        2 QPSK 1/2         −2     2404 / 0          2819 / 0          50/50      89 /  84             383 / 3            +10 … +12
+s5_a        5 16QAM 1/2         0     2709 / 0          2369 / 0          50/50     184 / 179             372 / 17            −5
+s7_a        7 16QAM 3/4         0     2504 / 0          2272 / 0          50/50     263 / 252             382 / 4             +3
+s10_a      10 64QAM 3/4         0     2594 / 0          2210 / 0          50/50     367 / 356             379 / 9             −5
+s12_a      12 256QAM 2/3        0     2430 / 0          2173 / 0          50/50     459 / 446             370 / 10            +3
+s14_a      14 256QAM 5/6        0     2281 / 0          2142 / 2          50/50     608 / 592             366 / 9             +3
+s14_dauer  14, 60 s, DL und UL  0     9075 / 0          5784 / 1           –        299 / 397             649 / 5             +3
+           gleichzeitig je 480 kbit/s angeboten
+Ping-Laufzeit im Mittel 143 … 168 ms (kleinste 73 ms, größte 344 ms). CNT_LATE, CNT_COMMIT_DROP, CNT_RXQ_OVF in allen Läufen 0.
+
+Summe der Sitzung laut Abschlussstatistik:
+  BS: 24 226 NG-Pakete (Stufe 2 2546, 5 2729, 7 2518, 10 2605, 12 2441, 14 11 387), keine falsche Prüfsumme; Durchläufe im Mittel 2,05
+      (größter Wert 3); SNR je Datenzelle im Mittel 33,6 dB; Ablage +11 Hz (−73 … +108); tau −9 … +16.
+  UE: je Stufe richtig/falsch 2: 2897/0, 5: 2369/27, 7: 2272/27, 10: 2210/27, 12: 2173/27, 14: 10 734/31. Die 27 je Start liegen im
+      Stufenwechsel direkt nach der Anmeldung (BS sendet noch Stufe 2, UE erwartet schon die neue). Außerhalb davon 4 falsche, alle in
+      Stufe 14 (4 von rund 10 740 = 0,04 %). SNR im Mittel 30,4 dB; tau −4 … +4; DLCTRL 0 falsch außer Lauf s5_a (8 von 5324).
+  Anmeldung: 8 RA-Bursts angenommen, 0 verworfen; rach_timing 14 oder 15 Abtastwerte (Soll 0 … 32) – die Offsets 35/35 passen.
+
+Zeitlage: mit TIMING_ADVANCE 13 liegt tau an der BS bei +10 … +12, mit 14 bei +3, mit 15 bei −5 (Mitte des Fensters laut Systemprobe
+  −4, brauchbar −16 … +8). --ta-korr 0 ist richtig (−2 aus dem alten Betrieb schiebt an den späten Rand). Von Anmeldung zu Anmeldung
+  springt die Lage um einen Abtastwert (rach_timing 14/15); eine Nachführung gibt es noch nicht.
+
+Pegel der Strecke (40 Rohaufnahmen am UE unter DL-Last in Stufe 14, Pegel je Schlitz aus dem Referenzsymbol, ng/sim/m1_auswertung.py):
+  5-%-/50-%-/95-%-Wert 1247 / 1685 / 1974, Verhältnis 0,63 (4,0 dB). Am 27.11. nachmittags mit demselben Maß 371 / 1012 / 1241,
+  Verhältnis 0,30 (10,5 dB). Die Schwankung ist also noch da, aber viel flacher, und der Pegel liegt 4,4 dB höher. Zwischen beiden
+  Messungen liegt der harte Neustart der Boards; ob am Aufbau etwas verändert wurde, ist nicht bekannt. Ursache weiter offen.
+  Offline-Dekoder auf diesen Aufnahmen: 181 von 181 vollständigen Schlitzen mit richtiger Prüfsumme (huelle_s14.aus).
+  Die Fehlerraten dieses Versuchs gelten für diese Strecke; die Werte vom 27.11. (Stufe 14 77 %, Stufe 10 62 … 100 %) für die tiefere
+  Schwankung.
+
+Befunde am Gerät:
+  1. Neustart nur der Software am UE (ohne hnap_up.sh): der Empfang bleibt stehen (CNT_SYNC zählt nicht, CNT_AFIFO_ERR sprang auf
+     2 480 061, keine Anmeldung). Mit vollem Hochlauf vor jedem Start läuft es. Die Behandlung (CTRL.rst_rx beim Start) fehlt in fpga_ng/sw.
+  2. Bei jedem Start mit -m/-u löst die Rückfallregel einmal aus („24 Pakete in Folge mit falscher Prüfsumme – zurück auf Stufe 2“),
+     weil die BS später umschaltet als das UE; die zweite Anfrage greift dann. Kostet rund 10 s, kein Hänger.
+  3. ULCTRL (alter Steuerkanal) an der BS: 0,8 … 4,4 % falsch je Lauf; die NG-Daten daneben fehlerfrei. Über die Sitzung 6624 / 312
+     (darin die Zeiten, in denen das UE neu gestartet wurde). MAC meldet dabei „lchan CRC8 invalid“.
+  4. ERR_STATUS.budget (Schlitz ohne Paket verworfen): BS 58-mal, UE 15-mal in der Sitzung; nicht zugeordnet (vermutlich zugeteilte
+     Schlitze, während die Gegenseite neu startete – nicht geprüft).
+  5. CNT_TX_SAT zählt auf beiden Seiten langsam (BS +37 in 60 s Volllast Stufe 14, UE +8); Aussteuerung des Senders nicht untersucht.
+  6. dmesg beim Hochlauf: „ad9361_dig_tune_delay: Tuning RX/TX FAILED!“ wie bei den früheren Bitströmen (FIR-Schritt, docs/11: kein
+     Abbruchgrund); Gesundheitsgatter erfüllt, STAT_LCLK_HZ 85900.
+
+Dateien: <lauf>.txt Mitschrift je Lauf (Zähler vorher/nachher, ping, iperf3, NG-Zeilen), bs_/ue_journal.txt.gz Ausgabe von hnap_pl
+  über die ganze Sitzung, bs_/ue_status_ng.txt hnapctl status am Ende, huelle_s14.* Rohaufnahmen und Auswertung.

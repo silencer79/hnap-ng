@@ -1,0 +1,90 @@
+{
+ "info": [
+  "pegel_p12: Stufe 14, 30 dB, Pegel +12 dB, Vollausschlag 300/1936 Werte, e_ref 0, max|s| 32768",
+  "pegel_p18: Stufe 2, 20 dB, Pegel +18 dB, Vollausschlag 927/1936 Werte, e_ref 0, max|s| 32768",
+  "pegel_m66: Stufe 0, 10 dB, Pegel -66 dB, Vollausschlag 0/1936 Werte, e_ref 10, max|s| 11",
+  "pegel_m84: Stufe 2, 30 dB, Pegel -84 dB, Vollausschlag 0/1936 Werte, e_ref 13, max|s| 1",
+  "gleich_voll: Stufe 7, SZ 0, PD 0, wahl 3, SHL 12",
+  "nyquist_voll: Stufe 7, SZ 0, PD 0, wahl 3, SHL 12",
+  "zeit_-4: tau8 -33",
+  "zeit_+4: tau8 32",
+  "ablage_+3995: p_c 130418, Frequenzwort 3980.0 Hz",
+  "ablage_-3995: p_c 130007, Frequenzwort 3967.5 Hz",
+  "ablage_+4000: p_c -130549, Frequenzwort -3984.0 Hz",
+  "ablage_-4000: p_c 130895, Frequenzwort 3994.6 Hz",
+  "ablage_+4010: p_c -130356, Frequenzwort -3978.1 Hz",
+  "ablage_vorwissen_umlauf: Frequenzwort -4001.3 Hz",
+  "grob_+61681: p_g 61681, verloren 0, Kontext aus n 4",
+  "grob_+61682: p_g 61682, verloren 1, Kontext aus n 0",
+  "grob_-61681: p_g -61681, verloren 0, Kontext aus n 4",
+  "grob_-61682: p_g -61682, verloren 1, Kontext aus n 0",
+  "grob_-131072: p_g -131072, verloren 1, Kontext aus n 0",
+  "kette: Stufen 0,14,3,12,7,9,13,1, Abstand 952, Ablage −1700 Hz, Schalter je Schlitz verschieden, Zähler n am Ende 8"
+ ],
+ "zufall_eigen_128_stoer": {
+  "name": "zufall_eigen_128_stoer",
+  "ok": true,
+  "rc": 0,
+  "werte": 485716,
+  "fehler": 0,
+  "sek": 3.1,
+  "summe": "NG_TB_SIM PASS werte=485716 fehler=0 slots=27/27 takte=3342653 proben=26115 kette=7 fehl_erw=0 cq_warte=17597 fremd_cordic=47353 fremd_div=43463 fremd_lader=779 fremd_fft=380 lader_gleich=5 rueckstau=0 job_err=0 k0=3456/0/-1 k1=25920/0/-1 k2=1188/0/-1 k3=2376/0/-1 k4=1188/0/-1 k5=729/0/-1 k6=27/0/-1 k7=243/0/-1 k8=2376/0/-1 k9=162/0/-1 k10=8424/0/-1 k11=405/0/-1 k12=15444/0/-1 k13=15444/0/-1 k14=1",
+  "kat_fehler": {},
+  "slots": 27
+ },
+ "zufall_eigen_390": {
+  "name": "zufall_eigen_390",
+  "ok": true,
+  "rc": 0,
+  "werte": 394901,
+  "fehler": 0,
+  "sek": 8.9,
+  "summe": "NG_TB_SIM PASS werte=394901 fehler=0 slots=27/27 takte=10187362 proben=26088 kette=7 fehl_erw=0 cq_warte=1291 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=3456/0/-1 k1=25920/0/-1 k2=1188/0/-1 k3=2376/0/-1 k4=1188/0/-1 k5=729/0/-1 k6=27/0/-1 k7=243/0/-1 k8=2376/0/-1 k9=162/0/-1 k10=8424/0/-1 k11=405/0/-1 k12=15444/0/-1 k13=15444/0/-1 k14=14040/0/-1 k1",
+  "kat_fehler": {},
+  "slots": 27
+ },
+ "zufall_rst_e1_128": {
+  "name": "zufall_rst_e1_128",
+  "ok": true,
+  "rc": 0,
+  "werte": 28762,
+  "fehler": 0,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS werte=28762 fehler=0 slots=1/1 takte=290700 proben=2272 kette=0 fehl_erw=1 cq_warte=59 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1920/0/-1 k2=88/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=132/0/-1 k9=6/0/-1 k10=624/0/-1 k11=15/0/-1 k12=1144/0/-1 k13=1136/0/-1 k14=1033/0/-1 k15=25/0/-1 k16=25/0/-1 k17=",
+  "kat_fehler": {},
+  "slots": 2
+ },
+ "zufall_rst_r8_128": {
+  "name": "zufall_rst_r8_128",
+  "ok": true,
+  "rc": 0,
+  "werte": 26011,
+  "fehler": 0,
+  "sek": 0.3,
+  "summe": "NG_TB_SIM PASS werte=26011 fehler=0 slots=1/1 takte=290700 proben=2272 kette=0 fehl_erw=1 cq_warte=47 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=256/0/-1 k1=1088/0/-1 k2=49/0/-1 k3=176/0/-1 k4=88/0/-1 k5=54/0/-1 k6=2/0/-1 k7=18/0/-1 k8=132/0/-1 k9=6/0/-1 k10=430/0/-1 k11=15/0/-1 k12=572/0/-1 k13=572/0/-1 k14=520/0/-1 k15=13/0/-1 k16=13/0/-1 k17=104",
+  "kat_fehler": {},
+  "slots": 2
+ },
+ "zufall_haupt_128": {
+  "name": "zufall_haupt_128",
+  "ok": true,
+  "rc": 0,
+  "werte": 1703315,
+  "fehler": 0,
+  "sek": 11.6,
+  "summe": "NG_TB_SIM PASS werte=1703315 fehler=0 slots=101/101 takte=12872076 proben=100564 kette=39 fehl_erw=0 cq_warte=4821 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=0 k0=12928/0/-1 k1=96960/0/-1 k2=4444/0/-1 k3=8888/0/-1 k4=4444/0/-1 k5=2727/0/-1 k6=101/0/-1 k7=909/0/-1 k8=8888/0/-1 k9=606/0/-1 k10=31512/0/-1 k11=1515/0/-1 k12=57772/0/-1 k13=57772/0/-1 k14=525",
+  "kat_fehler": {},
+  "slots": 101
+ },
+ "zufall_reset_128": {
+  "name": "zufall_reset_128",
+  "ok": true,
+  "rc": 0,
+  "werte": 42209,
+  "fehler": 0,
+  "sek": 0.4,
+  "summe": "NG_TB_SIM PASS werte=42209 fehler=0 slots=2/2 takte=384908 proben=3008 kette=0 fehl_erw=2 cq_warte=96 fremd_cordic=0 fremd_div=0 fremd_lader=0 fremd_fft=0 lader_gleich=0 rueckstau=0 job_err=1 k0=384/0/-1 k1=2368/0/-1 k2=108/0/-1 k3=264/0/-1 k4=132/0/-1 k5=81/0/-1 k6=3/0/-1 k7=27/0/-1 k8=220/0/-1 k9=12/0/-1 k10=936/0/-1 k11=30/0/-1 k12=1364/0/-1 k13=1364/0/-1 k14=1240/0/-1 k15=31/0/-1 k16=31/0/-1 k",
+  "kat_fehler": {},
+  "slots": 4
+ }
+}

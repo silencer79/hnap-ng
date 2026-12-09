@@ -1,0 +1,3 @@
+HNAP_RUN p1 PASS rc=0
+HNAP_RUN p2 PASS rc=0
+HNAP_RUN_ALL failed=0 of 2

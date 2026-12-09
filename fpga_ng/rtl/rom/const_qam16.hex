@@ -1,0 +1,19 @@
+// const_qam16.hex - erzeugt von tools/gen_roms.py (AP-01); nicht von Hand aendern
+// Konstellation bps=4: Adresse = Symbolindex, Wort = {I[17:0], Q[17:0]} s18.6 in I16-Einheiten = round(Pegel*alpha*g_data*8196*64)
+// WIDTH=36 DEPTH=16
+b329acca6
+b329b998d
+b3299335a
+b32986673
+e6636cca6
+e6637998d
+e6635335a
+e66346673
+4cd6acca6
+4cd6b998d
+4cd69335a
+4cd686673
+199cecca6
+199cf998d
+199cd335a
+199cc6673

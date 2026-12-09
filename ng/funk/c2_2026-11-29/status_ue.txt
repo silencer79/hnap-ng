@@ -1,0 +1,56 @@
+ID               0x000 = 0x484e4150
+VERSION          0x004 = 0x00040000
+FEATURES         0x008 = 0x000001bf
+CTRL             0x010 = 0x0000000f
+ROLE             0x014 = 0x00000003
+STATUS           0x018 = 0x00020427
+ERR_STATUS       0x048 = 0x00000000
+IRQ_STATUS       0x040 = 0x00000201
+IRQ_ENABLE       0x044 = 0x000000f6
+RATE_SHIFT       0x030 = 0x00000e0d
+PTT              0x078 = 0x00022044
+SCHED            0x074 = 0x00880232
+COMMIT_STATUS    0x0b0 = 0x00000e20
+TB_TX            0x050 = 0x38d71312
+TB_RX            0x054 = 0x38d73424
+UE_ID            0x080 = 0x00000000
+UE_RACH          0x084 = 0x00000000
+TIMING_ADVANCE   0x070 = 0x0000000f
+UE_SYNCINFO      0x08c = 0x4e01d416
+UE_DLCTRL        0x0b4 = 0x07010000
+SYNC_CFO         0x0e0 = 0x0003daed
+SYNC_RSSI_E      0x0e4 = 0x00000535
+SYNC_T           0x0e8 = 0x01e2c572
+LAT_LOOP         0x0ec = 0x00000000
+RXQ_LEVEL        0x0c4 = 0x00000000
+STAT_LCLK_HZ     0x140 = 0x00014f8b
+STAT_STROBE      0x144 = 0x00000404
+NG_CFG           0x150 = 0x00000372
+NG               ja (FEATURES[5] = 1, VERSION 0x00040000); NG_CFG bc_stufe 2 win_en 1 txlp_en 1
+CNT_CRC_OK_DATA  0x100 = 186078
+CNT_CRC_BAD_DATA 0x104 = 9409
+CNT_CRC_OK_CTRL  0x108 = 9490
+CNT_CRC_BAD_CTRL 0x10c = 409
+CNT_CRC_OK_SYNCINFO 0x110 = 20482
+CNT_CRC_BAD_SYNCINFO 0x114 = 412
+CNT_CRC_OK_RACH  0x118 = 0
+CNT_CRC_BAD_RACH 0x11c = 0
+CNT_SYNC         0x120 = 20894
+CNT_RACH         0x124 = 0
+CNT_LATE         0x128 = 14
+CNT_COMMIT_DROP  0x12c = 0
+CNT_RXQ_OVF      0x130 = 0
+CNT_AFIFO_ERR    0x134 = 46332904
+CNT_TX_SAT       0x138 = 39
+CNT_VIT_QMAX     0x13c = 1
+NG-Empfang       186078 Pakete 0xA6 mit richtiger Prüfsumme, 9409 mit falscher (CNT_CRC_OK_DATA/CNT_CRC_BAD_DATA)
+NG-Empfang       in 500 ms: +0 richtig, +0 falsch -> kein NG-Paket in dieser Zeit
+NG-Rolle UE      userid 0 associated 0 stufe_dl 0, Broadcast bc_stufe 2; TIMING_ADVANCE 15, UL_OFFSET_SMP 35, PTT lead 68 tail 34
+C1               FEATURES[7] = 1, VERSION 0x00040000; NG_CFG.sw_en 1 (Steuerworte, hnap_ng), harq_en 1, ton_en 1
+C1-UE            NG_UE_ID ek 0x0002 associated 1 bc 1; Empfangskontext NG_KTX_ST.n 15, NG_KTX 829694 = +49.5 Hz
+C1-BS            SW_TAB0 0x00000000 SW_TAB1 0x00000000; RX_DESC0 LO/HI 0xf000f000 0xf000f000, RX_DESC1 LO/HI 0xf000f000 0xf000f000
+C1-Zähler        CNT_SW_TREFFER 111580 (+2 in 500 ms), CNT_SW_LEER 60213 (+28), CNT_VERLOREN Fenster 0 (+0) Stau 0 (+0) Auftrag 0 (+0) Dekoder 0 (+0)
+C2               FEATURES[8] = 1, VERSION 0x00040000; NG_CFG 0x372: sw_en 1, harq_en 1, ton_en 1
+C2-UE            UE_TON 0x00002a22: sr 0, sr_t1 1, Quittungsart F, SR-Ton 42; zuletzt gesendet T2 Töne 0x00 SR 0, T1 Töne 0x0 SR 0; NG_HARQ ndi 0x43 bekannt 0x7f gilt 0x7f
+C2-BS            NG_TON 0x3c2480: c16 128 (Schwelle c = 8.00), xn 36 (Nachbarn -18.0 dB), xm 60 (stärkster Ton -30.0 dB); Vorgabe 0x3c2480
+C2-Zähler        CNT_TON 124614 (+0 in 500 ms; BS: erkannte Töne, UE: gesendete Töne), CNT_HARQ_KOMB 9690 (+0; Dekodieraufträge mit Kombination)

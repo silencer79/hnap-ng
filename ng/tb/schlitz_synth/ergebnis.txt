@@ -1,0 +1,222 @@
+# ng/tb/schlitz_synth – Out-of-context-Synthese und Implementierung des Schlitz-RTL von HNAP-NG: Sender
+# ng_tx_slot und Empfänger ng_rx_slot (je samt eingebundener Module aus fpga/rtl) für xc7z020clg400-1 bei 10 ns
+Lauf:       2026-11-27 11:44, Ablauf standard
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/schlitz_synth all
+Werkzeug:   Vivado 2022.2, set_param general.maxThreads 4; ng_rx_slot mit BEOB = 0
+Annahmen:   out of context, Takt 10,000 ns, Ein-/Ausgangsverzögerung 2 ns gegen den Takt; Zahlen nach
+            opt_design/place_design/route_design (report_utilization, report_timing)
+Ergebnis:   NG_SYNTH_RESULT schlitz FAIL checks=18 failed=2 wns_tx=+1.532 wns_rx=+0.899 wns_neu_tx=+2.184 wns_neu_rx=+1.550 wns_aus_tx=+2.780 wns_aus_rx=+1.373
+
+Fläche nach Verdrahtung (LUT = Slice LUTs, davon LUT-RAM; Kacheln = RAMB36 + RAMB18/2) und schlechteste
+Zeitreserve je Teil (Wege mit Ziel im Teil; Bestand = unverändert aus fpga/rtl):
+                                          LUT LUTRAM     FF RAMB36 RAMB18 Kacheln  DSP  WNS (Ziel im Teil)
+  Top ng_tx_slot (Sender)                1125    124    935      1      1     1.5    5  +1.532 ns
+      ng_mapper (u_map)                    80      0     83      0      0     0.0    0  +3.918 ns
+      ng_ofdm_tx (u_ofdm)                 882     80    711      1      1     1.5    4  +2.184 ns
+        hnap_fft64 (u_ofdm/u_fft) Bestand    373      0    355      1      0     1.0    4  +1.532 ns
+      ng_txlp (u_lp)                      147     44    116      0      0     0.0    1  +4.582 ns
+      Hülle ng_tx_slot                     16      0     25      0      0     0.0    0  +6.402 ns
+      Ausgänge aus neuen Zellen                                                         +2.780 ns
+      Ausgänge aus dem Bestand                                                          +99.000 ns
+    nur neue ng_-Module (tx)              752    124    580      0      1     0.5    1  +2.184 ns
+  Top ng_rx_slot (Empfänger)             9485    610   6940      6      2     7.0   17  +0.899 ns
+      ng_ref_est (u_ref)                 2890    156   2082      0      0     0.0    2  +1.550 ns
+      ng_wiener (u_wien)                  926    192    367      1      0     1.0    2  +2.221 ns
+      ng_eq (u_eq)                       2862    218   2307      1      0     1.0    2  +1.771 ns
+      ng_demap_ml (u_dm)                  704      0    515      0      0     0.0    6  +2.912 ns
+      ng_softbuf (u_sb)                    45      0     76      3      0     3.0    0  +3.605 ns
+      hnap_rx_ringbuf (u_rb) Bestand      117      0     32      0      1     0.5    0  +6.405 ns
+      hnap_rx_load (u_ld) Bestand         606     44    510      0      1     0.5    2  +0.899 ns
+      hnap_fft64 (u_fft) Bestand          310      0    288      1      0     1.0    2  +1.928 ns
+      hnap_cordic (u_cor) Bestand         701      0    236      0      0     0.0    1  +1.776 ns
+      hnap_divu (u_div) Bestand           102      0    111      0      0     0.0    0  +3.635 ns
+      Hülle ng_rx_slot                    222      0    416      0      0     0.0    0  +3.251 ns
+      Ausgänge aus neuen Zellen                                                         +1.373 ns
+      Ausgänge aus dem Bestand                                                          +3.120 ns
+    nur neue ng_-Module (rx)             7649    566   5763      5      0     5.0   12  +1.550 ns
+  (ng_ofdm_tx enthält hnap_fft64 und ng_cellmap; „nur neue ng_-Module“ = Top minus Bestand. WNS eines neuen Teils:
+  Ziel im Teil ohne darin steckende Bestandsteile (ng_ofdm_tx ohne hnap_fft64); WNS der neuen Module = schlechtester
+  Weg mit Ziel in einem neuen Modul oder in der Hülle (S3); Wege von neuen Zellen an Ausgänge getrennt (S3a). Ein- und
+  Ausgänge tragen die OOC-Annahme von 2 ns; Ausgänge aus dem Bestand gehen im Gesamtdesign an Bestandsmodule.)
+
+Zeit (WNS = schlechteste Reserve Setup, WHS = Hold; Pfad: Reserve, Logikstufen, Datenweg, Start -> Ziel):
+  tx: WNS nach Synthese +2.245 ns, nach Verdrahtung +1.532 ns, WHS +0.060 ns, Netze mit Verdrahtungsfehlern 0, Laufzeit 53 s
+      schlechtester Pfad nach Synthese:     +2.245 ns, 2 Logikstufen, Datenweg 6.271 ns: u_ofdm/u_fft/b_im_reg[16]/C -> u_ofdm/u_fft/m0_reg/PCIN[0]
+      schlechtester Pfad nach Verdrahtung:  +1.532 ns, 2 Logikstufen, Datenweg 6.984 ns: u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0]
+      schlechtester Register -> Register:   +1.532 ns, 2 Logikstufen, Datenweg 6.984 ns: u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0]
+      schlechtester in neue Module:         +2.184 ns, 7 Logikstufen, Datenweg 7.809 ns: u_ofdm/FSM_onehot_st_r_reg[2]/C -> u_ofdm/f_im_r_reg[15]/D
+      u_map: +3.918 ns, 5 Logikstufen, Datenweg 5.733 ns: u_map/cnt_r_reg[6]/C -> u_map/bin_r_reg[2]/D
+      u_ofdm: +2.184 ns, 7 Logikstufen, Datenweg 7.809 ns: u_ofdm/FSM_onehot_st_r_reg[2]/C -> u_ofdm/f_im_r_reg[15]/D
+      u_ofdm/u_fft: +1.532 ns, 2 Logikstufen, Datenweg 6.984 ns: u_ofdm/u_fft/ph_reg/C -> u_ofdm/u_fft/m1_reg/PCIN[0]
+      u_lp: +4.582 ns, 5 Logikstufen, Datenweg 5.064 ns: u_lp/d_p_r_reg/CLK -> u_lp/y_q_r_reg[8]/D
+      Hülle: +6.402 ns, 2 Logikstufen, Datenweg 2.516 ns: tb_stb -> sidx_r_reg[2]/D
+      Ausgänge aus neuen Zellen: +2.780 ns, 3 Logikstufen, Datenweg 4.212 ns: u_ofdm/n_r_reg[6]/C -> busy
+      Ausgänge aus dem Bestand: kein Pfad
+  rx: WNS nach Synthese +2.492 ns, nach Verdrahtung +0.899 ns, WHS +0.028 ns, Netze mit Verdrahtungsfehlern 0, Laufzeit 152 s
+      schlechtester Pfad nach Synthese:     +2.492 ns, 11 Logikstufen, Datenweg 6.900 ns: u_eq/n1w_reg[3]/C -> u_eq/n2u_reg[0]/S
+      schlechtester Pfad nach Verdrahtung:  +0.899 ns, 6 Logikstufen, Datenweg 8.220 ns: u_ld/FSM_sequential_st_r_reg[2]/C -> u_ld/u_nco/rom_c_r_reg/ADDRBWRADDR[12]
+      schlechtester Register -> Register:   +0.899 ns, 6 Logikstufen, Datenweg 8.220 ns: u_ld/FSM_sequential_st_r_reg[2]/C -> u_ld/u_nco/rom_c_r_reg/ADDRBWRADDR[12]
+      schlechtester in neue Module:         +1.550 ns, 3 Logikstufen, Datenweg 7.957 ns: u_ref/st_reg[4]/C -> u_ref/knn_reg[28]/CE
+      u_ref: +1.550 ns, 3 Logikstufen, Datenweg 7.957 ns: u_ref/st_reg[4]/C -> u_ref/knn_reg[28]/CE
+      u_wien: +2.221 ns, 6 Logikstufen, Datenweg 6.964 ns: u_wien/c1_ph_reg[0]/C -> u_wien/na_q1_reg[3]/S
+      u_eq: +1.771 ns, 6 Logikstufen, Datenweg 7.390 ns: u_eq/nd_reg[0]/C -> u_eq/n0rb_reg[17]/R
+      u_dm: +2.912 ns, 11 Logikstufen, Datenweg 6.480 ns: u_dm/pg_reg/CLK -> u_dm/xg_reg[0]/S
+      u_sb: +3.605 ns, 3 Logikstufen, Datenweg 4.760 ns: sb_idx[0] -> u_sb/cj_reg[7]/R
+      u_rb: +6.405 ns, 8 Logikstufen, Datenweg 2.593 ns: t_abs[0] -> u_rb/t_wr_reg[30]/D
+      u_ld: +0.899 ns, 6 Logikstufen, Datenweg 8.220 ns: u_ld/FSM_sequential_st_r_reg[2]/C -> u_ld/u_nco/rom_c_r_reg/ADDRBWRADDR[12]
+      u_fft: +1.928 ns, 1 Logikstufen, Datenweg 4.266 ns: u_fft/ph_reg/C -> u_fft/m1_reg/A[23]
+      u_cor: +1.776 ns, 1 Logikstufen, Datenweg 4.418 ns: u_cor/state_r_reg[0]/C -> u_cor/acc_r_reg/A[20]
+      u_div: +3.635 ns, 4 Logikstufen, Datenweg 5.283 ns: x_dq_d[14] -> u_div/ovf_r_reg/D
+      Hülle: +3.251 ns, 2 Logikstufen, Datenweg 5.469 ns: job_stufe[3] -> n0_r_reg[6]/CE
+      Ausgänge aus neuen Zellen: +1.373 ns, 2 Logikstufen, Datenweg 5.618 ns: u_wien/st_reg[2]/C -> busy
+      Ausgänge aus dem Bestand: +3.120 ns, 1 Logikstufen, Datenweg 3.872 ns: u_div/q_r_reg[0]/C -> div_out_q[0]
+
+DSP, Blockspeicher, Latches:
+  tx: Latches 0, Flipflops mit Speichernamen 0 
+      DSP u_lp/d_p_r_reg: A 1 B 1 M 1 P 1
+      DSP u_ofdm/u_fft/m00: A 2 B 0 M 0 P 0 (Bestand)
+      DSP u_ofdm/u_fft/m0_reg: A 2 B 0 M 0 P 1 (Bestand)
+      DSP u_ofdm/u_fft/m10: A 2 B 0 M 0 P 0 (Bestand)
+      DSP u_ofdm/u_fft/m1_reg: A 2 B 0 M 0 P 1 (Bestand)
+      u_ofdm/u_fft: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0)
+      u_ofdm: 1 RAMB36 + 1 RAMB18 (erwartet 1 + 1)
+      u_map: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+      u_lp: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+      u_ofdm/obuf_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+      u_ofdm/u_fft/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 0
+  rx: Latches 0, Flipflops mit Speichernamen 0 
+      DSP u_cor/acc_r_reg: A 0 B 0 M 0 P 1 (Bestand)
+      DSP u_dm/pg_reg: A 2 B 2 M 1 P 1
+      DSP u_dm/pq_reg: A 1 B 2 M 1 P 1
+      DSP u_dm/pt1_reg: A 2 B 1 M 1 P 1
+      DSP u_dm/pt2_reg: A 2 B 1 M 1 P 1
+      DSP u_dm/px_reg: A 1 B 1 M 1 P 1
+      DSP u_dm/py_reg: A 1 B 1 M 1 P 1
+      DSP u_eq/p0_reg: A 1 B 2 M 1 P 1
+      DSP u_eq/p1_reg: A 1 B 2 M 1 P 1
+      DSP u_fft/m1_reg: A 0 B 2 M 0 P 1 (Bestand)
+      DSP u_fft/psum: A 0 B 2 M 1 P 0 (Bestand)
+      DSP u_ld/pe_r_reg: A 0 B 0 M 0 P 1 (Bestand)
+      DSP u_ld/u_nco/acc_r_reg: A 0 B 0 M 1 P 1 (Bestand)
+      DSP u_ref/p0_reg: A 1 B 1 M 1 P 1
+      DSP u_ref/p1_reg: A 1 B 1 M 1 P 1
+      DSP u_wien/p0_reg: A 1 B 1 M 1 P 1
+      DSP u_wien/p1_reg: A 1 B 1 M 1 P 1
+      u_wien: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0)
+      u_eq: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0)
+      u_sb: 3 RAMB36 + 0 RAMB18 (erwartet 3 + 0)
+      u_fft: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0)
+      u_rb: 0 RAMB36 + 1 RAMB18 (erwartet 0 + 1)
+      u_ld: 0 RAMB36 + 1 RAMB18 (erwartet 0 + 1)
+      u_ref: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+      u_dm: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+      u_eq/zbuf_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_fft/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 0
+      u_ld/u_nco/rom_c_r_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+      u_rb/mem_reg: RAMB18E1, DOA_REG 0, DOB_REG 0
+      u_sb/mem_reg_0: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_sb/mem_reg_1: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_sb/mem_reg_2: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_wien/v_q1_reg: RAMB36E1, DOA_REG 1, DOB_REG 0
+
+Vergleich mit der Schätzung (ng/fpga/schlitz_architektur.md §6, Tabelle Zeilen 173-180; Schätzung LUT/FF/DSP/Kacheln):
+  Block                                             Schätzung |    LUT     FF  DSP Kacheln | LUT ist/geschätzt
+  ng_ref_est (R1–R7)                         450   400  1  0.0 |   2890   2082    2     0.0 | 6.4×
+  ng_wiener (R8) + V-ROM                     300   250  2  1.0 |    926    367    2     1.0 | 3.1×
+  ng_eq (D1, E1, Zellpuffer)                 650   700  2  1.0 |   2862   2307    2     1.0 | 4.4×
+  ng_demap_ml (E2, E3)                       400   400  4  0.0 |    704    515    6     0.0 | 1.8×
+  ng_softbuf 2 × 8192 × 6                     60    20  0  3.0 |     45     76    0     3.0 | 0.8×
+  Ablauf, Arbiter (hier: Hülle ng_rx_slot)   250   250  0  0.0 |    222    416    0     0.0 | 0.9×
+  ng_txlp, Fenster, ng_cellmap/Tafeln (Sender)   260   183  1  0.0 |    752    580    1     0.5 | 2.9×
+  Summe ohne Zuschlag                       2370  2203 10  5.0 |   8401   6343   13     5.5 | 3.5×
+  Summe + 25 % (Schätzung ≈ 2 950 / 2 750)  2950  2750 10  5.0 |   8401   6343   13     5.5 | 2.8×
+  Sender-Zeile ist: ng_mapper + ng_ofdm_tx ohne hnap_fft64 + ng_txlp + Hülle ng_tx_slot = Top minus hnap_fft64;
+  ng_ofdm_tx ohne FFT allein: 509 LUT, 356 FF, 0.5 Kacheln. Die §6-Schätzung nahm an,
+  dass der Sender die vorhandene IFFT mitbenutzt; gebaut ist (ng/fpga/einbau_m1.md §3) ein zweiter OFDM-Sender mit
+  eigener hnap_fft64: 373 LUT, 355 FF, 1.0 Kacheln, 4 DSP (Zeile hnap_fft64 oben).
+
+Belegung des Bausteins (xc7z020: 53 200 LUT, 106 400 FF, 140 Kacheln, 220 DSP). Heutiger Stand 21 183 LUT, 21 557 FF,
+55,5 Kacheln, 35 DSP (ng/fpga/schlitz_architektur.md:169, fpga/docs/ARCHITEKTUR.md:100). Summen aus OOC-Zahlen,
+nicht gemeinsam implementiert; im Gesamtdesign können Optimierungen über Modulgrenzen sie etwas verschieben.
+                                                                  LUT       FF  Kacheln    DSP
+  heute                                                         21183    21557     55.5     35
+  + Empfänger, nur neue ng_-Module (dieser Lauf)                +7649    +5763     +5.0    +12
+  + Sender, neue ng_-Module (dieser Lauf)                        +752     +580     +0.5     +1
+  + zweite hnap_fft64 im Sender (dieser Lauf, einbau_m1.md §3)     +373     +355     +1.0     +4
+  + LDPC Kodierer + Decoder + ROM (ldpc_synth/ergebnis.txt:27)    +2627    +2324    +31.0     +0
+  − hnap_viterbi27 + hnap_ilv_rom (ldpc_synth/ergebnis.txt:106)    -1318    -1137    -11.5     +0
+  − hnap_demap_soft (schlitz_architektur.md:181, OOC)           -1707    -1242     -1.0     -3
+  − Speicher hnap_softbuf + hnap_cellfifo (ebd. :182)             -30       +0     -2.5     +0
+  danach (Summe)                                                29529    28200     78.0     49
+  Belegung danach                                              55.5 %   26.5 %   55.7 % 22.3 %
+  heute                                                        39.8 %   20.3 %   39.6 % 15.9 %
+  frei danach                                                   23671    78200     62.0    171
+  Nicht enthalten: ng_rx_chain/ng_slotctl (Schlitzsteuerung, Arbiter mit dem Bestand), Kontextspeicher, Prüfsumme,
+  RXQ-Packer; bedingt entfallende hnap_eq_track/hnap_chest (schlitz_architektur.md:185, −3 004 LUT) nicht abgezogen.
+
+Verlauf der Zeitkorrekturen am Empfänger (Läufe dieses Skripts am 2026-11-27, Ablauf standard; WNS mit Ziel im Teil):
+  Ausgang: ng/tb/rx_slot/ergebnis.txt (RTL der Vorgänger) +0,747 ns in ng_eq (n2idx -> zps_r, 14 Logikstufen).
+  Lauf 1  Pilotsumme in ng_eq (Vorzeichen als Register, Rundung im Startwert, Σ zp einen Takt später): ng_eq +1,225
+          (hnap_cordic out_valid -> ng_eq gw_d, 6 Stufen), ng_wiener +1,540, ng_ref_est +1,600, gesamt +1,021
+          (hnap_divu -> Ausgang div_out_r).
+  Lauf 2  + Antwortregister am CORDIC (ng_rx_slot): ng_eq +2,034; jetzt ng_wiener +1,112 (c1_s0 -> nh_or, 12 Stufen),
+          ng_ref_est +1,308 (Zustandsregister mit 107 Lasten -> mns, 7,2 ns Leitung).
+  Lauf 3  + nh einen Takt später (ng_wiener), eigene Steuerregister für mh/mn (ng_ref_est): ng_wiener +2,338,
+          ng_ref_est +2,205; jetzt ng_eq +1,318 (Operandenauswahl -> B-Eingang des DSP).
+  Lauf 4  + Q-Stufe vor dem Rechenwerk von ng_eq: neue Module +1,873, gesamt +1,164 (x_ld_valid -> Laderwahl der
+          Hülle -> hnap_rx_load dfrom_r, 11 Stufen); Ablauf wie der Board-Bau: neue Module +1,777, gesamt +1,148.
+  Lauf 5  + registrierte Wahl des Laderauftraggebers (ng_rx_slot): gesamt +1,088 (Reset-Eingang -> Eingangsregister
+          von ng_ref_est über ein gemeinsames Inverternetz mit 243 Lasten), Register -> Register in ng_eq +1,495.
+  Lauf 6  + Datenregister ohne Reset (ng_ref_est, ng_wiener) = dieser Stand: Ziel in neuen Modulen ab +1,550, Wege aus
+          neuen Zellen an Ausgänge ab +1,373, gesamt +0,899 im unveränderten hnap_rx_load; der Ablauf wie der
+          Board-Bau (build_board/ergebnis.txt) ergibt dieselben Zahlen.
+  Bestand je Lauf (Ziel in hnap_rx_load / hnap_cordic): +1,247/+1,492, +1,294/+1,707, +1,453/+1,511, +1,164/+1,623,
+          +1,783/+1,562, +0,899/+1,776 ns – dieselben Module schwanken mit der Platzierung um fast 0,9 ns.
+  Sender in allen Läufen unverändert: gesamt +1,532 ns (hnap_fft64), neue Module +2,184 ns.
+
+Prüfpunkte:
+  S1  tx vollständig verdrahtet                            OK   0 Netze mit Fehlern
+  S2  tx WNS nach Verdrahtung >= +1,5 ns (alle Wege)       OK   +1.532 ns
+  S3  tx Wege mit Ziel in neuen Modulen >= +1,5 ns         OK   +2.184 ns
+  S3a tx Wege aus neuen Modulen an Ausgänge >= +1,5 ns     OK   +2.780 ns
+  S4  tx WHS >= 0                                          OK   +0.060 ns
+  S5  tx 0 Latches                                         OK   0 Latches
+  S6  tx DSP der neuen Module mit A/B/M/P-Register         OK   5 DSP, 0 neue ohne vollständige Register
+  S7  tx Blockspeicher je Instanz wie erwartet             OK   u_ofdm/u_fft: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0); u_ofdm: 1 RAMB36 + 1 RAMB18 (erwartet 1 + 1); u_map: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0); u_lp: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+  S8  tx kein Speicher als Registerfeld                    OK   0 FF
+  S1  rx vollständig verdrahtet                            OK   0 Netze mit Fehlern
+  S2  rx WNS nach Verdrahtung >= +1,5 ns (alle Wege)       FAIL +0.899 ns
+  S3  rx Wege mit Ziel in neuen Modulen >= +1,5 ns         OK   +1.550 ns
+  S3a rx Wege aus neuen Modulen an Ausgänge >= +1,5 ns     FAIL +1.373 ns
+  S4  rx WHS >= 0                                          OK   +0.028 ns
+  S5  rx 0 Latches                                         OK   0 Latches
+  S6  rx DSP der neuen Module mit A/B/M/P-Register         OK   17 DSP, 0 neue ohne vollständige Register
+  S7  rx Blockspeicher je Instanz wie erwartet             OK   u_wien: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0); u_eq: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0); u_sb: 3 RAMB36 + 0 RAMB18 (erwartet 3 + 0); u_fft: 1 RAMB36 + 0 RAMB18 (erwartet 1 + 0); u_rb: 0 RAMB36 + 1 RAMB18 (erwartet 0 + 1); u_ld: 0 RAMB36 + 1 RAMB18 (erwartet 0 + 1); u_ref: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0); u_dm: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+  S8  rx kein Speicher als Registerfeld                    OK   0 FF
+
+Belegung je Ebene (report_utilization -hierarchical, Tiefe 2; Total LUTs = Slice LUTs):
+  |    Instance    |   Module   | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_tx_slot     |      (top) |       1125 |        993 |     124 |    8 | 935 |      1 |      1 |          5 |
+  |   (ng_tx_slot) |      (top) |         17 |         17 |       0 |    0 |  25 |      0 |      0 |          0 |
+  |   u_lp         |    ng_txlp |        147 |        103 |      44 |    0 | 116 |      0 |      0 |          1 |
+  |   u_map        |  ng_mapper |         80 |         80 |       0 |    0 |  83 |      0 |      0 |          0 |
+  |   u_ofdm       | ng_ofdm_tx |        882 |        794 |      80 |    8 | 711 |      1 |      1 |          4 |
+  |     (u_ofdm)   | ng_ofdm_tx |        509 |        429 |      80 |    0 | 356 |      0 |      1 |          0 |
+  |     u_fft      | hnap_fft64 |        373 |        365 |       0 |    8 | 355 |      1 |      0 |          4 |
+  |    Instance    |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_rx_slot     |           (top) |       9485 |       8831 |     610 |   44 | 6940 |      6 |      2 |         17 |
+  |   (ng_rx_slot) |           (top) |        228 |        228 |       0 |    0 |  416 |      0 |      0 |          0 |
+  |   u_cor        |     hnap_cordic |        701 |        701 |       0 |    0 |  236 |      0 |      0 |          1 |
+  |   u_div        |       hnap_divu |        102 |        102 |       0 |    0 |  111 |      0 |      0 |          0 |
+  |   u_dm         |     ng_demap_ml |        704 |        691 |       0 |   13 |  515 |      0 |      0 |          6 |
+  |   u_eq         |           ng_eq |       2862 |       2632 |     218 |   12 | 2307 |      1 |      0 |          2 |
+  |   u_fft        |      hnap_fft64 |        310 |        301 |       0 |    9 |  288 |      1 |      0 |          2 |
+  |   u_ld         |    hnap_rx_load |        606 |        562 |      44 |    0 |  510 |      0 |      1 |          2 |
+  |     (u_ld)     |    hnap_rx_load |        404 |        360 |      44 |    0 |  390 |      0 |      0 |          1 |
+  |     u_nco      |        hnap_nco |        203 |        203 |       0 |    0 |  120 |      0 |      1 |          1 |
+  |   u_rb         | hnap_rx_ringbuf |        117 |        117 |       0 |    0 |   32 |      0 |      1 |          0 |
+  |   u_ref        |      ng_ref_est |       2890 |       2730 |     156 |    4 | 2082 |      0 |      0 |          2 |
+  |   u_sb         |      ng_softbuf |         45 |         45 |       0 |    0 |   76 |      3 |      0 |          0 |
+  |   u_wien       |       ng_wiener |        926 |        728 |     192 |    6 |  367 |      1 |      0 |          2 |
+
+NG_SYNTH_RESULT schlitz FAIL checks=18 failed=2 wns_tx=+1.532 wns_rx=+0.899 wns_neu_tx=+2.184 wns_neu_rx=+1.550 wns_aus_tx=+2.780 wns_aus_rx=+1.373

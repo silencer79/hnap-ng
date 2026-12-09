@@ -1,0 +1,33 @@
+A Es/N0 bei 1 % Blockfehlern (reines Rauschen): ideale Kanalkenntnis / echte Schaetzung 4 Piloten / 2 Piloten
+  QPSK 1/2   Nutzlast  464 /  488 Bit:   1.79 dB /   3.37 dB (Verlust 1.58 dB) /   3.97 dB (Verlust 2.18 dB)
+  64QAM 3/4  Nutzlast 2104 / 2216 Bit:  15.69 dB /  16.89 dB (Verlust 1.20 dB) /  17.27 dB (Verlust 1.58 dB)
+  256QAM 3/4 Nutzlast 2808 / 2960 Bit:  20.62 dB /  21.79 dB (Verlust 1.17 dB) /  22.11 dB (Verlust 1.49 dB)
+B Blockfehlerrate ueber den Zeitversatz (Abtastwerte, positiv = spaeter), Schwelle + 2 dB
+  QPSK 1/2   -5: 1.000  -4: 1.000  -3: 0.212  -2: 0.007  -1: 0.002  +0: 0.001  +1: 0.001  +2: 0.001  +3: 0.006  +4: 0.050  +5: 0.608
+  64QAM 3/4  -5: 1.000  -4: 1.000  -3: 1.000  -2: 0.000  -1: 0.001  +0: 0.000  +1: 0.000  +2: 0.000  +3: 0.960  +4: 1.000  +5: 1.000
+  256QAM 3/4 -5: 1.000  -4: 1.000  -3: 1.000  -2: 0.001  -1: 0.000  +0: 0.000  +1: 0.000  +2: 0.000  +3: 1.000  +4: 1.000  +5: 1.000
+C Blockfehlerrate ueber die Frequenzablage (Hz), Schwelle + 2 dB
+  QPSK 1/2   0: 0.001  100: 0.002  300: 0.001  1000: 0.001  2000: 0.002  3500: 0.012
+  64QAM 3/4  0: 0.000  100: 0.000  300: 0.000  1000: 0.000  2000: 0.000  3500: 0.001
+  256QAM 3/4 0: 0.000  100: 0.000  300: 0.000  1000: 0.000  2000: 0.000  3500: 0.000
+D Schaetzer (2000 Schlitze je Punkt, Versatz +1, Ablage 300 Hz): Es/N0 | Zeitlage Fehler Mittel / Streuung (Abtastwerte) | Ablage Fehler Mittel / Streuung (Hz) | geschaetztes Rauschen (dB)
+   -4.0 dB | -0.203 / 2.693 |   -26.3 /  989.6 |    3.8
+   -2.0 dB | -0.009 / 1.101 |   +13.4 /  609.4 |    1.9
+    0.0 dB | +0.005 / 0.580 |    +9.5 /  390.4 |   -0.1
+    2.0 dB | +0.002 / 0.380 |    -2.1 /  281.4 |   -2.1
+    6.0 dB | -0.009 / 0.181 |    -5.6 /  157.8 |   -6.1
+   10.0 dB | +0.003 / 0.101 |    +0.7 /   95.5 |  -10.1
+   15.0 dB | -0.001 / 0.052 |    -1.0 /   50.5 |  -15.1
+   20.0 dB | -0.000 / 0.028 |    +0.6 /   28.2 |  -20.1
+   25.0 dB | +0.000 / 0.016 |    +0.2 /   16.1 |  -25.1
+E Zweiwegekanal, 64QAM 3/4: Blockfehlerrate ueber Es/N0 (ideal / Schaetzung im Verzoegerungsbereich / alte Glaettung ueber 5 Traeger)
+   15.0 dB: 0.988 / 1.000 / 1.000
+   16.0 dB: 0.564 / 0.960 / 0.984
+   17.0 dB: 0.240 / 0.476 / 0.652
+   18.0 dB: 0.002 / 0.216 / 0.420
+   19.0 dB: 0.000 / 0.005 / 0.250
+   20.0 dB: 0.000 / 0.000 / 0.098
+   21.0 dB: 0.000 / 0.000 / 0.012
+   22.0 dB: 0.000 / 0.000 / 0.000
+   23.0 dB: 0.000 / 0.000 / 0.000
+   24.0 dB: 0.000 / 0.000 / 0.000

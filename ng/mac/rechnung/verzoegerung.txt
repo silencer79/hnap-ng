@@ -1,0 +1,12 @@
+heute (ULCTRL 1x je Rahmen)  | N= 1 Einzel 114.2/182.2  Stoss 114.2/182.2 | N= 4 Einzel 114.2/182.2  Stoss 116.2/186.1 | N=14 Einzel 114.2/182.2  Stoss 116.2/186.1
+SR in UL 30 (Normalweg)      | N= 1 Einzel  38.8/ 47.2  Stoss  38.8/ 47.2 | N= 4 Einzel  38.8/ 47.2  Stoss  45.4/ 64.2 | N=14 Einzel  38.8/ 47.2  Stoss  67.3/107.2
+SR in UL 14 (frueh)          | N= 1 Einzel  26.0/ 34.5  Stoss  26.0/ 34.5 | N= 4 Einzel  26.0/ 34.5  Stoss  32.7/ 51.5 | N=14 Einzel  26.0/ 34.5  Stoss  54.6/ 94.5
+SR UL 30 + Vorrang im PL     | N= 1 Einzel  21.8/ 30.2  Stoss  21.8/ 30.2 | N= 4 Einzel  21.8/ 30.2  Stoss  37.8/ 56.2 | N=14 Einzel  21.8/ 30.2  Stoss  62.0/102.2
+fest zugesagt, P = N         | N= 1 Einzel  19.4/ 27.8  Stoss  19.4/ 27.8 | N= 4 Einzel  44.9/ 78.8  Stoss  44.9/ 78.8 | N=14 Einzel 129.9/248.8  Stoss 129.9/248.8
+SR UL 14 + fest              | N= 1 Einzel  19.4/ 27.8  Stoss  19.4/ 27.8 | N= 4 Einzel  28.7/ 47.5  Stoss  28.7/ 47.5 | N=14 Einzel  50.0/ 94.5  Stoss  50.0/ 94.5
+Minimum Einzel heute 46.3 ms, SR14 17.6 ms, SR30 30.3 ms
+Streuung Einzel heute 39.3 ms, SR14 4.9 ms
+-- Korrektur Einzelpaket fuer SR UL 14 + fest (SR nur des einen Endgeraets, Reservierungen aller N):
+  N= 1 Einzel  19.4/ 27.8
+  N= 4 Einzel  24.4/ 34.5
+  N=14 Einzel  25.6/ 34.5

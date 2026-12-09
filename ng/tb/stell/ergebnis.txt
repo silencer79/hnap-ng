@@ -1,0 +1,6 @@
+Prüfstand ng/tb/stell (ng_stell am echten hnap_timebase und hnap_ptt, C4.6)
+
+K1 lint ng_stell: PASS
+K2 Testbench: PASS checks=109 failed=0
+
+NG_TB_RESULT stell PASS checks=110 failed=0

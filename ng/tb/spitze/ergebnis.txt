@@ -1,0 +1,10 @@
+Prüfstand ng/tb/spitze (ng_spitze, Stand C4q)
+
+K1 lint ng_spitze: PASS
+K2 spitze_kern.hex wie das Modell: PASS
+K3 Testbench: PASS checks=22 failed=0
+INFO s75: 54768 Werte, 258 Gipfel, 81 verworfen, 0 falsche Werte
+INFO s60: 54768 Werte, 579 Gipfel, 200 verworfen, 0 falsche Werte
+INFO s40: 54768 Werte, 1257 Gipfel, 466 verworfen, 0 falsche Werte
+
+NG_TB_RESULT spitze PASS checks=24 failed=0

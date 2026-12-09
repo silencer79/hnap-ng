@@ -1,0 +1,9 @@
+Ausgleich im Schlitz: Phasengerade (leiter.txt) gegen komplexe Gerade (phase_glatt = -1), reines Rauschen,
+Es/N0 bei 1 % Blockfehlern.
+Nr Stufe       | Phasengerade  komplexe Gerade  Mehrbedarf
+ 0 QPSK 1/5    |    -0.31 dB       -0.22 dB      +0.10 dB
+ 1 QPSK 1/3    |     1.19 dB        1.16 dB      -0.02 dB
+ 2 QPSK 1/2    |     2.78 dB        2.77 dB      -0.01 dB
+ 5 16QAM 1/2   |     7.49 dB        7.57 dB      +0.08 dB
+10 64QAM 3/4   |    16.48 dB       16.52 dB      +0.04 dB
+14 256QAM 5/6  |    23.43 dB       23.51 dB      +0.08 dB

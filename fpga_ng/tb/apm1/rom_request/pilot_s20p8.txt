@@ -1,0 +1,2 @@
+# Pilotwert s20.8 = round(g_data*8196*256) len=1
+331751

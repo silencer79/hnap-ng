@@ -1,0 +1,5 @@
+14:57:46 Anfang RX 439700712 TX 434900746
+14:57:50 RX um 0
+14:57:56 TX-Wechsel an
+14:58:10 TX-Wechsel aus
+14:58:16 RX zurueck

@@ -1,0 +1,420 @@
+# Luftprobe 6 (2026-11-30, 10:50 – 11:40): Stand C4c – Ausgleich des DL-Rasters am UE (`--ta-dl`) und Frequenzschritt RF3
+
+Bitstrom unverändert C4b (`ng/stand/c4b_bau`, VERSION 0x0006_0000, FEATURES 0x79B). Nur Software neu: `ng/stand/c4c_sw`
+(auf beiden Boards unter den normalen Namen in /root/hnap_ng/, Rückweg `.c4b`). BS 192.168.2.156 (RX-Gain 22), UE 192.168.2.36
+(RX-Gain 40), TX1 -10 dB. BS `--fein --ul-snr-soll 26`, UE `--fein [--ta-dl 1]`. Helfer: `c4c_uebertrage.sh`, `c4b_hoch.sh`,
+`c4_verkehr.sh` und `c3_neu_ue.sh` mit Umgebungsvariable FDIR. Boards danach per Neustart zurück auf TETRA (11:42 geprüft).
+
+## Ursache (aus den Mitschriften von Luftprobe 5 und der Gegenprobe heute)
+Die DL-Zeitlage, die das UE je Unterrahmen an der SREF misst, läuft als Sägezahn über -4 … +4 Achtel, Periode rund 2,4 – 2,7 s
+(Taktablage 1,64 ppm; das PL verankert das Raster je Rahmen neu, nur in ganzen Abtastwerten). Das UL hängt am selben Raster:
+die BS sieht denselben Sägezahn und regelt ihm hinterher (Zeitvorhalt 104 … 132 Achtel unter Last).
+
+## Abhilfe ta_dl (UE-MAC, Schalter `--ta-dl 0|1|-1`, Vorgabe 0, nur mit `--fein`)
+NG_TA = ta8 der BS - (Schätzwert der DL-Zeitlage - Wert beim Anmeldeburst). Der Schätzer glättet die Rampe (Filter 1/4), übernimmt
+den Rücksprung um 8/8 sofort bzw. mit der zweiten SREF und verwirft andere Werte (erst 24 abweichende in Folge verankern neu).
+MAC-Prüfstand: neues Szenario c4_raster, 1327 von 1327.
+
+## Kurzläufe (Ping 50, iperf3 UDP 800k je 20 s UL und DL), Sekundenmittel der Zeitlage an der BS im Soll -4 ± 2 Achtel
+  ohne Ausgleich (x0):  Ruhe 31 von 32;  Last 45 von 52 (-8,0 … -0,5), Zeitvorhalt der BS 108 … 126
+  mit Ausgleich  (x1):  Ruhe 30 von 30 (-4,7 … -3,4), Zeitvorhalt fest 121;  Last 52 von 52 (-6,0 … -2,5)
+  mit Ausgleich, Endfassung (z1): Ruhe 30 von 30 (-4,1 … -3,4)
+Das Vorzeichen +1 stimmt (mit -1 nicht gemessen).
+
+## Zwei Fehler dabei gefunden und behoben
+1. Schätzer (neu): etwa alle 30 s zeigt das UE für 1 – 3 Rahmen eine DL-Zeitlage um -12 … -19 Achtel, der das UL nicht folgt.
+   Die erste Fassung verankerte nach 3 solchen Werten neu und schob das UL 12/8 falsch (x1_last: Stoß von 38 falschen
+   UL-Schlitzen). Jetzt hält der Schätzer 24 Unterrahmen (drei Rahmen).
+2. Frequenzschritt RF3 (Fehler aus C4a, gestern vom Zufall verdeckt): Die Andockschicht sammelte die Frequenzschritte der BS nur
+   und gab sie erst mit der nächsten LO-Nachstimmung des Rahmenreglers auf den Sende-LO – die kommt nach dem Start nicht mehr.
+   Die BS sah keine Wirkung und schickte weiter (3 Befehle je s). Gemessen: Ablage blieb bei +80 Hz stehen (x1; gestern
+   a_fein_last -59 Hz); im Lauf y1 ging die Summe von rund +4 kHz mit der Startrunde auf einmal hinaus: UL 38 % falsch,
+   Ping 0 von 50. Behoben in `hnap_ng_main.c`/`pl_radio.c`: der Schritt geht sofort auf den TX-LO (nur TX, der Empfang rastet
+   nicht neu ein). Danach (z1): ein Schritt +32 Hz, Ablage stabil +10 Hz.
+
+## 10-Minuten-Läufe (Ping 50, iperf3 UDP 800k je 290 s UL und DL), gleiche Software, nacheinander
+                                   ohne Ausgleich (z0_10min)     mit Ausgleich (z1_10min)
+  Ping                             50 von 50                     50 von 50
+  UL                               679 kbit/s                    698 kbit/s      (Angebot 800 kbit/s liegt über der Kapazität:
+                                                                                  9,5 % bzw. 8,7 % der Pakete nicht angenommen)
+  DL                               391 kbit/s (51 % Verlust)     647 kbit/s (19 % Verlust)   DL-Pegel schwankt, siehe unten
+  Zeitlage, Sekundenmittel im Soll 465 von 587 = 79,2 %          561 von 587 = 95,6 %
+  Bereich der Sekundenmittel       -13,3 … +14,6 Achtel          -10,7 … +2,7 Achtel
+  Zeitvorhalt der BS               102 … 147 (32 Werte)          meist 112 … 128, einzeln 91, 105, 131, 138, 150
+  falsche UL-Schlitze              951 von rund 63 000 (1,5 %)   970 von rund 65 000 (1,5 %)
+  Neuanmeldungen im Lauf           0                             0
+  Frequenzschritte am UE           0                             8 (abwechselnd ±30 Hz)
+Ziel 95 % der Sekundenmittel im Soll: mit Ausgleich knapp erreicht, ohne nicht.
+
+## 8 Neuanmeldungen mit `--fein --ta-dl 1` (neu8)
+8 von 8, je 1,09 – 1,11 s, je ein RA-Burst; Zeitlage danach -3,7/8 (Bereich -4 … -3).
+In den ersten rund 5 s nach jedem Programmstart schwingt die UL-Ablage (-450 … +270 Hz): das UE meldet sich bei noch warmem LO
+an, stellt ihn dann erst auf den Nennwert zurück und stimmt neu nach; die BS regelt mit Schritten bis ±512 Hz dagegen. Es
+schwingt sich ein (danach +10 Hz).
+
+## Offen
+- Störungen etwa alle 30 s unter UL-Last, mit und ohne Ausgleich: 1 – 3 Rahmen lang liegt das UL um rund ±2 Abtastwerte daneben,
+  Stöße von 20 – 80 falschen UL-Schlitzen (einmal 4 s Ausfall), zusammen 1,5 %; die BS stellt danach den Zeitvorhalt sprunghaft
+  (91 … 150). Ursache nicht geklärt (Verdacht: das Raster des UE springt für wenige Rahmen; „frei"-Rahmen der Synchronisation
+  treten alle 5 – 10 s auf). Das begrenzt jetzt die Zeitlage, nicht mehr der Sägezahn.
+- Der DL-Durchsatz schwankt von Lauf zu Lauf stark (391 gegen 647 kbit/s) – die alte offene DL-Pegelschwankung; ob die ruhigere
+  UL-Zeitlage (Quittungstöne) daran Anteil hat, ist nicht untersucht.
+- Die Frequenzregel der BS pendelt (8 Schritte von ±30 Hz in 10 min): Schwelle 30 Hz liegt zu dicht am Rauschen des Mittels.
+- Anmeldung vor dem Ende der eigenen LO-Nachstimmung (siehe oben).
+- Nicht gemessen: `--ta-dl -1`, ta_dl mit Sondierung/Gruppenbefehl am Gerät, ta_dl bei schwachem Pegel, zwei UE.
+- Die Systemprobe `ng/tb/c3` lief mit dem Stand C4c nicht (nur übersetzt); Mutantenläufe keine.
+
+# Luftprobe 7 (2026-11-30, 14:26 – 15:04): Stand C4d – die Störungen "alle 30 s" (Ursache und Abhilfe, nur Software am UE)
+
+Bitstrom unverändert C4b. Software neu: `ng/stand/c4d_sw` (auf beiden Boards unter den normalen Namen, Rückweg `.c4c`; Helfer
+`c4d_uebertrage.sh`). Start: BS `--fein --ul-snr-soll 26`, UE `--fein --ta-dl 1 --sync-eng 1`. Boards danach per Neustart zurück
+auf TETRA.
+
+## Ursache
+Die Rahmensynchronisation des UE (hnap_sync + ng_slotctl) verankert das Raster je Rahmen neu auf die gemeldete Lage, ohne
+Filter, Annahmefenster ± 4 Abtastwerte. Mitschnitt je Rahmen (spur4_sync.txt, 662 Rahmen = 90 s, Fenster 4, UL-Last):
+  Lage 0: 591   −1: 38 (regulärer Rastersprung alle 17 – 18 Rahmen)   +1: 8   −2: 6   +2: 2   ohne Akquisition: 14   weit daneben: 3
+  Muster "+1, −2" bzw. "+1, −1" (8-mal, alle 11 s): Fehlgriff um +1 kurz vor dem regulären Sprung, im nächsten Rahmen berichtigt.
+  Muster "+2, ohne, −2" (2-mal, alle 45 s): Fehlgriff um +2, der nächste Rahmen ohne Akquisition – das Raster liegt zwei Rahmen
+  lang 2 Abtastwerte spät. DL und UL hängen am selben Raster; das UL kommt 2 Abtastwerte spät an.
+Verstärker 1 (BS): die Sprungregel RZ5 stellt bei mehr als 12/8 Fehler sofort den vollen Schritt; er wirkt, wenn das Raster
+schon zurück ist – das UL liegt dann 2 – 3 Abtastwerte früh, kein Paket ist mehr richtig, die Regel ist blind (bis 4 s Ausfall).
+Verstärker 2 (UE, Fehler von heute Vormittag): der Schätzer von ta_dl hielt Sprünge um mehr als einen Abtastwert 24 Unterrahmen
+lang für Ausreißer ("das UL folgt dem nicht" war falsch – es folgt; im hängenden Raster mit Ausgleich 0 falsche UL-Schlitze).
+In den Läufen z0/z1 fallen 93 – 97 % der falschen UL-Schlitze mit solchen Rastersprüngen zusammen.
+
+## Abhilfe (Stand C4d)
+1. `--sync-eng 1` (UE, Vorgabe 0): Annahmefenster 1 Abtastwert; die Andockschicht (ue_sync_wache, phy_ng_ue.c) öffnet es auf 4,
+   sobald zwei verworfene Akquisitionen in Folge dieselbe Lage (± 1) melden, bis das PL wieder eine annimmt. Einzelne
+   Fehlgriffe um ± 2 … 4 bewegen das Raster nicht mehr.
+2. Schätzer ta_dl: NGM_DL_NEU_N 24 → 2 – ein Sprung um mehr als einen Abtastwert gilt mit der zweiten passenden SREF.
+MAC-Prüfstand 1327 von 1327. Die BS-Regel blieb unverändert (im Lauf d1 kein großer Schritt mehr: Zeitvorhalt 118 … 127).
+
+## Messung, je 10 min (Ping 50, iperf3 UDP 800k je 290 s UL und DL)
+                              z1 (C4c, Vormittag)    f1 (Fenster fest 1,      d1 (C4d: sync_eng,
+                                                     alter Schätzer)          neuer Schätzer)
+  Ping                        50 von 50              50 von 50                50 von 50
+  UL                          698 kbit/s             711 kbit/s               720 kbit/s   (Angebot über der Kapazität)
+  DL                          647 kbit/s             653 kbit/s               659 kbit/s   (ebenso)
+  falsche UL-Schlitze         970 (1,5 %)            735 (1,1 %)              65 von 65 927 (0,10 %)
+  falsche DL-Blöcke           1068 (1,8 %)           354 (0,6 %)              0 von 58 302
+  Zeitlage, Sekundenmittel    561 von 587 (95,6 %)   588 von 593 (99,2 %)     587 von 590 (99,5 %), Bereich −6,7 … −0,3
+  Zeitvorhalt der BS          91 … 150               103 … 122                118 … 127
+  Verluste der Synchronisation 0                     12 (Raster hing je 2 s)  0 (Fenster 15-mal geöffnet)
+  Frequenzschritte am UE      8                      11                       2
+  Neuanmeldungen im Lauf      0                      0                        0
+8 Neuanmeldungen (d1_neu8): 8 von 8, je 1,09 – 1,10 s. Neustart des BS-Programms bei laufendem UE: UE meldet sich wieder an,
+Ping 10 von 10.
+
+## Offen
+- Der Erkenner selbst ist nicht berichtigt (Fehlgriffe + 1 alle 11 s, + 2 alle 45 s, 2 % der Rahmen ohne Akquisition, alle 35 s
+  eine weit daneben); die Software fängt es ab. Eine Rasterführung im PL (nachführen statt je Rahmen neu verankern) wäre ein
+  FPGA-Bau.
+- Rest 0,10 % falsche UL-Schlitze: 8 Ereignisse zu rund 8 Schlitzen – die zwei Unterrahmen, bis der Schätzer einem Sprung um
+  mehr als einen Abtastwert folgt.
+- ue_sync_wache ist nur am Gerät geprüft (kein Prüfstand). Nicht gemessen: sync_eng bei schwachem Pegel, mit Sondierung und
+  Gruppenbefehl, mit zwei UE. `ng/tb/c3` mit Stand C4d nur übersetzt.
+- Die Sprungregel RZ5 der BS reagiert weiter sofort; mit C4d trat der Fall nicht mehr auf, entschärft ist sie nicht.
+- Vorgabe von `--sync-eng` und `--ta-dl` bleibt 0; der Start braucht `--fein --ta-dl 1 --sync-eng 1`.
+
+# Luftprobe 8 (2026-11-30, 18:15 – 19:53): Stand C4e – schwacher Pegel, Sprungregel der BS, Schalter als Vorgabe
+
+Auftrag Kevin "Go für die 4": (1) schwachen Pegel messen, (2) schnelle Sprungregel der BS entschärfen, (3) `--ta-dl` und
+`--sync-eng` zur Vorgabe machen, (4) Platte aufräumen. Bitstrom C4b unverändert, nur Software. Eingefroren `ng/stand/c4e_sw`
+(hnap_ng_mac c3eb38c2…), auf beiden Boards unter den normalen Namen (Rückweg `.c4d`), Helfer `c4e_uebertrage.sh`.
+Start jetzt: `BSARGS="--fein --ul-snr-soll 26" c2_pl.sh hnap_ng_mac --fein` (ta_dl 1 und sync_eng 1 sind Vorgabe mit --fein).
+Strecke an diesem Abend: SREF 23 – 24 dB bei -10/-10 (mittags 28 dB; die Boards waren um 17:46 neu gestartet, nicht von mir).
+
+## (1) Schwacher Pegel (Stand C4d; BS-TX1 im laufenden Betrieb über sysfs abgesenkt, `c4e_pegel.sh`, `c4e_wechsel.sh`)
+Wechselversuch im selben Lauf, ohne Neustart: NG_SYNC alle 45 s umgeschaltet (A = Fenster fest 4, B = sync_eng), je Richtung
+zwei Blöcke je Fenster, iperf3 UDP 800k (Mitschriften w30_*, w40_*; Auswertung scratchpad ab_aus.py):
+  BS-TX1   SREF      falsche UL-Schlitze (UL-Last)        Rahmen ohne Akq. / verworfen   Verluste   falsche DL-Blöcke (DL-Last)
+  -30      17 dB     A 0,19 % (35/18702)  B 0,14 % (25/17895)   A 13 / 2   B 19 / 7       0 / 0      A 19,1 %  B 19,3 %
+  -40       5 dB     A 1,47 % (218/14873) B 1,96 % (273/13956)  A 37 / 5   B 63 / 8       0 / 0      A 20,4 %  B 21,6 %
+  (-40 je Block: A 1,39 und 1,55 %, B 1,75 und 2,16 % – B liegt in beiden Paaren etwas höher.)
+Befund: sync_eng verliert auch bei SREF 5 dB die Synchronisation nicht und meldet sich nicht neu an; bei 17 dB kein
+Unterschied, bei 5 dB rund 0,5 Prozentpunkte mehr falsche UL-Schlitze als mit Fenster 4, bei gutem Pegel 0,05 – 0,10 % gegen
+1,1 – 1,5 % (Luftprobe 7). Daraus: Vorgabe ein.
+ta_dl bei BS -40 (neues Programm, je 60 s UL und DL, ein Paar): ta_dl 1 1,8 % falsche UL-Schlitze (182/10104), Zeitlage 125
+von 132 s im Soll; ta_dl 0 7,8 % (717/9152), 113 von 132. Bei normalem Pegel ta_dl 0: 2 von 14569 falsch, Zeitlage 109 von
+131 (der Sägezahn). Daraus: Vorgabe ein.
+Nebenbefunde (nicht untersucht):
+- Bei SREF 5 dB zählt der Schätzer von ta_dl rund 100 "Sprünge" je 43 s (erwartet 18) und 250 – 550 Ausreißer: er hält
+  Rauschen der SREF-Zeitlage für Rastersprünge; daher die 1,5 – 2 % falschen UL-Schlitze in beiden Fenstern.
+- Start bei abgesenktem Pegel (BST=-25 von Anfang an): UE synchron, liest die Hälfte der Systemblöcke, meldet sich in 54 s
+  nicht an (Referenz SNR -9 … -16 dB, Ablage ± 3 kHz) – bei -25 im laufenden Betrieb liegt SREF bei 15 dB.
+- Pegelsprung -10 → -25 in einem Schritt (p1_t25): das UE lief danach 2 min mit -2,2 kHz Ablage (SREF -4,5 dB, 40 % der
+  Rahmen ohne Akquisition) und fing sich mit dem nächsten Schritt. In 10-dB-Schritten trat das nicht auf.
+- Die Reihen p1_* (sync_eng 1) und p0_* (sync_eng 0) sind deshalb nicht vergleichbar (SREF 9,9/6,2 gegen 16,9/12,7 dB bei
+  gleicher Dämpfung); gewertet ist nur der Wechselversuch.
+
+## (2) Sprungregel der BS (ngm_regel_messung8, nur mit fein) – ABWEICHUNG von C4-Naht §10 RZ5
+Eine Messung, die um mehr als 5/8 vom Mittel (ohne Mittel: vom Soll) abliegt, geht nicht ins Mittel; erst wenn eine Reihe
+solcher Messungen, die zueinander passen (± 4/8), 3 Unterrahmen überspannt, beginnt das Mittel dort neu und die BS stellt.
+Grund (Luftprobe 7): das UE-Raster liegt für ein bis zwei Unterrahmen um 8/8 oder 16/8 daneben und das UE gleicht das selbst
+aus; die BS filterte diese Messungen ein (je UL-Paket, also mehrere je Unterrahmen) und stellte hinterher.
+MAC-Prüfstand: neues Szenario c4_ausflug (UL alle 120 Unterrahmen für zwei um ±8/8 oder ±14/8 daneben): neue Regel 0
+UL-Unterrahmen außerhalb der Ausflüge weiter als 6/8 vom Soll, 97,1 % im Soll ± 2/8; alte Regel (Gegenprobe) 67 und 91,5 %
+→ FEHL. Gesamt 1349 von 1349.
+Erste Fassung (Bestätigung nach 4 Unterrahmen mit Messung) fiel in der Systemprobe c4_gruppe durch (nur Sondierung, P = 4:
+keine Reaktion auf einen echten Sprung in 13 Unterrahmen) → Bestätigung nach Zeitspanne statt Anzahl.
+Systemprobe `ng/tb/c3` Stufe 3 mit Stand C4e: sw 4/4 (Aufrufprüfung), c4_teil5 (c4_fein) 10/10, c4_teil6 (c4_sond, c4_gruppe)
+29/29; Abschluss 401 Prüfpunkte, 2 FAIL = die nie gefahrenen Mutantenschritte (bekannt). s3_teil1 – 8 und c4_teil1 – 4
+nicht neu gefahren (Ergebnisse vom Stand C4b).
+
+## (3) Stand C4e am Gerät (endgültiges Programm, Start nur mit `--fein`), 10 min unter Last wie Luftprobe 7
+                              d1 (C4d, mittags)        d2_ref (C4d, abends, 60 s)   e2 (C4e, abends)
+  SREF                        28 dB                    23,1 dB                      24,0 dB
+  Ping                        50 von 50                50 von 50                    50 von 50
+  UL / DL                     720 / 659 kbit/s         716 / 504 kbit/s             725 / 592 kbit/s
+  falsche UL-Schlitze         65 von 65 927 (0,10 %)   7 von 14 654 (0,05 %)        33 von 66 423 (0,05 %)
+  falsche DL-Blöcke           0 von 58 302             1999 von 12 015 (16,6 %)     6034 von 58 192 (10,4 %)
+  Zeitlage, Sekundenmittel    587 von 590 (99,5 %)     131 von 131                  587 von 591 (99,3 %), Bereich −6,7 … −1,3
+  Zeitvorhalt der BS          118 … 127                112 … 120                    122 (kein Stellbefehl; d1: 262 Achtel)
+  Verluste der Synchronisation 0 (15-mal geöffnet)     –                            0 (11-mal geöffnet)
+  Frequenzschritte am UE      2                        –                            4
+  Neuanmeldungen im Lauf      0                        0                            0
+Die falschen DL-Blöcke am Abend kommen von der schwächeren Strecke (Stufe 14 bei SREF 23 – 24 dB), nicht vom Stand: C4d
+zeigt dasselbe. Lauf e1_10min (erste Fassung der Regel): 31 von 66 372 falsch, Zeitlage 589 von 591, kein Stellbefehl.
+8 Neuanmeldungen (e2_neu8): 8 von 8, je 1,09 – 1,10 s, je ein RA-Burst. Neustart des BS-Programms bei laufendem UE: UE meldet
+sich wieder an, Ping 10 von 10. Boards um 19:53 per Neustart zurück auf TETRA.
+
+## (4) Platte
+26 → 32 GB frei: sieben Probekopien unter `fpga/scratch/korrektur` gelöscht (probe/w5, drei Vorproben-Bäume, lauf5/tree,
+gesamt/tree, gesamt/abbruch_1407; Liste `fpga/scratch/aufraeumen_2026-11-30.txt`). Baureste gab es keine mehr (0,02 GB).
+
+## Offen
+- Erkenner im PL nicht berichtigt (wie Luftprobe 7; FPGA-Bau).
+- Schätzer von ta_dl bei schwachem DL (SREF 5 dB): Rauschen gilt als Rastersprung, 1,5 – 2 % falsche UL-Schlitze. Vorschlag
+  (nur Software): den Rasterschritt nicht schätzen, sondern aus dem PL lesen (SYNC_ST.dt jeder angenommenen Akquisition).
+- sync_eng bei SREF 5 dB rund 0,5 Prozentpunkte schlechter als Fenster 4 (zwei Blockpaare).
+- Start bei abgesenktem Pegel und harter Pegelsprung (Nebenbefunde oben) – nicht untersucht.
+- DL bei SREF 23 – 24 dB: 10 – 17 % falsche Blöcke in Stufe 14 – die Stufenwahl des DL ist dort zu hoch.
+- ue_sync_wache weiter ohne Prüfstand. Am Gerät mit C4e nicht gemessen: Sondierung und Gruppenbefehl (nur Systemprobe und
+  MAC-Prüfstand), zwei UE. Systemprobe: nur sw, c4_teil5, c4_teil6 mit C4e gefahren; Mutantenschritte fehlen weiter.
+
+# Luftprobe 9 (2026-11-30, 20:50 – 22:04): Stand C4f – LO-Nachstimmung, Rasterschritt aus dem PL, Kanalmittelung in dB
+
+Auftrag Kevin "Go für die 3": (1) Start bei abgesenktem Pegel und harter Pegelsprung, (2) Ausgleich bei schwachem Pegel,
+(3) Gewinn der Kanalmittelung messen. Bitstrom C4b unverändert, nur Software. Eingefroren `ng/stand/c4f_sw` (hnap_ng_mac
+c3cfade4…), auf beiden Boards unter den normalen Namen (Rückweg `.c4e`). Start unverändert
+`BSARGS="--fein --ul-snr-soll 26" c2_pl.sh hnap_ng_mac --fein`. Neue Helfer: `c4f_uebertrage.sh`, `c4f_start.sh` (UE-Start
+bei eingestelltem BS-Pegel, mit/ohne LO auf Nennwert), `c4f_gain.sh` (Anzeige des Kontexts bei bekannter Verstimmung),
+`c4f_spur.sh` (LO ist/soll und Kontext je Sekunde). Strecke jetzt SREF 27 dB bei -10/-10 (um 18:20 nur 21 – 23 dB).
+
+## (1a) Start bei abgesenktem Pegel – nicht nachstellbar
+Frische Starts des UE mit LO auf Nennwert (rund +730 Hz Ablage zur BS), BS-TX1 -10, -15, -20, -25, -35, -40 dB (C4e) und
+-10, -40 dB (C4f): 8 von 8 sofort angemeldet, erste LO-Runde 692 … 740 Hz. Ein BS-Start mit `-t -25` ist gleich dem Absenken
+im Betrieb (SREF 21 dB in beiden Fällen). Der Fehlstart von 18:20 (Journal `fehlstart_ue.txt`): Kontext +680 Hz bei SNR
+-12 dB, der Kontext begann immer wieder neu, erste LO-Runde nach 76 s, danach angemeldet – die Strecke war in dem Moment
+rund 16 dB schlechter als heute bei gleicher Einstellung (heute dort +4 dB). Kein Fehler der Software gefunden.
+
+## (1b) Harter Pegelsprung – LO-Nachstimmung schwang auf (Journal `sprung_ue.txt`)
+Nach dem Sprung -10 → -25 dB stimmte das UE in 18 s fünfmal mit vollem Schritt nach: +47, -119, +229, -384, +690 Hz. Nach
+jedem Schritt zeigte der Kontext das 2,7- bis 3,2-fache in Gegenrichtung (wahr laut Rechnung -28, +91, -138, +246 Hz;
+gelesen -120, +250, -380, +650). Danach 110 s mit -2,2 kHz Anzeige und SREF -5 dB, bis 16 Werte um -450 Hz den Rückschritt
+erlaubten. Die BS befahl in dieser Zeit jede Sekunde ± 31 Hz am TX-LO (Pendeln ihrer Frequenzregel).
+Nachgemessen: (a) die Anzeige stimmt – RX-LO von außen um ± 100 / + 300 Hz verstellt: Kontext zeigt das 0,9- bis 1,2-fache,
+in Ruhe, unter UL-Last und bei -25 dB (ein Wert 1,95, ein Wert 0,64 bei -25 dB aus je 3 s); (b) der LO steht, wo er
+beauftragt ist (sysfs gelesen); (c) ein Schritt der Nachstimmung wird nur einmal aus dem Kontext genommen. **Die Ursache der
+überhöhten Antwort ist nicht gefunden**, der Vorfall ließ sich nicht nachstellen (harter Sprung unter UL-Last mit C4e: 40 s
+ohne LO-Schritt).
+Abhilfe in C4f (`pl_radio.c`, Rahmenregler): nach der ersten Runde gilt ein 16-Rahmen-Mittel über 30 Hz erst, wenn das
+nächste es mit demselben Vorzeichen bestätigt; Schritt = die Hälfte des kleineren der beiden, höchstens 150 Hz. Damit klingt
+auch eine vierfach überhöhte Antwort ab. Probe am Gerät: + 60 Hz von außen → nach zwei Fenstern ein Schritt -21 Hz, Rest
++ 20 Hz; + 300 Hz → vier Schritte, nach 20 s im Soll, kein Überschwingen; fünf harte Sprünge -10 ↔ -25 dB unter UL-Last:
+Kontextablage -4 … +28 Hz, kein LO-Schritt, keine Neuanmeldung.
+Dazu ein Fehler aus C4c behoben: seit RF3 (Frequenzschritte der BS nur auf den TX-LO) stand der TX-LO um den Zuschlag
+neben dem RX-LO; die Übernahme des LO-Stands beim Programmstart verlangte Gleichheit auf 8 Hz und fiel dann aus – die erste
+Runde setzte den LO auf den Nennwert zurück (3 s mit 720 Hz Ablage und SNR 5 dB; an diesem Abend dreimal gesehen). Jetzt
+gilt ein Unterschied bis 600 Hz als mitgebrachter Zuschlag des UL-LO. 8 von 8 Neustarts übernehmen den Stand.
+
+## (2) Ausgleich ta_dl: Rasterschritt aus dem PL statt geschätzt
+Die Andockschicht meldet der MAC je Steuerpaket, um wie viele Abtastwerte die Synchronisation das Raster verschoben hat
+(`ngm_sw_paket.raster_gilt/raster_dt` aus CNT_SYNC und SYNC_ST.dt, `ue_raster_dt`); der Schätzer übernimmt den Schritt
+sofort (`dl_schaetzen_pl`), ein Sprung der SREF ohne Meldung gilt als Rauschen. Lage am Gerät: in 52 von 52 und im
+10-Minuten-Lauf in 323 von 323 gemeldeten Schritten zeigt die SREF desselben Pakets den Schritt.
+MAC-Prüfstand, SREF-Zeitlage mit Rauschen (Streuung 3,5/8): alter Schätzer 48,5 % der UL-Unterrahmen im Soll ± 2/8 und 252
+"Sprünge" statt 32 (c4_schwach_aus); mit Meldung 96,6 % (c4_schwach), mit Meldung ein Paket später 96,2 %
+(c4_schwach_spaet). Gesamt 1414 von 1414.
+Gerät, je 60 s UL-Last nacheinander, C4e gegen C4f (Mitschriften k_*, m_*):
+  BS-TX1  SREF     falsche UL-Schlitze C4e / C4f               Zeitschritte der BS (1/8)   Zeitlage im Soll (s)
+  -40     7 dB     0,37 % (54/14516) / 0,40 % (58/14652)       80 / 0                      122 von 126 / 126 von 126
+  -46     0,7 dB   5,85 % (546/9335) / 4,00 % (498/12464)      274 / 42                    117 von 128 / 132 von 132
+Bei SREF 7 dB macht die Synchronisation 117 Rasterschritte in 130 s (bei gutem Pegel 54), bei 0,7 dB 214.
+Berichtigung zu Luftprobe 8: die falschen UL-Schlitze bei schwachem DL kommen überwiegend nicht von der Zeitlage (bei 7 dB
+gleich viele mit beiden Ständen).
+
+## (3) Kanalmittelung im DL, Gewinn in dB (`mittel_2140.txt`; Musterbetrieb DL Stufe 0, AL3, je 11 s abwechselnd, 3-mal)
+Gemessen war sie schon am 2026-11-29 (Luftprobe 5 (c), (d)); heute mit Treppe in 1-dB-Schritten:
+  BS-TX1  SREF      ohne Mittelung richtig (falsch)   mit Mittelung richtig (falsch)   Steuerworte ohne / mit (von 883)
+  -44      2,5 dB   99,0 % (22)                       98,9 % (9)                       879 / 876
+  -45      1,3 dB   91,8 % (238)                      96,9 % (48)                      871 / 868
+  -46      0,0 dB   77,4 % (583)                      85,1 % (394)                     834 / 853
+  -47     -1,3 dB   64,4 % (784)                      72,3 % (656)                     772 / 806
+  -48     -1,2 dB   67,2 % (747)                      76,3 % (589)                     787 / 826
+Gewinn: über dem Pegel der BS abgelesen 0,5 – 0,7 dB, über SREF abgelesen 0,65 – 1,0 dB (Modell für die Daten 1,54 dB).
+Weiter nicht gemessen: Stufen 10 … 14 bei vollem Pegel mit Mittelung, AL2, Fehlerrate des Systemblocks.
+
+## (4) Stand C4f am Gerät (Start nur mit `--fein`), 10 min unter Last
+                              d1 (C4d, mittags)        e2 (C4e, 19:40)              f (C4f, 21:50)
+  SREF                        28 dB                    24,0 dB                      27,2 dB
+  Ping                        50 von 50                50 von 50                    50 von 50
+  UL / DL                     720 / 659 kbit/s         725 / 592 kbit/s             726 / 659 kbit/s
+  falsche UL-Schlitze         65 von 65 927 (0,10 %)   33 von 66 423 (0,05 %)       14 von 66 396 (0,02 %)
+  falsche DL-Blöcke           0 von 58 302             6034 von 58 192              0 von 58 040
+  Zeitlage, Sekundenmittel    587 von 590 (99,5 %)     587 von 591 (99,3 %)         587 von 590 (99,5 %), Bereich −6,7 … −0,7
+  Zeitschritte der BS (1/8)   262                      0                            0 (Zeitvorhalt 117)
+  Verluste der Synchronisation 0 (15-mal geöffnet)     0 (11-mal)                   0 (10-mal)
+  LO-Runden / Frequenzschritte – / 2                   – / 4                        0 / 3
+  Rasterschritte aus dem PL   –                        –                            323, alle in der SREF gesehen
+8 Neuanmeldungen (f_neu8): 8 von 8, je 1,09 – 1,11 s, je ein RA-Burst, LO-Stand 8-mal übernommen. Neustart des BS-Programms
+bei laufendem UE: UE meldet sich wieder an, Ping 10 von 10. Boards um 22:04 per Neustart zurück auf TETRA.
+
+## (6) Systemprobe `ng/tb/c3` Stufe 3 mit Stand C4f, vollständig (21:50 – 22:54)
+bau, bau_mac, bau_top, sw (4/4), s3_teil1 – 8 (314 Prüfpunkte, 0 FAIL), c4_teil1 – 6 (79 Prüfpunkte, 0 FAIL). Abschluss: 401
+Prüfpunkte, 2 FAIL = die nie gefahrenen Mutantenschritte (_mut_bau, _mutanten; bekannt). Baureste gelöscht.
+
+## (5) DL-Stufenwahl (aus den vorhandenen Mitschriften)
+Erstsendungen falsch: e1 19,8 % und d2 19,9 % bei SREF 23,1 dB, e2 10,7 % bei 23,9 dB, f 0 % bei 27,2 dB (Soll der äußeren
+Schleife 10 %). Nach der Wiederholung nie richtig: 1 von 48 000 (e1), sonst 0.
+
+## Offen
+- LO-Nachstimmung: Ursache der überhöhten Antwort nicht gefunden, nur abgefangen; Pendeln der BS-Frequenzregel (± 31 Hz je
+  Sekunde im Vorfall) nicht untersucht; der Rahmenregler hat keinen Prüfstand.
+- Erkenner im PL: unverändert; bei schwachem Pegel doppelt so viele Rasterschritte. FPGA-Bau.
+- Falsche UL-Schlitze bei schwachem DL (0,4 % bei 7 dB, 4 % bei 0,7 dB): Ursache nicht untersucht.
+- DL-Erstfehler 20 % statt 10 % bei SREF 23 dB.
+- `ue_sync_wache` und `ue_raster_dt` ohne Prüfstand; das Verhalten nach einem Verlust der Synchronisation (Notanker) ist am
+  Gerät nicht geprüft. Am Gerät mit C4f nicht gemessen: Sondierung und Gruppenbefehl, zwei UE.
+
+# Luftprobe 10 (2026-11-30 22:45 – 2026-12-01 00:21): Stand C4g – die Frequenzkette
+
+Auftrag Kevin "Go für die Frequenzkette": Ursache des Aufschaukelns der LO-Nachstimmung (Luftprobe 9, 1b) und des Pendelns
+der BS-Frequenzregel. Bitstrom C4b unverändert, nur Software. Eingefroren `ng/stand/c4g_sw` (hnap_ng_mac 96e6cb76…), auf
+beiden Boards unter den normalen Namen (Rückweg `.c4f`). Start unverändert. Neue Helfer: `c4g_uebertrage.sh`, `c4g_tx.sh`
+(TX-LO des UE je Sekunde umschalten, Anzeige an UE und BS), `c4g_ktx.sh` (Maßstab der Kontextanzeige bei bekannter
+Verstimmung, fein abgetastet).
+
+## (1) Was stimmt
+- Der LO des UE stellt exakt: TX-LO um +100 / +200 / +300 / -200 Hz verstellt → die BS liest +99 / +200 / +300 / -198 Hz.
+- Die BS misst die UL-Ablage richtig (je Paket, ohne Kontext): Wechsel des TX-LO um ± 31 Hz je Sekunde → Sekundenmittel
+  ± 26 Hz in Ruhe, ± 24 Hz unter UL-Last. Die Einzelwerte streuen je Sekunde über rund ± 60 Hz.
+- Das bitgenaue Rechenmodell des PL (`ng/sim/schlitz_fest.py`, `nachfuehrung_fest.py`) liest richtig: Ablage -200 Hz →
+  Kontext -199,6 Hz, gleich in den Klassen K0, KU, KT, mit Zeitversatz ± 8/8, Schwund 30 Hz, farbigem Rauschen und teilweise
+  leerem Steuerbereich (Proben `scratchpad/ktx_modell*.py`, nicht aufbewahrt).
+
+## (2) Was nicht stimmt
+(a) **Der Empfangskontext des UE liest am Gerät die Ablage zu groß.** RX-LO von außen verstellt, NG_KTX 200-mal gelesen:
+      MAC, angemeldet, Ruhe (nur Steuerbereich)   ± 200 Hz → ∓ 295 … 317 Hz   Maßstab 1,48 … 1,58, gleich bei BS-TX1 -10 … -40 dB
+      Musterbetrieb nur DL (vier Datenschlitze)   ± 200 Hz → ∓ 216 … 226 Hz   Maßstab 1,08 … 1,13
+      Musterbetrieb DL und UL                     ± 200 Hz → ∓ 231 … 239 Hz   Maßstab 1,15 … 1,19
+    Der Maßstab schwankt über den Abend (21:17: 0,9 … 1,2; 23:00: 1,1 … 1,6; im Vorfall von 18:50: 2,7 … 3,2). Die Anzeige
+    springt von Unterrahmen zu Unterrahmen um rund 28 Hz (zwei verschränkte Folgen, `n2_ktx.txt`) und schwebt langsam.
+    Geprüft und verworfen: Fehler der Anzeige durch die Trägerphase zwischen den Unterrahmen (bei Ablagen mit ganzer Zahl
+    von Umdrehungen je Unterrahmen kein Unterschied); Abhängigkeit vom Pegel. SYNC_CFO ist am UE dasselbe Register wie der
+    Kontext, also kein unabhängiger Schätzer. **Die Stelle im PL ist nicht gefunden** – das Modell zeigt den Fehler nicht;
+    nötig wäre eine RTL-Simulation des DL mit Ablage im MAC-Betrieb (`ng/tb/c3`).
+    Folgen: die LO-Nachstimmung des UE stellte bis C4e mit dem vollen Messwert – Schleifengewinn 1,5, im Vorfall rund 3,
+    daher das Aufschaukeln. Seit C4f (halber Schritt nach Bestätigung) ist sie bis zum Faktor 4 stabil. Mit verstimmtem LO
+    mischt das PL mit der falschen Frequenz: SNR 29 → 15 dB bei 300 Hz. Im eingeschwungenen Betrieb (Ablage unter 30 Hz)
+    ohne Folgen.
+(b) **Die Frequenzregel der BS war falsch ausgelegt** (Journal `pendel_bs.txt`): Gewicht 1/8 ab 16 Messungen, dann der volle
+    Wert als Schritt. Bei einer wahren UL-Ablage von 10 … 20 Hz hob das Rauschen der Einzelwerte das Mittel über 30 Hz, der
+    Schritt von 31 Hz überkorrigierte, und die BS befahl jede Sekunde ± 31 Hz (Sekundenmittel der Ablage dabei nur
+    -13 … +18 Hz). Jeder Stellvorgang am TX-LO des UE kostet ein bis zwei falsche UL-Schlitze.
+
+## (3) Änderung in C4g (BS-MAC, `ngm_regel.c`) – ABWEICHUNG von C4-Naht §10 RF
+Mittel über die Messungen seit dem letzten Befehl (gleichgewichtet bis 32, danach Gewicht 1/32), Befehl erst ab 64
+Messungen; Schwelle 30 Hz und Schritt = −Mittel bleiben. MAC-Prüfstand: der Ersatz bildet jetzt die UL-Ablage nach (wahre
+Ablage + Frequenzschritte der MAC, je Paket mit 25 Hz Streuung gemessen) – die Frequenzregel hatte bisher keinen Prüffall.
+  c4_freq (Ablage ± 45 Hz):       ein Schritt je UE, danach 100 % der UL-Pakete im Betrag unter 30 Hz
+  c4_freq_ruhe (Ablage ± 15 Hz):  kein Schritt; die Regel bis C4f stellt hier 13-mal → FEHL (Gegenprobe)
+Gesamt 1458 von 1458. Gerät, TX-LO des UE 28 Hz hoch (die BS sieht + 16 Hz), 90 s Ruhe: Regel bis C4f 3 Schritte, neue 0.
+
+## (4) Stand C4g am Gerät, 10 min unter Last (Start nur mit `--fein`)
+                              f (C4f, 21:50)              g (C4g, 00:05)
+  SREF                        27,2 dB                     25,4 dB
+  Ping                        50 von 50                   50 von 50
+  UL / DL                     726 / 659 kbit/s            726 / 660 kbit/s
+  falsche UL-Schlitze         14 von 66 396 (0,02 %)      24 von 66 414 (0,04 %)
+  falsche DL-Blöcke           0 von 58 040                12 von 58 132
+  Zeitlage, Sekundenmittel    587 von 590 (99,5 %)        586 von 590 (99,3 %), Bereich −6,7 … −2,0
+  Zeitschritte / Frequenzschritte der BS   0 / 3          0 / 0
+  Verluste der Synchronisation 0 (10-mal geöffnet)        0 (10-mal)
+  LO-Runden des UE            0                           0
+8 Neuanmeldungen (g_neu8): 8 von 8, je 1,09 – 1,11 s, LO-Stand 8-mal übernommen. Neustart des BS-Programms bei laufendem UE:
+UE meldet sich wieder an, Ping 10 von 10. Boards um 00:21 per Neustart zurück auf TETRA.
+
+## (5) Systemprobe `ng/tb/c3` Stufe 3 mit Stand C4g (00:07 – 00:22)
+Die Teile mit feiner Regelung neu gefahren: sw 4/4, c4_teil5 (c4_fein) 10/10, c4_teil6 (c4_sond, c4_gruppe) 29/29;
+Abschluss 401 Prüfpunkte, 2 FAIL = die fehlenden Mutantenschritte. s3_teil1 – 8 und c4_teil1 – 4 stammen vom Stand C4f
+(Luftprobe 9, Teil 6); die Änderung von C4g berührt sie nicht (Frequenzregel nur mit fein).
+
+## Offen
+- Die Stelle im PL, an der der Kontext die Ablage zu groß liest (RTL-Simulation, danach vermutlich FPGA-Bau).
+- Der Rahmenregler (LO-Nachstimmung) hat weiter keinen Prüfstand.
+- `c4_schwach_spaet` im MAC-Prüfstand hängt an der Zufallsfolge (mit einer anderen Folge 82 % statt 96 %): das Rauschen des
+  Modells ist härter als am Gerät gemessen, und am Gerät kommt die Meldung nie verspätet (323 von 323 im selben Paket).
+- Unverändert: Erkenner im PL, falsche UL-Schlitze bei schwachem DL, DL-Erstfehler 20 % bei SREF 23 dB.
+
+# Luftprobe 11 (2026-12-01, 00:40 – 01:17): Ursache der zu großen Kontextanzeige – Empfang über die 5. Oberwelle
+
+Auftrag Kevin "mach die Simulation und finde die Ursache". Keine Änderung an Software oder Bitstrom; Stand bleibt C4g.
+Werkzeuge (neu, `ng/funk/werkzeug`): `c4h_rtl_ablage.py` (Diagnoselauf der Systemprobe mit Ablage nur im DL),
+`c4g_folge.sh` (Kontextwerte je Auftrag am Gerät), `c4h_roh_*.py` (Auswertung von Rohaufnahmen: Ziel des Modellschätzers,
+Phasengang, Schwebung, Lage der Kopie, Leistung). Rohaufnahmen: `roh_d*.txt.gz`, `roh_ow*.txt.gz`.
+
+## Ergebnis
+**Das Signal der BS erreicht das UE auf zwei Wegen: auf 439,7 MHz und über die 5. Oberwelle der LOs auf 2198,5 MHz.**
+Die BS strahlt ihr DL-Signal auch auf dem Fünffachen der Trägerfrequenz ab, der Empfänger des UE mischt mit der
+5. Oberwelle seines LO ebenfalls herunter. Solange beide LOs gleich stehen, liegen beide Wege im Basisband genau
+übereinander und wirken wie ein fester Mehrweg. Steht der Empfangs-LO um f daneben, liegt der Hauptweg bei f und der zweite
+bei 5·f – eine Kopie desselben Signals mit 0,33-facher Amplitude, die gegen den Hauptweg mit 4·f schwebt.
+
+## Belege
+(1) RTL-Simulation (`ng/tb/c3`, zwei ng_core, hnap_ng mit MAC, angemeldet in Ruhe, Ablage +200 Hz nur im DL, Es/N0 30 dB;
+    Lauf s3_dktx200, 315 s): der Kontext läuft glatt auf +199,9 Hz (199,1 … 200,6), kein Springen. Die Schaltung liest
+    richtig; ebenso das Rechenmodell (Luftprobe 10).
+(2) Rohaufnahmen am UE (iqcap, je 8192 Abtastwerte), RX-LO um D verstellt, MAC in Ruhe:
+      D        Schwebung der Pilotbeträge   Hauptsignal   Kopie          Amplitude der Kopie
+      +100 Hz    397 Hz                      -99 Hz        -496 Hz        0,35
+      +200 Hz    794 Hz                      -199 Hz       -992 Hz        0,33
+      +300 Hz   1194 Hz                      -298 Hz       -1491 Hz       0,30
+      +400 Hz   1594 Hz                      –             –              (Verhältnis größter/kleinster Betrag 1,71)
+      -200 Hz    806 Hz                      +202 Hz       +1007 Hz       0,32
+         0 Hz   keine (Pilotbeträge je Symbol gleich)
+    Ohne Verstimmung sind die Pilotbeträge aller Symbole gleich (190/167/167/190); mit +200 Hz schwanken sie zwischen 92
+    und 190 mit einer Periode von 4,75 Symbolen, auf allen vier Pilotträgern gleich.
+(3) Das Rechenmodell mit diesen Abtastwerten (`schlitz_fest.empfange_steuer`): ohne Verstimmung Ziel +1,4 Hz bei wahr
+    +1,6 Hz; mit +200 Hz Ziel im Mittel -291 Hz (einzeln -285 … -358), also der Fehler des Geräts. Der Fehler steckt im
+    Signal, nicht in Schaltung oder Rechenvorschrift.
+(4) Empfänger des UE auf Vielfache des abgestimmten RX-LO gestellt (BS sendet normal, UE sendet nicht), stärkste Symbole:
+      439,7 MHz (Grundwelle)        82,0 dB    DL-Referenzsymbole erkannt
+      1319,1 MHz (3. Oberwelle)     70,4 dB    erkannt (11,6 dB schwächer)
+      2198,5 MHz (5. Oberwelle)     86,0 dB    erkannt (**4,0 dB stärker als die Grundwelle**)
+      879,4 MHz (2-fach, Gegenprobe) 42,7 dB   nichts (Rauschen)
+    Rechnung dazu: der Empfänger setzt die 5. Oberwelle mit 1/5 (-14 dB) um; 86,0 - 14,0 = 72,0 dB gegen 82,0 dB auf der
+    Grundwelle = -10 dB = Amplitude 0,32 – das ist die gemessene Kopie. Die 3. Oberwelle kommt auf -21 dB (0,09).
+    (Verstärkung des Empfängers in beiden Bändern auf 40 dB gestellt; die Angabe gilt auf wenige dB.)
+
+## Was das erklärt
+- Zu große und springende Anzeige des Kontexts: ein Schätzer über wenige Symbole sieht je nach Phase der Schwebung
+  zwischen -1·f und +2·f; Datenschlitze mitteln länger und liegen näher am wahren Wert (Luftprobe 10: 1,5 nur
+  Steuerbereich, 1,1 mit Datenschlitzen). Daher das Aufschaukeln der LO-Nachstimmung bis C4e.
+- SNR fällt mit der Ablage, obwohl das PL sie ausmischt: 0 Hz 28,6 dB, ± 15 Hz 27,6 dB, ± 30 Hz 27 dB, ± 60 Hz 25 dB,
+  300 Hz 15 dB (gemessen 01:10).
+- Die Streuung der UL-Ablage je Paket an der BS (± 60 Hz): derselbe zweite Weg im UL (UE-TX 434,9 MHz, 5-fach 2174,5 MHz) –
+  nicht eigens gemessen, nur aus der Symmetrie geschlossen.
+
+## Folgen
+- Die Boards strahlen ohne Filter auf 2198,5 MHz (BS) und vermutlich 2174,5 MHz (UE) sowie auf dem Dreifachen ab; mit den
+  aufgesteckten Antennen kommt die 5. Oberwelle am Empfänger stärker an als die Grundwelle.
+- Abhilfe an der Ursache ist Hardware: Tiefpass (Grenzfrequenz zwischen 0,5 und 1 GHz) an den Antennenanschlüssen oder
+  Antennen für 440 MHz. Nicht erprobt.
+- Software kann den zweiten Weg nicht entfernen. Was schon drin ist: gedämpfte LO-Nachstimmung (C4f), Frequenzregel der BS
+  mit langem Mittel (C4g). Möglich: Totband der LO-Nachstimmung von 30 auf rund 10 Hz (Gewinn 1 – 2 dB SNR, gemessen oben).
+
+## Offen
+- Wirkung eines Tiefpasses nicht erprobt (keine Hardware geändert). UL-Seite nicht eigens gemessen.
+- Die Rechnung, warum der Schätzer im Mittel 1,4- bis 1,5-fach liest (und nicht richtig), ist nur überschlagen.

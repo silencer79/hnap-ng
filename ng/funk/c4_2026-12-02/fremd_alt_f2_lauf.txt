@@ -1,0 +1,15 @@
+5 packets transmitted, 5 received, 0% packet loss, time 803ms
+-25.000000 dB
+vor dem Ton:      rssi 101,00 … 102,00 dB (Mittel 101,38, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x60 0x80] x8
+Ton, nach 2 s:    rssi 73,00 … 73,00 dB (Mittel 73,00, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x46 0x81] x8
+Ton, am Ende:     rssi 73,00 … 73,00 dB (Mittel 73,00, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x46 0x81] x8
+0
+1 s nach dem Ton: rssi 101,00 … 102,00 dB (Mittel 101,75, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x66 0x80] x7 [ 0x66 0x81] x1
+10 s danach:      rssi 101,00 … 102,00 dB (Mittel 101,62, n=8) | Gain [ 64.000000 dB ] x8 | 0x2B8 0x05E: [ 0x66 0x80] x8
+Verlauf der BS (Sekunde: Verstärkung, Paketpegel):
+40:64/-32.1 41:64/-32.6 42:64/-32.1 43:64/-32.6 44:64/-32.1 45:64/-32.6 46:64/-32.1 47:64/-32.1 48:64/-32.6 49:64/-34.4 50:64/-33.7 51:64/-33.7 52:64/-34.4 53:64/-34.4 54:64/-34.4 55:64/-34.4 56:64/-34.4 57:64/-35.2 58:64/-34.4 59:64/-35.2 60:64/-34.4 61:64/-35.2 62:64/-33.7 63:64/-34.4 64:64/-34.4 65:64/-34.4 66:64/-35.2 67:64/-34.4 68:64/-32.6 69:64/-32.6 70:64/-32.6 71:64/-32.6 72:64/-32.6 73:64/-32.6 74:64/-32.1 75:64/-32.6 76:64/-32.1 77:64/-32.6 78:64/-32.6 79:64/-32.6 80:64/-32.1 81:64/-32.6 82:64/-32.1 83:64/-32.6 84:64/-32.6 
+
+[NG UE] bereit zur Anmeldung nach 1.4 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1 mit Anfrage (Ring 102 bit, Bytes ea309bcf…), Unterrahmen 89 (NG_KTX n 15, Ablage +1 Hz; S
+[NG UE] angemeldet: EK 0x0003, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SM
+BS nach der Anmeldung: rssi 86,00 … 103,00 dB (Mittel 99,60, n=5) | Gain [ 51.000000 dB ] x5 | 0x2B8 0x05E: [ 0x60 0x80] x5

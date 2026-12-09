@@ -1,0 +1,19 @@
+Stufe 0 (40000 Blöcke je Punkt, 117 s): Schwelle 1 % G0.8 -2.24 dB, Festkomma -2.56 dB, Differenz -0.31 dB
+  Es/N0  -2.90 dB: G0.8  5607 / 40000 = 0.1402   Festkomma  1980 / 40000 = 0.0495   (Fest: Fehler mit Merker 1: 2)
+  Es/N0  -2.70 dB: G0.8  2971 / 40000 = 0.0743   Festkomma   874 / 40000 = 0.0219   (Fest: Fehler mit Merker 1: 2)
+  Es/N0  -2.50 dB: G0.8  1340 / 40000 = 0.0335   Festkomma   293 / 40000 = 0.0073   (Fest: Fehler mit Merker 1: 0)
+  Es/N0  -2.30 dB: G0.8   523 / 40000 = 0.0131   Festkomma    96 / 40000 = 0.0024   (Fest: Fehler mit Merker 1: 0)
+  Es/N0  -2.10 dB: G0.8   200 / 40000 = 0.0050   Festkomma    28 / 40000 = 0.0007   (Fest: Fehler mit Merker 1: 1)
+  Es/N0  -1.90 dB: G0.8    54 / 40000 = 0.0014   Festkomma     4 / 40000 = 0.0001   (Fest: Fehler mit Merker 1: 0)
+Falsche Kodewörter mit Merker 1, Stufe 0, -2.90,-2.70,-2.50,-2.30,-2.10,-1.90 dB, je 40000 Blöcke: Festkomma 5; G0.8 falsch mit erfülltem Syndrom: 6
+  Stufe 0 -2.90 dB Stapel 64 Block 348: Merker 1 nach 12 Durchläufen, 4 Nutzbits falsch; Syndrom der Maskenzeilen (eigene Prüfmatrix) erfüllt: True; Hartvektor = Kodewort der dekodierten Nutzbits (eigener Kodierer): True; G0.8 am selben Block: falsch
+  Stufe 0 -2.90 dB Stapel 67 Block 169: Merker 1 nach 10 Durchläufen, 5 Nutzbits falsch; Syndrom der Maskenzeilen (eigene Prüfmatrix) erfüllt: True; Hartvektor = Kodewort der dekodierten Nutzbits (eigener Kodierer): True; G0.8 am selben Block: falsch
+  Stufe 0 -2.70 dB Stapel 35 Block 244: Merker 1 nach 8 Durchläufen, 6 Nutzbits falsch; Syndrom der Maskenzeilen (eigene Prüfmatrix) erfüllt: True; Hartvektor = Kodewort der dekodierten Nutzbits (eigener Kodierer): True; G0.8 am selben Block: falsch
+  Stufe 0 -2.70 dB Stapel 69 Block 189: Merker 1 nach 8 Durchläufen, 5 Nutzbits falsch; Syndrom der Maskenzeilen (eigene Prüfmatrix) erfüllt: True; Hartvektor = Kodewort der dekodierten Nutzbits (eigener Kodierer): True; G0.8 am selben Block: falsch
+  Stufe 0 -2.10 dB Stapel 7 Block 13: Merker 1 nach 14 Durchläufen, 4 Nutzbits falsch; Syndrom der Maskenzeilen (eigene Prüfmatrix) erfüllt: True; Hartvektor = Kodewort der dekodierten Nutzbits (eigener Kodierer): True; G0.8 am selben Block: falsch
+Stufe 14 (32000 Blöcke je Punkt, 318 s): Schwelle 1 % G0.8 22.48 dB, Festkomma 22.51 dB, Differenz +0.02 dB
+  Es/N0  22.20 dB: G0.8  5161 / 32000 = 0.1613   Festkomma  5756 / 32000 = 0.1799   (Fest: Fehler mit Merker 1: 0)
+  Es/N0  22.35 dB: G0.8  1432 / 32000 = 0.0447   Festkomma  1673 / 32000 = 0.0523   (Fest: Fehler mit Merker 1: 0)
+  Es/N0  22.50 dB: G0.8   265 / 32000 = 0.0083   Festkomma   343 / 32000 = 0.0107   (Fest: Fehler mit Merker 1: 0)
+  Es/N0  22.65 dB: G0.8    33 / 32000 = 0.0010   Festkomma    49 / 32000 = 0.0015   (Fest: Fehler mit Merker 1: 0)
+  Es/N0  22.80 dB: G0.8     5 / 32000 = 0.0002   Festkomma     7 / 32000 = 0.0002   (Fest: Fehler mit Merker 1: 0)

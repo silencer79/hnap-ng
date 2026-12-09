@@ -1,0 +1,62 @@
+=== bsneu 05:25:03
+active
+UE rach-Zeilen 0
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to DL MCS 14
+[UE] NG: +37 Pakete 0xA6, Prüfsumme falsch 33, Syndrom verfehlt 33; Stufe:Zahl/falsch 2:35/31 14:2/2; Durchläufe 18.6, SNR 11.2 dB, Ablage +435 Hz, 
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 37, Prüfsumme falsch 33); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 4 CNT_
+NG-Rolle UE      userid 2 associated 1 stufe_dl 14, Broadcast bc_stufe 2; TIMING
+5 packets transmitted, 0 received, 100% packet loss, time 832ms
+BS RA-Zeilen 5
+BS ul-Quittungen 3
+[BS] NG: +10 Pakete 0xA6, Prüfsumme falsch 10, Syndrom verfehlt 10; Stufe:Zahl/falsch 2:10/10; Durchläufe 20.0, SNR 34.3 dB, Ablage +190 H
+[BS] NG: +2 Pakete 0xA6, Prüfsumme falsch 2, Syndrom verfehlt 2; Stufe:Zahl/falsch 2:2/2; Durchläufe 20.0, SNR 37.6 dB, Ablage +12 Hz, tau
+NG-Rolle BS      RX_OFFSET_SMP 35; Nutzer (USERTAB): 2: valid 1 ul_stufe 2 ctx_valid 1;
+=== bsbleibt 05:25:50
+UE rach-Zeilen 0
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to DL MCS 14
+[MAC UE] switching to UL MCS 14
+[UE] NG: +28 Pakete 0xA6, Prüfsumme falsch 23, Syndrom verfehlt 23; Stufe:Zahl/falsch 2:16/11 14:12/12; Durchläufe 18.0, SNR 3.4 dB, Ablage +958 Hz,
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 28, Prüfsumme falsch 23); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 5 CNT_
+NG-Rolle UE      userid 2 associated 1 stufe_dl 14, Broadcast bc_stufe 2; TIMING
+5 packets transmitted, 4 received, 20% packet loss, time 817ms
+BS RA-Zeilen 4
+BS ul-Quittungen 1
+[BS] NG: +9 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:9/0; Durchläufe 3.6, SNR 34.0 dB, Ablage -48 Hz, tau
+[BS] NG: +2 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:2/0; Durchläufe 3.5, SNR 35.3 dB, Ablage +1 Hz, tau 
+NG-Rolle BS      RX_OFFSET_SMP 35; Nutzer (USERTAB): 2: valid 1 ul_stufe 14 ctx_valid 1;
+=== bsneu 05:26:27
+active
+UE rach-Zeilen 0
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to UL MCS 14
+[MAC UE] switching to UL MCS 14
+[UE] NG: +84 Pakete 0xA6, Prüfsumme falsch 75, Syndrom verfehlt 75; Stufe:Zahl/falsch 2:29/27 14:55/48; Durchläufe 18.5, SNR 22.3 dB, Ablage +116 Hz
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 84, Prüfsumme falsch 75); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 9 CNT_
+NG-Rolle UE      userid 2 associated 1 stufe_dl 14, Broadcast bc_stufe 2; TIMING
+5 packets transmitted, 4 received, 20% packet loss, time 839ms
+BS RA-Zeilen 14
+BS ul-Quittungen 8
+[BS] NG: +5 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 2:3/0 14:2/0; Durchläufe 2.0, SNR 34.6 dB, Ablage -3 Hz
+[BS] NG: +7 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:7/0; Durchläufe 2.0, SNR 35.1 dB, Ablage +8 Hz, tau 
+NG-Rolle BS      RX_OFFSET_SMP 35; Nutzer (USERTAB): 2: valid 1 ul_stufe 14 ctx_valid 1;
+=== bsbleibt 05:27:13
+UE rach-Zeilen 0
+[MAC UE] switching to DL MCS 14
+[MAC UE] switching to UL MCS 14
+[PL UE] DL-Stufe 14: 24 Pakete in Folge mit falscher Prüfsumme - zurück auf Stufe 2 (Quittung des Stufenwechsels bei der BS nicht angekommen?)
+[MAC UE] switching to DL MCS 14
+[UE] NG: +41 Pakete 0xA6, Prüfsumme falsch 32, Syndrom verfehlt 33; Stufe:Zahl/falsch 2:15/6 14:26/26; Durchläufe 16.9, SNR 21.5 dB, Ablage +204 Hz,
+[UE] NG: kein Paket 0xA6 seit der letzten Zeile (gesamt 41, Prüfsumme falsch 32); ERR_STATUS seit der letzten Zeile: keins; PL CNT_CRC_OK_DATA 9 CNT_
+NG-Rolle UE      userid 2 associated 1 stufe_dl 14, Broadcast bc_stufe 2; TIMING
+5 packets transmitted, 4 received, 20% packet loss, time 815ms
+BS RA-Zeilen 18
+BS ul-Quittungen 8
+[BS] NG: +10 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:10/0; Durchläufe 2.5, SNR 34.5 dB, Ablage +7 Hz, ta
+[BS] NG: +1 Pakete 0xA6, Prüfsumme falsch 0, Syndrom verfehlt 0; Stufe:Zahl/falsch 14:1/0; Durchläufe 3.0, SNR 33.8 dB, Ablage +13 Hz, tau
+NG-Rolle BS      RX_OFFSET_SMP 35; Nutzer (USERTAB): 0: valid 0 ul_stufe 0 ctx_valid 1; 2: valid 1 u

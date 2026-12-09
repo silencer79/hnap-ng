@@ -1,0 +1,6 @@
+Prüfstand ng/tb/ctx_ram (ng_ctx_ram, C4.6)
+
+K1 lint ng_ctx_ram: PASS
+K2 Testbench: PASS checks=5019 failed=0
+
+NG_TB_RESULT ctx_ram PASS checks=5020 failed=0

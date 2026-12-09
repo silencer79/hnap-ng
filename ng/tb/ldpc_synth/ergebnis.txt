@@ -1,0 +1,168 @@
+# ng/tb/ldpc_synth – Out-of-context-Synthese und Implementierung von ng_ldpc_enc und ng_ldpc_dec (je samt
+# ROM ng_ldpc_rom und Speichern) für xc7z020clg400-1 bei 10 ns (Vivado, synth_ooc.tcl)
+Lauf:       2026-11-27 04:07
+Aufruf:     systemd-run --user --scope --quiet --collect --slice=hnap.slice -- make -C ng/tb/ldpc_synth all
+Werkzeug:   Vivado 2022.2, set_param general.maxThreads 4; Rahmen ng/tb/ldpc_enc/synth_top.v und
+            ng/tb/ldpc_dec/synth_top.v (ROM mit beiden Ports; der freie Port liegt an den Anschlüssen)
+Annahmen:   out of context, Takt 10,000 ns, Ein-/Ausgangsverzögerung 2 ns gegen den Takt; Zahlen nach
+            opt_design/place_design/route_design (report_utilization, report_timing_summary)
+Ergebnis:   NG_SYNTH_RESULT ldpc PASS checks=16 failed=0 wns_enc=+2.876 wns_dec=+1.788
+
+Fläche nach Verdrahtung (LUT = Slice LUTs, davon LUT-RAM = verteilter Speicher und SRL = Schieberegister;
+Kacheln = RAMB36 + RAMB18/2):
+                                        LUT LUTRAM    SRL     FF RAMB36 RAMB18 Kacheln  DSP
+  Top ng_ldpc_enc_synth (Lauf enc)      577     30      7    474      2      2     3.0    0
+    ng_ldpc_enc (u_enc)                 567     30      7    474      0      1     0.5    0
+    ng_ldpc_rom (u_rom)                  11      0      0      0      2      1     2.5    0
+  Top ng_ldpc_dec_synth (Lauf dec)     2060     84    118   1850     30      1    30.5    0
+    ng_ldpc_dec (u_dec)                2056     84    118   1848     28      0    28.0    0
+      Eingangsstufe (u_dec/u_in)        852     52      8    640      0      0     0.0    0
+      Puffer (u_dec/u_harq)              79      0      0      8     16      0    16.0    0
+      Kern (u_dec/u_core)              1117     32    110   1200     12      0    12.0    0
+        Spur 0 (g_sp[0].u_spur)         172      0     10    131      0      0     0.0    0
+        Spur 1 (g_sp[1].u_spur)          99      0     10    131      0      0     0.0    0
+        Spur 2 (g_sp[2].u_spur)         101      0     10    131      0      0     0.0    0
+        Spur 3 (g_sp[3].u_spur)         131      0     18    144      0      0     0.0    0
+    ng_ldpc_rom (u_rom)                   4      0      0      2      2      1     2.5    0
+  Summe enc + dec + ROM einmal         2627                 2324     30      2    31.0    0
+  (Summe gerechnet aus u_enc des Laufs enc, u_dec und u_rom des Laufs dec; nicht gemeinsam synthetisiert.)
+
+Zeit (WNS = schlechteste Reserve Setup, WHS = Hold; Pfad: Reserve, Logikstufen, Datenweg, Start -> Ziel):
+  enc: WNS nach Synthese +3.235 ns, nach Verdrahtung +2.876 ns, WHS +0.125 ns, Netze mit Verdrahtungsfehlern 0, Laufzeit 47 s
+      schlechtester Pfad nach Synthese:     +3.235 ns, 3 Logikstufen, Datenweg 3.757 ns: u_enc/bcnt_reg[1]/C -> in_ready
+      schlechtester Pfad nach Verdrahtung:  +2.876 ns, 2 Logikstufen, Datenweg 6.834 ns: u_enc/state_reg[3]/C -> u_enc/g0_reg[10]/CE
+      schlechtester Register -> Register:   +2.876 ns, 2 Logikstufen, Datenweg 6.834 ns: u_enc/state_reg[3]/C -> u_enc/g0_reg[10]/CE
+  dec: WNS nach Synthese +2.692 ns, nach Verdrahtung +1.788 ns, WHS +0.041 ns, Netze mit Verdrahtungsfehlern 0, Laufzeit 61 s
+      schlechtester Pfad nach Synthese:     +2.692 ns, 4 Logikstufen, Datenweg 4.300 ns: u_dec/u_in/elen_reg[4]/C -> sb_re
+      schlechtester Pfad nach Verdrahtung:  +1.788 ns, 7 Logikstufen, Datenweg 7.496 ns: u_dec/u_harq/g_bank[7].g_da.mem_reg/CLKBWRCLK -> u_dec/u_in/a3_s_reg[2]/S
+      schlechtester Register -> Register:   +1.788 ns, 7 Logikstufen, Datenweg 7.496 ns: u_dec/u_harq/g_bank[7].g_da.mem_reg/CLKBWRCLK -> u_dec/u_in/a3_s_reg[2]/S
+
+Speicherprüfung (Blockspeicher je Instanz, Ausgangsregister, verteilter Speicher, Speicher als Register):
+  enc: DSP 0, Latches 0, SRL-Zellen 9, Flipflops mit Speichernamen 0, Blockspeicher ohne Ausgangsregister 0
+      u_enc: 0 RAMB36 + 1 RAMB18 (erwartet 0 + 1)
+      u_rom: 2 RAMB36 + 1 RAMB18 (erwartet 2 + 1)
+      verteilt: u_enc/acc: 8 x RAM64X1S, 8 x RAMS64E
+      verteilt: u_enc/coltab: 11 x RAM128X1S, 22 x RAMS64E
+  dec: DSP 0, Latches 0, SRL-Zellen 136, Flipflops mit Speichernamen 0, Blockspeicher ohne Ausgangsregister 0
+      u_dec/u_in: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0)
+      u_dec/u_harq: 16 RAMB36 + 0 RAMB18 (erwartet 16 + 0)
+      u_dec/u_core: 12 RAMB36 + 0 RAMB18 (erwartet 12 + 0)
+      u_rom: 2 RAMB36 + 1 RAMB18 (erwartet 2 + 1)
+      verteilt: u_dec/u_core/coltab: 8 x RAM64M, 32 x RAMD64E
+      verteilt: u_dec/u_in/ff: 4 x RAM32M, 24 x RAMD32, 8 x RAMS32
+      verteilt: u_dec/u_in/zst: 9 x RAM32M, 54 x RAMD32, 18 x RAMS32
+  Blockspeicher einzeln (Lauf dec; Lauf enc in build/enc_summary.txt):
+      u_dec/u_core/g_sp[0].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/g_sp[1].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/g_sp[2].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/g_sp[3].u_app/mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_0: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_1: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_2: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_3: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_4: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_5: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_6: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_core/u_rram/mem_reg_7: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[0].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[10].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[11].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[12].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[13].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[14].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[15].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[1].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[2].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[3].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[4].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[5].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[6].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[7].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[8].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_dec/u_harq/g_bank[9].g_da.mem_reg: RAMB36E1, DOA_REG 0, DOB_REG 1
+      u_rom/a_k1_reg_0: RAMB36E1, DOA_REG 1, DOB_REG 1
+      u_rom/a_k1_reg_1: RAMB36E1, DOA_REG 1, DOB_REG 1
+      u_rom/a_t1_reg: RAMB18E1, DOA_REG 1, DOB_REG 1
+      (enc) u_enc/cmem_reg: RAMB18E1, DOA_REG 0, DOB_REG 1
+
+Vergleich mit der Schätzung (ng/fpga/ldpc_architektur.md §5, Zeilen 141-158; Variante A = nur RV0 mit
+Chase-Kombination, Variante B = Zusatzredundanz; gebaut ist B mit rv 0-3):
+  Zeile in ldpc_architektur.md                   LUT ges.  FF ges.  Kacheln |  LUT ist   FF ist Kach. ist
+  149 Decoder P = 4 (Kern + Eingangsstufe)           1500     1750      4.0 |     1969     1840     12.0   LUT +469 (+31 %)
+  153 HARQ-Puffer H = 8                                20       20      8.0 |       79        8     16.0   LUT +59 (+295 %)
+  150 Basisgraph-ROM, Stufentabelle                    40        0      2.0 |        4        2      2.5   LUT -36 (-90 %)
+  151 LDPC-Kodierer W = 8                             400      300      1.0 |      567      474      0.5   LUT +167 (+42 %)
+  158 Decoder + Puffer, Variante B                   1620        -     30.0 |     2056     1848     28.0   Kacheln -2 (-7 %)
+    (Variante B gerechnet aus Variante A: 1 500 + 20 + 100 LUT, 4 + 8 + 2 + 8 + 8 Kacheln; FF nicht geschätzt)
+  Teilschätzungen (Zeilen 141-143): Spur ≈ 150 LUT, ≈ 200 FF - gemessen Spur 0-3 172/99/101/131 LUT, 131/131/131/144 FF; "Einlesen mit Ratenrückgewinnung und HARQ-Summe" 120 LUT - gemessen Eingangsstufe u_in 852 LUT (+732 (+610 %)).
+
+Vergleich mit der freien Reserve des heutigen Designs (ng/fpga/ldpc_architektur.md:134-135: Ist 21 183/53 200
+LUT, 21 557/106 400 FF, 55,5/140 Kacheln, 35/220 DSP; frei 32 017 LUT, 84 843 FF, 84,5 Kacheln, 185 DSP) und
+mit dem, was entfällt (ebd. :154-155: hnap_viterbi27 1 308 LUT, 1 137 FF, 5,5 Kacheln, OOC; hnap_ilv_rom 10 LUT,
+6 Kacheln). OOC-Zahlen; im Gesamtdesign können sie durch Optimierung über Modulgrenzen etwas abweichen.
+                                                    LUT       FF  Kacheln    DSP
+  neu: Kodierer + Decoder + ROM                    2627     2324     31.0      0
+    Anteil an der freien Reserve                  8.2 %    2.7 %   36.7 %  0.0 %
+  entfällt: Viterbi + Interleaver-ROM             -1318    -1137    -11.5      0
+  netto                                           +1309    +1187    +19.5     +0
+  frei danach                                     30708    83656     65.0    185
+  Belegung danach                                42.3 %   21.4 %   53.6 % 15.9 %
+
+Bewertung (alle Zahlen aus diesem Lauf, Schätzungen aus ng/fpga/ldpc_architektur.md):
+  Zeit: beide Tops halten 10 ns nach dem Verdrahten, Kodierer +2.876 ns, Decoder +1.788 ns (Prüfgrenze 0,5 ns);
+  kein Pfad musste entschärft werden. Schlechtester Decoder-Pfad: +1.788 ns, 7 Logikstufen, Datenweg 7.496 ns: u_dec/u_harq/g_bank[7].g_da.mem_reg/CLKBWRCLK -> u_dec/u_in/a3_s_reg[2]/S
+  Speicher: alle großen Speicher sind Blockspeicher mit Ausgangsregister (Kodierer 1 RAMB18, Decoder 28 RAMB36, ROM 2 RAMB36 + 1 RAMB18);
+  verteilt sind nur die kleinen Tabellen coltab/acc (Kodierer, 30 LUT-RAM) und coltab/zst/ff (Decoder, 84 LUT-RAM); 0 DSP, 0 Latches, kein Speicher als Registerfeld.
+  Abweichung von der Schätzung: Decoder (Kern + Eingangsstufe) 1969 LUT statt ≈ 1 500 (+469 (+31 %)), davon Eingangsstufe 852 LUT
+  (geschätzt ≈ 120 für Einlesen, Ratenrückgewinnung und HARQ-Summe) und Kern 1117 LUT; FF 1840 statt ≈ 1 750. Kodierer 567 LUT
+  statt ≈ 400 (+167 (+42 %)), 474 FF statt ≈ 300. Kacheln: gebaut ist der Betrieb mit Zusatzredundanz rv 0-3 (Variante B,
+  alle Zeilen): Decoder + Puffer 28.0 Kacheln (Variante B geschätzt 30, Variante A 12). ROM 2.5 statt 2 Kacheln (Tabellen-ROM als eigener RAMB18).
+  Die Ursachen der LUT-Mehrbelegung sind nicht weiter aufgeschlüsselt als in der Tabelle oben. Das ROM belegt im Lauf enc 11 LUT,
+  im Lauf dec 4 LUT (Logik am jeweils freien Port); die Summe nimmt den Lauf dec.
+  Reserve: neu 2627 LUT (8.2 % der freien), 31.0 Kacheln (36.7 %); nach Abzug von Viterbi und Interleaver-ROM netto +1309 LUT,
+  +19.5 Kacheln; Belegung danach 42.3 % LUT, 53.6 % Kacheln, 15.9 % DSP (Schätzung Variante B: 77 von 140 Kacheln = 55 %, ldpc_architektur.md:158-159).
+
+Prüfpunkte:
+  S1  enc vollständig verdrahtet                     OK   0 Netze mit Fehlern
+  S2  enc WNS nach Verdrahtung >= 0,5 ns             OK   +2.876 ns
+  S3  enc WHS >= 0                                   OK   +0.125 ns
+  S4  enc 0 DSP, 0 Latches                           OK   DSP 0, Latches 0
+  S5  enc Blockspeicher je Instanz wie erwartet      OK   u_enc: 0 RAMB36 + 1 RAMB18 (erwartet 0 + 1); u_rom: 2 RAMB36 + 1 RAMB18 (erwartet 2 + 1)
+  S6  enc Blockspeicher mit Ausgangsregister         OK   4 Blockspeicher, 0 ohne Ausgangsregister
+  S7  enc verteilter Speicher nur coltab/acc/zst/ff  OK   2 Speicher
+  S8  enc kein Speicher als Registerfeld             OK   0 FF
+  S1  dec vollständig verdrahtet                     OK   0 Netze mit Fehlern
+  S2  dec WNS nach Verdrahtung >= 0,5 ns             OK   +1.788 ns
+  S3  dec WHS >= 0                                   OK   +0.041 ns
+  S4  dec 0 DSP, 0 Latches                           OK   DSP 0, Latches 0
+  S5  dec Blockspeicher je Instanz wie erwartet      OK   u_dec/u_in: 0 RAMB36 + 0 RAMB18 (erwartet 0 + 0); u_dec/u_harq: 16 RAMB36 + 0 RAMB18 (erwartet 16 + 0); u_dec/u_core: 12 RAMB36 + 0 RAMB18 (erwartet 12 + 0); u_rom: 2 RAMB36 + 1 RAMB18 (erwartet 2 + 1)
+  S6  dec Blockspeicher mit Ausgangsregister         OK   31 Blockspeicher, 0 ohne Ausgangsregister
+  S7  dec verteilter Speicher nur coltab/acc/zst/ff  OK   3 Speicher
+  S8  dec kein Speicher als Registerfeld             OK   0 FF
+
+Belegung je Ebene (report_utilization -hierarchical, Tiefe 3; Total LUTs = Slice LUTs):
+  |      Instance     |    Module   | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_ldpc_enc_synth |       (top) |        577 |        540 |      30 |    7 | 474 |      2 |      2 |          0 |
+  |   u_enc           | ng_ldpc_enc |        567 |        530 |      30 |    7 | 474 |      0 |      1 |          0 |
+  |   u_rom           | ng_ldpc_rom |         11 |         11 |       0 |    0 |   0 |      2 |      1 |          0 |
+  |       Instance       |              Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
+  | ng_ldpc_dec_synth    |                           (top) |       2060 |       1858 |      84 |  118 | 1850 |     30 |      1 |          0 |
+  |   u_dec              |                     ng_ldpc_dec |       2056 |       1854 |      84 |  118 | 1848 |     28 |      0 |          0 |
+  |     (u_dec)          |                     ng_ldpc_dec |         12 |         12 |       0 |    0 |    0 |      0 |      0 |          0 |
+  |     u_core           |                ng_ldpc_dec_core |       1117 |        975 |      32 |  110 | 1200 |     12 |      0 |          0 |
+  |       (u_core)       |                ng_ldpc_dec_core |        446 |        388 |      32 |   26 |  657 |      0 |      0 |          0 |
+  |       g_sp[0].u_app  |                 ng_ldpc_dec_ram |         31 |         31 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[0].u_spur |                ng_ldpc_dec_spur |        172 |        162 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |       g_sp[1].u_app  |               ng_ldpc_dec_ram_0 |         13 |         13 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[1].u_spur |              ng_ldpc_dec_spur_1 |         99 |         89 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |       g_sp[2].u_app  |               ng_ldpc_dec_ram_2 |         31 |         31 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[2].u_spur |              ng_ldpc_dec_spur_3 |        101 |         91 |       0 |   10 |  131 |      0 |      0 |          0 |
+  |       g_sp[3].u_app  |               ng_ldpc_dec_ram_4 |         14 |         14 |       0 |    0 |    0 |      1 |      0 |          0 |
+  |       g_sp[3].u_spur |              ng_ldpc_dec_spur_5 |        131 |        113 |       0 |   18 |  144 |      0 |      0 |          0 |
+  |       u_rram         | ng_ldpc_dec_ram__parameterized0 |         47 |         47 |       0 |    0 |    0 |      8 |      0 |          0 |
+  |       u_vz           |  ng_ldpc_dec_vz__parameterized0 |         47 |         11 |       0 |   36 |    6 |      0 |      0 |          0 |
+  |     u_harq           |                ng_ldpc_dec_harq |         79 |         79 |       0 |    0 |    8 |     16 |      0 |          0 |
+  |     u_in             |                  ng_ldpc_dec_in |        852 |        792 |      52 |    8 |  640 |      0 |      0 |          0 |
+  |   u_rom              |                     ng_ldpc_rom |          4 |          4 |       0 |    0 |    2 |      2 |      1 |          0 |
+
+NG_SYNTH_RESULT ldpc PASS checks=16 failed=0 wns_enc=+2.876 wns_dec=+1.788

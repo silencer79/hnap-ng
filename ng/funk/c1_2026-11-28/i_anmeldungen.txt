@@ -1,0 +1,50 @@
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage +13 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0x60b2, Unterrahmen 17 (NG_KTX n 15, Ablage +1 Hz)
+[NG UE] angemeldet: EK 0x0002, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 1 received, 80% packet loss, time 846ms
+tau -4.3/8 (-6 … -3) tau -4.7/8 (-9 … -1) tau -5.4/8 (-7 … -4) tau -3.3/8 (-9 … -1) tau -6.7/8 (-8 … -5) tau -2.3/8 (-5 … -1) 
+---
+5 packets transmitted, 5 received, 0% packet loss, time 802ms
+tau -6.5/8 (-9 … -1) tau -4.6/8 (-6 … -3) tau -2.3/8 (-9 … 0) 
+[NG BS] RA: rachuserid 152 Versuch 35 rach_timing 15 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+---
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage -0 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0x760f, Unterrahmen 17 (NG_KTX n 15, Ablage -2 Hz)
+[NG UE] angemeldet: EK 0x0004, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 5 received, 0% packet loss, time 804ms
+tau -6.8/8 (-8 … -5) tau -3.4/8 (-5 … -2) tau -7.6/8 (-9 … -6) tau -4.5/8 (-6 … -3) tau -2.3/8 (-9 … 1) tau -5.7/8 (-7 … -4) 
+[NG BS] RA: rachuserid 118 Versuch 15 rach_timing 15 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+---
+[NG UE] bereit zur Anmeldung nach 0.4 s: NG_KTX n 15, Ablage +9 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0x2fdb, Unterrahmen 17 (NG_KTX n 15, Ablage -14 Hz)
+[NG UE] angemeldet: EK 0x0005, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 4 received, 20% packet loss, time 812ms
+tau -6.8/8 (-8 … -5) tau -3.4/8 (-5 … -2) tau -5.4/8 (-9 … -1) tau -4.5/8 (-6 … -3) tau -2.3/8 (-9 … 0) tau -5.6/8 (-7 … 1) 
+[NG BS] RA: rachuserid 47 Versuch 219 rach_timing 14 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+---
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage +6 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0xc5ac, Unterrahmen 17 (NG_KTX n 15, Ablage +9 Hz)
+[NG UE] angemeldet: EK 0x0006, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 5 received, 0% packet loss, time 804ms
+tau -3.7/8 (-9 … -1) tau -5.8/8 (-8 … -4) tau -2.5/8 (-4 … -1) tau -6.9/8 (-9 … -1) tau -3.6/8 (-5 … -2) tau -5.5/8 (-9 … -1) 
+[NG BS] RA: rachuserid 197 Versuch 172 rach_timing 14 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+---
+[NG UE] bereit zur Anmeldung nach 0.4 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0xbd59, Unterrahmen 17 (NG_KTX n 15, Ablage +2 Hz)
+[NG UE] angemeldet: EK 0x0007, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 0 received, 100% packet loss, time 837ms
+tau -5.5/8 (-7 … -4) tau -3.5/8 (-9 … -1) tau -6.7/8 (-8 … -5) tau -3.3/8 (-5 … -2) tau -5.6/8 (-9 … -1) 
+---
+[NG UE] bereit zur Anmeldung nach 0.4 s: NG_KTX n 15, Ablage -47 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0x1b10, Unterrahmen 17 (NG_KTX n 15, Ablage -40 Hz)
+[NG UE] angemeldet: EK 0x0008, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 15, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 5 received, 0% packet loss, time 804ms
+tau -4.1/8 (-9 … 8) tau -4.0/8 (-6 … -2) tau -4.9/8 (-9 … -1) tau -5.2/8 (-7 … -3) tau -3.7/8 (-9 … -1) tau -6.3/8 (-8 … -5) 
+[NG BS] RA: rachuserid 27 Versuch 16 rach_timing 15 Abtastwerte (Soll 0 ... 32; RX_OFFSET_SMP 35)
+---
+[NG UE] bereit zur Anmeldung nach 0.3 s: NG_KTX n 15, Ablage +6 Hz (LO-Nachstimmung eingeschwungen)
+[NG UE] RA-Burst 1: Kennung 0xf0eb, Unterrahmen 17 (NG_KTX n 15, Ablage +17 Hz)
+[NG UE] angemeldet: EK 0x0009, Zeitvorhalt der BS 14 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 14, UL_OFFSET_SMP 35 (1. Anmeldung, 1 RA-Bursts)
+5 packets transmitted, 0 received, 100% packet loss, time 841ms
+tau -4.1/8 (-9 … -1) tau -6.3/8 (-7 … -5) tau -3.7/8 (-9 … -1) tau -6.6/8 (-8 … -5) tau -3.4/8 (-5 … -2) tau -4.8/8 (-8 … -1) 
+---

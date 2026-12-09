@@ -1,0 +1,147 @@
+// schlitz_form.hex - erzeugt von ng/rtl/gen/steuer_rom.py aus ng/sim/schlitz_fest.py und steuer_fest.py; nicht von Hand aendern
+// Formtafel 0x00-0x3F (darin Schaetzer Form 2 0x2A-0x2F, Form 3 0x3A-0x3F), Schaetzer Form 1 je maske 0x40-0x7F, Einzelkonstanten 0x80-0x8F (Format: Kopf von steuer_rom.py)
+// WIDTH=32 DEPTH=144
+0000000D // Form 0: Zahl der Blocksymbole
+00000001 // Form 0 Symbol 0: Zeile 0, Lage +1
+00000102 // Form 0 Symbol 1: Zeile 1, Lage +2
+00000203 // Form 0 Symbol 2: Zeile 2, Lage +3
+00000304 // Form 0 Symbol 3: Zeile 3, Lage +4
+00000405 // Form 0 Symbol 4: Zeile 4, Lage +5
+00000506 // Form 0 Symbol 5: Zeile 5, Lage +6
+00000607 // Form 0 Symbol 6: Zeile 6, Lage +7
+00000708 // Form 0 Symbol 7: Zeile 7, Lage +8
+00000809 // Form 0 Symbol 8: Zeile 8, Lage +9
+0000090A // Form 0 Symbol 9: Zeile 9, Lage +10
+00000A0B // Form 0 Symbol 10: Zeile 10, Lage +11
+00000B0C // Form 0 Symbol 11: Zeile 11, Lage +12
+00000C0D // Form 0 Symbol 12: Zeile 12, Lage +13
+00000000
+00000000
+00000003 // Form 1: Zahl der Blocksymbole
+000000FE // Form 1 Symbol 0: Zeile 0, Lage -2
+000001FF // Form 1 Symbol 1: Zeile 1, Lage -1
+00000201 // Form 1 Symbol 2: Zeile 2, Lage +1
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000009 // Form 2: Zahl der Blocksymbole
+00000001 // Form 2 Symbol 0: Zeile 0, Lage +1
+00000102 // Form 2 Symbol 1: Zeile 1, Lage +2
+00000203 // Form 2 Symbol 2: Zeile 2, Lage +3
+00000304 // Form 2 Symbol 3: Zeile 3, Lage +4
+00000405 // Form 2 Symbol 4: Zeile 4, Lage +5
+00000506 // Form 2 Symbol 5: Zeile 5, Lage +6
+00000607 // Form 2 Symbol 6: Zeile 6, Lage +7
+00000708 // Form 2 Symbol 7: Zeile 7, Lage +8
+00000809 // Form 2 Symbol 8: Zeile 8, Lage +9
+FAF4EEE8 // Form 2: D6_0..3 (-24, -18, -12, -6)
+120C0600 // Form 2: D6_4..7 (0, 6, 12, 18)
+00000018 // Form 2: D6_8..11 (24, 0, 0, 0)
+279A1DB3 // Form 2: A1 10138, A0 7603
+0A69999A // Form 2: K0 10, CN0 6920602
+074B17E5 // Form 2: K1 7, CN1 4921317
+00000004 // Form 3: Zahl der Blocksymbole
+00000001 // Form 3 Symbol 0: Zeile 0, Lage +1
+00000102 // Form 3 Symbol 1: Zeile 1, Lage +2
+00000203 // Form 3 Symbol 2: Zeile 2, Lage +3
+00000304 // Form 3 Symbol 3: Zeile 3, Lage +4
+00000000
+00000000
+00000000
+00000000
+00000000
+0903FDF7 // Form 3: D6_0..3 (-9, -3, 3, 9)
+00000000 // Form 3: D6_4..7 (0, 0, 0, 0)
+00000000 // Form 3: D6_8..11 (0, 0, 0, 0)
+034D0D33 // Form 3: A1 845, A0 3379
+0A69999A // Form 3: K0 10, CN0 6920602
+074B17E5 // Form 3: K1 7, CN1 4921317
+00000000 // maske 0: kein Auftrag
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000001 // maske 1: N 1, p01 0, p1R 0, pR2 0
+00000000 // maske 1: D6 (0, 0, 0)
+00000000 // maske 1: DQ_0 0
+00000000 // maske 1: DQ_1 0
+00000000 // maske 1: DQ_2 0
+0000034D // maske 1: A1 0, A0 845
+0A69999A // maske 1: K0 10, CN0 6920602
+074B17E5 // maske 1: K1 7, CN1 4921317
+00000021 // maske 2: N 1, p01 0, p1R 1, pR2 0
+00000000 // maske 2: D6 (0, 0, 0)
+00000000 // maske 2: DQ_0 0
+00000000 // maske 2: DQ_1 0
+00000000 // maske 2: DQ_2 0
+0000034D // maske 2: A1 0, A0 845
+0A69999A // maske 2: K0 10, CN0 6920602
+074B17E5 // maske 2: K1 7, CN1 4921317
+00000032 // maske 3: N 2, p01 1, p1R 1, pR2 0
+000003FD // maske 3: D6 (-3, 3, 0)
+00038000 // maske 3: DQ_0 -32768
+00008000 // maske 3: DQ_1 32768
+00000000 // maske 3: DQ_2 0
+0054069A // maske 3: A1 84, A0 1690
+0A69999A // maske 3: K0 10, CN0 6920602
+074B17E5 // maske 3: K1 7, CN1 4921317
+00000041 // maske 4: N 1, p01 0, p1R 0, pR2 1
+00000000 // maske 4: D6 (0, 0, 0)
+00000000 // maske 4: DQ_0 0
+00000000 // maske 4: DQ_1 0
+00000000 // maske 4: DQ_2 0
+0000034D // maske 4: A1 0, A0 845
+0A69999A // maske 4: K0 10, CN0 6920602
+074B17E5 // maske 4: K1 7, CN1 4921317
+00000042 // maske 5: N 2, p01 0, p1R 0, pR2 1
+000900F7 // maske 5: D6 (-9, 0, 9)
+00028000 // maske 5: DQ_0 -98304
+00000000 // maske 5: DQ_1 0
+00018000 // maske 5: DQ_2 98304
+02F8069A // maske 5: A1 760, A0 1690
+0A69999A // maske 5: K0 10, CN0 6920602
+074B17E5 // maske 5: K1 7, CN1 4921317
+00000062 // maske 6: N 2, p01 0, p1R 1, pR2 1
+0006FA00 // maske 6: D6 (0, -6, 6)
+00000000 // maske 6: DQ_0 0
+00030000 // maske 6: DQ_1 -65536
+00010000 // maske 6: DQ_2 65536
+0152069A // maske 6: A1 338, A0 1690
+0A69999A // maske 6: K0 10, CN0 6920602
+074B17E5 // maske 6: K1 7, CN1 4921317
+00000073 // maske 7: N 3, p01 1, p1R 1, pR2 1
+000AFEF8 // maske 7: D6 (-8, -2, 10)
+0002AAAB // maske 7: DQ_0 -87381
+0003AAAB // maske 7: DQ_1 -21845
+0001AAAB // maske 7: DQ_2 109227
+031409E6 // maske 7: A1 788, A0 2534
+0A69999A // maske 7: K0 10, CN0 6920602
+074B17E5 // maske 7: K1 7, CN1 4921317
+00580000 // KC[2] = 5767168
+0000000E // KE[2] = 14
+0000B505 // AQ[2] = 46341
+0000001D // W_NQ = 29
+00002666 // TAU0*2^16 = 9830
+000007AE // TAU1*2^16 = 1966
+0000007F // Softbit-Versatz = 127
+00000011 // Softbit-Faktor = 17
+00000002 // Softbit-Schiebung = 2
+000000FE // Softbit-Obergrenze = 254
+00000048 // Ringlaenge = 72
+000000DE // Viterbi-Schritte = 222
+0000005A // erster Ausgabeschritt = 90
+00000005 // Zahl der Kandidaten = 5
+000C8654 // Kandidaten {n[1:0], s0[1:0]} je 4 bit = 820820
+00000000 // frei = 0

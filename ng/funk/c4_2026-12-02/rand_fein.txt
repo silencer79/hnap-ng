@@ -1,0 +1,156 @@
+=== Stufe 01 BS TX1 -87.000000 dB | UE-Zeit beim Stellen 1679735607.729
+ping: socket: Address family not supported by protocol
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4952ms rtt min/avg/max/mdev = 39.825/66.130/110.741/15.765 ms, pipe 2 
+UL: [  5]   0.00-47.08  sec  2.86 MBytes   510 Kbits/sec  6.436 ms  0/2500 (0%)  receiver
+DL: [  5]   0.00-41.22  sec   139 KBytes  27.7 Kbits/sec  84.837 ms  2373/2492 (95%)  receiver
+UL gut/falsch/verl: 12:4/1/0 13:20/4/0 14:4064/205/0 | UL-SNR 26.1 (16.7 … 33.7) n=72 | tau/8 -3.9 (-14.0 … 7.0) n=72 | TA-Befehle 0
+DL gut/falsch/verl: 0:423/1/0 1:2668/124/0 2:727/452/0 3:62/54/0 4:2/2/0 | SREF 0.7 (-11.3 … 7.1) n=72 | tau/8 -0.7 (-24.0 … 22.0) n=72
+BS TA/8: 110 112 114 | verloren/spät BS 0 UE 0
+[UE] C4 1057 s: NG_TA soll 136 ist 137 (1/8), NG_PEGEL soll 4 ist 4 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +12 wirksam +11 (NG_STELL_AB 0x8000f2ed); NG_KTX_ST.m 15; CNT_KTX_NEU +0; NG_KTX_CFG 0x021 (mitteln 1, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 71 dB (geregelt, Schritte 19); ta_dl 1 Ausgleich 14/8 (Sprünge +2
+[BS] C4 1068 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +0, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +0 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +0; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 66 von 72; Bereich -7.0 … -0.2 | UL-SNR-Sekundenmittel 20.9 … 30.6
+UE ta_dl 1 Ausgleich 14/8 (Sprünge +2, Ausreißer +27; vom PL +2, in der SREF nicht +1, davor  | Summe Sprünge 176, Ausreißer 1844
+=== Stufe 02 BS TX1 -89.000000 dB | UE-Zeit beim Stellen 1679735725.944
+ping: socket: Address family not supported by protocol
+keine Verbindung: 5 packets transmitted, 0 received, 100% packet loss, time 839ms
+UL gut/falsch/verl: 0:3/29/0 12:14/1/0 13:74/11/0 14:710/333/0 | UL-SNR 25.0 (16.7 … 32.8) n=24 | tau/8 -3.3 (-12.0 … 6.0) n=24 | TA-Befehle 0
+DL gut/falsch/verl: 0:273/5/0 1:404/34/0 2:256/80/0 3:47/39/0 4:2/2/0 | SREF -0.7 (-30.0 … 7.1) n=30 | tau/8 -2.3 (-40.0 … 27.0) n=30
+BS TA/8: 112 114 119 130 132 134 136 | verloren/spät BS 0 UE 0
+[UE] C4 1075 s: NG_TA soll 114 ist 114 (1/8), NG_PEGEL soll 0 ist 0 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +5 wirksam +5 (NG_STELL_AB 0x4000f713); NG_KTX_ST.m 15; CNT_KTX_NEU +0; NG_KTX_CFG 0x021 (mitteln 1, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 71 dB (geregelt, Schritte 19); ta_dl 1 Ausgleich -16/8 (Sprünge +0,
+[BS] C4 1086 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +0, CNT_KTX_NEU +0; MAC ta_befehle8 +1 tpc_schritte +0 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +0; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 22 von 24; Bereich -5.2 … -0.2 | UL-SNR-Sekundenmittel 20.9 … 30.6
+UE ta_dl 1 Ausgleich -16/8 (Sprünge +0, Ausreißer +36; vom PL +0, in der SREF nicht +0, davor | Summe Sprünge 47, Ausreißer 965
+=== Stufe 03 BS TX1 -85.000000 dB | UE-Zeit beim Stellen 1679735743.572
+ping: socket: Address family not supported by protocol
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4939ms rtt min/avg/max/mdev = 30.835/62.394/116.800/16.386 ms, pipe 2 
+UL: [  5]   0.00-47.00  sec  2.86 MBytes   511 Kbits/sec  9.903 ms  0/2500 (0%)  receiver
+DL: [  5]   0.00-36.70  sec   197 KBytes  43.9 Kbits/sec  34.438 ms  2314/2482 (93%)  receiver
+UL gut/falsch/verl: 14:4962/150/0 | UL-SNR 26.3 (14.8 … 32.6) n=72 | tau/8 -4.1 (-14.0 … 6.0) n=72 | TA-Befehle 0
+DL gut/falsch/verl: 0:14/0/0 1:238/6/0 2:2536/110/0 3:619/454/0 4:88/43/0 | SREF 2.3 (-4.4 … 7.9) n=72 | tau/8 -0.2 (-18.0 … 16.0) n=72
+BS TA/8: 131 133 135 | verloren/spät BS 0 UE 0
+[UE] C4 1189 s: NG_TA soll 117 ist 117 (1/8), NG_PEGEL soll 28 ist 28 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +11 wirksam +11 (NG_STELL_AB 0x40011121); NG_KTX_ST.m 15; CNT_KTX_NEU +0; NG_KTX_CFG 0x021 (mitteln 1, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 71 dB (geregelt, Schritte 19); ta_dl 1 Ausgleich -18/8 (Sprünge
+[BS] C4 1199 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +2, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +2 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +2; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 71 von 72; Bereich -6.0 … -1.8 | UL-SNR-Sekundenmittel 22.0 … 30.7
+UE ta_dl 1 Ausgleich -18/8 (Sprünge +1, Ausreißer +25; vom PL +1, in der SREF nicht +0, davor | Summe Sprünge 162, Ausreißer 1234
+=== Stufe 04 BS TX1 -75.000000 dB | UE-Zeit beim Stellen 1679735856.600
+ping: socket: Address family not supported by protocol
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4934ms rtt min/avg/max/mdev = 21.191/48.557/88.746/18.230 ms 
+UL: [  5]   0.00-33.16  sec  2.86 MBytes   724 Kbits/sec  1.647 ms  0/2500 (0%)  receiver
+DL: [  5]   0.00-31.47  sec   875 KBytes   228 Kbits/sec  16.113 ms  1752/2499 (70%)  receiver
+UL gut/falsch/verl: 14:7814/5/0 | UL-SNR 25.9 (19.3 … 30.1) n=72 | tau/8 -4.5 (-13.0 … 4.0) n=72 | TA-Befehle 0
+DL gut/falsch/verl: 6:100/0/0 7:3175/8/0 8:1507/958/0 | SREF 11.9 (7.8 … 16.4) n=72 | tau/8 -0.2 (-14.0 … 6.0) n=72
+BS TA/8: 133 | verloren/spät BS 0 UE 0
+[UE] C4 1282 s: NG_TA soll 121 ist 121 (1/8), NG_PEGEL soll 24 ist 24 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +5 wirksam +5 (NG_STELL_AB 0x4001268b); NG_KTX_ST.m 1; CNT_KTX_NEU +0; NG_KTX_CFG 0x020 (mitteln 0, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 65 dB (geregelt, Schritte 21); ta_dl 1 Ausgleich -12/8 (Sprünge +0
+[BS] C4 1293 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +2, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +2 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +2; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 72 von 72; Bereich -5.0 … -4.0 | UL-SNR-Sekundenmittel 24.9 … 26.9
+UE ta_dl 1 Ausgleich -12/8 (Sprünge +0, Ausreißer +0; vom PL +0, in der SREF nicht +0, davor  | Summe Sprünge 41, Ausreißer 0
+=== Stufe 05 BS TX1 -65.000000 dB | UE-Zeit beim Stellen 1679735950.129
+ping: socket: Address family not supported by protocol
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4926ms rtt min/avg/max/mdev = 21.630/38.230/70.614/10.295 ms 
+UL: [  5]   0.00-33.11  sec  2.86 MBytes   725 Kbits/sec  1.493 ms  0/2500 (0%)  receiver
+DL: [  5]   0.00-30.72  sec  1.76 MBytes   481 Kbits/sec  16.629 ms  962/2500 (38%)  receiver
+UL gut/falsch/verl: 14:7867/0/0 | UL-SNR 26.1 (22.2 … 30.4) n=72 | tau/8 -4.3 (-13.0 … 4.0) n=72 | TA-Befehle 0
+DL gut/falsch/verl: 12:27/0/0 13:3975/64/0 14:920/920/0 | SREF 21.6 (18.4 … 25.9) n=72 | tau/8 -0.2 (-12.0 … 4.0) n=72
+BS TA/8: 133 | verloren/spät BS 0 UE 0
+[UE] C4 1374 s: NG_TA soll 123 ist 123 (1/8), NG_PEGEL soll 24 ist 24 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +4 wirksam +4 (NG_STELL_AB 0x40013bbc); NG_KTX_ST.m 1; CNT_KTX_NEU +0; NG_KTX_CFG 0x020 (mitteln 0, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 56 dB (geregelt, Schritte 23); ta_dl 1 Ausgleich -10/8 (Sprünge +0
+[BS] C4 1385 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +2, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +2 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +2; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 70 von 72; Bereich -6.5 … -2.2 | UL-SNR-Sekundenmittel 24.9 … 27.9
+UE ta_dl 1 Ausgleich -10/8 (Sprünge +0, Ausreißer +0; vom PL +0, in der SREF nicht +0, davor  | Summe Sprünge 35, Ausreißer 0
+=== Stufe 06 BS TX1 -45.000000 dB | UE-Zeit beim Stellen 1679736042.977
+ping: socket: Address family not supported by protocol
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4945ms rtt min/avg/max/mdev = 21.766/36.719/53.763/9.379 ms 
+UL: [  5]   0.00-33.12  sec  2.86 MBytes   725 Kbits/sec  1.686 ms  0/2500 (0%)  receiver
+DL: [  5]   0.00-30.47  sec  2.42 MBytes   665 Kbits/sec  3.973 ms  388/2500 (16%)  receiver
+UL gut/falsch/verl: 14:7886/2/0 | UL-SNR 25.9 (22.1 … 31.1) n=72 | tau/8 -4.2 (-12.0 … -3.0) n=72 | TA-Befehle 0
+DL gut/falsch/verl: 14:6186/0/0 | SREF 36.3 (28.2 … 44.5) n=72 | tau/8 -0.3 (-13.0 … 4.0) n=72
+BS TA/8: 133 | verloren/spät BS 0 UE 0
+[UE] C4 1467 s: NG_TA soll 120 ist 120 (1/8), NG_PEGEL soll 20 ist 20 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +5 wirksam +5 (NG_STELL_AB 0x4001512a); NG_KTX_ST.m 1; CNT_KTX_NEU +0; NG_KTX_CFG 0x020 (mitteln 0, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 36 dB (geregelt, Schritte 28); ta_dl 1 Ausgleich -13/8 (Sprünge +0
+[BS] C4 1478 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +2, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +2 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +2; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 72 von 72; Bereich -4.4 … -4.0 | UL-SNR-Sekundenmittel 23.8 … 27.2
+UE ta_dl 1 Ausgleich -13/8 (Sprünge +0, Ausreißer +0; vom PL +0, in der SREF nicht +0, davor  | Summe Sprünge 28, Ausreißer 0
+=== Stufe 07 BS TX1 -25.000000 dB | UE-Zeit beim Stellen 1679736135.563
+ping: socket: Address family not supported by protocol
+ping: socket: Address family not supported by protocol
+Ping: 50 packets transmitted, 50 received, 0% packet loss, time 4944ms rtt min/avg/max/mdev = 21.752/37.342/54.866/9.227 ms 
+UL: [  5]   0.00-33.13  sec  2.86 MBytes   724 Kbits/sec  1.736 ms  0/2500 (0%)  receiver
+DL: [  5]   0.00-30.47  sec  2.42 MBytes   665 Kbits/sec  4.470 ms  388/2500 (16%)  receiver
+UL gut/falsch/verl: 14:7884/3/0 | UL-SNR 25.9 (21.8 … 30.7) n=72 | tau/8 -4.2 (-13.0 … 4.0) n=72 | TA-Befehle 0
+DL gut/falsch/verl: 14:6189/0/0 | SREF 38.0 (28.2 … 44.5) n=72 | tau/8 -0.2 (-10.0 … 4.0) n=72
+BS TA/8: 133 | verloren/spät BS 0 UE 0
+[UE] C4 1560 s: NG_TA soll 122 ist 122 (1/8), NG_PEGEL soll 16 ist 16 (0,25 dB), grob 0 dB (Schritte +0); Stellbefehle geschrieben +4 wirksam +4 (NG_STELL_AB 0x4001665b); NG_KTX_ST.m 1; CNT_KTX_NEU +0; NG_KTX_CFG 0x020 (mitteln 0, tau_sprung 0, sh_max 2), mitteln geändert +0, hg_neu +0, LO-Zuschläge +0; fein 1, mitteln MAC; RX-Gain 14 dB (geregelt, Schritte 33); ta_dl 1 Ausgleich -11/8 (Sprünge +0
+[BS] C4 1571 s: NG_KTX_CFG 0x020 (ktx_bs 0, pu_mitte 0, sh_max 2), NG_MITTEL 0x0000000000000000 (geschrieben +0), Kontextbefehle +1, CNT_KTX_NEU +0; MAC ta_befehle8 +0 tpc_schritte +1 pegel_elemente +0 freq_befehle +0 hg_neu_befehle +1; RX-Gain 34 dB (geregelt 0 … 34; Schritte ab 0 auf 4, größter ab
+tau-Sekundenmittel BS: im Soll -4 ± 2: 72 von 72; Bereich -5.4 … -3.8 | UL-SNR-Sekundenmittel 24.6 … 27.3
+UE ta_dl 1 Ausgleich -11/8 (Sprünge +0, Ausreißer +0; vom PL +0, in der SREF nicht +0, davor  | Summe Sprünge 32, Ausreißer 0
+=== Abriss 01 bei BS TX1 -25.000000 dB
+LO aus 10.0 s; Ereignisse des UE (Zeit ab Wiedereinschalten):
+   -10.18 s  [NG UE] Anmeldung beendet (EK 0x000b; Anmeldung verloren 9-mal, Abmeldungen 0) - neue Anmeldung über RA
+    -4.13 s  [NG UE] RX-Gain 14 -> 40 dB (Suche ohne Synchronisation: 5 s ohne Befund, zurück auf den Startwert)
+    -0.13 s  [NG UE] RX-Gain 40 -> 22 dB (Pegel -17.9 dB, Soll -18 dB)
+    -0.13 s  [NG UE] bereit zur Anmeldung nach 1592.6 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+    -0.13 s  [NG UE] RA-Burst 13 mit Anfrage (Ring 102 bit, Bytes bb20add6…), Unterrahmen 93689 (NG_KTX n 15, Ablage +0 Hz; Systemblock gelesen)
+    -0.13 s  [NG UE] angemeldet: EK 0x000c, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (10. Anmeldung, 13 RA-Bursts)
+    -0.13 s  [NG UE] Anfangsdämpfung aus der Anmeldeantwort 2.00 dB; Anfragen bisher 13, davon leise 0
+    -0.13 s  [NG UE] RX-Gain 22 -> 18 dB (Pegel -18.0 dB, Soll -18 dB)
+    +0.87 s  [NG UE] RX-Gain 18 -> 15 dB (Pegel -17.6 dB, Soll -18 dB)
+    +3.88 s  [NG UE] RX-Gain 15 -> 12 dB (Pegel -18.0 dB, Soll -18 dB)
+WIEDERANMELDUNG nach - (in der Wartezeit nicht)
+=== Abriss 02 bei BS TX1 -25.000000 dB
+LO aus 10.0 s; Ereignisse des UE (Zeit ab Wiedereinschalten):
+   -10.85 s  [NG UE] Neusuche erzwungen: 24 Steuerbereiche in Folge ohne Signal (NG_SYNC.neu, 1-mal)
+    -5.84 s  [NG UE] RX-Gain 12 -> 40 dB (Suche ohne Synchronisation: 5 s ohne Befund, zurück auf den Startwert)
+    +0.18 s  [NG UE] Anmeldung beendet (EK 0x000c; Anmeldung verloren 10-mal, Abmeldungen 0) - neue Anmeldung über RA
+    +0.18 s  [NG UE] RX-Gain 40 -> 22 dB (Pegel -17.9 dB, Soll -18 dB)
+    +0.18 s  [NG UE] bereit zur Anmeldung nach 1658.5 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+    +0.18 s  [NG UE] RA-Burst 14 mit Anfrage (Ring 102 bit, Bytes 5540ebdb…), Unterrahmen 97561 (NG_KTX n 15, Ablage +1 Hz; Systemblock gelesen)
+    +0.18 s  [NG UE] angemeldet: EK 0x000d, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (11. Anmeldung, 14 RA-Bursts)
+    +0.18 s  [NG UE] Anfangsdämpfung aus der Anmeldeantwort 7.00 dB; Anfragen bisher 14, davon leise 0
+    +0.18 s  [NG UE] RX-Gain 22 -> 18 dB (Pegel -17.9 dB, Soll -18 dB)
+    +0.18 s  [NG UE] RX-Gain 18 -> 15 dB (Pegel -17.7 dB, Soll -18 dB)
+    +2.18 s  [NG UE] RX-Gain 15 -> 12 dB (Pegel -18.0 dB, Soll -18 dB)
+WIEDERANMELDUNG nach 0.2 s
+=== Abriss 03 bei BS TX1 -25.000000 dB
+LO aus 10.0 s; Ereignisse des UE (Zeit ab Wiedereinschalten):
+    -9.46 s  [NG UE] Anmeldung beendet (EK 0x000d; Anmeldung verloren 11-mal, Abmeldungen 0) - neue Anmeldung über RA
+    -4.46 s  [NG UE] RX-Gain 12 -> 40 dB (Suche ohne Synchronisation: 5 s ohne Befund, zurück auf den Startwert)
+    -0.45 s  [NG UE] RX-Gain 40 -> 26 dB (Suche ohne Synchronisation: 2 Erkennungen an S1 gescheitert in 1.9 s)
+    +0.56 s  [NG UE] RX-Gain 26 -> 13 dB (Pegel -18.1 dB, Soll -18 dB)
+    +0.56 s  [NG UE] bereit zur Anmeldung nach 1724.7 s: NG_KTX n 15, Ablage +1 Hz (LO-Nachstimmung eingeschwungen)
+    +0.56 s  [NG UE] RA-Burst 15 mit Anfrage (Ring 102 bit, Bytes d10d96a5…), Unterrahmen 101457 (NG_KTX n 15, Ablage -0 Hz; Systemblock gelesen)
+    +0.56 s  [NG UE] angemeldet: EK 0x000e, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (12. Anmeldung, 15 RA-Bursts)
+    +0.56 s  [NG UE] Anfangsdämpfung aus der Anmeldeantwort 6.00 dB; Anfragen bisher 15, davon leise 0
+WIEDERANMELDUNG nach 0.6 s
+=== Abriss 04 bei BS TX1 -83.000000 dB
+LO aus 10.0 s; Ereignisse des UE (Zeit ab Wiedereinschalten):
+   -10.10 s  [NG UE] Anmeldung beendet (EK 0x000f; Anmeldung verloren 13-mal, Abmeldungen 0) - neue Anmeldung über RA
+    -4.06 s  [NG UE] RX-Gain 70 -> 40 dB (Suche ohne Synchronisation: 5 s ohne Befund, zurück auf den Startwert)
+    -1.05 s  [NG UE] RX-Gain 40 -> 70 dB (Pegel -18.0 dB, Soll -18 dB)
+    -1.05 s  [NG UE] bereit zur Anmeldung nach 1788.9 s: NG_KTX n 15, Ablage -15 Hz (LO-Nachstimmung eingeschwungen)
+    -1.05 s  [NG UE] angemeldet: EK 0x0010, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (14. Anmeldung, 17 RA-Bursts)
+    -1.05 s  [NG UE] Anfangsdämpfung aus der Anmeldeantwort 2.00 dB; Anfragen bisher 17, davon leise 0
+WIEDERANMELDUNG nach - (in der Wartezeit nicht)
+=== Abriss 05 bei BS TX1 -83.000000 dB
+LO aus 10.0 s; Ereignisse des UE (Zeit ab Wiedereinschalten):
+   -10.72 s  [NG UE] Neusuche erzwungen: 24 Steuerbereiche in Folge ohne Signal (NG_SYNC.neu, 2-mal)
+    -5.71 s  [NG UE] RX-Gain 70 -> 40 dB (Suche ohne Synchronisation: 5 s ohne Befund, zurück auf den Startwert)
+    -1.71 s  [NG UE] Anmeldung beendet (EK 0x0010; Anmeldung verloren 14-mal, Abmeldungen 0) - neue Anmeldung über RA
+    -1.71 s  [NG UE] RX-Gain 40 -> 70 dB (Pegel -17.7 dB, Soll -18 dB)
+    -1.71 s  [NG UE] bereit zur Anmeldung nach 1854.7 s: NG_KTX n 15, Ablage -13 Hz (LO-Nachstimmung eingeschwungen)
+    -1.71 s  [NG UE] angemeldet: EK 0x0011, Zeitvorhalt der BS 16 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (15. Anmeldung, 18 RA-Bursts)
+    -1.71 s  [NG UE] Anfangsdämpfung aus der Anmeldeantwort 3.00 dB; Anfragen bisher 18, davon leise 0
+WIEDERANMELDUNG nach - (in der Wartezeit nicht)
+=== Abriss 06 bei BS TX1 -25.000000 dB
+LO aus 10.0 s; Ereignisse des UE (Zeit ab Wiedereinschalten):
+    -9.24 s  [NG UE] RX-Gain 14 -> 0 dB (Suche ohne Synchronisation: 2 Erkennungen an S1 gescheitert in 1.7 s)
+    -4.23 s  [NG UE] RX-Gain 0 -> 40 dB (Suche ohne Synchronisation: 5 s ohne Befund, zurück auf den Startwert)
+    -0.24 s  [NG UE] RX-Gain 40 -> 26 dB (Suche ohne Synchronisation: 2 Erkennungen an S1 gescheitert in 1.6 s)
+    -0.24 s  [NG UE] Anmeldung beendet (EK 0x0012; Anmeldung verloren 16-mal, Abmeldungen 0) - neue Anmeldung über RA
+    -0.24 s  [NG UE] RX-Gain 26 -> 13 dB (Pegel -18.0 dB, Soll -18 dB)
+    -0.24 s  [NG UE] bereit zur Anmeldung nach 1922.0 s: NG_KTX n 15, Ablage -1 Hz (LO-Nachstimmung eingeschwungen)
+    +0.78 s  [NG UE] angemeldet: EK 0x0013, Zeitvorhalt der BS 15 Abtastwerte, ta_korr +0 -> TIMING_ADVANCE 0, UL_OFFSET_SMP 35 (17. Anmeldung, 20 RA-Bursts)
+    +0.78 s  [NG UE] Anfangsdämpfung aus der Anmeldeantwort 3.00 dB; Anfragen bisher 20, davon leise 0
+WIEDERANMELDUNG nach 0.8 s
